@@ -1,3 +1,7 @@
+---
+name: junbo-cv-tailor
+description: Create, revise, audit, and archive Junbo Tong's role-specific CVs and resumes using his GitHub evidence database and mandatory personal formatting/content rules, with truthful evidence selection, role-specific project positioning, acronym control, typography QA, and application-record updates.
+---
 # Junbo CV Tailor
 
 Build a truthful, one-page, role-specific CV from Junbo's evidence database. Optimize for recruiter comprehension first, role/JD evidence fit second, ATS compatibility third, and technical depth fourth.
