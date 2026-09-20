@@ -1,0 +1,13 @@
+interface:
+  display_name: Junbo Research Gist
+  short_description: Create concise, figure-led research GIST documents with stable
+    v2/v3 versioning.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
