@@ -26,14 +26,15 @@ For education display, `50_CV.../PERSONAL_PROFILE.md` is authoritative over lega
 - Change which problem appears first, which methods/results are foregrounded, bullet order, and technical depth only when truthful.
 - Preserve the real object/material/system, dates, ownership, implementation facts, metrics, scientific conclusions, and evidence class.
 
-## Acronyms - document-level exact-once rule
+## Acronyms - audience-aware brevity rule
 
-- Every technical acronym must be expanded exactly once at its first visible occurrence as `Full Term (ABC)`.
-- Later occurrences in the same CV should use `ABC` only.
-- Apply this across project titles, bullets, Education supporting text, Technical Skills, publications, and awards.
-- Do not whitelist technical acronyms as "common enough". This includes DFT, CFD, TEM, EELS, XRD, AFM, GNN, MPNN, MCP, PID, P&ID, RO, SPC, DOE, TEA, LCA, etc.
-- Universally understood non-technical conventions and ordinary units may remain abbreviated.
-- If the first occurrence is in a title, do not re-expand the same acronym in Skills or later sections.
+- Do not mechanically expand every technical acronym.
+- Widely recognized, unambiguous abbreviations may appear directly when standard for the target field and clear from context. Typical examples include `RMSE`, `MAE`, `XRD`, `XPS`, `SEM`, `TEM`, and `AFM` in relevant technical CVs.
+- Expand uncommon, ambiguous, internal, role-specific, or cross-domain acronyms once at their first visible occurrence as `Full Term (ABC)`; later occurrences should use `ABC` only.
+- Apply this judgment across project titles, bullets, Education supporting text, Technical Skills, publications, and awards.
+- Calibrate to the likely reader: specialist roles can tolerate more standard abbreviations; general-HR or cross-domain CVs should expand terms when doing so materially improves comprehension.
+- Never repeat a full expansion after it has already appeared, and never add a full term when it only makes a standard abbreviation longer without clarifying meaning.
+- Ordinary units and universally understood conventions remain abbreviated.
 
 ## Education
 
