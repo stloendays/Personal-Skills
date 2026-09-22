@@ -27,12 +27,13 @@ For each visible project/experience, answer: why is this here for this specific 
 
 ## 4. Acronym gate
 
-Scan the entire document in visible reading order and maintain an acronym registry.
+Scan the entire document in visible reading order and apply audience-aware acronym control.
 
-- Is every technical acronym expanded at its first visible occurrence as `Full Term (ABC)`?
-- Is every later occurrence reduced to the acronym only?
+- Are widely recognized, unambiguous field-standard abbreviations kept concise where expansion adds no value (for example, `RMSE` or `XRD` in an appropriate technical context)?
+- Are uncommon, ambiguous, internal, role-specific, or cross-domain acronyms expanded once at first visible use?
+- Is every later occurrence of an expanded acronym reduced to the acronym only?
 - Is any acronym expanded twice in different sections? Remove the duplicate expansion.
-- Are technical acronyms being treated as "common enough" and left unexplained? Fix them.
+- Would a likely recruiter misread or fail to decode any abbreviation that matters to understanding the work? Expand only those terms.
 
 ## 5. Education gate
 
