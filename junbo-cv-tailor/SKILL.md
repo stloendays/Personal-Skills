@@ -78,9 +78,13 @@ Apply `Object -> Action -> Method -> Result`.
 
 ### Document-level acronym rule
 
-Maintain an acronym registry across the entire visible CV. Every technical acronym must be expanded exactly once at its first visible occurrence as `Full Term (ABC)`; later occurrences should use only `ABC`. This rule applies across titles, bullets, Education supporting text, Technical Skills, publications, and awards. Do not maintain a whitelist for technical acronyms such as DFT, CFD, TEM, XRD, AFM, GNN, MPNN, MCP, P&ID, RO, or PID.
+Maintain a lightweight acronym registry across the visible CV, but do **not** force expansion of every technical abbreviation.
 
-Universally understood non-technical conventions and ordinary units may remain abbreviated. If space is tight, remove lower-priority content rather than leaving an unexplained acronym or repeatedly re-expanding one already defined.
+- Widely recognized, unambiguous abbreviations may appear directly when they are standard in the target field and clear from context. Examples include model metrics such as `RMSE`/`MAE` and common characterization methods such as `XRD`, `XPS`, `SEM`, `TEM`, and `AFM` in relevant technical CVs.
+- Expand uncommon, ambiguous, internal, role-specific, or cross-domain acronyms at their first visible occurrence as `Full Term (ABC)`; later occurrences should use only `ABC`.
+- Judge commonness relative to the target role and likely reader. A specialist CV may use more field-standard abbreviations directly; a cross-domain or general-HR CV should expand terms when the expansion materially improves comprehension.
+- Do not expand an acronym merely because it is technical, and do not repeat a full expansion once it has already appeared.
+- There is no permanent must-expand whitelist/blacklist: prefer recruiter readability, brevity, and unambiguous meaning.
 
 ## 7. Build Technical Skills with taxonomy discipline
 
