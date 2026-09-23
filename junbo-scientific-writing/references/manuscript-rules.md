@@ -45,6 +45,27 @@ Default paragraph logic:
 - Separate measured values, fitted descriptors, and post hoc adjudication.
 - Do not let software names become the scientific headline.
 - If a simple null model challenges a mechanism, compute it and report the contrast.
+- Lead with what the result establishes scientifically; do not attach repository-development disclaimers to the same sentence unless chronology changes the scientific interpretation.
+
+### Scientific-value protection
+
+A later analysis can strengthen the scientific interpretation of an earlier workflow without being a historical input to that workflow.
+
+**Bad main-text pattern**
+
+`A single state anchor reduced prediction error substantially. This analysis was not part of the frozen Agent evidence contract.`
+
+The second sentence is usually true but rhetorically misplaced: it converts a scientific result into an engineering-history disclaimer.
+
+**Preferred main-text pattern**
+
+`A single state-specific measurement reduced reconstruction error, demonstrating that formulation identity alone does not fully specify the realized state and that an in-domain anchor carries substantial state information.`
+
+If chronology must be documented to protect causal attribution, place it in SI/provenance, for example:
+
+`The frozen Agent series used evidence snapshot X; the later state-anchor analysis is reported independently and is not treated as a historical model input.`
+
+The rule is: **do not retrofit later evidence into an earlier causal story, but do not demote an independently valid scientific result merely because it was obtained later.**
 
 ## 5. Discussion
 
@@ -80,9 +101,24 @@ Keep reader-facing scientific terminology stable. Keep these internal by default
 - commit hashes;
 - branch names;
 - prompt versions;
-- engineering codenames.
+- engineering codenames;
+- manuscript/architecture development labels such as V1/V2/V3/V4/V5.
 
 Expose them only where reproducibility requires it.
+
+### Final-stage semantic names
+
+In the final manuscript and SI, replace internal development versions with names that describe scientific function. Use one stable name throughout Results, Methods, captions, tables, Data/Code Availability and exports.
+
+Bad reader-facing sequence:
+
+`V3 -> V4 -> V5`
+
+Preferred scientific sequence:
+
+`Candidate-Recovery Benchmark (CRB) -> Rule-Grounded Experiment Selection (RGES) -> Chemistry-Bounded Experiment Selection (CBES)`
+
+Keep the historical mapping in repository provenance. If an internal filename contains a version label, cite a semantic alias or provenance index rather than exposing the implementation filename in the final reader-facing text.
 
 ## 9. Provenance
 

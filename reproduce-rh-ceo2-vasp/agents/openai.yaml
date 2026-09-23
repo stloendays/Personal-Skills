@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rh-CeO2 VASP 复现"
+  short_description: "严谨运行与验收 Rh-CeO2 的 Vanda/VASP 计算"
+  default_prompt: "Use $reproduce-rh-ceo2-vasp to plan, run, validate, and archive the next Rh-CeO2 VASP reproduction stage on Vanda."

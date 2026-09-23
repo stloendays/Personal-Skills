@@ -1,0 +1,111 @@
+# Composition
+
+## Panel count comes from the argument, not from the grid
+
+The default failure is to pick a 2×2 (or 4×4) grid and then hunt for data to
+fill it. That is backwards and it is visible in the result: a panel that exists
+because a cell was empty always looks like one.
+
+Procedure:
+
+1. Write the figure's claim in one sentence.
+2. List the independent sub-claims that sentence needs. Usually 2–5.
+3. One panel each.
+4. *Then* choose a layout that fits those panels' natural aspect ratios.
+
+If step 2 yields one sub-claim, ship a one-panel figure. Single-panel figures
+are common in good journals and never look thin — a padded 2×2 does.
+
+## Widths are fixed, heights are free
+
+| Width | Use |
+|---|---|
+| 89 mm | single column; 1–2 small panels |
+| 120 / 136 mm | intermediate, allowed by most Nature-family journals |
+| 183 mm | double column; the default for a multi-panel main figure |
+
+Height is whatever the content needs, up to ~247 mm (full page). **Do not pad a
+figure to a square.** Observed real page sizes in this user's accepted house
+style: 183×122, 183×164, 183×168, 183×170.
+
+## Layouts that are not a 2×2
+
+- **Hero + strip.** Full-width schematic on top (the mechanism, the workflow),
+  a row of 3–4 narrow data panels underneath. The workhorse for a paper's
+  Figure 1.
+- **L-shape.** One tall panel on the left (a structure render, a heatmap), two
+  or three stacked short panels on the right.
+- **2 + 1.** Two equal panels on top, one full-width panel below — use when the
+  bottom panel is the synthesis of the two above.
+- **Strip.** A single row of 3–5 panels, for a series that differs in one
+  variable. Share one axis and label it once.
+- **Asymmetric columns.** 60/40 or 70/30 splits. Two panels rarely deserve
+  equal width; give the width to the one carrying the argument.
+- **2×2.** Legitimate when there genuinely are four coordinate sub-claims,
+  often a 2×2 factorial. Use it because the argument is 2×2, not by default.
+
+Gutters ~6–8 mm between panels, ~4 mm from the page edge to the panel letter.
+Panel letters lowercase bold 9 pt, top-left, outside the axes.
+
+## Choosing the chart type
+
+| The claim | Use | Not |
+|---|---|---|
+| Distribution across many observations | violin / box + points, or a rain-cloud | bar with error bar |
+| A few observations per group (n ≤ ~10) | show **every point**, plus mean ± s.d. | bar chart hiding n |
+| Trend over a continuous variable | line + markers; band for CI | bar |
+| Comparison of discrete categories | horizontal bar, sorted by value | pie, radar |
+| Two continuous variables | scatter; add a fit only if a model is claimed | connected scatter |
+| Composition summing to 100 % | stacked bar | pie, donut |
+| Matrix of pairwise values | heatmap, diverging palette centred on the null | 3D surface |
+| Flow / budget between states | Sankey or waterfall | grouped bar |
+| Same quantity across many conditions | small multiples on shared axes | one crowded panel |
+
+## Refuse to draw these
+
+Each of these shipped in a real draft of this user's work and had to be pulled:
+
+- **Two numbers joined by a thick diagonal line.** A slope implies intermediate
+  values that were never measured. Plot two points, or state the difference.
+- **Categorical stages joined by a polyline.** Connecting discrete phases
+  implies a continuum that does not exist. Use separate bars or a step plot.
+- **Two incommensurable quantities on one axis** (e.g. a CV in % and a bare
+  ratio). Writing "no common effect-size scale is implied" in the caption does
+  not undo a drawing that implies exactly that. Use two panels.
+- **A trend line through n = 3** without stating the model and its uncertainty.
+- **3D bars, 3D pies, or any 3D used for a 2D quantity.** 3D is for geometry —
+  atoms, surfaces, real space. Never for decoration.
+- **Dual y-axes** unless the two series share units. The crossing point is an
+  artifact of the scaling and reviewers read it as meaning.
+
+## Multi-panel assembly
+
+Compose in matplotlib on one `Page`. That keeps one coordinate system, one font
+set, and one export.
+
+## Combining finished figures into a sheet
+
+A sheet is a different job from a figure: it shows finished figures together so
+they can be read as a set. `assets/make_sheet.py` does it by nesting each
+figure's SVG, so the sheet stays vector and keeps live text.
+
+- **Scale figures down individually.** A sheet does not owe anything submission
+  size. A 183 mm panel at ~0.78 is comfortable; a figure that is already narrow
+  needs less reduction. Set the scale per figure, not globally.
+- Balance the columns by total height, not by figure count.
+- Caption each figure on the sheet with what it is, and say once on the sheet
+  that the scales differ there — otherwise a reader measures off it.
+- The per-figure PDFs and SVGs stay the submission artifacts.
+
+Stitching separate SVG exports is also the fallback for Origin output
+(`compose_figure.py`). Both paths carry the same id-collision trap — see
+`traps.md`.
+
+## Caption discipline
+
+The caption states what is plotted, n, what the error bars are, and the
+statistical test. It does not argue the result — the panel does that.
+
+A number that defines what a claim *means* — the denominator a rate is over, n,
+which component produced an effect — belongs in the caption. That is the result
+itself, not a concession.

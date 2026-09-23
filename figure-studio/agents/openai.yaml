@@ -1,0 +1,9 @@
+interface:
+  display_name: Figure Studio
+  short_description: Publication figures for this machine's research projects: plots, schematics, structures, OVITO renders, composites.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - codex
+  allow_implicit_invocation: true
