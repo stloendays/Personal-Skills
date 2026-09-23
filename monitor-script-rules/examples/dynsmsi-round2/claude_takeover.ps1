@@ -1,0 +1,89 @@
+# Headless Claude takeover for ATTENTION items of the round-2 monitor. Started in the background by
+# monitor_round2.ps1; never waits for a human. Windows PowerShell 5.1 compatible; ASCII only.
+#   -AttnFile <file>   ATTENTION items (UTF-8), inserted into claude_takeover_prompt.md
+#   -Test              send a one-line prompt instead (checks that headless Claude works here)
+#   -DryRun            only build the prompt file, do not start Claude
+param([string]$AttnFile = '', [switch]$Test, [switch]$DryRun)
+$ErrorActionPreference = 'Continue'
+$Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Root    = 'D:\OneDrive - National University of Singapore\ComputeChem'
+$Claude  = 'D:\Download\npm-global\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
+$Lock    = Join-Path $Here 'claude_takeover.lock'
+$Last    = Join-Path $Here 'claude_takeover_last.json'
+$Utf8    = New-Object System.Text.UTF8Encoding($false)
+$Stamp   = Get-Date -Format 'yyyyMMdd_HHmm'
+$Out     = Join-Path $Here "claude_takeover_$Stamp.md"
+$Err     = Join-Path $Here "claude_takeover_$Stamp.err.txt"
+$PromptF = Join-Path $Here "claude_takeover_$Stamp.prompt.md"
+$TimeoutMin = 150
+
+function Show-Toast([string]$Title, [string]$Body) {
+    try {
+        [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
+        [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null
+        $t = [Security.SecurityElement]::Escape($Title); $b = [Security.SecurityElement]::Escape($Body)
+        $xml = New-Object Windows.Data.Xml.Dom.XmlDocument
+        $xml.LoadXml("<toast><visual><binding template=`"ToastGeneric`"><text>$t</text><text>$b</text></binding></visual></toast>")
+        $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+        [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show((New-Object Windows.UI.Notifications.ToastNotification $xml))
+    } catch { }
+}
+
+# one takeover at a time (two agents acting on the same jobs happened on 2026-09-23)
+if (Test-Path $Lock) {
+    $age = ((Get-Date) - (Get-Item $Lock).LastWriteTime).TotalMinutes
+    $old = (Get-Content $Lock -ErrorAction SilentlyContinue | Select-Object -First 1)
+    $alive = $false
+    if ($old -match '^\d+$') { $alive = [bool](Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue) }
+    if ($alive -and $age -lt ($TimeoutMin + 10)) { exit 0 }
+    Remove-Item $Lock -Force -ErrorAction SilentlyContinue
+}
+[IO.File]::WriteAllText($Lock, "$PID`r`n", $Utf8)
+
+try {
+    if ($Test) {
+        $prompt = 'Reply with exactly one line: TAKEOVER-OK'
+    } else {
+        $attn = ''
+        if ($AttnFile -and (Test-Path $AttnFile)) { $attn = [IO.File]::ReadAllText($AttnFile, [Text.Encoding]::UTF8).Trim() }
+        $items = ($attn -split "\r?\n" | Where-Object { $_.Trim() } | ForEach-Object { "- $_" }) -join "`n"
+        $tpl = [IO.File]::ReadAllText((Join-Path $Here 'claude_takeover_prompt.md'), [Text.Encoding]::UTF8)
+        $prompt = $tpl.Replace('{{ATTN}}', $items)
+    }
+    [IO.File]::WriteAllText($PromptF, $prompt, $Utf8)
+    if ($DryRun) { Write-Output "dry-run prompt: $PromptF"; return }
+
+    $p = Start-Process -FilePath $Claude -ArgumentList @('-p', '--dangerously-skip-permissions') `
+         -WorkingDirectory $Root -RedirectStandardInput $PromptF -RedirectStandardOutput $Out `
+         -RedirectStandardError $Err -WindowStyle Hidden -PassThru
+    $null = $p.Handle   # cache the handle, otherwise ExitCode is empty after WaitForExit
+    $finished = $p.WaitForExit($TimeoutMin * 60 * 1000)
+    if (-not $finished) { try { $p.Kill() } catch { } }
+    $code = if ($finished) { $p.ExitCode } else { -1 }
+
+    $text = ''
+    if (Test-Path $Out) { $text = [IO.File]::ReadAllText($Out, [Text.Encoding]::UTF8) }
+    $errt = ''
+    if (Test-Path $Err) { $errt = [IO.File]::ReadAllText($Err, [Text.Encoding]::UTF8) }
+    # failures seen on 2026-09-22/23: session limit, Fable limit, API 500, not logged in
+    $limitRe = 'hit your session limit|reached your .* limit|usage limit|API Error|Internal server error|Invalid API key|Please run /login|credit balance|rate limit'
+    $failed = (-not $finished) -or ($code -ne 0) -or ($text.Trim() -eq '') -or ($text -match $limitRe) -or ($errt -match $limitRe)
+    $first = ($text -split "\r?\n" | Where-Object { $_.Trim() } | Select-Object -First 1)
+    if (-not $first) { $first = ($errt -split "\r?\n" | Where-Object { $_.Trim() } | Select-Object -First 1) }
+    if (-not $finished) { $first = "timeout after $TimeoutMin min" }
+
+    if (-not $Test) {
+        $hash = ''
+        if ($AttnFile -and (Test-Path $AttnFile)) { $hash = (Get-FileHash $AttnFile -Algorithm SHA256).Hash }
+        $rec = @{ time = (Get-Date).ToString('s'); ok = (-not $failed); exit = $code; hash = $hash;
+                  report = (Split-Path -Leaf $Out); first = "$first" } | ConvertTo-Json -Compress
+        [IO.File]::WriteAllText($Last, $rec, $Utf8)
+        if (Test-Path $Out) { [IO.File]::Copy($Out, (Join-Path $Here 'claude_takeover_latest.md'), $true) }
+    }
+    if ($failed) { Show-Toast 'Vanda: Claude takeover FAILED' "$first" }
+    else { Show-Toast 'Vanda: Claude took over' "$first" }
+    if ($Test) { Write-Output "exit=$code failed=$failed first=$first" }
+}
+finally {
+    Remove-Item $Lock -Force -ErrorAction SilentlyContinue
+}
