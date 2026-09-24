@@ -25,8 +25,12 @@ project rules supersede stale historical text in older README/status files.
   personal allocation.
 - Read-only diagnosis is allowed. Submission/continuation needs the user's
   authority for the particular calculation and all live gates.
-- Default new project PBS scripts to 48 hours with a safe early watchdog unless
-  explicitly changed.
+- New project PBS scripts use 72 hours walltime with the watchdog at 250200 s
+  (user rule since 2026-09-22).
+- Binding project rules (GitHub `stloendays/Computational-Chemistry` README):
+  ISPIN = 2 in every stage, ENCUT = 450 eV for every new calculation, slab bottom
+  plane at z = 0 with >= 15 A vacuum above; the supervisor's `discussion
+  progress` document defines the workflow.
 - Use immutable attempt directories and the five evidence statuses defined by
   the canonical skill.
 - Require final electronic convergence, full force/movement/constraint audits,
@@ -38,30 +42,32 @@ Bundled validators and references remain available under the canonical Codex
 skill directory. Treat them as read-only shared tooling; copy to a new Claude
 development location before any requested modification.
 
-## Structure figures: framing contract (user-set, 2026-09-19)
+## Structure figures: framing contract (user-set 2026-09-19, revised 2026-09-24)
 
-Every OVITO structure picture for this project, and for the CeOx/Rh(111)
-Stage-2 line, is framed to this precision. It is an acceptance criterion, not a
-preference: the user rejected a 0.9 A bottom clearance as "still empty below".
+Acceptance criteria, not preferences. The 2026-09-19 "drawing box with ~3 A of
+vacuum" rule was withdrawn on 2026-09-24: a shortened box reads as the cell and
+showed 3-4 A of vacuum on models that have 19-20 A ("上面的真空层真的没有15埃啊").
 
-- Re-box the structure for drawing (the drawing box is not the calculation
-  cell). Lowest atom sits **one atom radius above the box floor** (Rh 0.55 A ->
-  use 0.6 A), camera bleed **0.15 A**, so the bottom row of spheres rests on
-  the frame line with no visible white band under it.
-- Vacuum is shown **only above** the surface, about 3 A.
-- Top views get the same treatment: no spare margin around the cell.
-- One box height and one field of view per family of systems, so the pictures
-  are directly comparable. Free-standing films are their own family — never let
-  them inherit the tall slab box, or they end up as a thin strip at the top.
-- The image aspect ratio follows the content; the slide then computes the
-  picture height from its width budget instead of using a fixed height.
-- Pitfall: in-plane centring that takes fractional coordinates modulo 1 must
-  run **after** the structure has been translated into the short drawing box,
-  otherwise a low box tears the structure apart in z.
-- Reference implementation:
-  `DynSMSI_stage2_interfaces_20260910/results/render_stage2.py`
-  (`BOX_MARGIN`, `box_heights`, `fit2`) and the deck helper `pair_h` in
-  `组会_20260922/build_deck.py`.
+- **The frame is the calculation cell.** Keep the real c (30 A for the
+  stage-2/3 slabs); the empty space above the slab is the vacuum that was
+  computed. Never cut the box short. After rendering, measure "frame top to
+  highest atom" and report it.
+- **Two styles coexist** (user, 2026-09-24); neither replaces the other:
+  - white-background style, `DynSMSI_stage2_interfaces_20260910/results/render_stage2.py`:
+    colour-coded bonds, faded Rh-Rh, bond-length labels from `labels.json`,
+    side + top views, bottom row resting on the frame line (0.6 A);
+  - Materials Studio style, `.../results/render_ms_style.py`: black background,
+    thin white cell lines, CPK/Jmol element colours, MS ball-and-stick sticks
+    coloured half-and-half by atom (`--nobonds` gives plain balls), one front
+    view along a1. Arrangement as MS draws a cell: no centring shift, the slab
+    re-zeroed to z = 0 so the bottom atoms are centred on the bottom line,
+    atoms at in-plane fractional 0 also drawn at 1, never duplicated in z.
+- Free-standing films (~2 A thick in a 30 A cell): side view without a frame,
+  cropped to the atoms; top views keep the in-plane cell.
+- One field of view per family of systems so the pictures stay comparable; the
+  slide computes the picture height from its width budget.
+- Pitfall: in-plane centring that takes fractional coordinates modulo 1 must run
+  **after** the z translation, otherwise the structure is torn apart in z.
 - Always export the finished deck to PNG with
   `C:\Users\ASUS\Desktop\Export-Slides.ps1` and look at every page before
   delivering.
