@@ -82,6 +82,12 @@ and a generic list of categories to look for in any project.
 
 ## 5. Reference implementation
 
+**Takeover agent = Claude Code CLI** (user, 2026-09-24: "用cli来监控并操作"): run it headless (`claude.exe -p`),
+not as a desktop-app sidebar session; the sidebar branch in the round-2 example is legacy. Keep the information in
+sync on every takeover: both action logs, the handoff's current-jobs table, the project memory status line, and at
+DONE the results pushed to the project repository. `examples/dynsmsi-stage3/` is the current CLI-only monitor
+(stage-A/B VASP chains, final dipole single points, `~/hpc_login.sh` allocation refresh, DONE -> CLI finalisation).
+
 `examples/dynsmsi-round2/` is the working monitor for the DynSMSI round-2 VASP jobs on NUS Vanda (5 h cadence):
 
 | File | Role |
