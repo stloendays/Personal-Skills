@@ -18,11 +18,15 @@ project rules supersede stale historical text in older README/status files.
 
 - Codex and Claude coexist; do not modify the canonical Codex skill during
   ordinary Claude work.
-- For every Rh-CeO2 Vanda CPU job, require user-completed interactive
-  `amgr login`, fresh `hpc project` evidence for `CFP03-CF-126` and
-  `junbotong`, positive balance, exact `#PBS -P CFP03-CF-126`, and post-submit
-  accounting. Never copy or automate credentials and never silently use a
-  personal allocation.
+- For every Rh-CeO2 Vanda CPU job, refresh the allocation with the user's
+  helper as the project AGENTS.md says
+  (`ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'`,
+  never read the script or print its output; ask the user for
+  `ssh -tt vanda amgr login` only if the helper fails), then require fresh
+  `hpc project` evidence for `CFP03-CF-126` and `junbotong`, positive balance,
+  exact `#PBS -P CFP03-CF-126`, and post-submit accounting
+  (`qstat -f` shows `project = CFP03-CF-126`). Never copy credentials and never
+  silently use a personal allocation.
 - Read-only diagnosis is allowed. Submission/continuation needs the user's
   authority for the particular calculation and all live gates.
 - New project PBS scripts use 72 hours walltime with the watchdog at 250200 s
