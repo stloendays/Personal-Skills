@@ -1,4 +1,4 @@
-# DynSMSI round-2 monitor, local side. Windows Task Scheduler runs this every 5 h (task "vanda-round2-monitor-5h").
+﻿# DynSMSI round-2 monitor, local side. Windows Task Scheduler runs this every 5 h (task "vanda-round2-monitor-5h").
 # 1. runs round2/monitor/monitor_round2.py on the Vanda login node (all mechanical PBS actions happen there);
 # 2. stores the report here, appends actions to SUBMISSION_round2.md, shows a toast;
 # 3. if the report has ATTENTION items, starts claude_takeover.ps1 in the background (headless Claude handles them),
@@ -6,6 +6,8 @@
 # 4. disables the task once the remote side reports DONE.
 # Windows PowerShell 5.1 compatible; ASCII only (report text is UTF-8 from the server).
 $ErrorActionPreference = 'Continue'
+$env:PSModulePath = [Environment]::GetEnvironmentVariable('PSModulePath', 'Machine')   # do not inherit PowerShell 7 module paths
+function Sha256File([string]$p) { $s = [Security.Cryptography.SHA256]::Create(); try { -join ($s.ComputeHash([IO.File]::ReadAllBytes($p)) | ForEach-Object { $_.ToString('X2') }) } finally { $s.Dispose() } }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Here     = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Round2   = Split-Path -Parent $Here
@@ -85,7 +87,7 @@ if ($done) {
 if ($attn -and $attnT) {
     $attnFile = Join-Path $Here 'attention_latest.txt'
     [IO.File]::WriteAllText($attnFile, "$attnT`r`n", $Utf8)
-    $hash = (Get-FileHash $attnFile -Algorithm SHA256).Hash
+    $hash = (Sha256File $attnFile)
     $skip = $false
     $lastF = Join-Path $Here 'claude_takeover_last.json'
     if (Test-Path $lastF) {
