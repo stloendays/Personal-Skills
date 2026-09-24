@@ -66,6 +66,7 @@ $ls.ssh_fail = 0; $ls.last_ok = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Save-Lo
 [IO.File]::WriteAllText((Join-Path $Here 'status_latest.md'), "$report`r`n", $Utf8)
 [IO.File]::WriteAllText((Join-Path $Here "status_$Stamp.md"), "$report`r`n", $Utf8)
 [IO.File]::AppendAllText((Join-Path $Here 'monitor_local.log'), "$report`r`n`r`n", $Utf8)
+try { . (Join-Path $Here 'records.ps1'); [IO.File]::WriteAllText((Join-Path $RecDir "monitor_$Stamp.md"), "$report`r`n", $Utf8); Update-Index } catch { }
 
 if ($acts) {
     $lines = ($acts -split "\r?\n" | Where-Object { $_.Trim() } | ForEach-Object { "- $_" }) -join "`r`n"

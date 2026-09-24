@@ -53,16 +53,30 @@ try {
     [IO.File]::WriteAllText($PromptF, $prompt, $Utf8)
     if ($DryRun) { Write-Output "dry-run prompt: $PromptF"; return }
 
-    $p = Start-Process -FilePath $Claude -ArgumentList @('-p', '--dangerously-skip-permissions') `
-         -WorkingDirectory $Root -RedirectStandardInput $PromptF -RedirectStandardOutput $Out `
+    . (Join-Path $Here 'records.ps1')
+    $attnShow = ''
+    if ($AttnFile -and (Test-Path $AttnFile)) { $attnShow = (([IO.File]::ReadAllText($AttnFile, [Text.Encoding]::UTF8).Trim() -split "\r?\n") | ForEach-Object { "- $_" }) -join "`r`n" }
+    $Jsonl = Join-Path $Here "claude_takeover_$Stamp.jsonl"
+    $p = Start-Process -FilePath $Claude -ArgumentList @('-p', '--dangerously-skip-permissions', '--output-format', 'stream-json', '--verbose') `
+         -WorkingDirectory $Root -RedirectStandardInput $PromptF -RedirectStandardOutput $Jsonl `
          -RedirectStandardError $Err -WindowStyle Hidden -PassThru
     $null = $p.Handle   # cache the handle, otherwise ExitCode is empty after WaitForExit
-    $finished = $p.WaitForExit($TimeoutMin * 60 * 1000)
+    $deadline = (Get-Date).AddMinutes($TimeoutMin); $finished = $false
+    while ((Get-Date) -lt $deadline) {
+        if ($p.WaitForExit(30000)) { $finished = $true; break }
+        if (-not $Test) { try { Write-Takeover-Record $Stamp $Jsonl 'running' '(in progress)' $attnShow; Update-Index } catch { } }
+    }
     if (-not $finished) { try { $p.Kill() } catch { } }
     $code = if ($finished) { $p.ExitCode } else { -1 }
 
-    $text = ''
-    if (Test-Path $Out) { $text = [IO.File]::ReadAllText($Out, [Text.Encoding]::UTF8) }
+    $text = ''; $isErr = $false
+    if (Test-Path $Jsonl) {
+        foreach ($l in [IO.File]::ReadAllLines($Jsonl, [Text.Encoding]::UTF8)) {
+            if ($l -match '"type":"result"') { try { $r = $l | ConvertFrom-Json; $text = "$($r.result)"; $isErr = [bool]$r.is_error } catch { } }
+        }
+    }
+    [IO.File]::WriteAllText($Out, $text, $Utf8)
+    if ($isErr) { $code = if ($code -eq 0) { 1 } else { $code } }
     $errt = ''
     if (Test-Path $Err) { $errt = [IO.File]::ReadAllText($Err, [Text.Encoding]::UTF8) }
     # failures seen on 2026-09-22/23: session limit, Fable limit, API 500, not logged in
@@ -79,6 +93,9 @@ try {
                   report = (Split-Path -Leaf $Out); first = "$first" } | ConvertTo-Json -Compress
         [IO.File]::WriteAllText($Last, $rec, $Utf8)
         if (Test-Path $Out) { [IO.File]::Copy($Out, (Join-Path $Here 'claude_takeover_latest.md'), $true) }
+    }
+    if (-not $Test) {
+        try { Write-Takeover-Record $Stamp $Jsonl ($(if ($failed) { 'FAILED' } else { 'done' })) $text $attnShow; Update-Index } catch { }
     }
     if ($failed) { Show-Toast 'Vanda: Claude takeover FAILED' "$first" }
     else { Show-Toast 'Vanda: Claude took over' "$first" }
