@@ -1,7 +1,3 @@
----
-name: junbo-scientific-writing
-description: Apply Junbo Tong's publication-first scientific writing and manuscript-engineering workflow. Use for drafting, restructuring, polishing, auditing, or exporting research manuscripts, abstracts, Results/Discussion, captions, SI, cover letters, and submission-ready DOCX/PDF; for reconciling prose with analysis code/results; for AI-for-science or Agent benchmark reporting; and for enforcing Junbo's formatting, mechanism, provenance, figure, equation, canonical-story, scope-framing, and non-self-weakening rules across GitHub, Word, Google Docs, and submission artifacts.
----
 
 # Junbo Scientific Writing
 
@@ -185,30 +181,6 @@ Protect the value of a valid scientific result from unnecessary engineering-hist
 - Put exact evidence snapshots, tool versions, branch names, commit hashes, run chronology, and evidence-version boundaries in SI reproducibility material or repository provenance unless they are necessary to interpret the science.
 - Before adding a provenance caveat to main text, ask: **Does this detail change the scientific interpretation or prevent a false causal claim?** If not, omit it from the main narrative.
 - Preserve chronology rigorously in the Agent/provenance record. Strong scientific writing and exact provenance are complementary; do not trade one for the other.
-
-### Scope-framing and limitation-discipline rule
-
-Define scope precisely without turning the manuscript into a disclaimer.
-
-- Lead with **what the model is designed to resolve**, why the controlled boundary is scientifically appropriate, and what decision or mechanism becomes identifiable under that design.
-- Treat model scope as a **design choice**, not a confession. Prefer positive formulations such as `catalyst-responsive economic objective`, `descriptor-level reconstruction`, `controlled multiscale model`, `ranking-level validation`, or `frozen evaluation environment` when those labels accurately describe the work.
-- Do not cluster a list of absences in a reader-facing `applicability domain` paragraph unless the journal explicitly requires it. Put necessary model definitions in Methods, place secondary caveats in SI, and keep the Discussion centered on scientific consequence.
-- Avoid self-weakening constructions such as `this is not a real industrial cost`, `not a commercial catalyst`, `only a reduced model`, `does not explicitly model...`, `used only as...`, or `not calibrated to...` when the same truth can be expressed by stating the actual modeled object and its scientific purpose.
-- For economic objectives, name the included terms and explain why common or insensitive terms are held fixed. Prefer `common upstream contributions are held fixed to isolate catalyst-dependent decision consequences` over repeatedly saying the objective is `not total LCOA`.
-- For reduced kinetics or descriptor models, state the validation target at the correct level. If the purpose is ranking fidelity or propagation analysis, say that directly. Do not imply an industrial digital twin, but do not weaken a valid ranking result because formulation-specific promoter, support, morphology, deactivation, or plant details are outside the present question.
-- When promoter/support/morphology or other formulation-specific physics are not explicit variables, describe them as **modular extensions** when relevant. Mention them only where they affect interpretation; do not foreground them as a defect list.
-- Present controls as deliberate experimental/scientific controls. A monotonic preservation case is a complementary propagation regime, not an apologetic `toy control`.
-- Present a frozen Agent/tool environment as experimental control that isolates policy, allocation, or stopping behavior. Do not frame the fixed interface as a weakness unless transfer beyond that interface is itself being claimed.
-- If a claim truly exceeds the modeled evidence, **narrow the claim**. Do not keep the overbroad claim and then surround it with defensive caveats.
-- Before finalizing Abstract, Discussion, Conclusion, and Methods opening paragraphs, run a **defensive-language audit**: search for repeated `not`, `only`, `reduced`, `limited to`, `does not`, `rather than`, and `applicability domain`. For each occurrence ask: *Does this boundary materially change interpretation, or am I advertising what the study did not attempt?* Rewrite the latter in purpose-first form.
-
-Preferred rhetorical order:
-
-`scientific purpose -> controlled model choice -> result enabled by that choice -> extension path (only if useful)`
-
-Do not use:
-
-`limitation inventory -> disclaimer -> weakened claim -> result`
 
 ### Superseded-work suppression rule
 
