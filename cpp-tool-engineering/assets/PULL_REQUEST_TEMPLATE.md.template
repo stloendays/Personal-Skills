@@ -1,0 +1,41 @@
+## Scope
+Describe the single coherent concern.
+
+## Integration base
+- Base branch:
+- Base SHA:
+- Depends on PR(s):
+- [ ] Live PR topology checked before shared-file changes
+
+## Contract impact
+- [ ] No stable contract changed
+- [ ] CLI/public API
+- [ ] Schema/serialized state
+- [ ] Stable IDs/normalized model
+- [ ] Agent commands/events
+- [ ] Release/update contract
+- [ ] Desktop lifecycle/productization contract
+
+Compatibility/versioning notes:
+
+## Shared files
+List README/CMake/main/UI/workflow/schema/version files touched.
+
+- [ ] Re-read current base HEAD immediately before final patch
+- [ ] Verified no unrelated concurrent behavior was removed
+
+## Validation
+- [ ] Unit tests
+- [ ] Contract/legacy compatibility tests
+- [ ] CTest/build
+- [ ] Platform smoke tests where relevant
+- [ ] UI behavior checks where relevant
+- [ ] Desktop icon/tray/single-instance/background lifecycle checks where relevant
+- [ ] Packaged first-launch / explicit-quit smoke test where relevant
+- [ ] Updater/package smoke test where relevant
+- [ ] CI passes
+
+## Release
+- [ ] No stable release is created from this feature branch
+
+## Remaining dependencies / migration risk

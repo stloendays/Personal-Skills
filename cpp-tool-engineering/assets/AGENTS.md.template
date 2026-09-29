@@ -1,0 +1,39 @@
+# AGENTS.md
+
+Read this file before changing the repository.
+
+## Product goal
+Describe the tool's user-facing purpose and the outcomes that must remain stable.
+
+## Mandatory pre-change procedure
+1. Inspect current `main`/release-branch HEAD.
+2. Inspect open PR base/head topology and CI.
+3. Choose the newest actual dependency base.
+4. Re-read every shared file immediately before modifying it.
+5. Record base branch and base SHA in the PR.
+
+## Stable contracts
+Treat CLI, schemas/serialized state, stable IDs, public headers, normalized UI model, agent events, and updater package/version semantics as stable contracts.
+
+Default to additive backward-compatible changes. Breaking changes require explicit versioning, migration/adapter, tests, and documentation.
+
+## Shared files
+Shared files such as README, CMake, main entrypoints, primary UI/controller, workflows, schemas, and version/release files must be minimally patched from current HEAD. Never overwrite them from stale chat/context.
+
+## Branch rules
+- No feature development directly on main.
+- One coherent concern per branch.
+- Use stacked PRs for dependencies.
+- Do not write into another active agent's branch without explicit handoff.
+- Merge stacked PRs in dependency order.
+
+## Desktop productization rules
+For user-facing desktop applications, define application identity/icon resources, single-instance activation, background/tray behavior, explicit Quit semantics, stable config/log/data paths, crash/startup recovery, installer/uninstaller behavior, and packaged-build smoke tests. Do not call the application complete only because the main UI window works.
+
+## Release rules
+- One authoritative version source.
+- Stable releases only from code integrated into main/release branch.
+- Development Git checkouts are never self-overwritten by auto-update.
+
+## Definition of done
+Function works; existing behavior still works; contract tests pass; shared-file reconciliation is complete; docs are updated; CI passes; remaining dependencies are explicit.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "C++ Tool Engineering"
+  short_description: "Engineer C++ tools with safe multi-agent collaboration, UI, CI, and auto-updates."
