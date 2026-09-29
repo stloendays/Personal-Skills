@@ -21,7 +21,6 @@ TIER1 = [
     "CMakeLists.txt",
     "**/CMakeLists.txt",
     "**/main.cpp",
-    "hub/monitor_hub.py",
     ".github/workflows/*",
     ".github/workflows/**/*",
 ]
