@@ -1,0 +1,48 @@
+# Integration Plan
+
+## Baseline
+- Canonical branch:
+- Integration base branch:
+- Base SHA:
+- Version source:
+- Repository dirty state reviewed: [ ]
+- Open PR / active branch topology reviewed: [ ]
+
+## Contracts
+List stable contracts touched by this effort.
+
+| Contract | Current behavior | Planned change | Compatibility strategy | Owner |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
+## Parallel workstreams
+
+| Workstream | Owner/agent | Branch/worktree | Base | Depends on | Shared files |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
+## Merge order
+1. 
+2. 
+3. 
+
+## Shared-file protocol
+- [ ] Component-local files implemented first
+- [ ] Shared files re-read from current target HEAD immediately before patching
+- [ ] Unrelated concurrent behavior preserved
+- [ ] Final diff reviewed for accidental rollback
+
+## Validation matrix
+
+| Layer | Check | Workstream/branch | Result |
+|---|---|---|---|
+| Unit |  |  |  |
+| Contract |  |  |  |
+| Integration |  |  |  |
+| Package/release |  |  |  |
+
+## Release implications
+- Stable release required: [ ] yes [ ] no
+- Auto-update contract affected: [ ] yes [ ] no
+- Migration required: [ ] yes [ ] no
+- Remaining risk:
