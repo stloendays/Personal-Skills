@@ -1,0 +1,59 @@
+# Desktop Shipping Checklist
+
+Use this checklist for a user-facing C++/Qt desktop release. Mark non-applicable items explicitly rather than silently skipping them.
+
+## Identity
+- [ ] Canonical product name and application ID are stable
+- [ ] Executable/window/taskbar icon included
+- [ ] System-tray icon included when background mode exists
+- [ ] Small-size icon rendering checked (16/24/32 px)
+- [ ] Version/build identity visible in About or diagnostics
+
+## Lifecycle
+- [ ] Single-instance guard and activation tested
+- [ ] Second launch focuses/activates the existing instance
+- [ ] Minimize/hide/close/quit semantics are defined
+- [ ] Close-to-tray behavior is user-visible and documented
+- [ ] Explicit Quit stops owned background services cleanly
+- [ ] Workers/threads have bounded shutdown
+- [ ] Crash/restart state is reconciled against live state
+- [ ] Sleep/wake and network reconnect behavior considered
+
+## Background and startup
+- [ ] Tray menu exposes Open, status, Settings and Quit
+- [ ] Important background events create actionable notifications
+- [ ] Auto-start/login behavior is opt-in and configurable
+- [ ] Auto-start uses the installed executable, not a developer/build path
+- [ ] Background launch mode does not create duplicate instances
+
+## User data and diagnostics
+- [ ] Mutable config/state/logs live outside managed install files
+- [ ] Settings are persisted and migration-safe
+- [ ] Logs are rotated/bounded and secrets are redacted
+- [ ] Open logs / Copy diagnostics is accessible to users
+- [ ] Project/workspace data is never treated as application payload
+
+## Windows UX
+- [ ] High-DPI tested at common scale factors
+- [ ] Multi-monitor restore cannot reopen off-screen
+- [ ] Unicode/non-English paths tested
+- [ ] Keyboard focus/tab order checked
+- [ ] Theme behavior matches product promise
+
+## Distribution
+- [ ] Installer/package generated from CI
+- [ ] Start menu/shortcut behavior verified
+- [ ] Uninstaller removes managed binaries without deleting project data
+- [ ] Auto-update package layout matches installed layout
+- [ ] Update staging/checksum/manifest verification succeeds
+- [ ] Rollback/last-known-good recovery tested
+- [ ] Code signing applied when credentials are available
+
+## Release smoke
+- [ ] Clean install on a machine without the build tree
+- [ ] First launch succeeds
+- [ ] Second launch activates existing instance
+- [ ] Close-to-tray works
+- [ ] Explicit Quit exits
+- [ ] Restart/update flow works
+- [ ] Uninstall/reinstall works
