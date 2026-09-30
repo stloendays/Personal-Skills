@@ -1,0 +1,207 @@
+From 0ff62b15ffc3d7ebb20dbfea7c0a08ed687d76c7 Mon Sep 17 00:00:00 2001
+From: Tony <157110190+stloendays@users.noreply.github.com>
+Date: Mon, 21 Sep 2026 17:07:10 +0800
+Subject: [PATCH 2/4] =?UTF-8?q?qc:=20=E4=BD=8D=E5=9B=BE=E6=B8=85=E7=BA=BF?=
+ =?UTF-8?q?=E4=B8=8D=E5=86=8D=E5=88=87=E6=96=AD=E5=AD=97=E5=BD=A2=EF=BC=8C?=
+ =?UTF-8?q?=E5=B9=B6=E8=A1=A5=E9=BD=90=E7=BA=BF=E5=A4=B4?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+文字框线画在字高线上，和大写字母的顶横重合。按整行抹白会把 E 的顶横
+一起擦掉，实测把图例里的 "E2 GJJ" 变成了 "Ɛ2 GJJ"。改成逐像素判断：
+笔画宽度之外还有墨就是字形，跳过不擦。
+
+另外位图上的线比 SVG 标称端点长十几像素，原先固定 ±3 的余量擦不到，
+文字两侧各留一个约 8x3 px 的小勾。改为沿暗线向外补齐。
+
+无损做法仍然是先清 SVG 再光栅化；位图清理是没有光栅器时的退路，
+docstring 里写明了。
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+---
+ CHANGELOG.md                  |  7 +++-
+ src/originlab_mcp/tools/qc.py | 62 +++++++++++++++++++++++++++++++----
+ tests/test_quality.py         | 53 ++++++++++++++++++++++++++++++
+ 3 files changed, 115 insertions(+), 7 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 35b8275..9993260 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -61,11 +61,16 @@ Origin 2024 (10.1) 上实测标定的，不是照文档抄的。
+   精确几何定位并清除本机 Origin 在每个文本对象旁多画的那条细线，再按同一
+   几何抹掉 PNG 里对应的像素，最后回报背景色、着墨比例等渲染事实。
+ - **`verify_export`**：对已有文件做验收，避免把"文件写出来了"当成"图是对的"。
++- **位图清理不再切字**：那条细线画在文字的字高线上，和大写字母的顶横重合，
++  早先按整行抹白会把 `E` 的顶横连同框线一起擦掉，字变成 `Ɛ`。现在逐像素
++  判断：笔画宽度之外仍有墨，就是字形，跳过。另外位图上的线头比 SVG 标称
++  端点长十几像素，改为沿暗线补齐，否则文字两侧各留一个小勾。
++  无损的做法仍是先清 SVG 再光栅化，位图清理只是没有光栅器时的退路。
+ 
+ ### 📝 说明
+ 
+ - 新增可选依赖 Pillow，仅用于位图验收；未安装时相关检查降级而不报错。
+-- 新增 `tests/test_quality.py`，27 个用例覆盖单位换算、配色度量、缺陷清理。
++- 新增 `tests/test_quality.py`，30 个用例覆盖单位换算、配色度量、缺陷清理。
+ 
+ ---
+ 
+diff --git a/src/originlab_mcp/tools/qc.py b/src/originlab_mcp/tools/qc.py
+index e03a4a0..cebd437 100644
+--- a/src/originlab_mcp/tools/qc.py
++++ b/src/originlab_mcp/tools/qc.py
+@@ -49,6 +49,9 @@ _TEXT_RULE = re.compile(
+     r"[^>]*?stroke-width:\s*([\d.]+)[^>]*?/>",
+     re.S,
+ )
++_DARK_SUM = 600          # 抗锯齿的灰也算墨，否则线头擦不干净
++_END_EXTEND = 40         # 线头最多向外补齐这么多像素
++_STROKE_PAD = 6          # 笔画宽度之外还有墨 => 是字形，不是框线
+ _VIEWBOX = re.compile(r'viewBox="([\d.,\s-]+)"')
+ _FONT_SIZE = re.compile(r'font-size="([\d.]+)"')
+ 
+@@ -106,9 +109,17 @@ def clean_png_text_rules(
+ ) -> int:
+     """按 SVG 给出的几何，把 PNG 里对应的细线抹白。
+ 
+-    位图相对 SVG 坐标有几像素偏移（实测 2000 px 宽时约 4 px），所以在标称
+-    位置附近扫一条带，只擦"暗像素覆盖该线 60% 以上长度"的整行/整列，
+-    避免误伤字形。
++    位图相对 SVG 坐标有几像素偏移（实测 2000 px 宽时约 4 px，且线头会超出
++    标称端点十几像素），所以在标称位置附近扫一条带，只擦"暗像素覆盖该线
++    60% 以上长度"的整行/整列，再沿这条暗线把两端补齐，否则文字两侧会各留
++    一个小勾。
++
++    框线画在文字的字高线上，正好和大写字母的顶横重合，所以逐像素还要做一次
++    保护：某列（横线）或某行（竖线）在笔画之外仍然有墨，说明这是字形的一部
++    分，跳过不擦。代价是压在高字母顶上的那几像素留下来，好过把字母切断。
++
++    矢量输出不受这个问题影响。要无损的位图，更好的做法是先清理 SVG，再把
++    清理后的 SVG 光栅化，而不是在 PNG 上做手术。
+     """
+     try:
+         from PIL import Image
+@@ -125,6 +136,27 @@ def clean_png_text_rules(
+     px = im.load()
+     cleaned = 0
+ 
++    def dark_at(x: int, y: int) -> bool:
++        if not (0 <= x < im.width and 0 <= y < im.height):
++            return False
++        return sum(px[x, y]) < _DARK_SUM
++
++    def run_bounds(fixed: int, start: int, stop: int, horizontal: bool) -> tuple[int, int]:
++        """沿暗线从标称端点向外延伸，直到遇到白像素。"""
++        def ink(v: int) -> bool:
++            return dark_at(v, fixed) if horizontal else dark_at(fixed, v)
++
++        lo, hi = start, stop
++        for _ in range(_END_EXTEND):
++            if not ink(lo - 1):
++                break
++            lo -= 1
++        for _ in range(_END_EXTEND):
++            if not ink(hi + 1):
++                break
++            hi += 1
++        return lo, hi
++
+     for r in rules:
+         a, b = int(r["x1"] * sx) - 3, int(r["x2"] * sx) + 3
+         c, e = int(r["y1"] * sy) - 3, int(r["y2"] * sy) + 3
+@@ -143,9 +175,27 @@ def clean_png_text_rules(
+             if not line:
+                 continue
+             dark = sum(1 for x, y in line if sum(px[x, y]) < 330)
+-            if dark >= 0.6 * span:
+-                for x, y in line:
+-                    px[x, y] = (255, 255, 255)
++            if dark < 0.6 * span:
++                continue
++            if horizontal:
++                x0, x1 = run_bounds(k, a, b, True)
++                line = [(x, k) for x in range(x0, x1 + 1)]
++            else:
++                y0, y1 = run_bounds(k, c, e, False)
++                line = [(k, y) for y in range(y0, y1 + 1)]
++            erased = 0
++            for x, y in line:
++                if not (0 <= x < im.width and 0 <= y < im.height):
++                    continue
++                if horizontal:
++                    attached = dark_at(x, y - _STROKE_PAD) or dark_at(x, y + _STROKE_PAD)
++                else:
++                    attached = dark_at(x - _STROKE_PAD, y) or dark_at(x + _STROKE_PAD, y)
++                if attached:
++                    continue  # 这是字形的一部分，不是框线
++                px[x, y] = (255, 255, 255)
++                erased += 1
++            if erased:
+                 cleaned += 1
+ 
+     im.save(png_path)
+diff --git a/tests/test_quality.py b/tests/test_quality.py
+index 23ccda4..f901f8f 100644
+--- a/tests/test_quality.py
++++ b/tests/test_quality.py
+@@ -209,3 +209,56 @@ class TestCleanSvg:
+ 
+         assert len(clean_svg_text_rules(str(path))) == 1
+         assert clean_svg_text_rules(str(path)) == []
++
++
++class TestCleanPng:
++    """位图清理：补齐线头，但不切断字形。"""
++
++    def _image(self):
++        Image = pytest.importorskip("PIL.Image", reason="需要 pillow")
++        im = Image.new("RGB", (200, 80), "white")
++        px = im.load()
++        for x in range(10, 121):          # 框线：位图上比 SVG 标称端点更长
++            for y in range(20, 23):
++                px[x, y] = (0, 0, 0)
++        for y in range(23, 61):           # 一个大写字母的竖干，顶端接着框线
++            for x in range(30, 34):
++                px[x, y] = (0, 0, 0)
++        return im
++
++    def _rules(self):
++        return [{"x1": 20.0, "y1": 21.0, "x2": 110.0, "y2": 21.0, "stroke_width": 3.0}]
++
++    def _svg(self):
++        return '<svg viewBox="0,0 200,80" width="200px" height="80px"></svg>'
++
++    def test_extends_to_the_real_line_ends(self, tmp_path):
++        from originlab_mcp.tools.qc import clean_png_text_rules
++
++        path = tmp_path / "f.png"
++        self._image().save(path)
++        assert clean_png_text_rules(str(path), self._svg(), self._rules()) > 0
++
++        Image = pytest.importorskip("PIL.Image")
++        px = Image.open(path).convert("RGB").load()
++        for x in (10, 12, 118, 120):      # 标称端点之外的线头也要擦掉
++            assert px[x, 21] == (255, 255, 255)
++
++    def test_keeps_the_glyph_it_overlaps(self, tmp_path):
++        from originlab_mcp.tools.qc import clean_png_text_rules
++
++        path = tmp_path / "f.png"
++        self._image().save(path)
++        clean_png_text_rules(str(path), self._svg(), self._rules())
++
++        Image = pytest.importorskip("PIL.Image")
++        px = Image.open(path).convert("RGB").load()
++        for y in range(20, 61):           # 竖干整条都不能被切断
++            assert px[31, y] == (0, 0, 0), f"row {y} was erased"
++
++    def test_reports_zero_without_rules(self, tmp_path):
++        from originlab_mcp.tools.qc import clean_png_text_rules
++
++        path = tmp_path / "f.png"
++        self._image().save(path)
++        assert clean_png_text_rules(str(path), self._svg(), []) == 0
+-- 
+2.55.0.windows.3
+

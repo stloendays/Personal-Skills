@@ -1,0 +1,61 @@
+From 761ac8c0bec07ef67c3c1ee49b658b9c34020f2a Mon Sep 17 00:00:00 2001
+From: Tony <157110190+stloendays@users.noreply.github.com>
+Date: Mon, 21 Sep 2026 18:05:08 +0800
+Subject: [PATCH 4/4] =?UTF-8?q?docs:=20=E8=A1=A5=E4=B8=8A=203D=20=E5=AE=9E?=
+ =?UTF-8?q?=E6=88=98=E4=B8=AD=E6=96=B0=E5=8F=91=E7=8E=B0=E7=9A=84=E5=9B=9B?=
+ =?UTF-8?q?=E6=9D=A1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+用 PUR-NEW 的温度扫描数据真画了一张 3D 瀑布，过程中发现的：
+
+- 轴标题对象是 xb / yl / zf，zl/zb/zr 不存在；glWater3D 把数值放竖直 Y 轴、
+  序列放深度 Z 轴，和"值在 Z 上"的直觉相反。
+- 3D 模板上 originpro 的 gl.axis(...).title 不改模板自带标题，而是在左上角
+  另建一个，几个标题叠在一起。
+- 瀑布图不能配对数轴：偏移量会被一起取对数，轴范围被拉到 1E-7。
+- 三个背景面的颜色没有 LabTalk 属性，只能在 Plot Details 里改或存进模板。
+- 3D 导出的 SVG 是位图外壳（内容是 <image>），所以文字框线那条细线不出现，
+  但也没法在 SVG 里改颜色。
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+---
+ docs/FIELD_NOTES.md | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/docs/FIELD_NOTES.md b/docs/FIELD_NOTES.md
+index 1eb3025..a95504a 100644
+--- a/docs/FIELD_NOTES.md
++++ b/docs/FIELD_NOTES.md
+@@ -192,6 +192,27 @@ layer -3D RA H 25;         // 绕水平轴
+ `6`=Z。`worksheet -s` 只能选连续块；列不连续时把无关列临时设成 `2`，选整个
+ 范围作图，画完再还原——`plot_from_template` 内部就是这么做的。
+ 
++**轴标题对象名和 2D 不一样**。实测存在的是 `xb`（X）、`yl`（竖直值轴）、
++`zf`（深度轴）；`zl` / `zb` / `zr` 不存在，写了也不报错。注意 glWater3D 把
++数值放在**竖直的 Y 轴**、把序列放在**深度的 Z 轴**，和"值在 Z 上"的直觉相反，
++所以设标题前先读一眼 `yl.text$` / `zf.text$` 确认哪个是哪个。
++
++**3D 模板上不要用 originpro 的 `gl.axis(...).title`**。它不会改模板自带的轴
++标题，而是在图层左上角另建一个，两三个标题叠在一起。改用
++`xb.text$ = "..."` / `yl.text$ = "..."`，删掉多余的用 `label -r <名字>`。
++
++**瀑布图不能配对数轴**。瀑布是靠给每条曲线加纵向偏移错开的，取对数会把偏移量
++一起压进对数空间，轴范围被拉到 1E-7 那种地方，图就废了。瀑布保持线性轴；
++要跨数量级就改用 3D 柱或曲面（XYZ 型），它们的竖直轴取对数没问题。
++
++**3D 的三个背景面颜色没有 LabTalk 属性**。`layer.plane.xy.color`、
++`layer.plane1.color`、`layer.xy.color` 等一律读回 NaN。模板自带的淡黄/淡青
++背景面只能在 Plot Details 的 Planes 页里改，或者改好之后存成自己的模板。
++
++**3D 图导出的 SVG 是位图外壳**。OpenGL 3D 的内容以 `<image>` 嵌在 SVG 里
++（实测 4 个），不是矢量。好处是 §2 那条文字框线不出现，坏处是放大会糊，也
++没法在 SVG 里改颜色——3D 图要高分辨率就直接导大尺寸 PNG。
++
+ ---
+ 
+ ## 八、少数几个别用的东西
+-- 
+2.55.0.windows.3
+

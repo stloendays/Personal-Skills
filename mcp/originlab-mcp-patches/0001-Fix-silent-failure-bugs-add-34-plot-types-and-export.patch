@@ -1,0 +1,2679 @@
+From e3cc2d2db8c352b4d6a886c39d180a2737e67381 Mon Sep 17 00:00:00 2001
+From: Tony <157110190+stloendays@users.noreply.github.com>
+Date: Mon, 21 Sep 2026 16:36:49 +0800
+Subject: [PATCH 1/4] Fix silent-failure bugs, add 34 plot types and export QC
+
+Four defects made tools report success while changing nothing:
+
+- op.pages() takes a single type character, but the code passed
+  "Graph"/"Book", so every page enumeration returned empty. list_graphs
+  reported 0 graphs with graphs open.
+- create_plot/add_plot_to_graph/change_plot_type grouped the layer, and
+  a grouped layer ignores per-curve style. set_plot_line_width and
+  friends were no-ops. They now take group=False by default, and
+  ungroup_plots handles existing graphs.
+- set %C -w is in thousandths of a point; passing points drew 1 px
+  hairlines.
+- legend.x/y are data coordinates, not percentages. On a log axis the
+  legend landed several decades outside the view and looked deleted.
+
+Plot types go from 6 to 40 (box, violin, beeswarm, lollipop, before/
+after, error band, point+interval, bubble, heatmap, tricontour, polar
+and more), with create_distribution_plot for the Y-only ones.
+
+New tools: ungroup_plots, apply_palette, set_plot_style,
+apply_typography, set_drop_lines.
+
+New checks: check_export_environment catches the account-level dark
+mode that turns every export dark and remaps custom colours;
+check_graph converts font sizes to the target column width and flags
+type below readable size, legends outside the axes, pale colours and
+indistinguishable colour pairs; export_figure exports, strips this
+build's stray text rules from SVG and PNG, and reports what the file
+actually contains; verify_export does the same for existing files.
+
+All units and thresholds were calibrated against Origin 2024 rather
+than taken from documentation. 146 tests pass, ruff clean.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+---
+ CHANGELOG.md                         |  63 +++
+ pyproject.toml                       |   4 +
+ src/originlab_mcp/origin_manager.py  |   5 +-
+ src/originlab_mcp/server.py          |   2 +
+ src/originlab_mcp/session.py         |  10 +-
+ src/originlab_mcp/tools/customize.py | 497 +++++++++++++++++++-
+ src/originlab_mcp/tools/data.py      |   5 +-
+ src/originlab_mcp/tools/export.py    |   5 +-
+ src/originlab_mcp/tools/plot.py      | 248 ++++++++--
+ src/originlab_mcp/tools/qc.py        | 670 +++++++++++++++++++++++++++
+ src/originlab_mcp/utils/constants.py | 261 ++++++++++-
+ src/originlab_mcp/utils/helpers.py   | 144 ++++++
+ tests/test_quality.py                | 211 +++++++++
+ tests/test_session.py                |  13 +-
+ tests/test_tools.py                  |  23 +-
+ 15 files changed, 2095 insertions(+), 66 deletions(-)
+ create mode 100644 src/originlab_mcp/tools/qc.py
+ create mode 100644 tests/test_quality.py
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 6a8c0ab..35b8275 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,69 @@
+ 
+ ---
+ 
++## [Unreleased — local/figure-quality]
++
++出图质量分支。三类改动：修掉会让"命令成功但产物是废的"的缺陷、
++补齐图表类型、把质检变成可调用的 tool。所有阈值和单位都是在
++Origin 2024 (10.1) 上实测标定的，不是照文档抄的。
++
++### 🐛 Bug 修复
++
++- **页面枚举全线失效**：`op.pages()` 只认单字符类型标识，代码里传的是
++  `"Graph"` / `"Book"` 这类单词，于是 `list_graphs`、`export_all_graphs`、
++  `read_origin_session` 的图表/工作簿列表、`get_origin_info` 的计数
++  一律返回空。改用 `PageKind` 常量（`g` / `w` / `m` / `n` / `e`）。
++- **逐曲线样式被静默忽略**：`create_plot` / `add_plot_to_graph` /
++  `change_plot_type` 建图后都会调 `gl.group()`。分组后 Origin 用组的递增
++  规则接管颜色/线宽/线型/符号，`set_plot_line_width`、`set_plot_line_style`、
++  `set_plot_symbols`、`set_symbol_size` 全部返回成功但毫无效果。三者新增
++  `group` 参数且默认 `False`；另有 `ungroup_plots` 处理已有图表。
++- **线宽单位差 1000 倍**：`set %C -w` 的单位是千分之一磅，代码直传磅值，
++  于是 `line_width=2` 画出来是 1 px 发丝线。按 `LINE_WIDTH_LABTALK_SCALE`
++  换算后 `-w 2000` 实测约 2.3 pt。
++- **图例被放到轴外**：`legend.x` / `legend.y` 吃的是数据坐标，代码写的是
++  百分比。线性轴上只是偏，对数轴上会甩出几个数量级——表现为"图例不见了"，
++  而对象其实还在。现在按轴范围和刻度类型换算，对数轴在对数空间插值。
++- **`apply_publication_style` 覆盖已设好的配色**：新增 `colors` 自定义调色板与
++  `keep_colors` 保留现有颜色；同时默认先解组，否则它自己设的线宽也无效。
++
++### ✨ 新功能
++
++- **图表类型从 6 种扩到 40 种**：箱线、小提琴、半小提琴、蜂群、分类散点、
++  山脊、直方图、簇状/堆积柱与条、棒棒糖、前后对比、雷达、瀑布、误差棒、
++  误差带、点+区间、箱+区间、双曲线填充、气泡、颜色映射散点、热图、
++  等高线、三角网等高线、散点矩阵、平行坐标、极坐标、偏移堆叠、双 Y。
++  `list_graph_templates` 现在返回全部类型、适用场景和该用哪个 tool。
++- **`create_distribution_plot`**：只给 Y 列即可作图，覆盖箱线/小提琴/蜂群/
++  直方图等分布类型。n 小的时候这些比"均值柱状图"信息量大得多。
++- **`ungroup_plots`**：把曲线从组里拆出来，逐条样式才会生效。
++- **`apply_palette`**：一次调用给每条曲线分配颜色，并检查白底对比度。
++- **`set_plot_style`**：一次调用设完某条曲线的颜色/线宽/线型/符号/填充/
++  透明度，替代原先 6 个单独 tool。
++- **`apply_typography`**：按目标栏宽（single_column / double_column / panel /
++  slide）统一页面尺寸与字号线宽。字号只有相对物理页宽才有意义：同样 20 pt，
++  在 163 mm 默认页上偏小，缩到 89 mm 单栏就过大。
++- **`set_drop_lines`**：给散点加垂线做成棒棒糖图。
++
++### 🔍 质检
++
++- **`check_export_environment`**：出图前体检。本机 Origin 的 `@GVC=2` 会让
++  每张导出图变成深色底、浅色线，且会重映射自定义颜色——任何逐图的颜色命令
++  都救不回来。该 tool 直接报出问题和修法（`@GVC=0`，仅本次会话）。
++- **`check_graph`**：按目标栏宽换算有效字号并对照可读下限、检查图例是否在
++  轴范围内、检查曲线配色在白底上的对比度与两两色差（CIE76 ΔE）。
++- **`export_figure`**：导出 + 清除渲染缺陷 + 验收一步完成。先出 SVG，用它的
++  精确几何定位并清除本机 Origin 在每个文本对象旁多画的那条细线，再按同一
++  几何抹掉 PNG 里对应的像素，最后回报背景色、着墨比例等渲染事实。
++- **`verify_export`**：对已有文件做验收，避免把"文件写出来了"当成"图是对的"。
++
++### 📝 说明
++
++- 新增可选依赖 Pillow，仅用于位图验收；未安装时相关检查降级而不报错。
++- 新增 `tests/test_quality.py`，27 个用例覆盖单位换算、配色度量、缺陷清理。
++
++---
++
+ ## [Unreleased]
+ 
+ ### ✨ 新功能
+diff --git a/pyproject.toml b/pyproject.toml
+index 45e31fc..d8c26b6 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -10,6 +10,10 @@ dependencies = [
+     "originpro>=1.1.0",
+ ]
+ 
++[project.optional-dependencies]
++# 位图验收（export_figure / verify_export 的 PNG 检查）用；缺失时相关检查降级
++qc = ["pillow>=10.0.0"]
++
+ [project.scripts]
+ originlab-mcp = "originlab_mcp.server:main"
+ originlab-mcp-ui = "originlab_mcp.ui:main"
+diff --git a/src/originlab_mcp/origin_manager.py b/src/originlab_mcp/origin_manager.py
+index 3f389b0..757df19 100644
+--- a/src/originlab_mcp/origin_manager.py
++++ b/src/originlab_mcp/origin_manager.py
+@@ -387,7 +387,8 @@ class OriginManager:
+                 # 尝试获取当前项目中的工作表和图表数量
+                 try:
+                     worksheets = []
+-                    for book in op.pages("Book"):
++                    # originpro 的 op.pages() 用单字符类型标识，传 "Book" 会返回空
++                    for book in op.pages("w"):
+                         for sheet in book:
+                             worksheets.append(f"[{book.name}]{sheet.name}")
+                     info["worksheet_count"] = len(worksheets)
+@@ -395,7 +396,7 @@ class OriginManager:
+                     info["worksheet_count"] = None
+ 
+                 try:
+-                    graphs = [g.name for g in op.pages("Graph")]
++                    graphs = [g.name for g in op.pages("g")]
+                     info["graph_count"] = len(graphs)
+                 except Exception:
+                     info["graph_count"] = None
+diff --git a/src/originlab_mcp/server.py b/src/originlab_mcp/server.py
+index f683933..3dc1556 100644
+--- a/src/originlab_mcp/server.py
++++ b/src/originlab_mcp/server.py
+@@ -24,6 +24,7 @@ from originlab_mcp.tools.customize import register_customize_tools
+ from originlab_mcp.tools.data import register_data_tools
+ from originlab_mcp.tools.export import register_export_tools
+ from originlab_mcp.tools.plot import register_plot_tools
++from originlab_mcp.tools.qc import register_qc_tools
+ from originlab_mcp.tools.system import register_system_tools
+ 
+ # ---------------------------------------------------------------------------
+@@ -88,6 +89,7 @@ register_analysis_tools(mcp, _manager)    # 数据分析类（线性/非线性
+ register_plot_tools(mcp, _manager)        # 绘图类
+ register_customize_tools(mcp, _manager)   # 图表定制类（轴、颜色、符号、透明度、填充）
+ register_export_tools(mcp, _manager)      # 导出与项目管理类
++register_qc_tools(mcp, _manager)          # 质检类（环境/图表/导出验收）
+ register_advanced_tools(mcp, _manager)    # 高级逃生舱
+ 
+ logger.info("所有 tools 与 resources 已注册完成")
+diff --git a/src/originlab_mcp/session.py b/src/originlab_mcp/session.py
+index e1e9e63..f6f13b8 100644
+--- a/src/originlab_mcp/session.py
++++ b/src/originlab_mcp/session.py
+@@ -20,11 +20,11 @@ from originlab_mcp.utils.helpers import (
+     get_plot_count,
+ )
+ 
+-PAGE_KIND_BOOK = "Book"
+-PAGE_KIND_GRAPH = "Graph"
+-PAGE_KIND_MATRIX = "Matrix"
+-PAGE_KIND_NOTES = "Notes"
+-PAGE_KIND_EXCEL = "Excel"
++PAGE_KIND_BOOK = "w"
++PAGE_KIND_GRAPH = "g"
++PAGE_KIND_MATRIX = "m"
++PAGE_KIND_NOTES = "n"
++PAGE_KIND_EXCEL = "e"
+ 
+ 
+ def decode_resource_segment(value: str) -> str:
+diff --git a/src/originlab_mcp/tools/customize.py b/src/originlab_mcp/tools/customize.py
+index d0b46af..03c95c2 100644
+--- a/src/originlab_mcp/tools/customize.py
++++ b/src/originlab_mcp/tools/customize.py
+@@ -23,9 +23,17 @@ from __future__ import annotations
+ from typing import Any
+ 
+ from originlab_mcp.utils.constants import (
++    LINE_STYLE_NONE,
++    LINE_WIDTH_LABTALK_SCALE,
++    MIN_CONTRAST_RATIO,
+     SCALE_TYPE_TO_ORIGIN,
++    SYMBOL_SHAPE_MAP,
++    TYPOGRAPHY_PRESETS,
+     ScaleType,
+ )
++from originlab_mcp.utils.helpers import (
++    contrast_ratio as _contrast_ratio,
++)
+ from originlab_mcp.utils.helpers import (
+     find_graph as _find_graph,
+ )
+@@ -35,6 +43,15 @@ from originlab_mcp.utils.helpers import (
+ from originlab_mcp.utils.helpers import (
+     get_plot as _get_plot,
+ )
++from originlab_mcp.utils.helpers import (
++    parse_hex_color as _parse_hex,
++)
++from originlab_mcp.utils.helpers import (
++    percent_to_data as _percent_to_data,
++)
++from originlab_mcp.utils.helpers import (
++    read_axis_limits as _read_axis_limits,
++)
+ from originlab_mcp.utils.helpers import (
+     resolve_graph_name as _resolve_graph_name,
+ )
+@@ -44,6 +61,9 @@ from originlab_mcp.utils.helpers import (
+ from originlab_mcp.utils.helpers import (
+     tool_error_handler,
+ )
++from originlab_mcp.utils.helpers import (
++    ungroup_layer as _ungroup_layer,
++)
+ from originlab_mcp.utils.helpers import (
+     validate_axis as _validate_axis,
+ )
+@@ -100,17 +120,43 @@ PUBLICATION_COLORS = (
+     "#56B4E9",  # sky blue
+ )
+ PUBLICATION_SYMBOLS = (2, 3, 1, 4, 5, 6)
++# 图例锚点（左上角）在 X/Y 轴上的百分比位置，0 = 轴起点，100 = 轴终点。
++# Y 轴自下而上，所以 "top" 对应大的百分比。"right" 取 58 而不是 85，
++# 是给图例本身的宽度留出位置——锚点在左上角，从 85% 起画必然出界。
+ LEGEND_POSITION_MAP = {
+-    "top_left": (15, 15),
+-    "top_right": (85, 15),
+-    "bottom_left": (15, 85),
+-    "bottom_right": (85, 85),
+-    "top_center": (50, 10),
+-    "bottom_center": (50, 90),
+-    "right_center": (85, 50),
++    "top_left": (4, 96),
++    "top_center": (35, 96),
++    "top_right": (58, 96),
++    "bottom_left": (4, 22),
++    "bottom_center": (35, 22),
++    "bottom_right": (58, 22),
++    "right_center": (58, 60),
+ }
+ 
+ 
++def _place_legend(op: Any, x_percent: float, y_percent: float) -> dict[str, float]:
++    """把图例放到"轴长百分比"指定的位置。
++
++    legend.x / legend.y 吃的是数据坐标而不是百分比。直接写百分比在线性轴上
++    只是偏，在对数轴上会把图例甩到轴外几个数量级处，看起来就像图例消失了
++    （实测：1000-40000 的对数轴上写 legend.y=15）。这里先读轴范围和刻度
++    类型，再换算成数据坐标。
++
++    必须先激活目标图表与图层。
++    """
++    x_lo, x_hi, x_scale = _read_axis_limits(op, "x")
++    y_lo, y_hi, y_scale = _read_axis_limits(op, "y")
++    x = _percent_to_data(x_lo, x_hi, x_scale, x_percent)
++    y = _percent_to_data(y_lo, y_hi, y_scale, y_percent)
++    op.lt_exec(f"legend.x = {x}")
++    op.lt_exec(f"legend.y = {y}")
++    return {
++        "x_data": x, "y_data": y,
++        "x_percent": x_percent, "y_percent": y_percent,
++        "x_scale": x_scale, "y_scale": y_scale,
++    }
++
++
+ def _escape_labtalk_text(value: str) -> str:
+     """转义 LabTalk 字符串字面量。"""
+     return value.replace("\\", "\\\\").replace('"', '\\"')
+@@ -1251,7 +1297,10 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+ 
+             # 通过 LabTalk 设置线宽
+             _activate_plot(op, gr.name, plot_index, layer_index)
+-            op.lt_exec(f'set %C -w {width}')
++            # -w 的单位是千分之一磅（实测），直接传磅值会画成 1 px 发丝线
++            op.lt_exec(
++                f"set %C -w {int(round(width * LINE_WIDTH_LABTALK_SCALE))}"
++            )
+ 
+             return {
+                 "graph_name": target_name,
+@@ -1550,9 +1599,8 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+             if position is not None:
+                 pos_key = position.lower()
+                 x_pct, y_pct = position_map[pos_key]
+-                op.lt_exec(f'legend.x = {x_pct}')
+-                op.lt_exec(f'legend.y = {y_pct}')
+                 changes["position"] = position
++                changes["placement"] = _place_legend(op, x_pct, y_pct)
+ 
+             if font_size is not None:
+                 op.lt_exec(f'legend.fsize = {font_size}')
+@@ -1807,6 +1855,9 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+         major_length: int = 8,
+         minor_count: int = 4,
+         show_minor: bool = True,
++        colors: list[str] | None = None,
++        keep_colors: bool = False,
++        ungroup: bool = True,
+     ) -> dict:
+         """Apply a publication-ready graph style in one call.
+ 
+@@ -1819,8 +1870,18 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+         - font defaults to Arial
+         - layer_index defaults to 0 (main layer)
+ 
++        Parameter notes:
++        - colors: explicit palette, one hex per curve, cycled if shorter.
++          Use it to keep one colour per entity across a whole figure set.
++        - keep_colors: True leaves each curve's existing colour untouched,
++          so a palette applied earlier survives this call.
++        - ungroup: True (default) breaks the plot group first, otherwise
++          the per-curve width/symbol settings below are silently ignored.
++
+         Examples:
+         - apply_publication_style(x_label="Time (s)", y_label="Intensity (a.u.)")
++        - apply_publication_style(colors=["#1F4E79", "#C1502E"])
++        - apply_publication_style(keep_colors=True)
+         - apply_publication_style(graph_name="Graph1", x_min=0, x_max=10, y_min=0)
+         - apply_publication_style(layer_index=1, line_width=3, symbol_size=12)
+         """
+@@ -1906,6 +1967,9 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+             gl = _get_layer(gr, layer_index)
+             plots = gl.plot_list()
+ 
++            if ungroup:
++                _ungroup_layer(gl)
++
+             _activate_graph_layer(op, gr.name, layer_index)
+ 
+             if x_label:
+@@ -1958,12 +2022,16 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+             op.lt_exec("layer.x.minorGrid = 0")
+             op.lt_exec("layer.y.minorGrid = 0")
+ 
++            palette = tuple(colors) if colors else PUBLICATION_COLORS
++
+             styled_plots: list[dict[str, Any]] = []
+             for plot_index, plot in enumerate(plots):
+-                color = PUBLICATION_COLORS[plot_index % len(PUBLICATION_COLORS)]
++                color = palette[plot_index % len(palette)]
+                 symbol = PUBLICATION_SYMBOLS[plot_index % len(PUBLICATION_SYMBOLS)]
+ 
+-                if hasattr(plot, "color"):
++                if keep_colors:
++                    color = getattr(plot, "color", color)
++                elif hasattr(plot, "color"):
+                     plot.color = color
+                 if hasattr(plot, "symbol_size"):
+                     plot.symbol_size = symbol_size
+@@ -1971,7 +2039,10 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+                     plot.shapelist = [symbol]
+ 
+                 _activate_plot(op, gr.name, plot_index, layer_index)
+-                op.lt_exec(f"set %C -w {line_width}")
++                op.lt_exec(
++                    f"set %C -w "
++                    f"{int(round(line_width * LINE_WIDTH_LABTALK_SCALE))}"
++                )
+                 op.lt_exec("set %C -d 1")
+                 op.lt_exec(f"set %C -k {symbol}")
+                 op.lt_exec(f"set %C -z {symbol_size}")
+@@ -1991,8 +2062,7 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+                 op.lt_exec("legend -r")
+                 op.lt_exec("legend -s")
+                 x_pct, y_pct = LEGEND_POSITION_MAP[normalized_position]
+-                op.lt_exec(f"legend.x = {x_pct}")
+-                op.lt_exec(f"legend.y = {y_pct}")
++                _place_legend(op, x_pct, y_pct)
+                 escaped_font = _escape_labtalk_text(font_name)
+                 op.lt_exec(f'legend.font$ = "{escaped_font}"')
+                 op.lt_exec(f"legend.fsize = {legend_font_size}")
+@@ -2034,3 +2104,400 @@ def register_customize_tools(mcp: Any, manager: Any) -> None:
+                 "save_project",
+             ],
+         )
++
++    # =================================================================
++    # apply_palette
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("应用配色", "请检查颜色格式与曲线数量。")
++    def apply_palette(
++        colors: list[str],
++        graph_name: str | None = None,
++        layer_index: int = 0,
++        ungroup: bool = True,
++    ) -> dict:
++        """Assign one colour per curve in a single call.
++
++        When to use: To give a figure -- or a whole figure set -- one
++        colour per entity. Calling this once replaces N set_plot_color
++        calls and keeps the mapping in one place.
++        When not to use: To recolour a single curve, use set_plot_color.
++
++        Default behavior:
++        - graph_name omitted: uses current active graph
++        - colours are cycled if the list is shorter than the curve count
++        - ungroup defaults to True so the colours actually stick
++
++        Parameter notes:
++        - colors: list of "#RRGGBB"; index i applies to curve i
++
++        Examples:
++        - apply_palette(colors=["#1F4E79", "#C1502E", "#C8952A"])
++        """
++        if not colors:
++            return error_response(
++                message="colors 不能为空",
++                error_type="invalid_input",
++                target="colors",
++                value=colors,
++            )
++        try:
++            parsed = [_parse_hex(c) for c in colors]
++        except ValueError as e:
++            return error_response(
++                message=str(e),
++                error_type="invalid_input",
++                target="colors",
++                value=colors,
++                hint="颜色格式为 #RRGGBB。",
++            )
++
++        target_name = _resolve_graph_name(graph_name, manager)
++
++        def _apply(op: Any) -> dict[str, Any]:
++            gr = _find_graph(op, target_name)
++            gl = _get_layer(gr, layer_index)
++            if ungroup:
++                _ungroup_layer(gl)
++
++            plots = gl.plot_list()
++            assigned: list[dict[str, Any]] = []
++            low_contrast: list[int] = []
++
++            for i, plot in enumerate(plots):
++                hex_color = colors[i % len(colors)]
++                rgb = parsed[i % len(parsed)]
++                if hasattr(plot, "color"):
++                    plot.color = hex_color
++                ratio = _contrast_ratio(rgb)
++                if ratio < MIN_CONTRAST_RATIO:
++                    low_contrast.append(i)
++                assigned.append(
++                    {
++                        "plot_index": i,
++                        "color": hex_color,
++                        "contrast_on_white": round(ratio, 2),
++                    }
++                )
++
++            return {
++                "graph_name": target_name,
++                "layer_index": layer_index,
++                "assigned": assigned,
++                "low_contrast_plots": low_contrast,
++            }
++
++        result = manager.execute(_apply)
++
++        warnings = []
++        if result["low_contrast_plots"]:
++            warnings.append(
++                f"曲线 {result['low_contrast_plots']} 的颜色在白底上对比度低于 "
++                f"{MIN_CONTRAST_RATIO}，投影或黑白打印时会看不清。"
++            )
++
++        return success_response(
++            message=f"已为 {len(result['assigned'])} 条曲线分配颜色。",
++            data=result,
++            resource=manager.get_resource_context(),
++            warnings=warnings,
++            next_suggestions=["set_plot_style", "check_graph", "export_graph"],
++        )
++
++    # =================================================================
++    # set_plot_style
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("设置曲线样式", "请检查 plot_index 与样式参数。")
++    def set_plot_style(
++        plot_index: int = 0,
++        graph_name: str | None = None,
++        layer_index: int = 0,
++        color: str | None = None,
++        line_width: float | None = None,
++        line_style: str | None = None,
++        symbol: str | int | None = None,
++        symbol_size: float | None = None,
++        symbol_interior: int | None = None,
++        transparency: int | None = None,
++        ungroup: bool = True,
++    ) -> dict:
++        """Set every style property of one curve in a single call.
++
++        When to use: Styling a curve. One call here replaces the separate
++        set_plot_color / set_plot_line_width / set_plot_line_style /
++        set_plot_symbols / set_symbol_size / set_symbol_interior calls,
++        which matters when a figure has many panels.
++        When not to use: To colour every curve at once, use apply_palette.
++
++        Default behavior:
++        - only the parameters you pass are changed
++        - ungroup defaults to True; a grouped layer ignores per-curve style
++
++        Parameter notes:
++        - line_width: in points, e.g. 0.75, 1, 1.5, 2
++        - line_style: solid, dash, dot, dashdot, dashdotdot, short_dash,
++          short_dot, short_dashdot, or none to hide the line
++        - symbol: name (square, circle, triangle_up, triangle_down,
++          diamond, cross, star, hexagon) or an Origin shape number
++        - symbol_interior: 0 none, 1 solid, 2 hollow, 3 dot centre
++        - transparency: 0-100 percent
++
++        Examples:
++        - set_plot_style(plot_index=0, color="#1F4E79", line_width=1.2)
++        - set_plot_style(plot_index=1, symbol="circle", symbol_size=5)
++        """
++        if line_style is not None:
++            key = line_style.lower()
++            if key != "none" and key not in LINE_STYLE_MAP:
++                return error_response(
++                    message=f"不支持的线型 '{line_style}'",
++                    error_type="invalid_input",
++                    target="line_style",
++                    value=line_style,
++                    hint=f"支持: none, {list(LINE_STYLE_MAP.keys())}",
++                )
++        if isinstance(symbol, str) and symbol.lower() not in SYMBOL_SHAPE_MAP:
++            return error_response(
++                message=f"不支持的符号 '{symbol}'",
++                error_type="invalid_input",
++                target="symbol",
++                value=symbol,
++                hint=f"支持: {list(SYMBOL_SHAPE_MAP.keys())}，或直接给形状编号。",
++            )
++        if line_width is not None and line_width <= 0:
++            return error_response(
++                message="line_width 必须大于 0",
++                error_type="invalid_input",
++                target="line_width",
++                value=line_width,
++            )
++
++        target_name = _resolve_graph_name(graph_name, manager)
++
++        def _style(op: Any) -> dict[str, Any]:
++            gr = _find_graph(op, target_name)
++            gl = _get_layer(gr, layer_index)
++            plot = _get_plot(gl, plot_index)
++            if ungroup:
++                _ungroup_layer(gl)
++
++            changes: dict[str, Any] = {}
++
++            if color is not None:
++                if hasattr(plot, "color"):
++                    plot.color = color
++                changes["color"] = color
++
++            _activate_plot(op, gr.name, plot_index, layer_index)
++
++            if line_width is not None:
++                op.lt_exec(
++                    f"set %C -w "
++                    f"{int(round(line_width * LINE_WIDTH_LABTALK_SCALE))}"
++                )
++                changes["line_width"] = line_width
++
++            if line_style is not None:
++                key = line_style.lower()
++                code = LINE_STYLE_NONE if key == "none" else LINE_STYLE_MAP[key]
++                op.lt_exec(f"set %C -l {code}")
++                changes["line_style"] = key
++
++            if symbol is not None:
++                code = (
++                    SYMBOL_SHAPE_MAP[symbol.lower()]
++                    if isinstance(symbol, str)
++                    else int(symbol)
++                )
++                op.lt_exec(f"set %C -k {code}")
++                changes["symbol"] = code
++
++            if symbol_size is not None:
++                op.lt_exec(f"set %C -z {symbol_size}")
++                changes["symbol_size"] = symbol_size
++
++            if symbol_interior is not None:
++                op.lt_exec(f"set %C -c {symbol_interior}")
++                changes["symbol_interior"] = symbol_interior
++
++            if transparency is not None:
++                op.lt_exec(f"set %C -tb {transparency}")
++                changes["transparency"] = transparency
++
++            return {
++                "graph_name": target_name,
++                "layer_index": layer_index,
++                "plot_index": plot_index,
++                "changes": changes,
++            }
++
++        result = manager.execute(_style)
++
++        return success_response(
++            message=(
++                f"曲线 {plot_index} 已更新 {len(result['changes'])} 项样式。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_plot_style", "check_graph", "export_graph"],
++        )
++
++    # =================================================================
++    # apply_typography
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("应用排版预设", "请检查预设名称是否正确。")
++    def apply_typography(
++        preset: str = "single_column",
++        graph_name: str | None = None,
++        layer_index: int = 0,
++        font_name: str = "Arial",
++        resize_page: bool = True,
++    ) -> dict:
++        """Apply one consistent type scale and page size to a graph.
++
++        When to use: Before exporting anything that will be printed or
++        projected. Font sizes only mean something relative to the physical
++        page: 20 pt on a 163 mm default page is small, on an 89 mm column
++        it is huge. This sets the page to the target width and picks axis
++        title / tick / legend sizes that stay readable there.
++        When not to use: When the graph is a throwaway diagnostic.
++
++        Default behavior:
++        - preset defaults to single_column (89 mm, the Nature column)
++        - resize_page True also sets the physical page size
++
++        Parameter notes:
++        - preset: single_column, double_column, panel, slide
++
++        Examples:
++        - apply_typography()
++        - apply_typography(preset="slide")
++        - apply_typography(preset="panel", resize_page=False)
++        """
++        key = preset.lower()
++        if key not in TYPOGRAPHY_PRESETS:
++            return error_response(
++                message=f"未知排版预设 '{preset}'",
++                error_type="invalid_input",
++                target="preset",
++                value=preset,
++                hint=f"可用预设: {list(TYPOGRAPHY_PRESETS.keys())}",
++            )
++        spec = TYPOGRAPHY_PRESETS[key]
++        target_name = _resolve_graph_name(graph_name, manager)
++
++        def _apply(op: Any) -> dict[str, Any]:
++            gr = _find_graph(op, target_name)
++            _get_layer(gr, layer_index)
++            _activate_graph_layer(op, gr.name, layer_index)
++
++            if resize_page:
++                # page.width/height 的单位是千分之一英寸，且忽略 page.unit
++                op.lt_exec(f"page.width = {int(spec.page_width_mm / 25.4 * 1000)}")
++                op.lt_exec(f"page.height = {int(spec.page_height_mm / 25.4 * 1000)}")
++
++            safe_font = _escape_labtalk_text(font_name)
++            for obj in ("xb", "yl"):
++                op.lt_exec(f'{obj}.font$ = "{safe_font}"')
++                op.lt_exec(f"{obj}.fsize = {spec.axis_title_pt}")
++            for axis in ("x", "y"):
++                op.lt_exec(f'layer.{axis}.label.font$ = "{safe_font}"')
++                op.lt_exec(f"layer.{axis}.label.pt = {spec.tick_label_pt}")
++                op.lt_exec(f"layer.{axis}.thickness = {spec.axis_line_pt}")
++                op.lt_exec(f"layer.{axis}.majorLen = {spec.major_tick_pt}")
++            op.lt_exec(f'legend.font$ = "{safe_font}"')
++            op.lt_exec(f"legend.fsize = {spec.legend_pt}")
++
++            return {
++                "graph_name": target_name,
++                "preset": key,
++                "font_name": font_name,
++                "page_mm": [spec.page_width_mm, spec.page_height_mm],
++                "axis_title_pt": spec.axis_title_pt,
++                "tick_label_pt": spec.tick_label_pt,
++                "legend_pt": spec.legend_pt,
++                "annotation_pt": spec.annotation_pt,
++                "data_line_pt": spec.data_line_pt,
++                "symbol_pt": spec.symbol_pt,
++                "resized": resize_page,
++            }
++
++        result = manager.execute(_apply)
++
++        return success_response(
++            message=(
++                f"已应用 '{key}' 排版（{spec.description}）："
++                f"轴标题 {spec.axis_title_pt} pt / 刻度 {spec.tick_label_pt} pt / "
++                f"图例 {spec.legend_pt} pt。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_plot_style", "check_graph", "export_graph"],
++        )
++
++    # =================================================================
++    # set_drop_lines
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("设置垂线", "请检查 plot_index 是否有效。")
++    def set_drop_lines(
++        plot_index: int = 0,
++        graph_name: str | None = None,
++        layer_index: int = 0,
++        vertical: bool = True,
++        horizontal: bool = False,
++        width: float = 0.75,
++    ) -> dict:
++        """Add drop lines from each symbol to the axis.
++
++        When to use: To turn a scatter into a lollipop/stem plot. For a
++        handful of categorical values this carries the same information as
++        a bar chart with far less ink, and unlike a bar it does not imply
++        the axis must start at zero.
++        When not to use: For dense data, where the drop lines merge into a
++        solid block.
++
++        Default behavior:
++        - vertical drop lines on, horizontal off
++        - width in points
++
++        Examples:
++        - set_drop_lines(plot_index=0)
++        - set_drop_lines(plot_index=0, vertical=False, horizontal=True)
++        """
++        target_name = _resolve_graph_name(graph_name, manager)
++
++        def _drop(op: Any) -> dict[str, Any]:
++            gr = _find_graph(op, target_name)
++            gl = _get_layer(gr, layer_index)
++            _get_plot(gl, plot_index)
++            _activate_plot(op, gr.name, plot_index, layer_index)
++
++            op.lt_exec(f"set %C -dv {1 if vertical else 0}")
++            op.lt_exec(f"set %C -dh {1 if horizontal else 0}")
++            op.lt_exec(
++                f"set %C -dw {int(round(width * LINE_WIDTH_LABTALK_SCALE))}"
++            )
++
++            return {
++                "graph_name": target_name,
++                "plot_index": plot_index,
++                "vertical": vertical,
++                "horizontal": horizontal,
++                "width": width,
++            }
++
++        result = manager.execute(_drop)
++
++        return success_response(
++            message=f"曲线 {plot_index} 的垂线已设置。",
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_plot_style", "export_graph"],
++        )
+diff --git a/src/originlab_mcp/tools/data.py b/src/originlab_mcp/tools/data.py
+index 9d18c07..02420eb 100644
+--- a/src/originlab_mcp/tools/data.py
++++ b/src/originlab_mcp/tools/data.py
+@@ -26,6 +26,7 @@ from originlab_mcp.utils.constants import (
+     DEFAULT_MAX_PREVIEW_ROWS,
+     DEFAULT_SEPARATOR,
+     ColumnDesignation,
++    PageKind,
+ )
+ from originlab_mcp.utils.helpers import (
+     find_worksheet as _find_worksheet,
+@@ -399,7 +400,7 @@ def register_data_tools(mcp: Any, manager: Any) -> None:
+         """
+         def _list(op: Any) -> list[dict[str, Any]]:
+             worksheets = []
+-            for book in op.pages("Book"):
++            for book in op.pages(PageKind.BOOK.value):
+                 for sheet in book:
+                     worksheets.append({
+                         "book_name": book.name,
+@@ -982,7 +983,7 @@ def register_data_tools(mcp: Any, manager: Any) -> None:
+             if book_name:
+                 # 查找指定的工作簿
+                 target_book = None
+-                for book in op.pages("Book"):
++                for book in op.pages(PageKind.BOOK.value):
+                     if book.name == book_name:
+                         target_book = book
+                         break
+diff --git a/src/originlab_mcp/tools/export.py b/src/originlab_mcp/tools/export.py
+index fa1d039..6f65357 100644
+--- a/src/originlab_mcp/tools/export.py
++++ b/src/originlab_mcp/tools/export.py
+@@ -21,6 +21,7 @@ from originlab_mcp.utils.constants import (
+     DEFAULT_EXPORT_FORMAT,
+     DEFAULT_EXPORT_WIDTH,
+     ExportFormat,
++    PageKind,
+ )
+ from originlab_mcp.utils.helpers import (
+     find_graph,
+@@ -183,7 +184,7 @@ def register_export_tools(mcp: Any, manager: Any) -> None:
+ 
+         def _export_all(op: Any) -> dict[str, Any]:
+             exported: list[dict[str, str]] = []
+-            for index, gr in enumerate(op.pages("Graph"), start=1):
++            for index, gr in enumerate(op.pages(PageKind.GRAPH.value), start=1):
+                 graph_name = getattr(gr, "name", f"Graph{index}")
+                 file_path = os.path.abspath(
+                     os.path.join(output_dir, f"{graph_name}.{fmt}")
+@@ -368,7 +369,7 @@ def register_export_tools(mcp: Any, manager: Any) -> None:
+ 
+             # 尝试将第一个工作表设为活动
+             try:
+-                for book in op.pages("Book"):
++                for book in op.pages(PageKind.BOOK.value):
+                     for sheet in book:
+                         manager.active_worksheet = f"[{book.name}]{sheet.name}"
+                         break
+diff --git a/src/originlab_mcp/tools/plot.py b/src/originlab_mcp/tools/plot.py
+index b5c2fcc..4551478 100644
+--- a/src/originlab_mcp/tools/plot.py
++++ b/src/originlab_mcp/tools/plot.py
+@@ -17,8 +17,11 @@ from typing import Any
+ 
+ from originlab_mcp.utils.constants import (
+     DEFAULT_PLOT_TYPE,
++    PLOT_TYPE_DESCRIPTIONS,
+     PLOT_TYPE_TO_TEMPLATE,
++    Y_ONLY_PLOT_TYPES,
+     AddPlotType,
++    PageKind,
+     PlotType,
+ )
+ from originlab_mcp.utils.helpers import (
+@@ -45,6 +48,9 @@ from originlab_mcp.utils.helpers import (
+ from originlab_mcp.utils.helpers import (
+     tool_error_handler,
+ )
++from originlab_mcp.utils.helpers import (
++    ungroup_layer as _ungroup_layer,
++)
+ from originlab_mcp.utils.helpers import (
+     validate_column_indices as _validate_cols,
+ )
+@@ -85,24 +91,38 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+         plot_type: str = DEFAULT_PLOT_TYPE.value,
+         yerr_col: int | None = None,
+         xerr_col: int | None = None,
++        group: bool = False,
+     ) -> dict:
+-        """Create a new graph (supports single or multiple curves).
++        """Create a new XY graph (supports single or multiple curves).
+ 
+         When to use: To create a graph from scratch.
+-        When not to use: To add curves to an existing graph,
+-        use add_plot_to_graph.
++        When not to use: For box/violin/histogram and other distribution
++        plots that take Y columns only, use create_distribution_plot.
+ 
+         Default behavior:
+         - sheet_name omitted: uses current active worksheet
+         - plot_type omitted: defaults to line
+         - yerr_col omitted: no Y error bars
+         - xerr_col omitted: no X error bars
++        - group defaults to False, so per-curve styling works
++
++        Parameter notes:
++        - group: True links the curves into an Origin plot group, which
++          drives colour/symbol from the group's increment rules. While a
++          layer is grouped, per-curve calls (set_plot_line_width,
++          set_plot_line_style, set_plot_symbols, set_symbol_size) return
++          success but change nothing. Leave it False unless you want the
++          increment behaviour, and use set_color_increment with it.
++        - plot_type: any XY type from list_graph_templates, e.g. line,
++          scatter, line_symbol, column, grouped_column, stacked_column,
++          bar, lollipop, before_after, error_bar, error_band,
++          scatter_interval, fill_between, bubble, color_scatter.
+ 
+         Examples:
+         - create_plot(x_col=0, y_cols=1)
+         - create_plot(x_col=0, y_cols=[1, 2], plot_type="scatter")
+-        - create_plot(x_col=0, y_cols=1, yerr_col=2)
+-        - create_plot(x_col=0, y_cols=1, yerr_col=2, xerr_col=3)
++        - create_plot(x_col=0, y_cols=1, yerr_col=2, plot_type="error_bar")
++        - create_plot(x_col=0, y_cols=[1, 2, 3], plot_type="lollipop")
+         """
+         err = validate_plot_type(plot_type)
+         if err:
+@@ -160,8 +180,11 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+                 curves.append(curve_info)
+ 
+             gl.rescale()
+-            with suppress(Exception):
+-                gl.group()
++            if group:
++                with suppress(Exception):
++                    gl.group()
++            else:
++                _ungroup_layer(gl)
+ 
+             graph_name = gr.name
+             manager.active_graph = graph_name
+@@ -169,9 +192,11 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+             return {
+                 "graph_name": graph_name,
+                 "plot_type": plot_type,
++                "template": template,
+                 "sheet_name": target_name,
+                 "curves": curves,
+                 "curve_count": len(curves),
++                "grouped": group,
+             }
+ 
+         result = manager.execute(_plot)
+@@ -204,6 +229,7 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+         sheet_name: str | None = None,
+         yerr_col: int | None = None,
+         xerr_col: int | None = None,
++        group: bool = False,
+     ) -> dict:
+         """Add one or more curves to an existing graph.
+ 
+@@ -270,8 +296,11 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+                 new_curves.append(curve_info)
+ 
+             gl.rescale()
+-            with suppress(Exception):
+-                gl.group()
++            if group:
++                with suppress(Exception):
++                    gl.group()
++            else:
++                _ungroup_layer(gl)
+ 
+             return {
+                 "graph_name": target_graph,
+@@ -313,6 +342,7 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+         layer_index: int = 0,
+         yerr_col: int | None = None,
+         xerr_col: int | None = None,
++        group: bool = False,
+     ) -> dict:
+         """在原有图表窗口中替换曲线类型，不创建新的图表页。
+ 
+@@ -399,8 +429,11 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+                 curves.append(curve_info)
+ 
+             gl.rescale()
+-            with suppress(Exception):
+-                gl.group()
++            if group:
++                with suppress(Exception):
++                    gl.group()
++            else:
++                _ungroup_layer(gl)
+ 
+             manager.active_graph = target_graph
+             manager.active_worksheet = target_sheet
+@@ -513,7 +546,7 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+         """
+         def _list(op: Any) -> list[dict[str, Any]]:
+             graphs = []
+-            for g in op.pages("Graph"):
++            for g in op.pages(PageKind.GRAPH.value):
+                 graphs.append({
+                     "graph_name": g.name,
+                     "layers": (
+@@ -555,25 +588,30 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+         - list_graph_templates()
+         """
+         templates = [
+-            {"type": "line", "template": "line",
+-             "description": "折线图，适用于连续数据趋势展示"},
+-            {"type": "scatter", "template": "scatter",
+-             "description": "散点图，适用于数据分布和相关性分析"},
+-            {"type": "line_symbol", "template": "linesymb",
+-             "description": "折线+符号图，同时显示数据点和趋势"},
+-            {"type": "column", "template": "column",
+-             "description": "柱状图，适用于分类数据对比"},
+-            {"type": "area", "template": "area",
+-             "description": "面积图，适用于累积量展示"},
+-            {"type": "auto", "template": "line",
+-             "description": "自动选择（默认折线图）"},
++            {
++                "type": name,
++                "template": PLOT_TYPE_TO_TEMPLATE[name],
++                "description": PLOT_TYPE_DESCRIPTIONS.get(name, ""),
++                "y_only": name in Y_ONLY_PLOT_TYPES,
++                "tool": (
++                    "create_distribution_plot"
++                    if name in Y_ONLY_PLOT_TYPES
++                    else "create_plot"
++                ),
++            }
++            for name in (e.value for e in PlotType)
+         ]
+ 
+         return success_response(
+-            message=f"共有 {len(templates)} 种图表模板可用。",
++            message=(
++                f"共有 {len(templates)} 种图表类型可用："
++                f"{sum(1 for x in templates if x['y_only'])} 种只需 Y 列"
++                "（用 create_distribution_plot），其余为 XY 类型"
++                "（用 create_plot）。"
++            ),
+             data={"templates": templates},
+             resource=manager.get_resource_context(),
+-            next_suggestions=["create_plot"],
++            next_suggestions=["create_plot", "create_distribution_plot"],
+         )
+ 
+     # =================================================================
+@@ -858,3 +896,161 @@ def register_plot_tools(mcp: Any, manager: Any) -> None:
+                 "set_symbol_increment",
+             ],
+         )
++
++    # =================================================================
++    # ungroup_plots
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("解除曲线分组", "请检查图表名称是否正确。")
++    def ungroup_plots(
++        graph_name: str | None = None,
++        layer_index: int = 0,
++    ) -> dict:
++        """Break the plot group in a layer so per-curve styling takes effect.
++
++        When to use: Whenever curves need individually chosen colours,
++        line widths, line styles or symbols. Origin ships graphs with the
++        curves grouped, and while grouped, per-curve style calls report
++        success but change nothing on screen.
++        When not to use: When you want Origin's automatic colour/symbol
++        increment across a series; keep the group and use
++        set_color_increment / set_symbol_increment instead.
++
++        Default behavior:
++        - graph_name omitted: uses current active graph
++        - layer_index defaults to 0 (main layer)
++
++        Examples:
++        - ungroup_plots()
++        - ungroup_plots(graph_name="Graph1")
++        """
++        target_graph = _resolve_graph_name(graph_name, manager)
++
++        def _ungroup(op: Any) -> dict[str, Any]:
++            gr = _find_graph(op, target_graph)
++            gl = _get_layer(gr, layer_index)
++            ok = _ungroup_layer(gl)
++            return {
++                "graph_name": target_graph,
++                "layer_index": layer_index,
++                "ungrouped": ok,
++                "plot_count": _get_plot_count(gl),
++            }
++
++        result = manager.execute(_ungroup)
++
++        if not result["ungrouped"]:
++            return error_response(
++                message="解除分组失败，该 Origin 版本可能不支持 group(False)。",
++                error_type="internal_error",
++                target="graph_name",
++                value=target_graph,
++                hint="可改用 execute_labtalk 执行 Layer.Plot.Ungroup()。",
++            )
++
++        return success_response(
++            message=(
++                f"图表 '{target_graph}' 图层 {layer_index} 已解除分组，"
++                f"{result['plot_count']} 条曲线现在可以逐条设置样式。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_plot_style", "apply_palette", "set_plot_color"],
++        )
++
++    # =================================================================
++    # create_distribution_plot
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("创建分布图", "请检查工作表数据和列索引是否正确。")
++    def create_distribution_plot(
++        y_cols: int | list[int],
++        plot_type: str = PlotType.BOX.value,
++        sheet_name: str | None = None,
++    ) -> dict:
++        """Create a distribution plot from Y columns only.
++
++        When to use: To show the shape of a distribution rather than a
++        summary statistic -- box, violin, beeswarm, categorical scatter,
++        ridgeline, histogram. With a small n these show every observation
++        and are strictly more informative than a bar of the mean.
++        When not to use: For XY relationships, use create_plot.
++
++        Default behavior:
++        - sheet_name omitted: uses current active worksheet
++        - plot_type omitted: defaults to box
++
++        Parameter notes:
++        - plot_type: box, violin, violin_box, half_violin, beeswarm,
++          column_scatter, ridgeline, histogram, histogram_prob,
++          scatter_matrix, parallel
++        - y_cols: one column per group; each becomes one box/violin
++
++        Examples:
++        - create_distribution_plot(y_cols=[1, 2, 3])
++        - create_distribution_plot(y_cols=[1, 2], plot_type="violin_box")
++        - create_distribution_plot(y_cols=1, plot_type="histogram")
++        """
++        if plot_type not in Y_ONLY_PLOT_TYPES:
++            return error_response(
++                message=f"'{plot_type}' 不是只需 Y 列的分布图类型。",
++                error_type="unsupported",
++                target="plot_type",
++                value=plot_type,
++                hint=(
++                    f"分布图类型: {sorted(Y_ONLY_PLOT_TYPES)}。"
++                    "XY 类型请改用 create_plot。"
++                ),
++            )
++
++        target_name = _resolve_worksheet_name(sheet_name, manager)
++
++        try:
++            y_col_list = normalize_y_cols(y_cols)
++        except ValueError as e:
++            return error_response(
++                message=str(e),
++                error_type="invalid_input",
++                target="y_cols",
++                value=y_cols,
++                hint="请传入单个整数列索引，或整数列表。",
++            )
++
++        def _plot(op: Any) -> dict[str, Any]:
++            wks = _find_worksheet(op, target_name)
++            _validate_cols(y_col_list, wks.cols)
++
++            template = PLOT_TYPE_TO_TEMPLATE[plot_type]
++            gr = op.new_graph(template=template)
++            gl = _get_layer(gr, 0)
++
++            for yc in y_col_list:
++                gl.add_plot(wks, coly=yc)
++
++            gl.rescale()
++            graph_name = gr.name
++            manager.active_graph = graph_name
++
++            return {
++                "graph_name": graph_name,
++                "plot_type": plot_type,
++                "template": template,
++                "sheet_name": target_name,
++                "y_cols": y_col_list,
++                "group_count": len(y_col_list),
++            }
++
++        result = manager.execute(_plot)
++
++        return success_response(
++            message=(
++                f"{PLOT_TYPE_DESCRIPTIONS.get(plot_type, plot_type)}"
++                f" '{result['graph_name']}' 已创建，"
++                f"共 {result['group_count']} 组。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["apply_typography", "set_axis_title", "check_graph"],
++        )
+diff --git a/src/originlab_mcp/tools/qc.py b/src/originlab_mcp/tools/qc.py
+new file mode 100644
+index 0000000..e03a4a0
+--- /dev/null
++++ b/src/originlab_mcp/tools/qc.py
+@@ -0,0 +1,670 @@
++"""质检类 tools。
++
++Origin 经 COM 桥接时，命令返回成功不代表渲染结果正确：环境级开关会污染
++每一张导出图，字号只有相对物理页宽才有意义，图例可能被放到轴外，导出的
++矢量文件里还可能混进渲染缺陷。本模块把这些检查变成可调用的 tool，
++让"导出前体检 / 导出后验收"成为流程的一部分，而不是靠人眼发现。
++
++包含:
++    check_export_environment: 导出前的环境体检（暗色模式等）
++    check_graph: 单张图的可读性与配色体检
++    export_figure: 导出 + 清理渲染缺陷 + 验收，一步到位
++    verify_export: 对已有导出文件做验收
++"""
++
++from __future__ import annotations
++
++import os
++import re
++from typing import Any
++
++from originlab_mcp.utils.constants import (
++    MIN_COLOR_DISTANCE,
++    MIN_CONTRAST_RATIO,
++    MIN_READABLE_PT,
++    TYPOGRAPHY_PRESETS,
++)
++from originlab_mcp.utils.helpers import (
++    color_distance,
++    contrast_ratio,
++    find_graph,
++    get_graph_layer,
++    parse_hex_color,
++    resolve_graph_name,
++    tool_error_handler,
++)
++from originlab_mcp.utils.validators import error_response, success_response
++
++# ---------------------------------------------------------------------------
++# 渲染缺陷清理
++# ---------------------------------------------------------------------------
++
++# 本机 Origin 会在每个文本对象（轴标题、图例条目、注释）旁边多画一条与文字
++# 等长的细线，位置在文字顶端。刻度标签不受影响。对象属性层面关不掉
++# （.underline / .frame / .border 都不存在），但在 SVG 里它稳定表现为紧跟
++# 在 </text> 后面的一条轴对齐 <path>，可以按几何精确删除。
++_TEXT_RULE = re.compile(
++    r"(<text\b[^>]*>.*?</text>\s*)"
++    r"<path d=\"M (-?[\d.]+),(-?[\d.]+) L (-?[\d.]+),(-?[\d.]+)\""
++    r"[^>]*?stroke-width:\s*([\d.]+)[^>]*?/>",
++    re.S,
++)
++_VIEWBOX = re.compile(r'viewBox="([\d.,\s-]+)"')
++_FONT_SIZE = re.compile(r'font-size="([\d.]+)"')
++
++
++def find_text_rules(svg_text: str) -> list[dict[str, float]]:
++    """找出 SVG 里所有"文本旁多余细线"，返回其几何。"""
++    rules: list[dict[str, float]] = []
++    for m in _TEXT_RULE.finditer(svg_text):
++        head = m.group(1)
++        x1, y1, x2, y2, sw = (float(m.group(i)) for i in (2, 3, 4, 5, 6))
++        horizontal, vertical = abs(y1 - y2) < 0.5, abs(x1 - x2) < 0.5
++        if not (horizontal or vertical):
++            continue
++        # 真正的文字修饰线不会比它修饰的文字长太多；更长的是真实图形元素。
++        fs = _FONT_SIZE.search(head)
++        span = abs(x2 - x1) if horizontal else abs(y2 - y1)
++        if fs and span > 60 * float(fs.group(1)):
++            continue
++        rules.append(
++            {
++                "x1": min(x1, x2), "y1": min(y1, y2),
++                "x2": max(x1, x2), "y2": max(y1, y2),
++                "stroke_width": sw,
++            }
++        )
++    return rules
++
++
++def clean_svg_text_rules(svg_path: str) -> list[dict[str, float]]:
++    """就地删除 SVG 中的文本修饰线，返回被删掉的几何列表。"""
++    with open(svg_path, encoding="utf-8") as fh:
++        src = fh.read()
++    rules = find_text_rules(src)
++
++    def _drop(m: re.Match[str]) -> str:
++        head = m.group(1)
++        x1, y1, x2, y2, sw = (float(m.group(i)) for i in (2, 3, 4, 5, 6))
++        if abs(y1 - y2) >= 0.5 and abs(x1 - x2) >= 0.5:
++            return m.group(0)
++        fs = _FONT_SIZE.search(head)
++        span = abs(x2 - x1) if abs(y1 - y2) < 0.5 else abs(y2 - y1)
++        if fs and span > 60 * float(fs.group(1)):
++            return m.group(0)
++        return head
++
++    with open(svg_path, "w", encoding="utf-8") as fh:
++        fh.write(_TEXT_RULE.sub(_drop, src))
++    return rules
++
++
++def clean_png_text_rules(
++    png_path: str,
++    svg_text: str,
++    rules: list[dict[str, float]],
++) -> int:
++    """按 SVG 给出的几何，把 PNG 里对应的细线抹白。
++
++    位图相对 SVG 坐标有几像素偏移（实测 2000 px 宽时约 4 px），所以在标称
++    位置附近扫一条带，只擦"暗像素覆盖该线 60% 以上长度"的整行/整列，
++    避免误伤字形。
++    """
++    try:
++        from PIL import Image
++    except ImportError:
++        return -1
++
++    vb_match = _VIEWBOX.search(svg_text)
++    if not vb_match or not rules:
++        return 0
++    vb = [float(v) for v in re.split(r"[,\s]+", vb_match.group(1).strip())]
++
++    im = Image.open(png_path).convert("RGB")
++    sx, sy = im.width / vb[2], im.height / vb[3]
++    px = im.load()
++    cleaned = 0
++
++    for r in rules:
++        a, b = int(r["x1"] * sx) - 3, int(r["x2"] * sx) + 3
++        c, e = int(r["y1"] * sy) - 3, int(r["y2"] * sy) + 3
++        horizontal = (b - a) >= (e - c)
++        span = (b - a) if horizontal else (e - c)
++        lo, hi = (c - 9, e + 9) if horizontal else (a - 9, b + 9)
++        for k in range(lo, hi + 1):
++            if horizontal:
++                line = [(x, k) for x in range(a, b + 1)]
++            else:
++                line = [(k, y) for y in range(c, e + 1)]
++            line = [
++                (x, y) for x, y in line
++                if 0 <= x < im.width and 0 <= y < im.height
++            ]
++            if not line:
++                continue
++            dark = sum(1 for x, y in line if sum(px[x, y]) < 330)
++            if dark >= 0.6 * span:
++                for x, y in line:
++                    px[x, y] = (255, 255, 255)
++                cleaned += 1
++
++    im.save(png_path)
++    return cleaned
++
++
++def inspect_png(png_path: str) -> dict[str, Any]:
++    """读出 PNG 的基本渲染事实：尺寸、背景色、着墨比例。"""
++    try:
++        from PIL import Image
++    except ImportError:
++        return {"available": False}
++
++    im = Image.open(png_path).convert("RGB")
++    w, h = im.size
++    corners = [
++        im.getpixel((1, 1)), im.getpixel((w - 2, 1)),
++        im.getpixel((1, h - 2)), im.getpixel((w - 2, h - 2)),
++    ]
++    small = im.resize((min(w, 160), min(h, 160)))
++    pixels = list(small.getdata())
++    ink = sum(1 for p in pixels if sum(p) < 720)
++    return {
++        "available": True,
++        "width": w,
++        "height": h,
++        "corner_colors": corners,
++        "background_is_white": all(min(c) > 245 for c in corners),
++        "ink_fraction": round(ink / len(pixels), 4),
++    }
++
++
++def register_qc_tools(mcp: Any, manager: Any) -> None:
++    """注册质检类 tools 到 MCP Server。"""
++
++    # =================================================================
++    # check_export_environment
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("检查导出环境", "请确认 Origin 已连接。")
++    def check_export_environment() -> dict:
++        """Check the Origin-level switches that silently ruin every export.
++
++        When to use: Once before producing any figure, and again if an
++        export comes back looking wrong. Settings like graph dark mode are
++        account-level: they affect every graph, and no per-graph colour
++        command can compensate for them.
++        When not to use: Between exports in the same session, unless
++        something changed.
++
++        Examples:
++        - check_export_environment()
++        """
++        def _check(op: Any) -> dict[str, Any]:
++            def num(expr: str) -> float | None:
++                try:
++                    return float(op.lt_float(expr))
++                except Exception:  # noqa: BLE001
++                    return None
++
++            return {
++                "origin_version": num("@V"),
++                "gvc": num("@GVC"),
++                "ctp": num("@CTP"),
++                "dark_theme_active": num("@DT"),
++                "page_width_milli_inch": num("page.width"),
++                "page_height_milli_inch": num("page.height"),
++            }
++
++        env = manager.execute(_check)
++
++        findings: list[dict[str, Any]] = []
++
++        gvc = env.get("gvc")
++        if gvc is not None and gvc != 0:
++            findings.append(
++                {
++                    "severity": "blocker",
++                    "what": (
++                        f"@GVC = {gvc:.0f}，图形按虚拟色/GUI 暗色模式渲染，"
++                        "导出的页面会是深色底、浅色线。"
++                    ),
++                    "fix": "execute_labtalk('@GVC=0')（仅影响本次会话，无需还原）",
++                }
++            )
++
++        dark = env.get("dark_theme_active")
++        if dark:
++            findings.append(
++                {
++                    "severity": "warning",
++                    "what": "Origin 当前处于暗色主题（@DT=1）。",
++                    "fix": "@GVC=0 已足以让导出保持白底；不必改动全局 @CTP。",
++                }
++            )
++
++        width_mm = None
++        if env.get("page_width_milli_inch"):
++            width_mm = env["page_width_milli_inch"] / 1000 * 25.4
++            if width_mm > 140:
++                findings.append(
++                    {
++                        "severity": "warning",
++                        "what": (
++                            f"当前页宽 {width_mm:.0f} mm，接近 Origin 默认的 163 mm。"
++                            "按此页宽选的字号，缩到单栏 89 mm 后会小掉约一半。"
++                        ),
++                        "fix": "apply_typography(preset='single_column')",
++                    }
++                )
++
++        env["page_width_mm"] = round(width_mm, 1) if width_mm else None
++        env["findings"] = findings
++        env["ready"] = not any(f["severity"] == "blocker" for f in findings)
++
++        return success_response(
++            message=(
++                "导出环境正常，可以出图。"
++                if env["ready"]
++                else f"发现 {len(findings)} 项问题，其中有会毁掉每张图的阻断项。"
++            ),
++            data=env,
++            resource=manager.get_resource_context(),
++            warnings=[f["what"] for f in findings],
++            next_suggestions=["apply_typography", "check_graph", "export_figure"],
++        )
++
++    # =================================================================
++    # check_graph
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("检查图表", "请检查图表名称是否正确。")
++    def check_graph(
++        graph_name: str | None = None,
++        layer_index: int = 0,
++        target_preset: str = "single_column",
++    ) -> dict:
++        """Check one graph for readability and colour problems before export.
++
++        When to use: After styling a graph and before exporting it. Checks
++        the things that are invisible on a large screen but fatal in print:
++        type that falls below readable size once the figure is scaled to
++        the target column width, a legend parked outside the axes, curve
++        colours too pale to survive a projector, and curve colours too
++        close to each other to tell apart.
++        When not to use: As a substitute for looking at the exported image.
++
++        Default behavior:
++        - graph_name omitted: uses current active graph
++        - target_preset defaults to single_column (89 mm)
++
++        Examples:
++        - check_graph()
++        - check_graph(graph_name="Graph1", target_preset="slide")
++        """
++        key = target_preset.lower()
++        if key not in TYPOGRAPHY_PRESETS:
++            return error_response(
++                message=f"未知排版预设 '{target_preset}'",
++                error_type="invalid_input",
++                target="target_preset",
++                value=target_preset,
++                hint=f"可用预设: {list(TYPOGRAPHY_PRESETS.keys())}",
++            )
++        target = TYPOGRAPHY_PRESETS[key]
++        target_name = resolve_graph_name(graph_name, manager)
++
++        def _inspect(op: Any) -> dict[str, Any]:
++            gr = find_graph(op, target_name)
++            gl = get_graph_layer(gr, layer_index)
++
++            op.lt_exec(f"win -a {gr.name}")
++            op.lt_exec(f"layer -s {layer_index + 1}")
++
++            def num(expr: str) -> float | None:
++                try:
++                    return float(op.lt_float(expr))
++                except Exception:  # noqa: BLE001
++                    return None
++
++            colors: list[str] = []
++            for plot in gl.plot_list():
++                value = getattr(plot, "color", None)
++                if isinstance(value, str) and value.startswith("#"):
++                    colors.append(value)
++
++            return {
++                "page_width_milli_inch": num("page.width"),
++                "fonts": {
++                    "axis_title_x": num("xb.fsize"),
++                    "axis_title_y": num("yl.fsize"),
++                    "tick_x": num("layer.x.label.pt"),
++                    "tick_y": num("layer.y.label.pt"),
++                    "legend": num("legend.fsize"),
++                },
++                "axes": {
++                    "x_from": num("layer.x.from"), "x_to": num("layer.x.to"),
++                    "y_from": num("layer.y.from"), "y_to": num("layer.y.to"),
++                },
++                "legend_xy": [num("legend.x"), num("legend.y")],
++                "colors": colors,
++                "plot_count": len(gl.plot_list()),
++            }
++
++        info = manager.execute(_inspect)
++        findings: list[dict[str, Any]] = []
++
++        # --- 字号：换算到目标栏宽后的有效磅值 ---------------------------
++        page_mm = None
++        scale = 1.0
++        if info.get("page_width_milli_inch"):
++            page_mm = info["page_width_milli_inch"] / 1000 * 25.4
++            scale = target.page_width_mm / page_mm if page_mm else 1.0
++
++        effective: dict[str, float] = {}
++        for name, pt in info["fonts"].items():
++            if pt is None:
++                continue
++            eff = pt * scale
++            effective[name] = round(eff, 2)
++            if eff < MIN_READABLE_PT:
++                findings.append(
++                    {
++                        "severity": "blocker",
++                        "what": (
++                            f"{name} 当前 {pt:.1f} pt，缩到 "
++                            f"{target.page_width_mm:.0f} mm 栏宽后只有 "
++                            f"{eff:.1f} pt，低于可读下限 {MIN_READABLE_PT} pt。"
++                        ),
++                        "fix": f"apply_typography(preset='{key}')",
++                    }
++                )
++
++        # --- 图例是否在轴范围内 -----------------------------------------
++        lx, ly = info["legend_xy"]
++        ax = info["axes"]
++        if None not in (lx, ly, ax["x_from"], ax["x_to"], ax["y_from"], ax["y_to"]):
++            x_lo, x_hi = sorted((ax["x_from"], ax["x_to"]))
++            y_lo, y_hi = sorted((ax["y_from"], ax["y_to"]))
++            if not (x_lo <= lx <= x_hi and y_lo <= ly <= y_hi):
++                findings.append(
++                    {
++                        "severity": "blocker",
++                        "what": (
++                            f"图例锚点 ({lx:.4g}, {ly:.4g}) 落在轴范围 "
++                            f"x[{x_lo:.4g}, {x_hi:.4g}] y[{y_lo:.4g}, {y_hi:.4g}] "
++                            "之外，导出图上会看不到图例。"
++                        ),
++                        "fix": "set_legend(position='top_right') 重新按轴百分比定位",
++                    }
++                )
++
++        # --- 配色：白底对比度与两两可区分度 -----------------------------
++        rgbs: list[tuple[str, tuple[int, int, int]]] = []
++        for c in info["colors"]:
++            try:
++                rgbs.append((c, parse_hex_color(c)))
++            except ValueError:
++                continue
++
++        for i, (hex_a, rgb_a) in enumerate(rgbs):
++            ratio = contrast_ratio(rgb_a)
++            if ratio < MIN_CONTRAST_RATIO:
++                findings.append(
++                    {
++                        "severity": "warning",
++                        "what": (
++                            f"曲线 {i} 的颜色 {hex_a} 在白底上对比度 "
++                            f"{ratio:.1f}，低于 {MIN_CONTRAST_RATIO}。"
++                        ),
++                        "fix": "换更深的颜色，或用 apply_palette 统一替换",
++                    }
++                )
++
++        for i in range(len(rgbs)):
++            for j in range(i + 1, len(rgbs)):
++                dist = color_distance(rgbs[i][1], rgbs[j][1])
++                if dist < MIN_COLOR_DISTANCE:
++                    findings.append(
++                        {
++                            "severity": "warning",
++                            "what": (
++                                f"曲线 {i}（{rgbs[i][0]}）与曲线 {j}"
++                                f"（{rgbs[j][0]}）的色差 ΔE={dist:.0f}，"
++                                f"低于 {MIN_COLOR_DISTANCE:.0f}，读者难以区分。"
++                            ),
++                            "fix": "拉开明度差，或给其中一条换符号/线型",
++                        }
++                    )
++
++        blockers = [f for f in findings if f["severity"] == "blocker"]
++        data = {
++            "graph_name": target_name,
++            "target_preset": key,
++            "page_width_mm": round(page_mm, 1) if page_mm else None,
++            "font_pt_at_target_width": effective,
++            "plot_count": info["plot_count"],
++            "colors": info["colors"],
++            "findings": findings,
++            "pass": not blockers,
++        }
++
++        return success_response(
++            message=(
++                f"'{target_name}' 通过检查。"
++                if not findings
++                else f"'{target_name}' 有 {len(findings)} 项问题"
++                f"（阻断 {len(blockers)} 项）。"
++            ),
++            data=data,
++            resource=manager.get_resource_context(),
++            warnings=[f["what"] for f in findings],
++            next_suggestions=["apply_typography", "apply_palette", "export_figure"],
++        )
++
++    # =================================================================
++    # export_figure
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("导出图表", "请检查输出路径与图表名称。")
++    def export_figure(
++        output_path_base: str,
++        graph_name: str | None = None,
++        width: int = 2000,
++        formats: list[str] | None = None,
++        clean_artifacts: bool = True,
++        verify: bool = True,
++    ) -> dict:
++        """Export a graph, strip renderer artifacts, and verify the result.
++
++        When to use: As the normal way to get a figure out. It exports the
++        vector and raster versions together, uses the vector geometry to
++        remove this build's stray text rules from both, and then reports
++        what the exported file actually looks like -- size, background,
++        ink coverage -- so a silent failure cannot pass as success.
++        When not to use: For a quick look, export_graph is lighter.
++
++        Default behavior:
++        - formats default to ["svg", "png"]; SVG is exported first because
++          its geometry is what locates the artifacts in the PNG
++        - clean_artifacts and verify both on
++
++        Parameter notes:
++        - output_path_base: path without extension, e.g. "C:/out/Fig2A"
++
++        Examples:
++        - export_figure(output_path_base="C:/out/Fig2A")
++        - export_figure(output_path_base="C:/out/Fig2A", width=3000)
++        """
++        fmts = [f.lower() for f in (formats or ["svg", "png"])]
++        unsupported = [f for f in fmts if f not in {"svg", "png", "pdf"}]
++        if unsupported:
++            return error_response(
++                message=f"不支持的格式: {unsupported}",
++                error_type="unsupported",
++                target="formats",
++                value=formats,
++                hint="支持 svg / png / pdf。",
++            )
++        if width <= 0:
++            return error_response(
++                message="width 必须大于 0",
++                error_type="invalid_input",
++                target="width",
++                value=width,
++            )
++
++        # SVG 先出：它的几何用来定位 PNG 里的缺陷
++        ordered = [f for f in ("svg", "png", "pdf") if f in fmts]
++        base = os.path.abspath(output_path_base)
++        out_dir = os.path.dirname(base)
++        if out_dir:
++            os.makedirs(out_dir, exist_ok=True)
++
++        target_name = resolve_graph_name(graph_name, manager)
++
++        def _export(op: Any) -> dict[str, Any]:
++            gr = find_graph(op, target_name)
++            written = {}
++            for fmt in ordered:
++                path = f"{base}.{fmt}"
++                gr.save_fig(path, type=fmt, width=width)
++                written[fmt] = path
++            return {"graph_name": target_name, "files": written}
++
++        result = manager.execute(_export)
++        files = result["files"]
++
++        report: dict[str, Any] = {"cleaned_svg_rules": None, "cleaned_png_rows": None}
++        if clean_artifacts and "svg" in files:
++            with open(files["svg"], encoding="utf-8") as fh:
++                svg_text = fh.read()
++            rules = clean_svg_text_rules(files["svg"])
++            report["cleaned_svg_rules"] = len(rules)
++            if "png" in files:
++                report["cleaned_png_rows"] = clean_png_text_rules(
++                    files["png"], svg_text, rules
++                )
++
++        findings: list[str] = []
++        if verify:
++            if "png" in files:
++                png = inspect_png(files["png"])
++                report["png"] = png
++                if png.get("available"):
++                    if not png["background_is_white"]:
++                        findings.append(
++                            f"PNG 背景不是白色（角点 {png['corner_colors'][0]}），"
++                            "多半是 @GVC 没设成 0，见 check_export_environment。"
++                        )
++                    if png["ink_fraction"] < 0.002:
++                        findings.append(
++                            "PNG 几乎是空白，页面尺寸或坐标轴范围可能有问题。"
++                        )
++                    if png["ink_fraction"] > 0.75:
++                        findings.append(
++                            "PNG 着墨超过 75%，可能是页面塌缩成了色块。"
++                        )
++            if "svg" in files:
++                with open(files["svg"], encoding="utf-8") as fh:
++                    leftover = len(find_text_rules(fh.read()))
++                report["svg_text_rules_remaining"] = leftover
++                if leftover:
++                    findings.append(f"SVG 里仍有 {leftover} 条文本修饰线未清除。")
++
++        report.update(result)
++        report["verified"] = verify
++        report["clean"] = not findings
++
++        return success_response(
++            message=(
++                f"已导出 {len(files)} 个文件"
++                + (
++                    f"，清除 {report['cleaned_svg_rules']} 条渲染缺陷线"
++                    if report.get("cleaned_svg_rules")
++                    else ""
++                )
++                + ("。" if not findings else f"，但有 {len(findings)} 项问题。")
++            ),
++            data=report,
++            resource=manager.get_resource_context(),
++            warnings=findings,
++            next_suggestions=["check_graph", "save_project"],
++        )
++
++    # =================================================================
++    # verify_export
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("验收导出文件", "请检查文件路径是否存在。")
++    def verify_export(
++        png_path: str | None = None,
++        svg_path: str | None = None,
++    ) -> dict:
++        """Inspect already-exported files instead of trusting the export call.
++
++        When to use: To confirm a figure produced earlier is actually
++        usable -- white background, non-empty, no leftover renderer
++        artifacts. A successful export call says only that a file was
++        written, not that it looks right.
++        When not to use: Instead of viewing the image; this catches
++        mechanical faults, not design problems.
++
++        Examples:
++        - verify_export(png_path="C:/out/Fig2A.png")
++        - verify_export(png_path="C:/out/Fig2A.png", svg_path="C:/out/Fig2A.svg")
++        """
++        if not png_path and not svg_path:
++            return error_response(
++                message="至少要提供 png_path 或 svg_path 之一",
++                error_type="invalid_input",
++                target="png_path",
++                value=None,
++            )
++
++        data: dict[str, Any] = {}
++        findings: list[str] = []
++
++        for label, path in (("png", png_path), ("svg", svg_path)):
++            if path and not os.path.isfile(path):
++                return error_response(
++                    message=f"文件不存在: {path}",
++                    error_type="not_found",
++                    target=f"{label}_path",
++                    value=path,
++                )
++
++        if png_path:
++            png = inspect_png(png_path)
++            data["png"] = png
++            if png.get("available"):
++                if not png["background_is_white"]:
++                    findings.append(
++                        f"背景不是白色，角点为 {png['corner_colors'][0]}。"
++                    )
++                if png["ink_fraction"] < 0.002:
++                    findings.append("图面几乎空白。")
++            else:
++                findings.append("未安装 Pillow，无法检查位图内容。")
++
++        if svg_path:
++            with open(svg_path, encoding="utf-8") as fh:
++                rules = find_text_rules(fh.read())
++            data["svg_text_rules"] = len(rules)
++            if rules:
++                findings.append(
++                    f"SVG 里有 {len(rules)} 条文本修饰线，"
++                    "用 export_figure(clean_artifacts=True) 重新导出可自动清除。"
++                )
++
++        data["clean"] = not findings
++        return success_response(
++            message="导出文件通过验收。" if not findings else f"发现 {len(findings)} 项问题。",
++            data=data,
++            resource=manager.get_resource_context(),
++            warnings=findings,
++            next_suggestions=["export_figure", "check_graph"],
++        )
+diff --git a/src/originlab_mcp/utils/constants.py b/src/originlab_mcp/utils/constants.py
+index 437460b..1a12d12 100644
+--- a/src/originlab_mcp/utils/constants.py
++++ b/src/originlab_mcp/utils/constants.py
+@@ -12,7 +12,11 @@ from enum import Enum
+ # ---------------------------------------------------------------------------
+ 
+ class PlotType(str, Enum):
+-    """支持的图表类型"""
++    """支持的图表类型。
++
++    前 6 种是基础类型；其余是 Origin 自带模板，用来避免所有图都退化成
++    折线图/柱状图。模板名取自 Origin 安装目录下的 .otp/.otpu 文件。
++    """
+     LINE = "line"
+     SCATTER = "scatter"
+     LINE_SYMBOL = "line_symbol"
+@@ -20,6 +24,49 @@ class PlotType(str, Enum):
+     AREA = "area"
+     AUTO = "auto"
+ 
++    # --- 分布 ---
++    BOX = "box"
++    VIOLIN = "violin"
++    VIOLIN_BOX = "violin_box"
++    HALF_VIOLIN = "half_violin"
++    BEESWARM = "beeswarm"
++    COLUMN_SCATTER = "column_scatter"
++    RIDGELINE = "ridgeline"
++    HISTOGRAM = "histogram"
++    HISTOGRAM_PROB = "histogram_prob"
++
++    # --- 分类对比 ---
++    GROUPED_COLUMN = "grouped_column"
++    STACKED_COLUMN = "stacked_column"
++    BAR = "bar"
++    GROUPED_BAR = "grouped_bar"
++    STACKED_BAR = "stacked_bar"
++    LOLLIPOP = "lollipop"
++    BEFORE_AFTER = "before_after"
++    RADAR = "radar"
++    WATERFALL = "waterfall"
++
++    # --- 区间 / 误差 ---
++    ERROR_BAR = "error_bar"
++    ERROR_BAND = "error_band"
++    SCATTER_INTERVAL = "scatter_interval"
++    BOX_INTERVAL = "box_interval"
++    FILL_BETWEEN = "fill_between"
++
++    # --- 二维 / 三变量 ---
++    BUBBLE = "bubble"
++    COLOR_SCATTER = "color_scatter"
++    HEATMAP = "heatmap"
++    CONTOUR = "contour"
++    TRICONTOUR = "tricontour"
++    SCATTER_MATRIX = "scatter_matrix"
++    PARALLEL = "parallel"
++
++    # --- 其他 ---
++    POLAR = "polar"
++    STACKED_OFFSET = "stacked_offset"
++    DOUBLE_Y = "double_y"
++
+ 
+ # PlotType -> originpro 模板名映射
+ PLOT_TYPE_TO_TEMPLATE: dict[str, str] = {
+@@ -29,9 +76,107 @@ PLOT_TYPE_TO_TEMPLATE: dict[str, str] = {
+     PlotType.COLUMN: "column",
+     PlotType.AREA: "area",
+     PlotType.AUTO: "line",
++
++    PlotType.BOX: "box",
++    PlotType.VIOLIN: "violin",
++    PlotType.VIOLIN_BOX: "violinbox",
++    PlotType.HALF_VIOLIN: "halfviolin",
++    PlotType.BEESWARM: "beeswarm",
++    PlotType.COLUMN_SCATTER: "columnscatter",
++    PlotType.RIDGELINE: "ridgeline",
++    PlotType.HISTOGRAM: "hist",
++    PlotType.HISTOGRAM_PROB: "histprob",
++
++    PlotType.GROUPED_COLUMN: "gcolumn",
++    PlotType.STACKED_COLUMN: "stackcolumn",
++    PlotType.BAR: "bar",
++    PlotType.GROUPED_BAR: "gbar",
++    PlotType.STACKED_BAR: "stackbar",
++    PlotType.LOLLIPOP: "lollipop",
++    PlotType.BEFORE_AFTER: "beforeafter",
++    PlotType.RADAR: "radar",
++    PlotType.WATERFALL: "waterfal",
++
++    PlotType.ERROR_BAR: "errbar",
++    PlotType.ERROR_BAND: "errorband",
++    PlotType.SCATTER_INTERVAL: "scatterinterval",
++    PlotType.BOX_INTERVAL: "boxinterval",
++    PlotType.FILL_BETWEEN: "fillline",
++
++    PlotType.BUBBLE: "bubble",
++    PlotType.COLOR_SCATTER: "cmap",
++    PlotType.HEATMAP: "heatmap",
++    PlotType.CONTOUR: "contour",
++    PlotType.TRICONTOUR: "tricontour",
++    PlotType.SCATTER_MATRIX: "scattermatrix",
++    PlotType.PARALLEL: "parallel",
++
++    PlotType.POLAR: "polar",
++    PlotType.STACKED_OFFSET: "offsety",
++    PlotType.DOUBLE_Y: "dbly",
++}
++
++
++# 每种类型的适用场景，供 list_graph_templates 返回给调用方参考。
++PLOT_TYPE_DESCRIPTIONS: dict[str, str] = {
++    PlotType.LINE.value: "折线图，连续趋势",
++    PlotType.SCATTER.value: "散点图，分布与相关性",
++    PlotType.LINE_SYMBOL.value: "折线+符号，少量采样点的趋势",
++    PlotType.COLUMN.value: "柱状图，分类对比",
++    PlotType.AREA.value: "面积图，累积量",
++    PlotType.AUTO.value: "自动（折线）",
++    PlotType.BOX.value: "箱线图，中位数/四分位/离群点",
++    PlotType.VIOLIN.value: "小提琴图，完整密度形状",
++    PlotType.VIOLIN_BOX.value: "小提琴+箱线，密度与分位数同图",
++    PlotType.HALF_VIOLIN.value: "半小提琴，常与散点并排",
++    PlotType.BEESWARM.value: "蜂群图，n 小时显示每个观测",
++    PlotType.COLUMN_SCATTER.value: "分类散点，n 小时优于柱状图",
++    PlotType.RIDGELINE.value: "山脊图，多组分布纵向对比",
++    PlotType.HISTOGRAM.value: "直方图，单变量频数",
++    PlotType.HISTOGRAM_PROB.value: "概率直方图，频率密度",
++    PlotType.GROUPED_COLUMN.value: "簇状柱图，两层分类",
++    PlotType.STACKED_COLUMN.value: "堆积柱图，构成比例",
++    PlotType.BAR.value: "横向条形图，适合长分类标签",
++    PlotType.GROUPED_BAR.value: "簇状条形图",
++    PlotType.STACKED_BAR.value: "堆积条形图",
++    PlotType.LOLLIPOP.value: "棒棒糖图，稀疏分类值，比柱状图墨水少",
++    PlotType.BEFORE_AFTER.value: "前后/斜率图，配对变化",
++    PlotType.RADAR.value: "雷达图，多指标剖面",
++    PlotType.WATERFALL.value: "瀑布图，逐项增减",
++    PlotType.ERROR_BAR.value: "误差棒图",
++    PlotType.ERROR_BAND.value: "误差带图，连续置信区间",
++    PlotType.SCATTER_INTERVAL.value: "点+区间图，比例与置信区间的首选",
++    PlotType.BOX_INTERVAL.value: "箱+区间图",
++    PlotType.FILL_BETWEEN.value: "两曲线间填充",
++    PlotType.BUBBLE.value: "气泡图，第三变量用大小编码",
++    PlotType.COLOR_SCATTER.value: "颜色映射散点，第三变量用颜色编码",
++    PlotType.HEATMAP.value: "热图，矩阵数据",
++    PlotType.CONTOUR.value: "等高线图，规则网格",
++    PlotType.TRICONTOUR.value: "三角网等高线，散乱 XYZ 免插值",
++    PlotType.SCATTER_MATRIX.value: "散点矩阵，多变量两两关系",
++    PlotType.PARALLEL.value: "平行坐标图，高维样本",
++    PlotType.POLAR.value: "极坐标图",
++    PlotType.STACKED_OFFSET.value: "纵向偏移堆叠曲线，多条谱线",
++    PlotType.DOUBLE_Y.value: "双 Y 轴",
+ }
+ 
+ 
++# 只需要 Y 列（X 列可省）的类型：分布类图。
++Y_ONLY_PLOT_TYPES: frozenset[str] = frozenset({
++    PlotType.BOX.value,
++    PlotType.VIOLIN.value,
++    PlotType.VIOLIN_BOX.value,
++    PlotType.HALF_VIOLIN.value,
++    PlotType.BEESWARM.value,
++    PlotType.COLUMN_SCATTER.value,
++    PlotType.RIDGELINE.value,
++    PlotType.HISTOGRAM.value,
++    PlotType.HISTOGRAM_PROB.value,
++    PlotType.SCATTER_MATRIX.value,
++    PlotType.PARALLEL.value,
++})
++
++
+ # ---------------------------------------------------------------------------
+ # 列角色
+ # ---------------------------------------------------------------------------
+@@ -198,3 +343,117 @@ COMMON_FIT_FUNCTIONS: dict[str, FitFunctionInfo] = {
+         description="平面拟合 z = z0 + a*x + b*y",
+     ),
+ }
++
++
++# ---------------------------------------------------------------------------
++# Origin 页面类型字符
++# ---------------------------------------------------------------------------
++# originpro 的 op.pages(t) 接受单个类型字符，传 "Graph"/"Book" 这类单词
++# 会静默返回空集合。以下常量是实测可用的取值。
++
++class PageKind(str, Enum):
++    """op.pages() 的类型字符。"""
++    BOOK = "w"
++    GRAPH = "g"
++    MATRIX = "m"
++    NOTES = "n"
++    EXCEL = "e"
++    LAYOUT = "p"
++
++
++# ---------------------------------------------------------------------------
++# LabTalk 单位换算（实测标定，勿凭直觉修改）
++# ---------------------------------------------------------------------------
++# `set %C -w n` 的 n 单位是千分之一磅：-w 2000 实测约 2.3 pt，
++# -w 500 约 0.5 pt。直接传磅值会画出 1 px 发丝线。
++LINE_WIDTH_LABTALK_SCALE = 1000
++
++# `set %C -l n`：0 = 不画线，1 = 实线，2 = 虚线 …（实测）
++LINE_STYLE_NONE = 0
++
++
++# ---------------------------------------------------------------------------
++# 符号形状
++# ---------------------------------------------------------------------------
++
++SYMBOL_SHAPE_MAP: dict[str, int] = {
++    "square": 2,
++    "circle": 1,
++    "triangle_up": 3,
++    "triangle_down": 4,
++    "diamond": 5,
++    "cross": 6,
++    "star": 7,
++    "hexagon": 8,
++}
++
++# 与 PUBLICATION_COLORS 配套、在黑白打印下仍可区分的符号序列
++PUBLICATION_SYMBOL_SEQUENCE = (2, 1, 3, 4, 5, 8)
++
++
++# ---------------------------------------------------------------------------
++# 排版预设
++# ---------------------------------------------------------------------------
++
++@dataclass(frozen=True)
++class TypographyPreset:
++    """一套成比例的字号与线宽，按目标栏宽给出。
++
++    page_width_mm 是目标物理栏宽；字号按该宽度下的可读性选定，
++    不随导出像素数变化。
++    """
++
++    page_width_mm: float
++    page_height_mm: float
++    axis_title_pt: float
++    tick_label_pt: float
++    legend_pt: float
++    annotation_pt: float
++    axis_line_pt: float
++    data_line_pt: float
++    symbol_pt: float
++    major_tick_pt: float
++    description: str
++
++
++# 字号下限：低于此值在印刷尺寸下不可读，check_graph 会报错。
++MIN_READABLE_PT = 6.0
++
++TYPOGRAPHY_PRESETS: dict[str, TypographyPreset] = {
++    "single_column": TypographyPreset(
++        page_width_mm=89.0, page_height_mm=70.0,
++        axis_title_pt=8.0, tick_label_pt=7.0, legend_pt=7.0, annotation_pt=6.5,
++        axis_line_pt=0.75, data_line_pt=1.0, symbol_pt=4.0, major_tick_pt=3.0,
++        description="Nature 单栏 89 mm，正文图的默认选择",
++    ),
++    "double_column": TypographyPreset(
++        page_width_mm=183.0, page_height_mm=120.0,
++        axis_title_pt=9.0, tick_label_pt=8.0, legend_pt=8.0, annotation_pt=7.0,
++        axis_line_pt=0.9, data_line_pt=1.2, symbol_pt=4.5, major_tick_pt=3.5,
++        description="Nature 双栏 183 mm，需要横向展开的图",
++    ),
++    "panel": TypographyPreset(
++        page_width_mm=60.0, page_height_mm=50.0,
++        axis_title_pt=7.5, tick_label_pt=6.5, legend_pt=6.5, annotation_pt=6.0,
++        axis_line_pt=0.6, data_line_pt=0.9, symbol_pt=3.5, major_tick_pt=2.5,
++        description="多联图中的单个小面板",
++    ),
++    "slide": TypographyPreset(
++        page_width_mm=160.0, page_height_mm=110.0,
++        axis_title_pt=20.0, tick_label_pt=18.0, legend_pt=18.0, annotation_pt=16.0,
++        axis_line_pt=1.5, data_line_pt=2.5, symbol_pt=9.0, major_tick_pt=5.0,
++        description="投影用，字号按会议室后排可读选取",
++    ),
++}
++
++
++# ---------------------------------------------------------------------------
++# 质检阈值
++# ---------------------------------------------------------------------------
++
++# 线条/文字相对白底的最小对比度。WCAG 对正文要求 4.5，
++# 图形元素 3.0；取 3.0 作为"投影仪上还看得见"的下限。
++MIN_CONTRAST_RATIO = 3.0
++
++# 两条曲线颜色的最小感知差异（CIE76 ΔE*ab）。低于此值读者分不开。
++MIN_COLOR_DISTANCE = 15.0
+diff --git a/src/originlab_mcp/utils/helpers.py b/src/originlab_mcp/utils/helpers.py
+index 778d195..4bf0d4e 100644
+--- a/src/originlab_mcp/utils/helpers.py
++++ b/src/originlab_mcp/utils/helpers.py
+@@ -371,3 +371,147 @@ def sanitize_labtalk_name(name: str, param_name: str = "name") -> str:
+             hint="Origin 对象名只能包含英文字母、数字和下划线，且不能以数字开头。",
+         )
+     return name
++
++
++# ---------------------------------------------------------------------------
++# 曲线分组
++# ---------------------------------------------------------------------------
++
++def ungroup_layer(gl: Any) -> bool:
++    """解除图层内曲线的分组，让逐曲线样式真正生效。
++
++    Origin 把同一图层里的曲线分组后，颜色/线宽/线型/符号会跟随组的
++    递增规则；此时逐曲线写入的样式会被静默忽略——命令返回成功，
++    渲染结果不变。除非确实需要组递增，否则应当解组。
++
++    Returns:
++        True 表示解组命令已下发。
++    """
++    try:
++        gl.group(False, 0, -1)
++        return True
++    except Exception:  # noqa: BLE001 - 不同 Origin 版本签名略有差异
++        try:
++            gl.group(False)
++            return True
++        except Exception:  # noqa: BLE001
++            return False
++
++
++# ---------------------------------------------------------------------------
++# 坐标轴范围与百分比定位
++# ---------------------------------------------------------------------------
++
++_LOG_SCALES = {"log10", "log", "ln", "log2"}
++
++
++def read_axis_limits(op: Any, axis: str) -> tuple[float, float, str]:
++    """读取当前活动图层某一轴的 from/to 与刻度类型。
++
++    必须先激活目标图表和图层。
++
++    Returns:
++        (from, to, scale)，scale 为 "linear" / "log10" / "ln" / "log2" /
++        "other"。读取失败时返回 (0.0, 1.0, "linear")。
++    """
++    axis = axis.lower()
++    try:
++        lo = float(op.lt_float(f"layer.{axis}.from"))
++        hi = float(op.lt_float(f"layer.{axis}.to"))
++        type_code = int(op.lt_float(f"layer.{axis}.type"))
++    except Exception:  # noqa: BLE001
++        return 0.0, 1.0, "linear"
++
++    # Origin layer.<axis>.type: 1 Linear, 2 Log10, 3 Probability, 4 Probit,
++    # 5 Reciprocal, 6 Offset Reciprocal, 7 Logit, 8 Ln, 9 Log2（实测 1/2）
++    scale = {1: "linear", 2: "log10", 8: "ln", 9: "log2"}.get(type_code, "other")
++    return lo, hi, scale
++
++
++def percent_to_data(lo: float, hi: float, scale: str, percent: float) -> float:
++    """把"轴长度百分比"换算成该轴的数据坐标。
++
++    Origin 的 legend.x / legend.y 用的是数据坐标，不是百分比。直接写
++    百分比会把对象放到轴外——在对数轴上尤其致命（log 轴 1000-40000
++    写 y=15 等于落在轴下方几个数量级处，看上去就像图例被删了）。
++
++    Args:
++        lo, hi: 轴的 from / to。
++        scale: read_axis_limits 返回的刻度类型。
++        percent: 0 = 轴起点，100 = 轴终点。
++
++    Returns:
++        数据坐标。
++    """
++    frac = max(0.0, min(100.0, float(percent))) / 100.0
++
++    if scale in _LOG_SCALES and lo > 0 and hi > 0:
++        import math
++
++        base = {"log10": 10.0, "log": 10.0, "ln": math.e, "log2": 2.0}[scale]
++        log_lo = math.log(lo, base)
++        log_hi = math.log(hi, base)
++        return float(base ** (log_lo + frac * (log_hi - log_lo)))
++
++    return float(lo + frac * (hi - lo))
++
++
++# ---------------------------------------------------------------------------
++# 颜色
++# ---------------------------------------------------------------------------
++
++def parse_hex_color(value: str) -> tuple[int, int, int]:
++    """把 "#RRGGBB" 解析成 (r, g, b)。
++
++    Raises:
++        ValueError: 格式不合法时。
++    """
++    text = str(value).strip().lstrip("#")
++    if len(text) == 3:
++        text = "".join(ch * 2 for ch in text)
++    if len(text) != 6 or not re.fullmatch(r"[0-9a-fA-F]{6}", text):
++        raise ValueError(f"颜色必须是 #RRGGBB 形式，收到 {value!r}")
++    return int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16)
++
++
++def _srgb_to_linear(channel: float) -> float:
++    c = channel / 255.0
++    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
++
++
++def relative_luminance(rgb: tuple[int, int, int]) -> float:
++    """WCAG 相对亮度。"""
++    r, g, b = (_srgb_to_linear(c) for c in rgb)
++    return 0.2126 * r + 0.7152 * g + 0.0722 * b
++
++
++def contrast_ratio(
++    rgb: tuple[int, int, int],
++    other: tuple[int, int, int] = (255, 255, 255),
++) -> float:
++    """两色之间的 WCAG 对比度，默认对白底。"""
++    l1 = relative_luminance(rgb)
++    l2 = relative_luminance(other)
++    lighter, darker = max(l1, l2), min(l1, l2)
++    return (lighter + 0.05) / (darker + 0.05)
++
++
++def _rgb_to_lab(rgb: tuple[int, int, int]) -> tuple[float, float, float]:
++    """sRGB -> CIE L*a*b*（D65）。"""
++    r, g, b = (_srgb_to_linear(c) for c in rgb)
++    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
++    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
++    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
++
++    def f(t: float) -> float:
++        return t ** (1 / 3) if t > 0.008856 else (7.787 * t) + (16 / 116)
++
++    fx, fy, fz = f(x), f(y), f(z)
++    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
++
++
++def color_distance(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
++    """CIE76 ΔE*ab：两色的感知差异。< 15 时读者基本分不开。"""
++    la, aa, ba = _rgb_to_lab(a)
++    lb, ab, bb = _rgb_to_lab(b)
++    return ((la - lb) ** 2 + (aa - ab) ** 2 + (ba - bb) ** 2) ** 0.5
+diff --git a/tests/test_quality.py b/tests/test_quality.py
+new file mode 100644
+index 0000000..23ccda4
+--- /dev/null
++++ b/tests/test_quality.py
+@@ -0,0 +1,211 @@
++"""质量相关的新增能力测试。
++
++覆盖不需要 Origin 进程的纯函数：单位换算、配色度量、渲染缺陷清理、
++以及类型表的自洽性。
++"""
++
++from __future__ import annotations
++
++import math
++
++import pytest
++
++from originlab_mcp.tools.qc import clean_svg_text_rules, find_text_rules
++from originlab_mcp.utils.constants import (
++    PLOT_TYPE_DESCRIPTIONS,
++    PLOT_TYPE_TO_TEMPLATE,
++    Y_ONLY_PLOT_TYPES,
++    PageKind,
++    PlotType,
++)
++from originlab_mcp.utils.helpers import (
++    color_distance,
++    contrast_ratio,
++    parse_hex_color,
++    percent_to_data,
++    relative_luminance,
++)
++
++
++class TestPageKind:
++    def test_single_character_identifiers(self):
++        # originpro 的 op.pages() 只认单字符；传 "Graph" 会静默返回空集合
++        for kind in PageKind:
++            assert len(kind.value) == 1
++
++    def test_graph_and_book(self):
++        assert PageKind.GRAPH.value == "g"
++        assert PageKind.BOOK.value == "w"
++
++
++class TestPlotTypeTable:
++    def test_every_type_has_template_and_description(self):
++        for member in PlotType:
++            assert member in PLOT_TYPE_TO_TEMPLATE
++            assert PLOT_TYPE_DESCRIPTIONS.get(member.value)
++
++    def test_y_only_types_are_real_types(self):
++        names = {m.value for m in PlotType}
++        assert names >= Y_ONLY_PLOT_TYPES
++
++    def test_covers_more_than_lines_and_bars(self):
++        # 用户要的是"图表格式多样"，这里守住下限
++        assert len(PLOT_TYPE_TO_TEMPLATE) >= 30
++        for expected in ("box", "violin", "lollipop", "heatmap", "bubble"):
++            assert expected in {m.value for m in PlotType}
++
++
++class TestPercentToData:
++    def test_linear_axis(self):
++        assert percent_to_data(0.0, 10.0, "linear", 0) == pytest.approx(0.0)
++        assert percent_to_data(0.0, 10.0, "linear", 50) == pytest.approx(5.0)
++        assert percent_to_data(0.0, 10.0, "linear", 100) == pytest.approx(10.0)
++
++    def test_linear_axis_with_offset(self):
++        assert percent_to_data(75.0, 135.0, "linear", 50) == pytest.approx(105.0)
++
++    def test_log_axis_interpolates_in_log_space(self):
++        # 这正是原本图例"消失"的根因：对数轴上按线性百分比定位会落到轴外
++        value = percent_to_data(1000.0, 100000.0, "log10", 50)
++        assert value == pytest.approx(10000.0)
++
++    def test_log_axis_endpoints(self):
++        assert percent_to_data(1e3, 4e4, "log10", 0) == pytest.approx(1e3)
++        assert percent_to_data(1e3, 4e4, "log10", 100) == pytest.approx(4e4)
++
++    def test_ln_axis(self):
++        value = percent_to_data(math.e, math.e**3, "ln", 50)
++        assert value == pytest.approx(math.e**2)
++
++    def test_percent_is_clamped(self):
++        assert percent_to_data(0.0, 10.0, "linear", -50) == pytest.approx(0.0)
++        assert percent_to_data(0.0, 10.0, "linear", 500) == pytest.approx(10.0)
++
++    def test_non_positive_bounds_fall_back_to_linear(self):
++        # 对数轴上出现 <= 0 的边界时不能取对数，退回线性避免抛错
++        assert percent_to_data(-1.0, 1.0, "log10", 50) == pytest.approx(0.0)
++
++
++class TestColorMath:
++    def test_parse_hex(self):
++        assert parse_hex_color("#1F4E79") == (31, 78, 121)
++        assert parse_hex_color("1f4e79") == (31, 78, 121)
++        assert parse_hex_color("#fff") == (255, 255, 255)
++
++    def test_parse_hex_rejects_garbage(self):
++        with pytest.raises(ValueError):
++            parse_hex_color("not-a-colour")
++
++    def test_luminance_bounds(self):
++        assert relative_luminance((0, 0, 0)) == pytest.approx(0.0)
++        assert relative_luminance((255, 255, 255)) == pytest.approx(1.0)
++
++    def test_contrast_against_white(self):
++        assert contrast_ratio((0, 0, 0)) == pytest.approx(21.0, rel=1e-3)
++        assert contrast_ratio((255, 255, 255)) == pytest.approx(1.0)
++
++    def test_pale_colour_flagged_as_low_contrast(self):
++        # 浅灰在白底上投影时看不见
++        assert contrast_ratio((220, 220, 220)) < 3.0
++        assert contrast_ratio(parse_hex_color("#1F4E79")) > 3.0
++
++    def test_distance_zero_for_identical(self):
++        assert color_distance((31, 78, 121), (31, 78, 121)) == pytest.approx(0.0)
++
++    def test_distance_separates_palette(self):
++        palette = ["#1F4E79", "#C1502E", "#C8952A", "#1F7A78"]
++        rgbs = [parse_hex_color(c) for c in palette]
++        for i in range(len(rgbs)):
++            for j in range(i + 1, len(rgbs)):
++                assert color_distance(rgbs[i], rgbs[j]) > 15.0
++
++    def test_distance_flags_near_duplicates(self):
++        assert color_distance((31, 78, 121), (33, 80, 124)) < 15.0
++
++
++SVG_HEAD = (
++    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0,0 3217,2463" '
++    'width="2000px" height="1530px">'
++)
++
++
++def _svg(body: str) -> str:
++    return SVG_HEAD + body + "</svg>"
++
++
++class TestTextRuleDetection:
++    def test_finds_rule_after_text(self):
++        body = (
++            '<text x="1370" y="2320" font-size="91"><tspan>Ablation arm</tspan></text>'
++            '<path d="M 1370,2237 L 1976,2237" style="stroke: black;'
++            'stroke-width: 8;stroke-linecap:butt" fill="none"/>'
++        )
++        rules = find_text_rules(_svg(body))
++        assert len(rules) == 1
++        assert rules[0]["y1"] == pytest.approx(2237.0)
++        assert rules[0]["stroke_width"] == pytest.approx(8.0)
++
++    def test_finds_vertical_rule_for_rotated_title(self):
++        body = (
++            '<text x="0" y="0" font-size="91" transform="matrix(0 -1 1 0 271 1250)">'
++            "<tspan>Viscosity</tspan></text>"
++            '<path d="M 193,1250 L 193,1087" style="stroke: black;'
++            'stroke-width: 7;stroke-linecap:butt" fill="none"/>'
++        )
++        rules = find_text_rules(_svg(body))
++        assert len(rules) == 1
++
++    def test_ignores_long_line_after_text(self):
++        # 紧跟文字但明显过长的线是真实图形元素，不能删
++        body = (
++            '<text x="10" y="20" font-size="10"><tspan>x</tspan></text>'
++            '<path d="M 0,100 L 3000,100" style="stroke: black;stroke-width: 8" '
++            'fill="none"/>'
++        )
++        assert find_text_rules(_svg(body)) == []
++
++    def test_ignores_diagonal_line(self):
++        body = (
++            '<text x="10" y="20" font-size="91"><tspan>x</tspan></text>'
++            '<path d="M 0,0 L 100,100" style="stroke: black;stroke-width: 8" '
++            'fill="none"/>'
++        )
++        assert find_text_rules(_svg(body)) == []
++
++    def test_ignores_path_without_preceding_text(self):
++        body = (
++            '<path d="M 100,50 L 200,50" style="stroke: black;stroke-width: 8" '
++            'fill="none"/>'
++        )
++        assert find_text_rules(_svg(body)) == []
++
++
++class TestCleanSvg:
++    def test_removes_rule_and_keeps_text(self, tmp_path):
++        body = (
++            '<text x="1370" y="2320" font-size="91"><tspan>Ablation arm</tspan></text>'
++            '<path d="M 1370,2237 L 1976,2237" style="stroke: black;'
++            'stroke-width: 8;stroke-linecap:butt" fill="none"/>'
++        )
++        path = tmp_path / "fig.svg"
++        path.write_text(_svg(body), encoding="utf-8")
++
++        removed = clean_svg_text_rules(str(path))
++        cleaned = path.read_text(encoding="utf-8")
++
++        assert len(removed) == 1
++        assert "Ablation arm" in cleaned
++        assert "M 1370,2237" not in cleaned
++        assert find_text_rules(cleaned) == []
++
++    def test_is_idempotent(self, tmp_path):
++        body = (
++            '<text x="10" y="200" font-size="91"><tspan>A</tspan></text>'
++            '<path d="M 10,180 L 60,180" style="stroke: black;stroke-width: 8" '
++            'fill="none"/>'
++        )
++        path = tmp_path / "fig.svg"
++        path.write_text(_svg(body), encoding="utf-8")
++
++        assert len(clean_svg_text_rules(str(path))) == 1
++        assert clean_svg_text_rules(str(path)) == []
+diff --git a/tests/test_session.py b/tests/test_session.py
+index 7498c76..d35c876 100644
+--- a/tests/test_session.py
++++ b/tests/test_session.py
+@@ -124,12 +124,13 @@ class StubOp:
+             [StubLayer([StubPlot((255, 0, 0), "[Book1]Sheet1!B")])],
+             long_name="Demo",
+         )
++        # originpro 的 op.pages() 用单字符类型标识，不是 "Book"/"Graph"
+         self._pages = {
+-            "Book": [StubBook("Book1", [self.sheet])],
+-            "Graph": [self.graph],
+-            "Matrix": [StubBook("MBook1", [])],
+-            "Notes": [StubNote("Notes1")],
+-            "Excel": [],
++            "w": [StubBook("Book1", [self.sheet])],
++            "g": [self.graph],
++            "m": [StubBook("MBook1", [])],
++            "n": [StubNote("Notes1")],
++            "e": [],
+         }
+         self._lt = {
+             "pe_path$": r"C:\data\demo.opju",
+@@ -194,7 +195,7 @@ class TestSessionSnapshot:
+ 
+     def test_missing_page_types_are_skipped(self):
+         op = StubOp()
+-        assert collect_named_pages(op, "Excel") == []
++        assert collect_named_pages(op, "e") == []
+         matrices = collect_matrix_sheets(op)
+         assert matrices[0]["book_name"] == "MBook1"
+         assert matrices[0]["sheet_name"] is None
+diff --git a/tests/test_tools.py b/tests/test_tools.py
+index 133a3e9..2f25461 100644
+--- a/tests/test_tools.py
++++ b/tests/test_tools.py
+@@ -114,7 +114,7 @@ class TestValidatePlotType:
+             assert validate_plot_type(pt.value) is None
+ 
+     def test_invalid(self):
+-        err = validate_plot_type("heatmap")
++        err = validate_plot_type("not_a_plot_type")
+         assert err is not None
+         assert "heatmap" in err
+ 
+@@ -396,7 +396,8 @@ class TestToolRegressions:
+             (op.sheet, {"coly": 1, "colx": 0, "type": "c"}),
+         ]
+         assert layer.rescaled is True
+-        assert layer.grouped is True
++        # 默认不分组：分组后逐曲线样式会被静默忽略
++        assert layer.grouped is False
+ 
+     def test_set_axis_scale_uses_origin_scale_strings(self, fresh_manager):
+         mcp = DummyMCP()
+@@ -736,7 +737,7 @@ class TestToolRegressions:
+                 self.graphs = [StubGraph("Graph1"), StubGraph("Graph2")]
+ 
+             def pages(self, kind: str):
+-                assert kind == "Graph"
++                assert kind == "g"
+                 return self.graphs
+ 
+         op = StubOp()
+@@ -964,7 +965,7 @@ class TestToolRegressions:
+             "win -a Graph1",
+             "layer -s 2",
+             "layer.plot = 1",
+-            "set %C -w 2",
++            "set %C -w 2000",
+         ]
+ 
+     def test_apply_publication_style_styles_plots_and_legend(self, fresh_manager):
+@@ -1010,6 +1011,13 @@ class TestToolRegressions:
+             def lt_exec(self, command: str) -> None:
+                 self.commands.append(command)
+ 
++            def lt_float(self, name: str) -> float:
++                # 线性轴 x 0-10, y 0-100，供图例百分比换算成数据坐标
++                return {
++                    "layer.x.from": 0.0, "layer.x.to": 10.0, "layer.x.type": 1.0,
++                    "layer.y.from": 0.0, "layer.y.to": 100.0, "layer.y.type": 1.0,
++                }[name]
++
+         op = StubOp()
+         manager.execute = MethodType(
+             lambda self, func, *args, **kwargs: func(op, *args, **kwargs),
+@@ -1032,8 +1040,9 @@ class TestToolRegressions:
+         assert op.graph.layer.plots[1].shapelist == [3]
+         assert "layer.x.opposite = 1" in op.commands
+         assert "legend -r" in op.commands
+-        assert "legend.x = 85" in op.commands
+-        assert "legend.y = 85" in op.commands
++        # 图例位置是数据坐标而非百分比：bottom_right = 轴长 58% / 22%
++        assert "legend.x = 5.8" in op.commands
++        assert "legend.y = 22.0" in op.commands
+ 
+     def test_apply_publication_style_uses_requested_layer_and_custom_sizes(
+         self,
+@@ -1115,7 +1124,7 @@ class TestToolRegressions:
+         assert "layer.x.ticks = 3" in op.commands
+         assert "layer.x.minor = 0" in op.commands
+         assert "legend.fsize = 14" in op.commands
+-        assert "set %C -w 3" in op.commands
++        assert "set %C -w 3000" in op.commands
+         assert "set %C -z 12" in op.commands
+ 
+     def test_get_labtalk_variable_reads_numeric_and_string_values(
+-- 
+2.55.0.windows.3
+

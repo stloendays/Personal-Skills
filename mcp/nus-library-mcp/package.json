@@ -1,0 +1,34 @@
+{
+  "name": "nus-library-mcp",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for authenticated NUSearch+ paper discovery and downloads",
+  "main": "dist/index.js",
+  "bin": {
+    "nus-library-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "gui": "node dist/gui.js",
+    "dev": "node --experimental-strip-types src/index.ts",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "express": "^5.2.1",
+    "pdfjs-dist": "4.10.38",
+    "playwright": "^1.61.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

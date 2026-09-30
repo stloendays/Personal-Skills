@@ -1,0 +1,162 @@
+diff --git a/docs/FIELD_NOTES.md b/docs/FIELD_NOTES.md
+index a95504a..da8a27c 100644
+--- a/docs/FIELD_NOTES.md
++++ b/docs/FIELD_NOTES.md
+@@ -244,3 +244,157 @@ layer.unit=7; left=17; top=8; width=78; height=76;
+ `apply_typography(preset=...)` 封装了 single_column / double_column / panel /
+ slide 四套。字号只有相对物理页宽才有意义：同样 20 pt，在 163 mm 默认页上偏
+ 小，缩到 89 mm 单栏就过大——所以先定页宽，再定字号。
++
++---
++
++## 十、自定义调色板、模板陷阱（2026-09-22 做 RdYlBu 图集时实测）
++
++### 自定义连续色标：写 .pal 文件，调用时带后缀
++
++Origin 的 `Palettes` 目录（`<install>\Palettes` 和 `<UserFiles>\Palettes` 都会扫）
++放的是 **Microsoft RIFF PAL**：
++
++```
++"RIFF" <u32 size-8> "PAL " "data" <u32 chunk> <u16 0x0300> <u16 n> n×(R,G,B,0)
++```
++
++256 项写出来正好 1048 字节，和自带的 `BuRdYl.pal` 结构一致。丢进去即可用。
++
++**关键**：`set_plot_colormap(colormap="Name")` 会被 originpro 当成 *colorlist* 名，
++静默失效（图还是模板自带的 Rainbow）。名字**必须以 `.pal` 结尾**才走调色板分支
++（`graph.py` 里 `namelow.endswith('.pal')`），并顺带设 `cmap.stretchpal=1`。
++所以写 `set_plot_colormap(colormap="MyRamp.pal")`。
++
++### `cmap` 模板不是二维颜色散点
++
++`create_plot(plot_type="color_scatter")` 落到 `cmap` 模板，实测画出来的是
++**3D 曲面**（把第三列当 Z 拉成面），不是"第三变量用颜色编码的散点"。所有调用都
++返回成功。
++
++**可靠替代**：在 Python 侧把第三变量分箱，拆成 N 个 Y 列（箱外填 NaN，共用同一个 X 列），
++用普通 `scatter` 画 N 条曲线再 `apply_palette`。颜色完全可控，还顺便得到离散图例语义。
++
++### 3D 散点开不了 colormap
++
++`gl3d` 的符号颜色是单色。`set_plot_colormap` 设了 colorlist 也不生效，
++`set %C -cm 1` 同样无效。**替代**：把数据排成 N 组 XYZ 三元组
++（`X1 Y1 Z1 X2 Y2 Z2 …`），`set_column_designations("XYZXYZ…")`，
++再 `plot_from_template(cols=[0..3N-1], template="gl3d")`。
++得到 N 条独立曲线，`apply_palette` 一次上色。
++
++### `offsety`（stacked_offset）不施加偏移
++
++`create_plot(plot_type="stacked_offset")` 建出来的图：曲线没有纵向偏移、
++渲染成粗方块符号、线宽命令无效，还多一根右 Y 轴。**替代**：在数据里就把偏移量加好
++（第 k 条 `+ k*step`），按普通 `line` 画，倒序传 y_cols 让最前面的曲线最后绘制。
++
++### `label -r Legend` 会静默失败
++
++在 `XYZ2MATContour` 上，`label -r Legend` / `set_legend(visible=False)` /
++`Legend.show=0` 全部无效（`qq=Legend.x` 能读到，说明对象存在）。
++退路：`set_legend(font_size=1)` 把它缩成一个小点，再从导出的 SVG 里按包围盒删掉
++对应元素，然后重新光栅化。
++
++写这类 SVG 过滤器时注意两个坑：**颜色值 `#115FA4` 会被数字正则抓成 115 和 4**，
++必须只从 `points=` / `d=` / 元素自身的 `x=`/`y=` 取坐标；**`<text>` 的 x 在元素和
++tspan 上各出现一次而 y 只有一次**，按下标配对会把 y 配错，把别的刻度标签一起删掉。
++
++### `add_text_label` 不能传 x=0.0
++
++`x=0.0` / `y=0.0` 在 Python 侧是 falsy，被当成"没给坐标"，Origin 自动摆放。
++要贴边就写 0.001 或换个非零值。
++
++### 转义与其它
++
++- `\to` **不是** Origin 的箭头转义，会原样显示成字母 "to"；`\square` 同理。
++  文字里想要箭头就改写措辞，或用 `\(174)` 这类符号码。
++- `.bold=1` 在文字对象上写不进去（整条 LabTalk 语句返回 False 并中断后续）。
++  粗体走富文本：`Text.text$="\b(a)"`。
++- 箱线图上 `layer -a` 之后第 1 组会掉到左边框外、X 轴还会拖出一大截空刻度，
++  必须显式 `set_axis_range(x, 0.4, N+0.6)`。
++- 箱线图的 X 轴标题 `set_axis_title(axis="x", ...)` 不生效，得写 `xb.text$`。
++- 3D 图层不吃 `set_graph_font`；`x.label.pt=` 报错，`layer.x.label.pt=` 才返回成功
++  （但刻度字号实测仍不变）。data 坐标的 `add_text_label` 在 3D 图层上不渲染，
++  改 `attach=1` 也没救回来。
++
++---
++
++## 十一、第二批图再踩到的（2026-09-22 续）
++
++### `import_csv` 会在会话中途失效，`impASC` 不会
++
++做完 `plot_from_template` + `save_project` + `release_origin` 之后，`import_csv`
++对**任何**文件都返回 `0 行 2 列`，包括本会话前面刚成功导过的那个文件。
++`reconnect_origin` 救不回来。
++
++**替代**：`execute_labtalk("newbook; impASC fname:=\"<abs path>\";")`，一次导一个，
++工作簿名由 Origin 按文件名生成（`ds10_corr.csv` → `[ds10corr]ds10_corr`），
++导完用 `list_worksheets` 取实际名字。这条路径始终正常。
++
++### 只有分离的 plot 才能逐个上色
++
++`apply_palette` 作用在 plot 上。分布类模板里哪些"组"是独立 plot、哪些是一个 plot 的
++子分组，**看不出来，只能试**：
++
++| 模板 | 10 组 = ? | apply_palette |
++|---|---|---|
++| `box` | 10 个 plot | 生效，连箱体填充一起 |
++| `violinbox` | 10 个 plot | 只染内部箱体，**小提琴体染不到** |
++| `beeswarm` | 1 个 plot | 只染第 1 组，其余全是模板默认红 |
++
++小提琴体的填充色、蜂群的分组色都不在 `set %C -c/-cf`、`set_plot_colormap`、
++`set_color_increment` 的覆盖范围内。要按调色板上色就换成 `box`，或者自己分箱成
++N 个 Y 列走 `scatter`。
++
++### `set %C -k` / `-z` 会把符号颜色重置成黑
++
++设完符号形状或大小再看，曲线全黑了。**`apply_palette` 必须放在所有
++`set %C -k/-z` 之后**。三元图和蜂群图都栽在这上面。
++
++### 三色调色板可以精确控制桥形图的增/减/合计
++
++BridgeChart 用三个颜色角色。`apply_palette(["#x"])` 会把三个角色统一成一个颜色
++（图全变红，正负看不出来）。正确做法是写一个**只有 3 个条目**的 .pal：
++
++```python
++cols=[(215,49,45),(69,115,180),(90,90,90)]   # 增 / 减 / 合计
++```
++
++然后 `set_plot_colormap(colormap="BridgeRdBu.pal")`，**不要再调 apply_palette**。
++图例也会自动变成 Increase / Decrease / Total 三条。
++
++### 桥形图的标签列必须是文本
++
++标签列写成 1..9 这种数字，X 轴就显示 1..9。写成文本（`Base polyol` 之类）才会
++显示名字。`create_bridge_chart(label_col=..., value_col=...)` 两个都要给。
++
++### 刻度标签数字格式改不动
++
++`layer.y.label.type=0` 会把刻度变成 `0.00000000000000000000`，而
++`numDecPlaces` / `setDecPlaces` / `numericFormat` / `numericDecimalPlaces`
++全部返回 `True` 且毫无效果。**不要碰 `label.type`**。
++
++散点图上还有个更怪的：X 轴刻度数字正常，Y 轴刻度**一个都不画**（`layer.y.label.show=1`
++无效）。退路是关掉刻度标签、用 `add_text_label` 手工摆几个数字。
++
++### 三元图和 3D 图层都不渲染自由文字对象
++
++`add_text_label` 在 `TERNARY`、`gl3d`、`glmesh` 等图层上返回成功但不出现，
++改 `attach=1` 也一样。面板字母和颜色图例只能放到图注里，或者在组合图那一层加。
++
++### 用嵌套 `<svg>` 拼多面板图
++
++Origin 没有可用的 merge_graph 通路，但导出的 SVG 可以直接拼：把每个子图的
++`<svg>` 标签之后、`</svg>` 之前的内容原样塞进父 SVG 的一个
++`<svg x y width height viewBox="0 0 子图原始宽 高" preserveAspectRatio="xMidYMid meet">` 里。
++
++两个必须处理的地方：
++
++1. **父 SVG 要声明 `xmlns:olab`**。Origin 在元素上写了 `olab:comment=""`，
++   丢掉根标签上的命名空间声明会让整个文件解析失败（浏览器显示裂图图标）。
++2. **子图的 id 要加前缀**。每张图都有一个 `<mask id="Cp_1">`，不改名会互相覆盖，
++   表现为某些面板整块被裁掉。`id="x"` 和 `url(#x)` 一起替换。
++
++父 SVG 上写 `width="183mm"` 后，用 `<img>` 套一层 HTML（`img{width:100vw}`）再用
++headless Chrome 截图，才能按想要的像素宽度出图；直接对 SVG 截图会按 183 mm 的
++CSS 尺寸渲染成一张小图。

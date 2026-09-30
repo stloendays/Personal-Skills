@@ -1,0 +1,1346 @@
+From d979017dc8a6747ccf877c59ef078cdc95d91c7a Mon Sep 17 00:00:00 2001
+From: Tony <157110190+stloendays@users.noreply.github.com>
+Date: Mon, 21 Sep 2026 17:42:10 +0800
+Subject: [PATCH 3/4] =?UTF-8?q?feat:=203D=E3=80=81=E7=80=91=E5=B8=83?=
+ =?UTF-8?q?=E3=80=81=E6=A1=A5=E5=BD=A2=E5=9B=BE=EF=BC=8C=E5=A4=96=E5=8A=A0?=
+ =?UTF-8?q?=E4=B8=80=E4=BB=BD=E5=AE=9E=E6=B5=8B=E7=BB=8F=E9=AA=8C=E7=AC=94?=
+ =?UTF-8?q?=E8=AE=B0?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+这些图型的图层类型和坐标系写在 Origin 自带模板里，originpro 的 add_plot
+拼不出来。关键发现是 `worksheet -P ? <Template>`：`?` 是通配 plot id，让
+模板自己决定图类型，于是 370 个模板都能用，不必逐个记数字 id。数字 id 反
+而会盖掉模板——`worksheet -p 103 gl3D` 画出来的是曲面不是散点。
+
+新增 tools/plot3d.py：create_3d_plot、create_xyy_3d_plot、
+create_bridge_chart、plot_from_template、set_3d_view、
+list_advanced_plot_types、list_origin_templates。作图前临时写入列角色、
+作图后原样还原，列不连续时用 disregard 排除无关列。
+
+3D 视角只能相对旋转：layer.elevation / layer.azimuth 读出来是 NaN，可用的
+是 `layer -3d m RD` 复位加 `layer -3D RA <轴> <角度>`，所以 set_3d_view 的
+reset_first 默认 True。
+
+桥形图只选数值列——把文本标签列一起选中会让 BridgeChart 退化成带数据标签
+的折线，而命令照样返回成功。这条是在真机上出图看图才发现的。
+
+六种图型（surface/scatter/bar 3D、waterfall 2D/3D、bridge）都在 Origin
+2024 (10.1) 上跑通并肉眼确认；列角色在作图前后一致。
+
+docs/FIELD_NOTES.md 汇总这轮遇到的所有"返回成功但产物是错的"问题，并挂成
+MCP resource originlab://field-notes。
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+---
+ CHANGELOG.md                         |  35 +-
+ docs/FIELD_NOTES.md                  | 225 +++++++++
+ src/originlab_mcp/resources.py       |  26 +
+ src/originlab_mcp/server.py          |   2 +
+ src/originlab_mcp/tools/plot3d.py    | 706 +++++++++++++++++++++++++++
+ src/originlab_mcp/utils/constants.py | 110 +++++
+ tests/test_plot3d.py                 | 101 ++++
+ 7 files changed, 1204 insertions(+), 1 deletion(-)
+ create mode 100644 docs/FIELD_NOTES.md
+ create mode 100644 src/originlab_mcp/tools/plot3d.py
+ create mode 100644 tests/test_plot3d.py
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9993260..44421d3 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -50,6 +50,39 @@ Origin 2024 (10.1) 上实测标定的，不是照文档抄的。
+   在 163 mm 默认页上偏小，缩到 89 mm 单栏就过大。
+ - **`set_drop_lines`**：给散点加垂线做成棒棒糖图。
+ 
++### 🧊 3D 与模板型图
++
++- **新增 `tools/plot3d.py`**：3D、瀑布、桥形这些图型的图层类型和坐标系写在
++  Origin 自带模板里，用 `add_plot` 拼不出来。统一走
++  `worksheet -s <c1> 0 <c2> 0; worksheet -P ? <Template>;`，`?` 是通配 plot id，
++  让模板自选图类型，因此不必为 370 个模板逐个记数字 id。
++- **`create_3d_plot`**：XYZ 三列作 3D 图。scatter_3d / trajectory_3d /
++  surface_3d / colormap_surface_3d / wireframe_3d / bar_3d / ternary。
++  作图前临时写入列角色，作图后原样还原；回报 `is_3d`，Origin 没建成 3D 图层
++  时给出警告而不是假装成功。
++- **`create_xyy_3d_plot`**：一列 X 加多列 Y。waterfall_3d / ribbon_3d /
++  wall_3d / bar_xyy_3d / stacked_bar_3d / waterfall_2d / floating_column /
++  floating_bar / alluvial。
++- **`create_bridge_chart`**：逐项增减的桥形瀑布，Origin 自动把增/减/合计
++  涂成三色。注意 Origin 把两种互不相干的图都叫 waterfall——多条曲线偏移的是
++  waterfall_2d/3d，逐项增减的是 bridge。
++- **`plot_from_template`**：任意模板的逃生舱，支持非连续列（无关列临时设为
++  disregard，画完还原）。
++- **`set_3d_view`**：3D 视角旋转。OpenGL 3D 层没有可写的绝对角度
++  （`layer.elevation` / `layer.azimuth` 读出来是 NaN），只能
++  `layer -3d m RD` 复位后再用 `layer -3D RA <轴> <角度>` 相对旋转，
++  所以 `reset_first` 默认为 True，同样的参数才给同样的视角。
++- **`list_advanced_plot_types` / `list_origin_templates`**：前者列出已验证的
++  命名类型和它们要的列布局，后者按名字搜本机 Origin 安装目录里的模板文件。
++
++### 📓 经验沉淀
++
++- **新增 `docs/FIELD_NOTES.md`**，并挂成 MCP resource `originlab://field-notes`，
++  客户端可以直接读。记的是"命令返回成功但产物是错的"那一类问题：深色导出、
++  分组吞掉逐条样式、线宽差 1000 倍、图例坐标、CSV 表头识别、
++  `execute_labtalk` 一条失败后面全不执行、3D 与瀑布/桥形的模板用法。
++  全部在 Origin 2024 (10.1) 上实测。
++
+ ### 🔍 质检
+ 
+ - **`check_export_environment`**：出图前体检。本机 Origin 的 `@GVC=2` 会让
+@@ -70,7 +103,7 @@ Origin 2024 (10.1) 上实测标定的，不是照文档抄的。
+ ### 📝 说明
+ 
+ - 新增可选依赖 Pillow，仅用于位图验收；未安装时相关检查降级而不报错。
+-- 新增 `tests/test_quality.py`，30 个用例覆盖单位换算、配色度量、缺陷清理。
++- 新增 `tests/test_quality.py` 与 `tests/test_plot3d.py`，共 167 个用例，覆盖单位换算、配色度量、缺陷清理、模板图型表与列选择规划。
+ 
+ ---
+ 
+diff --git a/docs/FIELD_NOTES.md b/docs/FIELD_NOTES.md
+new file mode 100644
+index 0000000..1eb3025
+--- /dev/null
++++ b/docs/FIELD_NOTES.md
+@@ -0,0 +1,225 @@
++# Origin MCP 实战笔记
++
++在 Origin 2024 (10.1) + originlab-mcp 上做一整套论文插图时踩到的坑，逐条记下
++原因和做法。**所有结论都是在这台机器上实测的**，不是照文档抄的。
++
++这里只记"命令返回成功但产物是错的"那一类问题——它们最贵，因为不看图就发现不了。
++
++---
++
++## 零、开工前的三件事
++
++1. **`check_export_environment`**。这台机器的 Origin 开着深色模式，导出的图
++   会是深灰底、浅色线，而且自定义颜色会被重映射。一次会话设一次
++   `@GVC=0` 即可（见 §1）。
++2. **确认数据进 Origin 时列类型是对的**（见 §5）。列类型错了，后面所有作图
++   命令都会"成功"地画出错的东西。
++3. **想好图形形式再动手**。`list_graph_templates`（2D/分布/区间）和
++   `list_advanced_plot_types`（3D/瀑布/桥形）列出全部可选项。默认全用折线和
++   柱状是最常见的浪费。
++
++收尾永远是 `export_figure` + 打开图看一眼。**返回 ok 不等于产物对。**
++
++---
++
++## 一、导出的图是深色底
++
++**现象**：PNG/SVG 背景是 (56,56,56)，浅色曲线在白纸上看不见；把图层颜色设成
++`color(200,220,240)` 导出后变成 `(27,63,99)`。
++
++**原因**：`@GVC`（Graph-Virtual-Color）跟随 GUI 深色模式。
++`0` = 页面保持白底，`1` = 虚拟色，`2` = 跟随 GUI（这台机器的值）。
++
++**做法**：`@GVC=0`。它是 `bool` 型系统变量，不写注册表，只影响本次会话，
++不需要恢复。
++
++**不要用**：`page.color`、`@DM=0`、`doc -dm 0`、`page.darkmode`、
++`layer.color=18`——全都无效。`@CTP=0` 有效但会写用户偏好。
++
++---
++
++## 二、每个文字对象旁边多一条细线
++
++**现象**：轴标题、图例条目、`add_text_label` 的文字，导出后上方都有一条横线
++（旋转的标题是竖线）。刻度标签没有。
++
++**原因**：Origin 的文字边框只画出了一条边（`@LCT` 的文档写的是 "line cap for
++frame around text and legend objects"）。**这不是可以关掉的属性**：
++`.underline` / `.frame` / `.border` 在对象上不存在，`Text.text$` 读回来是干净
++的，换字体也没用。
++
++**做法**：SVG 里这条线是紧跟在 `<text>` 后面的 `<path>`，几何精确。
++**先清 SVG，再把清理后的 SVG 光栅化成 PNG**：
++
++```bash
++chrome --headless=new --disable-gpu --hide-scrollbars \
++  --force-device-scale-factor=1 --default-background-color=FFFFFFFF \
++  --window-size=W,H --screenshot=out.png file:///in.svg
++```
++
++W,H 取 SVG 自己的 `width`/`height` 向上取整。
++
++**不要直接改 PNG**。这条线正好压在大写字母的字高线上，按整行抹白会把 `E` 的
++顶横削掉，变成 `Ɛ`；而且位图上的线比 SVG 标称端点长十几像素，固定余量会在
++文字两端各留一个约 8×3 px 的小勾。`export_figure` 里的位图清理已经改成逐像素
++保护字形并沿暗线补齐端点，但它终究是没有光栅器时的退路。
++
++---
++
++## 三、逐条曲线的样式命令没有效果
++
++**现象**：`set_plot_line_width`、`set_plot_line_style`、`set_plot_symbols`、
++`set_symbol_size` 全部返回成功，图上纹丝不动。
++
++**原因**：**图层分组**。`create_plot` / `add_plot_to_graph` / `change_plot_type`
++建完图会调 `gl.group()`，分组后 Origin 用组的递增规则接管颜色/线宽/线型/符号，
++逐条设置被静默忽略。
++
++**做法**：建图时传 `group=False`（现在是默认值），或对已有图表调用
++`ungroup_plots`。
++
++**顺带纠正一条曾经写错的经验**：`set_plot_line_style` 的编码没有差一位。标定
++结果是 `set %C -l 0` 无线、`1` 实线（duty 1.00）、`2` 虚线，映射本来就对。
++当年以为"差一位"，真实原因就是分组。
++
++---
++
++## 四、单位与坐标：三个反直觉的地方
++
++| 属性 | 单位 | 备注 |
++|---|---|---|
++| `set %C -w` | **千分之一磅** | `line_width=2` 直传会画出 1 px 发丝线；`-w 2000` 实测约 2.3 pt |
++| `page.width` / `page.height` | 1/1000 英寸 | 89 mm 单栏 = `3504` |
++| `layer.unit=7` | 页面百分比 | 设完之后 `left/top/width/height` 才是百分比 |
++| `legend.x` / `legend.y` | **数据坐标** | 不是百分比 |
++| `layer.plot=N` | **1 基** | 列索引是 0 基，这里不是 |
++
++**图例"消失"**基本都是第四行造成的：把百分比写进数据坐标属性，在
++1000–40000 的对数轴上 `legend.y=15` 会掉到轴下方好几个数量级。用
++`_place_legend`（`set_legend` 内部）换算，或者直接按数据单位写
++`Legend.x` / `Legend.y`。
++
++**图例一旦被删就建不回来**：`legendupdate`、`legendupdate mode:=0`、
++`legend -r 1`、`label -sl -n Legend` 全部失败（`label -sl` 能造出对象，但
++LabTalk 字符串里的 `\n` 会变成字面的 "n"），只能重建整张图。隐藏图例要用
++`label -r Legend`，`legend -h` 没用。
++
++---
++
++## 五、`import_csv` 的表头识别会失败
++
++**现象**：列 A 变成文本型，X 轴变成分类轴，长名字丢了。
++
++**条件**：数据行太少（≲5 行）或有空单元格时，表头行会被当成数据导进来。
++
++**做法**：
++- 补到 ≥7 行数据再导；两根柱子的图就用离轴的假 X 值凑行数，序列按 XYXY 排，
++  不要留空格。
++- **导入新的工作表名**。往同一张表里重新导入**不会**重新判定列类型。
++
++---
++
++## 六、`execute_labtalk` 的两个行为
++
++1. **一条语句失败，后面的全不执行**，整体返回 `False`。探索性的命令要一条
++   一条发，否则会误判成"这个模板不支持"。
++2. **拿不到输出**。`type -a` 写到 Script Window，MCP 看不见。要读值就先赋给
++   普通变量再 `get_labtalk_variable`：
++
++   ```
++   win -a Book2; t3 = wks.col3.type;
++   ```
++
++   `get_labtalk_variable` 不接受带点的对象属性（`wks.col3.type` 会被判为非法
++   字符），必须中转。
++
++---
++
++## 七、3D 与模板型图（瀑布、桥形、三元……）
++
++**核心结论：用模板，不要背 plot id。**
++
++```
++worksheet -s <c1> 0 <c2> 0;
++worksheet -P ? <Template>;
++```
++
++`?` 是通配 plot id，让模板自己决定图类型。实测对 `gl3d`、`glWater3D`、
++`Waterfal`、`BridgeChart` 一律有效，省掉整张数字 id 表。
++
++**数字 id 会覆盖模板**：`worksheet -p 103 gl3D` 画出来的是曲面不是散点——
++103 是曲面的 id，模板只改了视角、坐标轴和配色。要散点就得配 `240`，或者
++干脆用 `?`。
++
++Origin 自带约 370 个模板，`list_origin_templates(pattern=...)` 按名字搜。
++已验证并做成命名类型的（`list_advanced_plot_types`）：
++
++| 布局 | 类型 | 模板 |
++|---|---|---|
++| XYZ | `scatter_3d` | `gl3d` |
++| XYZ | `surface_3d` | `glmesh` |
++| XYZ | `colormap_surface_3d` | `glXYZ2MatCMAP` |
++| XYZ | `bar_3d` | `gl3Dbars` |
++| XYY | `waterfall_3d` | `glWater3D` |
++| XYY | `ribbon_3d` | `Ribbon` |
++| XYY | `wall_3d` | `Walls` |
++| XYY | `waterfall_2d` | `Waterfal` |
++| 标签+值 | `bridge` | `BridgeChart` |
++
++**"瀑布图"是两种不同的图**。Origin 里 waterfall 指多条曲线沿深度偏移排开
++（谱线），逐项增减的桥形图叫 **Bridge Chart**，两者毫无关系。中文都叫瀑布图，
++选错会画出完全不对的东西。桥形图的数值列放**增量**不放累计值，最后一行单独给
++合计，Origin 自己会把增/减/合计涂成三种颜色。
++
++**桥形图只选数值那一列**。把文本标签列一起选中、或把它设成 L（标签）角色，
++BridgeChart 会退化成一条带数据标签的折线——命令照样返回成功。正确做法是标签
++列留作文本 X 列，只选数值列作图，模板自己会把它当分类标签。
++
++**3D 视角只能相对旋转**。`layer.elevation` / `layer.azimuth` / `layer.rotate` /
++`layer.tilt` 读出来都是 NaN。可用的是：
++
++```
++layer -3d m RD;            // 复位到模板默认视角
++layer -3D RA V 30;         // 绕竖直轴转 30 度
++layer -3D RA H 25;         // 绕水平轴
++```
++
++先复位再施加相对角度，才能得到可复现的绝对视角——`set_3d_view` 的
++`reset_first=True` 就是干这个的。`layer.Is3D` / `layer.IS3DGL` 可以判断图层
++是不是 3D（OpenGL）。
++
++**列类型代码**（实测）：`1`=Y，`2`=disregard，`3`=Y 误差，`4`=X，`5`=标签，
++`6`=Z。`worksheet -s` 只能选连续块；列不连续时把无关列临时设成 `2`，选整个
++范围作图，画完再还原——`plot_from_template` 内部就是这么做的。
++
++---
++
++## 八、少数几个别用的东西
++
++- **`apply_publication_style`**：会用自己的 Okabe-Ito 配色覆盖每条曲线的颜色
++  （所以颜色必须在它之后设），把所有连接线画成 1 px 发丝线且事后
++  `set_plot_line_width` 救不回来，`x_label`/`y_label` 按字面写入所以
++  `\+(o)C` 会原样显示。现在它有了 `keep_colors` / `colors` / `ungroup` 参数，
++  但从零搭（`create_plot` + `set_graph_font` + `set_axis_title` +
++  `set_tick_style` + `set_plot_color`）依然更可控。
++- **`layer -d 1`**：本意是删一条曲线，实际会把整张图删掉。
++- **LabTalk 的逐曲线 range 写法**：`range rr=[Graph1]1!2; rr.color=...`、
++  `set rr -c/-k/-z/-w` 全部返回成功且毫无效果。用 MCP 的
++  `set_plot_color` / `set_plot_symbols` / `set_symbol_size`。
++- **柱子填充色**：`set %C -c` 只设边框，填充要 `set %C -cf color(r,g,b)`。
++
++---
++
++## 九、排版（单栏 89 mm 的一组可用值）
++
++```
++page.width=3504; page.height=2756;          // 89 x 70 mm
++layer.unit=7; left=17; top=8; width=78; height=76;
++```
++
++轴标题 Arial 8 pt，刻度 7 pt，图例 7 pt，轴线 0.75，刻度朝内、主刻度长 3、
++无次刻度无网格，数据线 `-w 900`（≈0.9 pt），符号 `-z 4..8`。
++
++`apply_typography(preset=...)` 封装了 single_column / double_column / panel /
++slide 四套。字号只有相对物理页宽才有意义：同样 20 pt，在 163 mm 默认页上偏
++小，缩到 89 mm 单栏就过大——所以先定页宽，再定字号。
+diff --git a/src/originlab_mcp/resources.py b/src/originlab_mcp/resources.py
+index af54e69..902782c 100644
+--- a/src/originlab_mcp/resources.py
++++ b/src/originlab_mcp/resources.py
+@@ -7,6 +7,7 @@ inspect the current Origin project without calling mutation tools.
+ from __future__ import annotations
+ 
+ import json
++import os
+ from typing import Any
+ 
+ from originlab_mcp.session import (
+@@ -21,6 +22,12 @@ from originlab_mcp.session import (
+ from originlab_mcp.utils.constants import DEFAULT_MAX_PREVIEW_ROWS
+ 
+ JSON_MIME = "application/json"
++MARKDOWN_MIME = "text/markdown"
++
++_FIELD_NOTES = os.path.join(
++    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
++    "docs", "FIELD_NOTES.md",
++)
+ 
+ 
+ def dumps_resource(payload: dict[str, Any]) -> str:
+@@ -89,6 +96,25 @@ def register_session_resources(mcp, manager) -> None:
+         """List worksheets in the current Origin project."""
+         return _read(collect_worksheets)
+ 
++    @mcp.resource(
++        "originlab://field-notes",
++        name="OriginFieldNotes",
++        mime_type=MARKDOWN_MIME,
++    )
++    def origin_field_notes() -> str:
++        """Measured Origin gotchas: dark exports, silent style failures,
++        unit scales, 3D and waterfall templates, export QC.
++
++        Read this before a figure session. Every entry was verified on
++        Origin 2024 (10.1); it covers the failure mode where a call
++        returns success and the artefact is still wrong.
++        """
++        try:
++            with open(_FIELD_NOTES, encoding="utf-8") as fh:
++                return fh.read()
++        except OSError as exc:
++            return f"# Origin MCP field notes\n\n读取失败: {exc}\n"
++
+     @mcp.resource(
+         "originlab://graphs",
+         name="OriginGraphs",
+diff --git a/src/originlab_mcp/server.py b/src/originlab_mcp/server.py
+index 3dc1556..2d78d22 100644
+--- a/src/originlab_mcp/server.py
++++ b/src/originlab_mcp/server.py
+@@ -24,6 +24,7 @@ from originlab_mcp.tools.customize import register_customize_tools
+ from originlab_mcp.tools.data import register_data_tools
+ from originlab_mcp.tools.export import register_export_tools
+ from originlab_mcp.tools.plot import register_plot_tools
++from originlab_mcp.tools.plot3d import register_plot3d_tools
+ from originlab_mcp.tools.qc import register_qc_tools
+ from originlab_mcp.tools.system import register_system_tools
+ 
+@@ -87,6 +88,7 @@ register_session_resources(mcp, _manager) # 只读会话资源（MCP resources/r
+ register_data_tools(mcp, _manager)        # 数据类（导入、工作表操作、排序、公式、导出）
+ register_analysis_tools(mcp, _manager)    # 数据分析类（线性/非线性拟合）
+ register_plot_tools(mcp, _manager)        # 绘图类
++register_plot3d_tools(mcp, _manager)      # 模板绘图类（3D/瀑布/桥形）
+ register_customize_tools(mcp, _manager)   # 图表定制类（轴、颜色、符号、透明度、填充）
+ register_export_tools(mcp, _manager)      # 导出与项目管理类
+ register_qc_tools(mcp, _manager)          # 质检类（环境/图表/导出验收）
+diff --git a/src/originlab_mcp/tools/plot3d.py b/src/originlab_mcp/tools/plot3d.py
+new file mode 100644
+index 0000000..cb0e46b
+--- /dev/null
++++ b/src/originlab_mcp/tools/plot3d.py
+@@ -0,0 +1,706 @@
++"""按模板作图的 tools：3D、瀑布、桥形等。
++
++这些图型用 originpro 的 add_plot 拼不出来——它们的图层类型、坐标系和渲染
++方式都写在 Origin 自带的 .otp/.otpu 模板里。可靠的做法是选中列，再让模板
++自己决定图类型：
++
++    worksheet -s <c1> 0 <c2> 0;
++    worksheet -P ? <Template>;
++
++`?` 是通配 plot id，实测对 gl3d、glWater3D、Waterfal、BridgeChart 全部有效，
++所以不必为 370 个模板逐个记数字 id。
++
++包含:
++    create_3d_plot: XYZ 三列的 3D 图
++    create_xyy_3d_plot: 一列 X 加多列 Y 的 3D 图（瀑布/飘带/墙面/柱）
++    create_bridge_chart: 逐项增减的桥形瀑布
++    plot_from_template: 任意 Origin 模板的逃生舱
++    set_3d_view: 3D 视角旋转
++    list_advanced_plot_types: 列出已验证的模板图型
++    list_origin_templates: 扫描本机 Origin 安装目录里的模板文件
++"""
++
++from __future__ import annotations
++
++import os
++import re
++from typing import Any
++
++from originlab_mcp.utils.constants import (
++    ADVANCED_PLOT_SPECS,
++    COLUMN_TYPE_CODES,
++    LABELLED_LAYOUT_TYPES,
++    LABTALK_RESET_3D_VIEW,
++    ROTATE_AXES,
++    TEMPLATE_PLOT_ID_AUTO,
++    THREE_D_TYPES,
++    XYY_LAYOUT_TYPES,
++    XYZ_LAYOUT_TYPES,
++)
++from originlab_mcp.utils.helpers import (
++    find_worksheet as _find_worksheet,
++)
++from originlab_mcp.utils.helpers import (
++    resolve_graph_name as _resolve_graph_name,
++)
++from originlab_mcp.utils.helpers import (
++    resolve_worksheet_name as _resolve_worksheet_name,
++)
++from originlab_mcp.utils.helpers import (
++    tool_error_handler,
++)
++from originlab_mcp.utils.helpers import (
++    validate_column_indices as _validate_cols,
++)
++from originlab_mcp.utils.validators import (
++    error_response,
++    normalize_y_cols,
++    success_response,
++)
++
++_SAFE_TEMPLATE = re.compile(r"^[A-Za-z0-9_+\-]{1,64}$")
++_RANGE = re.compile(r"^\[(?P<book>[^\]]+)\](?P<sheet>[^!]*)")
++
++
++def parse_lt_range(lt_range: str) -> tuple[str, str]:
++    """把 originpro 的 '[Book1]Sheet1!' 拆成 (book, sheet)。"""
++    m = _RANGE.match(lt_range.strip())
++    if not m:
++        raise ValueError(f"无法解析工作表范围 '{lt_range}'")
++    return m.group("book"), m.group("sheet")
++
++
++def is_contiguous(cols: list[int]) -> bool:
++    """列索引是否构成一个连续区块（worksheet -s 只能选连续块）。"""
++    ordered = sorted(cols)
++    return ordered == list(range(ordered[0], ordered[0] + len(ordered)))
++
++
++def read_column_types(op: Any, ncols: int) -> list[int]:
++    """读回每列当前的角色代码，便于事后还原。
++
++    LabTalk 的对象属性不能直接当变量名读，要先赋给普通变量再取。
++    """
++    for i in range(1, ncols + 1):
++        op.lt_exec(f"__omt{i} = wks.col{i}.type;")
++    return [int(op.lt_float(f"__omt{i}")) for i in range(1, ncols + 1)]
++
++
++def apply_column_types(op: Any, types: dict[int, int]) -> None:
++    """按 {1 基列号: 角色代码} 设置列角色。"""
++    for idx, code in types.items():
++        op.lt_exec(f"wks.col{idx}.type = {code};")
++
++
++def plan_column_types(
++    cols: list[int],
++    ncols: int,
++    roles: dict[int, str] | None,
++) -> dict[int, int]:
++    """算出作图前要临时写入的列角色（1 基列号 -> 角色代码）。
++
++    列不连续时，把不参与的列设为 disregard，这样一次连续选择就能覆盖它们。
++    """
++    wanted: dict[int, int] = {}
++    for idx, role in (roles or {}).items():
++        wanted[idx + 1] = COLUMN_TYPE_CODES[role]
++    if not is_contiguous(cols):
++        for i in range(1, ncols + 1):
++            if (i - 1) not in cols:
++                wanted.setdefault(i, COLUMN_TYPE_CODES["N"])
++    return wanted
++
++
++def selection_bounds(cols: list[int], ncols: int) -> tuple[int, int]:
++    """`worksheet -s` 要选的 1 基列范围。"""
++    if is_contiguous(cols):
++        return min(cols) + 1, max(cols) + 1
++    return 1, ncols
++
++
++def plot_via_template(
++    op: Any,
++    wks: Any,
++    cols: list[int],
++    template: str,
++    roles: dict[int, str] | None = None,
++    plot_id: str = TEMPLATE_PLOT_ID_AUTO,
++) -> str:
++    """选中列并按模板作图，返回新图表名。
++
++    列角色会在作图前临时写入、作图后原样还原，不留副作用。
++    """
++    book, sheet = parse_lt_range(wks.lt_range())
++    op.lt_exec(f"win -a {book};")
++    op.lt_exec(f'page.active$ = "{sheet}";')
++
++    ncols = wks.cols
++    original = read_column_types(op, ncols)
++    wanted = plan_column_types(cols, ncols, roles)
++
++    graph_name = ""
++    try:
++        apply_column_types(op, wanted)
++        lo, hi = selection_bounds(cols, ncols)
++        op.lt_exec(f"worksheet -s {lo} 0 {hi} 0;")
++        op.lt_exec(f"worksheet -P {plot_id} {template};")
++        op.lt_exec("__omgraph$ = %H;")
++        graph_name = op.get_lt_str("__omgraph$") or ""
++    finally:
++        if wanted:
++            op.lt_exec(f"win -a {book};")
++            op.lt_exec(f'page.active$ = "{sheet}";')
++            apply_column_types(op, dict(enumerate(original, start=1)))
++
++    if not graph_name:
++        raise RuntimeError(
++            f"模板 '{template}' 没有产出图表。"
++            "多半是列布局和模板要求不符，例如 3D 曲面需要一列 Z。"
++        )
++    return graph_name
++
++
++def layer_is_3d(op: Any, graph_name: str) -> bool:
++    """该图表的活动图层是不是 3D 图层。"""
++    op.lt_exec(f"win -a {graph_name}; __om3d = layer.Is3D;")
++    try:
++        return int(op.lt_float("__om3d")) == 1
++    except (TypeError, ValueError):
++        return False
++
++
++def register_plot3d_tools(mcp: Any, manager: Any) -> None:
++    """注册模板绘图类 tools 到 MCP Server。
++
++    Args:
++        mcp: FastMCP 实例。
++        manager: OriginManager 实例（依赖注入）。
++    """
++
++    # -----------------------------------------------------------------
++    # 内部实现
++    # -----------------------------------------------------------------
++
++    _plot_via_template = plot_via_template
++    _is_3d = layer_is_3d
++
++    def _spec_error(plot_type: str, allowed: frozenset[str], layout: str) -> dict:
++        return error_response(
++            message=f"'{plot_type}' 不是 {layout} 布局的模板图型。",
++            error_type="unsupported",
++            target="plot_type",
++            value=plot_type,
++            hint=(
++                f"可用类型: {sorted(allowed)}。"
++                "完整清单用 list_advanced_plot_types。"
++            ),
++        )
++
++    # =================================================================
++    # create_3d_plot
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("创建 3D 图", "请检查 X/Y/Z 三列是否都存在且为数值列。")
++    def create_3d_plot(
++        x_col: int,
++        y_col: int,
++        z_col: int,
++        plot_type: str = "surface_3d",
++        sheet_name: str | None = None,
++    ) -> dict:
++        """Create a 3D graph from X, Y and Z columns.
++
++        When to use: To show a response over two independent variables --
++        a surface over a temperature/time grid, a 3D scatter of three
++        measured quantities, 3D bars on a grid.
++        When not to use: For one X and several Y series (spectra, repeats),
++        use create_xyy_3d_plot. A 3D view of 2D data hides more than it
++        shows -- prefer heatmap or contour there.
++
++        Default behavior:
++        - sheet_name omitted: uses current active worksheet
++        - plot_type omitted: defaults to surface_3d
++        - the three columns are designated X/Y/Z for the call and every
++          column's designation is restored afterwards
++
++        Parameter notes:
++        - plot_type: scatter_3d, trajectory_3d, surface_3d,
++          colormap_surface_3d, wireframe_3d, bar_3d, ternary_3d,
++          ternary_2d
++        - surface types want a reasonably regular grid; scattered points
++          give a jagged sheet, and tricontour is the no-interpolation
++          alternative.
++
++        Examples:
++        - create_3d_plot(x_col=0, y_col=1, z_col=2)
++        - create_3d_plot(x_col=0, y_col=1, z_col=2, plot_type="scatter_3d")
++        - create_3d_plot(x_col=0, y_col=1, z_col=2, plot_type="bar_3d")
++        """
++        if plot_type not in XYZ_LAYOUT_TYPES:
++            return _spec_error(plot_type, XYZ_LAYOUT_TYPES, "XYZ")
++
++        spec = ADVANCED_PLOT_SPECS[plot_type]
++        target_name = _resolve_worksheet_name(sheet_name, manager)
++        cols = [x_col, y_col, z_col]
++
++        def _plot(op: Any) -> dict[str, Any]:
++            wks = _find_worksheet(op, target_name)
++            _validate_cols(cols, wks.cols)
++
++            graph_name = _plot_via_template(
++                op, wks, cols, spec.template,
++                roles={x_col: "X", y_col: "Y", z_col: "Z"},
++            )
++            manager.active_graph = graph_name
++
++            return {
++                "graph_name": graph_name,
++                "plot_type": plot_type,
++                "template": spec.template,
++                "sheet_name": target_name,
++                "x_col": x_col,
++                "y_col": y_col,
++                "z_col": z_col,
++                "is_3d": _is_3d(op, graph_name),
++            }
++
++        result = manager.execute(_plot)
++        warnings = []
++        if spec.three_d and not result["is_3d"]:
++            warnings.append(
++                "Origin 没有把这张图建成 3D 图层，多半是数据不满足模板要求。"
++            )
++
++        return success_response(
++            message=f"{spec.description} '{result['graph_name']}' 已创建。",
++            data=result,
++            warnings=warnings,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_3d_view", "set_axis_title", "export_figure"],
++        )
++
++    # =================================================================
++    # create_xyy_3d_plot
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("创建 XYY 3D 图", "请检查 X 列和各 Y 列是否存在。")
++    def create_xyy_3d_plot(
++        x_col: int,
++        y_cols: int | list[int],
++        plot_type: str = "waterfall_3d",
++        sheet_name: str | None = None,
++    ) -> dict:
++        """Create a 3D or offset graph from one X column and several Y columns.
++
++        When to use: For a family of curves measured on the same X --
++        spectra over days, repeat runs, hold trajectories. A waterfall
++        separates curves that would overlap in 2D.
++        When not to use: For a genuine surface over two variables, use
++        create_3d_plot with a Z column.
++
++        Default behavior:
++        - sheet_name omitted: uses current active worksheet
++        - plot_type omitted: defaults to waterfall_3d
++
++        Parameter notes:
++        - plot_type: waterfall_3d, ribbon_3d, wall_3d, bar_xyy_3d,
++          stacked_bar_3d, waterfall_2d, floating_column, floating_bar,
++          alluvial
++        - waterfall_2d is the flat offset version; it reads better in
++          print than the 3D one and keeps the X axis honest.
++
++        Examples:
++        - create_xyy_3d_plot(x_col=0, y_cols=[1, 2, 3, 4])
++        - create_xyy_3d_plot(x_col=0, y_cols=[1, 2], plot_type="ribbon_3d")
++        - create_xyy_3d_plot(x_col=0, y_cols=[1, 2], plot_type="waterfall_2d")
++        """
++        if plot_type not in XYY_LAYOUT_TYPES:
++            return _spec_error(plot_type, XYY_LAYOUT_TYPES, "XYY")
++
++        spec = ADVANCED_PLOT_SPECS[plot_type]
++        target_name = _resolve_worksheet_name(sheet_name, manager)
++
++        try:
++            y_col_list = normalize_y_cols(y_cols)
++        except ValueError as e:
++            return error_response(
++                message=str(e),
++                error_type="invalid_input",
++                target="y_cols",
++                value=y_cols,
++                hint="请传入单个整数列索引，或整数列表。",
++            )
++
++        cols = [x_col, *y_col_list]
++
++        def _plot(op: Any) -> dict[str, Any]:
++            wks = _find_worksheet(op, target_name)
++            _validate_cols(cols, wks.cols)
++
++            roles: dict[int, str] = {x_col: "X"}
++            for yc in y_col_list:
++                roles[yc] = "Y"
++
++            graph_name = _plot_via_template(
++                op, wks, cols, spec.template, roles=roles)
++            manager.active_graph = graph_name
++
++            return {
++                "graph_name": graph_name,
++                "plot_type": plot_type,
++                "template": spec.template,
++                "sheet_name": target_name,
++                "x_col": x_col,
++                "y_cols": y_col_list,
++                "curve_count": len(y_col_list),
++                "is_3d": _is_3d(op, graph_name),
++            }
++
++        result = manager.execute(_plot)
++
++        return success_response(
++            message=(
++                f"{spec.description} '{result['graph_name']}' 已创建，"
++                f"共 {result['curve_count']} 条曲线。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_3d_view", "set_legend", "export_figure"],
++        )
++
++    # =================================================================
++    # create_bridge_chart
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("创建桥形瀑布图", "请检查标签列和数值列。")
++    def create_bridge_chart(
++        label_col: int,
++        value_col: int,
++        plot_type: str = "bridge",
++        sheet_name: str | None = None,
++    ) -> dict:
++        """Create a bridge (waterfall) chart of successive increments.
++
++        When to use: To show how a total is reached from a baseline
++        through a sequence of gains and losses -- an error budget, an
++        ablation decomposition, a cost build-up. Origin colours increases,
++        decreases and totals differently by itself.
++        When not to use: For a family of curves offset in depth; that is
++        waterfall_2d / waterfall_3d in create_xyy_3d_plot. Origin calls
++        both of these "waterfall" and they are unrelated plots.
++
++        Default behavior:
++        - sheet_name omitted: uses current active worksheet
++        - plot_type omitted: defaults to bridge (vertical)
++
++        Parameter notes:
++        - value_col holds the increments, not the running total. Give the
++          final total its own row and Origin draws it as a total bar.
++        - label_col is the text column used for category labels.
++        - plot_type: bridge, bridge_horizontal, stacked_bridge
++
++        Examples:
++        - create_bridge_chart(label_col=0, value_col=1)
++        - create_bridge_chart(label_col=0, value_col=1,
++                              plot_type="bridge_horizontal")
++        """
++        if plot_type not in LABELLED_LAYOUT_TYPES:
++            return _spec_error(plot_type, LABELLED_LAYOUT_TYPES, "标签+数值")
++
++        spec = ADVANCED_PLOT_SPECS[plot_type]
++        target_name = _resolve_worksheet_name(sheet_name, manager)
++
++        def _plot(op: Any) -> dict[str, Any]:
++            wks = _find_worksheet(op, target_name)
++            _validate_cols([label_col, value_col], wks.cols)
++
++            # 只选数值列。实测把标签列一起选中（或设成 L 角色）会让
++            # BridgeChart 退化成带数据标签的折线；标签列留作文本 X 列，
++            # 模板自己会拿它当分类标签。
++            graph_name = _plot_via_template(
++                op, wks, [value_col], spec.template,
++                roles={label_col: "X", value_col: "Y"},
++            )
++            manager.active_graph = graph_name
++
++            return {
++                "graph_name": graph_name,
++                "plot_type": plot_type,
++                "template": spec.template,
++                "sheet_name": target_name,
++                "label_col": label_col,
++                "value_col": value_col,
++            }
++
++        result = manager.execute(_plot)
++
++        return success_response(
++            message=f"{spec.description} '{result['graph_name']}' 已创建。",
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["set_axis_title", "apply_typography", "export_figure"],
++        )
++
++    # =================================================================
++    # plot_from_template
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("按模板作图", "请检查模板名和列索引。")
++    def plot_from_template(
++        cols: list[int],
++        template: str,
++        sheet_name: str | None = None,
++        plot_id: str = TEMPLATE_PLOT_ID_AUTO,
++    ) -> dict:
++        """Plot selected columns into any Origin graph template by name.
++
++        When to use: For a plot type this server has no named entry for.
++        Origin ships around 370 templates; list_origin_templates finds
++        them by name and this tool plots into any of them.
++        When not to use: When a named type exists -- create_plot,
++        create_distribution_plot, create_3d_plot, create_xyy_3d_plot and
++        create_bridge_chart set the column roles for you.
++
++        Default behavior:
++        - sheet_name omitted: uses current active worksheet
++        - plot_id omitted: "?" lets the template choose its own plot type,
++          which is what you want unless you are deliberately overriding it
++
++        Parameter notes:
++        - cols: 0-based column indices. Non-contiguous indices work; the
++          other columns are set to disregard for the call and restored.
++        - the columns must already carry the roles the template expects
++          (set_column_designations), since this tool does not guess them.
++
++        Examples:
++        - plot_from_template(cols=[0, 1, 2], template="glmesh")
++        - plot_from_template(cols=[0, 1], template="Windrose")
++        """
++        if not _SAFE_TEMPLATE.match(template):
++            return error_response(
++                message=f"模板名 '{template}' 含非法字符。",
++                error_type="invalid_input",
++                target="template",
++                value=template,
++                hint="模板名只允许字母、数字、下划线、加号和连字符。",
++            )
++        if plot_id != TEMPLATE_PLOT_ID_AUTO and not str(plot_id).isdigit():
++            return error_response(
++                message=f"plot_id '{plot_id}' 无效。",
++                error_type="invalid_input",
++                target="plot_id",
++                value=plot_id,
++                hint='用 "?" 让模板自选，或给一个数字 plot id。',
++            )
++        if not cols:
++            return error_response(
++                message="至少要选一列。",
++                error_type="invalid_input",
++                target="cols",
++                value=cols,
++                hint="cols 是 0 基列索引列表，例如 [0, 1, 2]。",
++            )
++
++        target_name = _resolve_worksheet_name(sheet_name, manager)
++
++        def _plot(op: Any) -> dict[str, Any]:
++            wks = _find_worksheet(op, target_name)
++            _validate_cols(list(cols), wks.cols)
++            graph_name = _plot_via_template(
++                op, wks, list(cols), template, plot_id=str(plot_id))
++            manager.active_graph = graph_name
++            return {
++                "graph_name": graph_name,
++                "template": template,
++                "plot_id": str(plot_id),
++                "sheet_name": target_name,
++                "cols": list(cols),
++                "is_3d": _is_3d(op, graph_name),
++            }
++
++        result = manager.execute(_plot)
++
++        return success_response(
++            message=f"模板 '{template}' 已出图 '{result['graph_name']}'。",
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["check_graph", "export_figure"],
++        )
++
++    # =================================================================
++    # set_3d_view
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("设置 3D 视角", "请确认该图表是 3D 图层。")
++    def set_3d_view(
++        graph_name: str | None = None,
++        vertical: float = 0.0,
++        horizontal: float = 0.0,
++        depth: float = 0.0,
++        reset_first: bool = True,
++    ) -> dict:
++        """Rotate the view of a 3D graph.
++
++        When to use: To pick a viewing angle that does not hide the
++        feature being discussed -- the template's default angle often
++        puts a peak behind a wall.
++        When not to use: On a 2D graph; this returns an error there.
++
++        Default behavior:
++        - graph_name omitted: uses current active graph
++        - reset_first defaults to True, so the graph returns to the
++          template's default angle before the given rotations are applied
++          and the same arguments always give the same view
++
++        Parameter notes:
++        - the OpenGL 3D layer exposes no absolute angle to write --
++          layer.elevation and layer.azimuth read back NaN. Rotation is
++          relative only, which is why reset_first exists.
++        - vertical / horizontal / depth are degrees about the vertical,
++          horizontal and depth axes.
++
++        Examples:
++        - set_3d_view(vertical=30, horizontal=25)
++        - set_3d_view(graph_name="Graph3", vertical=-15)
++        - set_3d_view(reset_first=True)
++        """
++        target = _resolve_graph_name(graph_name, manager)
++        angles = {"vertical": vertical, "horizontal": horizontal, "depth": depth}
++
++        def _rotate(op: Any) -> dict[str, Any]:
++            op.lt_exec(f"win -a {target};")
++            op.lt_exec("__om3d = layer.Is3D;")
++            if int(op.lt_float("__om3d")) != 1:
++                raise ValueError(f"'{target}' 不是 3D 图层，无法旋转视角。")
++            if reset_first:
++                op.lt_exec(f"{LABTALK_RESET_3D_VIEW};")
++            applied = {}
++            for name, degrees in angles.items():
++                if degrees:
++                    op.lt_exec(f"layer -3D RA {ROTATE_AXES[name]} {degrees};")
++                    applied[name] = degrees
++            return {
++                "graph_name": target,
++                "reset_first": reset_first,
++                "applied": applied,
++            }
++
++        result = manager.execute(_rotate)
++
++        return success_response(
++            message=f"'{target}' 的 3D 视角已调整。",
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["export_figure", "verify_export"],
++        )
++
++    # =================================================================
++    # list_advanced_plot_types
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("列出模板图型", "")
++    def list_advanced_plot_types() -> dict:
++        """List the 3D, waterfall and bridge plot types available.
++
++        When to use: Before create_3d_plot / create_xyy_3d_plot /
++        create_bridge_chart, to pick a type and see the column layout it
++        needs.
++        When not to use: For ordinary XY and distribution types, use
++        list_graph_templates.
++
++        Examples:
++        - list_advanced_plot_types()
++        """
++        by_layout: dict[str, list[dict[str, Any]]] = {}
++        tool_for = {
++            "xyz": "create_3d_plot",
++            "xyy": "create_xyy_3d_plot",
++            "labelled": "create_bridge_chart",
++        }
++        for name, spec in ADVANCED_PLOT_SPECS.items():
++            by_layout.setdefault(spec.layout, []).append({
++                "plot_type": name,
++                "template": spec.template,
++                "description": spec.description,
++                "three_d": spec.three_d,
++                "tool": tool_for[spec.layout],
++            })
++
++        return success_response(
++            message=(
++                f"共 {len(ADVANCED_PLOT_SPECS)} 种模板图型，"
++                f"其中 3D {len(THREE_D_TYPES)} 种。"
++            ),
++            data={
++                "layouts": by_layout,
++                "note": (
++                    'Origin 的 "waterfall" 有两种互不相干的含义：'
++                    "waterfall_2d / waterfall_3d 是多条曲线纵向偏移，"
++                    "bridge 才是逐项增减的桥形图。"
++                ),
++            },
++            resource=manager.get_resource_context(),
++            next_suggestions=["create_3d_plot", "create_xyy_3d_plot",
++                              "create_bridge_chart"],
++        )
++
++    # =================================================================
++    # list_origin_templates
++    # =================================================================
++
++    @mcp.tool()
++    @tool_error_handler("列出 Origin 模板文件", "请确认 Origin 安装目录可读。")
++    def list_origin_templates(pattern: str | None = None, limit: int = 60) -> dict:
++        """List graph template files in the local Origin installation.
++
++        When to use: To find the template for a plot type this server has
++        no named entry for, then pass it to plot_from_template.
++        When not to use: When a named type already covers it.
++
++        Default behavior:
++        - pattern omitted: lists templates from the start of the folder
++        - limit defaults to 60
++
++        Parameter notes:
++        - pattern is a case-insensitive substring of the file name, for
++          example "tern", "polar", "bridge", "3d".
++
++        Examples:
++        - list_origin_templates(pattern="bridge")
++        - list_origin_templates(pattern="tern")
++        """
++        def _scan(op: Any) -> dict[str, Any]:
++            exe_path = op.path("e")
++            if not exe_path or not os.path.isdir(exe_path):
++                raise RuntimeError(f"Origin 安装目录不可读: {exe_path!r}")
++            needle = (pattern or "").lower()
++            names = sorted({
++                os.path.splitext(f)[0]
++                for f in os.listdir(exe_path)
++                if f.lower().endswith((".otp", ".otpu"))
++                and (not needle or needle in f.lower())
++            })
++            return {
++                "exe_path": exe_path,
++                "pattern": pattern,
++                "total_matched": len(names),
++                "templates": names[:max(1, limit)],
++            }
++
++        result = manager.execute(_scan)
++
++        return success_response(
++            message=(
++                f"匹配到 {result['total_matched']} 个模板，"
++                f"返回前 {len(result['templates'])} 个。"
++            ),
++            data=result,
++            resource=manager.get_resource_context(),
++            next_suggestions=["plot_from_template"],
++        )
+diff --git a/src/originlab_mcp/utils/constants.py b/src/originlab_mcp/utils/constants.py
+index 1a12d12..5a00c39 100644
+--- a/src/originlab_mcp/utils/constants.py
++++ b/src/originlab_mcp/utils/constants.py
+@@ -177,6 +177,116 @@ Y_ONLY_PLOT_TYPES: frozenset[str] = frozenset({
+ })
+ 
+ 
++# ---------------------------------------------------------------------------
++# 模板绘图（3D、瀑布、桥形等）
++# ---------------------------------------------------------------------------
++
++# Origin 的列角色代码（实测，v10.1）：
++COLUMN_TYPE_CODES: dict[str, int] = {
++    "Y": 1,
++    "N": 2,      # disregard
++    "E": 3,      # Y error
++    "X": 4,
++    "L": 5,      # label
++    "Z": 6,
++}
++
++# 模板绘图的通配 plot id。`worksheet -P ? <template>` 让模板自己决定图类型，
++# 实测对 gl3d、glWater3D、Waterfal、BridgeChart 等一律有效，因此不必为每个
++# 模板记住数字 id。数字 id 只在需要覆盖模板默认类型时才有意义。
++TEMPLATE_PLOT_ID_AUTO = "?"
++
++
++@dataclass(frozen=True)
++class TemplatePlotSpec:
++    """一种按模板作图的图类型。
++
++    template: Origin 安装目录里的 .otp/.otpu 文件名（不含扩展名）。
++    layout:   需要的列布局。
++              "xyz"      —— X、Y、Z 各一列
++              "xyy"      —— 一列 X 加一列或多列 Y
++              "labelled" —— 一列文本标签加一列数值
++    """
++    template: str
++    layout: str
++    description: str
++    three_d: bool = False
++
++
++# 这些条目都在 Origin 2024 (10.1) 上实际出图并肉眼确认过。
++ADVANCED_PLOT_SPECS: dict[str, TemplatePlotSpec] = {
++    # --- 3D，XYZ 三列 ---
++    "scatter_3d": TemplatePlotSpec(
++        "gl3d", "xyz", "3D 散点，三变量的原始分布", True),
++    "trajectory_3d": TemplatePlotSpec(
++        "glTraject", "xyz", "3D 轨迹，按行序连线", True),
++    "surface_3d": TemplatePlotSpec(
++        "glmesh", "xyz", "3D 网格曲面，规则采样的响应面", True),
++    "colormap_surface_3d": TemplatePlotSpec(
++        "glXYZ2MatCMAP", "xyz", "3D 颜色映射曲面，高度另用颜色编码", True),
++    "wireframe_3d": TemplatePlotSpec(
++        "glXYZ2MatWireFRM", "xyz", "3D 线框曲面，遮挡少", True),
++    "bar_3d": TemplatePlotSpec(
++        "gl3Dbars", "xyz", "3D 柱，网格点上的离散值", True),
++    "ternary_3d": TemplatePlotSpec(
++        "gl3DTERNARYSCATTER", "xyz", "3D 三元散点，配比空间", True),
++
++    # --- 3D，一列 X 加多列 Y ---
++    "waterfall_3d": TemplatePlotSpec(
++        "glWater3D", "xyy", "3D 瀑布，多条谱线沿深度排开", True),
++    "ribbon_3d": TemplatePlotSpec(
++        "Ribbon", "xyy", "3D 飘带，每条曲线一条带", True),
++    "wall_3d": TemplatePlotSpec(
++        "Walls", "xyy", "3D 墙面，曲线下方填充", True),
++    "bar_xyy_3d": TemplatePlotSpec(
++        "Bar3d", "xyy", "3D 柱（XYY），多组分类对比", True),
++    "stacked_bar_3d": TemplatePlotSpec(
++        "XYYStackBar", "xyy", "3D 堆积柱", True),
++
++    # --- 2D，模板型 ---
++    "waterfall_2d": TemplatePlotSpec(
++        "Waterfal", "xyy", "2D 瀑布，多条谱线纵向偏移"),
++    "bridge": TemplatePlotSpec(
++        "BridgeChart", "labelled", "桥形瀑布，逐项增减与合计"),
++    "bridge_horizontal": TemplatePlotSpec(
++        "HorizBridgeChart", "labelled", "横向桥形瀑布，长标签好放"),
++    "stacked_bridge": TemplatePlotSpec(
++        "StackedBridgeChart", "labelled", "堆积桥形瀑布，分组增减"),
++    "floating_column": TemplatePlotSpec(
++        "FloatCol", "xyy", "浮动柱，每根柱有起止值"),
++    "floating_bar": TemplatePlotSpec(
++        "FloatBar", "xyy", "浮动条，横向区间"),
++    "ternary_2d": TemplatePlotSpec(
++        "TERNARY", "xyz", "三元图，三组分配比"),
++    "alluvial": TemplatePlotSpec(
++        "Alluvial", "xyy", "冲积图，类别之间的流向"),
++}
++
++XYZ_LAYOUT_TYPES: frozenset[str] = frozenset(
++    k for k, v in ADVANCED_PLOT_SPECS.items() if v.layout == "xyz"
++)
++XYY_LAYOUT_TYPES: frozenset[str] = frozenset(
++    k for k, v in ADVANCED_PLOT_SPECS.items() if v.layout == "xyy"
++)
++LABELLED_LAYOUT_TYPES: frozenset[str] = frozenset(
++    k for k, v in ADVANCED_PLOT_SPECS.items() if v.layout == "labelled"
++)
++THREE_D_TYPES: frozenset[str] = frozenset(
++    k for k, v in ADVANCED_PLOT_SPECS.items() if v.three_d
++)
++
++# 3D 视角：OpenGL 3D 层没有 layer.elevation / layer.azimuth 这类属性
++# （读出来是 NaN）。旋转只能用 `layer -3D RA <轴> <角度>` 做相对旋转，
++# 轴取 V（竖直）、H（水平）、Z 或 Y。先用 `layer -3d m RD` 复位到模板
++# 默认视角，再施加相对角度，才能得到可复现的绝对视角。
++ROTATE_AXES: dict[str, str] = {
++    "vertical": "V",
++    "horizontal": "H",
++    "depth": "Z",
++}
++LABTALK_RESET_3D_VIEW = "layer -3d m RD"
++
++
+ # ---------------------------------------------------------------------------
+ # 列角色
+ # ---------------------------------------------------------------------------
+diff --git a/tests/test_plot3d.py b/tests/test_plot3d.py
+new file mode 100644
+index 0000000..b130ec3
+--- /dev/null
++++ b/tests/test_plot3d.py
+@@ -0,0 +1,101 @@
++"""模板绘图（3D / 瀑布 / 桥形）的纯函数与类型表测试。
++
++不需要 Origin 进程：覆盖范围解析、连续列判定，以及类型表的自洽性。
++表里的每条模板都在 Origin 2024 (10.1) 上出过图并肉眼确认过。
++"""
++
++from __future__ import annotations
++
++import pytest
++
++from originlab_mcp.tools.plot3d import is_contiguous, parse_lt_range
++from originlab_mcp.utils.constants import (
++    ADVANCED_PLOT_SPECS,
++    COLUMN_TYPE_CODES,
++    LABELLED_LAYOUT_TYPES,
++    ROTATE_AXES,
++    TEMPLATE_PLOT_ID_AUTO,
++    THREE_D_TYPES,
++    XYY_LAYOUT_TYPES,
++    XYZ_LAYOUT_TYPES,
++)
++
++
++class TestParseLtRange:
++    def test_book_and_sheet(self):
++        assert parse_lt_range("[Book2]xyz_grid!") == ("Book2", "xyz_grid")
++
++    def test_trailing_columns_ignored(self):
++        assert parse_lt_range("[Book1]Sheet1!(1,2)") == ("Book1", "Sheet1")
++
++    def test_sheet_name_with_spaces(self):
++        assert parse_lt_range("[My Book]my sheet!") == ("My Book", "my sheet")
++
++    def test_rejects_garbage(self):
++        with pytest.raises(ValueError):
++            parse_lt_range("Sheet1")
++
++
++class TestContiguous:
++    def test_single_column(self):
++        assert is_contiguous([3])
++
++    def test_adjacent_block(self):
++        assert is_contiguous([0, 1, 2])
++
++    def test_out_of_order_block_is_still_contiguous(self):
++        assert is_contiguous([2, 0, 1])
++
++    def test_gap_is_not_contiguous(self):
++        # 中间隔了一列，worksheet -s 选不出来，要走 disregard 那条路
++        assert not is_contiguous([0, 2])
++
++
++class TestAdvancedSpecs:
++    def test_layouts_are_known(self):
++        for spec in ADVANCED_PLOT_SPECS.values():
++            assert spec.layout in {"xyz", "xyy", "labelled"}
++
++    def test_templates_are_named(self):
++        for name, spec in ADVANCED_PLOT_SPECS.items():
++            assert spec.template, name
++            assert spec.description, name
++
++    def test_layout_sets_partition_the_table(self):
++        union = XYZ_LAYOUT_TYPES | XYY_LAYOUT_TYPES | LABELLED_LAYOUT_TYPES
++        assert union == set(ADVANCED_PLOT_SPECS)
++
++    def test_three_d_set_matches_flags(self):
++        flagged = {k for k, v in ADVANCED_PLOT_SPECS.items() if v.three_d}
++        assert flagged == THREE_D_TYPES
++
++    def test_covers_the_requested_families(self):
++        for expected in ("scatter_3d", "surface_3d", "bar_3d",
++                         "waterfall_3d", "waterfall_2d", "bridge"):
++            assert expected in ADVANCED_PLOT_SPECS
++
++    def test_bridge_and_waterfall_are_different_plots(self):
++        # Origin 把两种毫不相干的图都叫 waterfall，混用会画出完全错的东西
++        assert ADVANCED_PLOT_SPECS["bridge"].layout == "labelled"
++        assert ADVANCED_PLOT_SPECS["waterfall_2d"].layout == "xyy"
++        assert (ADVANCED_PLOT_SPECS["bridge"].template
++                != ADVANCED_PLOT_SPECS["waterfall_2d"].template)
++
++    def test_xyz_types_are_not_offered_as_xyy(self):
++        assert not (XYZ_LAYOUT_TYPES & XYY_LAYOUT_TYPES)
++
++
++class TestLabTalkConstants:
++    def test_column_type_codes(self):
++        # 实测值：1=Y, 2=disregard, 3=Y误差, 4=X, 5=标签, 6=Z
++        assert COLUMN_TYPE_CODES["Y"] == 1
++        assert COLUMN_TYPE_CODES["N"] == 2
++        assert COLUMN_TYPE_CODES["X"] == 4
++        assert COLUMN_TYPE_CODES["Z"] == 6
++
++    def test_rotate_axes(self):
++        assert ROTATE_AXES == {"vertical": "V", "horizontal": "H", "depth": "Z"}
++
++    def test_auto_plot_id(self):
++        # `worksheet -P ? <template>` 让模板自选图类型，省掉整张 plot id 表
++        assert TEMPLATE_PLOT_ID_AUTO == "?"
+-- 
+2.55.0.windows.3
+

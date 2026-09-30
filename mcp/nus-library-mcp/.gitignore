@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright/
+test-results/
+*.log
+
+# Never commit browser sessions or downloaded subscription content.
+.nus-library-profile/
+downloads/

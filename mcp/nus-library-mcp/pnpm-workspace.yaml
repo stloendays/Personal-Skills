@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: false
+storeDir: D:/NUS-Library-MCP/pnpm-store
+virtualStoreDir: D:/NUS-Library-MCP/pnpm-virtual
+cacheDir: D:/NUS-Library-MCP/pnpm-cache

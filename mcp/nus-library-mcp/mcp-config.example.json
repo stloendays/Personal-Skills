@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "nus-library": {
+      "command": "C:\\Users\\ASUS\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "C:\\Users\\ASUS\\Documents\\论文\\dist\\index.js"
+      ],
+      "env": {
+        "NUS_MCP_DATA_DIR": "D:\\NUS-Library-MCP",
+        "NUS_MCP_PROFILE_DIR": "D:\\NUS-Library-MCP\\profile",
+        "NUS_MCP_DOWNLOAD_DIR": "D:\\NUS-Library-MCP\\downloads",
+        "PLAYWRIGHT_BROWSERS_PATH": "D:\\NUS-Library-MCP\\playwright-browsers"
+      }
+    }
+  }
+}
+

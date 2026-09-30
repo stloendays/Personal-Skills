@@ -19,6 +19,16 @@ Last synchronized: 2026-09-30
 | `delegate-to-claude-code` | Hand a task from a Claude Desktop / Fable session to the local headless Claude Code and get the result back (`ask-claude.ps1`). | Claude Code | Active |
 | `nature-figures` | Origin 2024 / originlab MCP recipe for data figures. | Claude Code | Legacy, superseded by `figure-studio` |
 
+## Personal MCP servers
+
+Stored under [`mcp/`](mcp/README.md):
+
+| MCP | Purpose | Form |
+|---|---|---|
+| `nus-library-mcp` | NUSearch+ search, download through the NUS library proxy, PDF screening; agent-oriented job persistence, `nus_wait_job`, compact status with `nextStep`. | Full source (v0.3.0) |
+| `baidu-netdisk-full-proxy` | stdio bridge to Baidu Netdisk's official full MCP service; token only from an environment variable. | Single script |
+| `originlab-mcp-patches` | Local fixes and extensions to `garethbeaumo/originlab-mcp` (plot types, export QC, 3D, field notes). | Patch series on upstream |
+
 ## Repository structure
 
 Each skill is stored in its own top-level directory and contains its installable source structure:

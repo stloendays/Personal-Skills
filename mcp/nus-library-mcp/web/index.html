@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NUS Library Paper Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__glow"></div>
+      <div class="shell hero__content">
+        <div>
+          <p class="eyebrow">NUS LIBRARIES · PAPER WORKSPACE</p>
+          <h1>Paper Desk</h1>
+          <p class="lede">检索、下载、筛查，一处完成。</p>
+        </div>
+        <div class="status-card">
+          <span class="status-dot" id="authDot"></span>
+          <div><small>NUS 会话</small><strong id="authLabel">尚未检查</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell main-grid">
+      <section class="panel workflow-panel">
+        <div class="section-heading">
+          <div><p class="section-kicker">01 · ACCESS</p><h2>NUS 登录</h2></div>
+          <div class="button-row">
+            <button class="button button--primary" id="loginButton">登录 NUS</button>
+            <button class="button button--ghost" id="statusButton">检查状态</button>
+            <button class="button button--ghost" id="proxyButton">检查 NUS 权限</button>
+          </div>
+        </div>
+        <form id="referenceForm" class="search-form">
+          <div class="search-box">
+            <input id="referenceInput" name="target" required maxlength="2000" placeholder="按 DOI 或文章链接直接下载，例如 10.3390/s22093310" />
+            <button class="button button--secondary" type="submit">直接下载</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel search-panel">
+        <div class="section-heading"><div><p class="section-kicker">02 · SEARCH</p><h2>检索论文</h2></div></div>
+        <form id="searchForm" class="search-form">
+          <div class="search-box">
+            <input id="queryInput" name="query" required maxlength="500" placeholder="论文标题、DOI、作者或关键词" />
+            <button class="button button--accent" type="submit">搜索 NUSearch+</button>
+          </div>
+          <div class="filters">
+            <label><input type="checkbox" id="journalOnly" checked /> 仅期刊论文</label>
+            <label><input type="checkbox" id="fullTextOnly" checked /> 仅在线全文</label>
+            <label><input type="checkbox" id="peerReviewedOnly" /> 仅同行评审</label>
+            <label>每页 <select id="limitSelect"><option>5</option><option selected>10</option><option>15</option><option>25</option></select> 条</label>
+            <label>连续读取 <select id="maxPagesSelect"><option>1</option><option>2</option><option selected>3</option><option>5</option></select> 页</label>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="section-heading">
+          <div><p class="section-kicker">03 · SELECT</p><h2>搜索结果</h2></div>
+          <span class="result-count" id="resultCount">等待搜索</span>
+        </div>
+
+        <div id="batchControls" class="batch-controls" hidden>
+          <div class="batch-select-row">
+            <button class="selection-button selection-button--strong" id="selectAllButton" type="button">全选</button>
+            <button class="selection-button" id="selectRelevantButton" type="button">按阈值选择</button>
+            <button class="selection-button" id="clearSelectionButton" type="button">清空</button>
+            <strong id="selectedCount">已选 0 篇</strong>
+          </div>
+          <div class="batch-options">
+            <label>相似度阈值
+              <span class="range-control"><input type="range" id="similarityThreshold" min="0" max="1" step="0.05" value="0.65" /><output id="thresholdValue">0.65</output></span>
+            </label>
+            <label>并行任务
+              <select id="concurrencySelect"><option selected>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+            <label>单篇最长等待
+              <select id="maxWaitSelect"><option value="120">2 分钟</option><option value="300" selected>5 分钟</option><option value="600">10 分钟</option></select>
+            </label>
+            <div class="auto-check" aria-label="全文链接每两分钟自动复查">
+              <span class="auto-check__dot"></span>
+              <span>全文链接<strong>每 2 分钟自动复查</strong></span>
+            </div>
+          </div>
+          <button class="button button--primary" id="startBatchButton" type="button" disabled>下载并筛查所选论文</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <p>搜索论文标题、DOI、作者或关键词</p>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="panel jobs-panel" id="jobsPanel" hidden>
+        <div class="section-heading">
+          <div><p class="section-kicker">04 · QUEUE</p><h2>任务进度</h2></div>
+          <button class="icon-button" id="refreshJobs" title="刷新任务">↻</button>
+        </div>
+        <div id="jobSummary"></div>
+        <div id="jobItems" class="job-items"></div>
+        <section id="screeningSummary" class="screening-summary" hidden>
+          <h3>筛查摘要</h3>
+          <div id="screeningContent"></div>
+        </section>
+      </section>
+
+      <aside class="panel downloads-panel">
+        <div class="section-heading compact">
+          <div><p class="section-kicker">05 · FILES</p><h2>已下载</h2></div>
+          <button class="icon-button" id="refreshFiles" title="刷新">↻</button>
+        </div>
+        <p class="path" id="downloadPath">D:\NUS-Library-MCP\downloads</p>
+        <div class="button-stack">
+          <button class="button button--secondary" id="saveCurrentButton">保存当前 PDF</button>
+          <button class="button button--ghost" id="openFolderButton">打开下载目录</button>
+        </div>
+        <div id="files" class="files"></div>
+      </aside>
+
+      <section class="panel log-panel">
+        <div class="section-heading compact">
+          <div><p class="section-kicker">ACTIVITY</p><h2>运行记录</h2></div>
+          <button class="text-button" id="clearLog">清空</button>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="busy" id="busy" hidden>
+      <div class="spinner"></div><strong id="busyText">正在处理…</strong>
+      <span>正在连接 NUS 与全文来源</span>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
