@@ -63,6 +63,14 @@ Helpers: `compare` (Welch / Mann–Whitney / paired t with Hedges' g and a boots
   on the bottom, c on the right here) and whether the fractions are atomic or molar.
 - **UpSet, not Venn, beyond three sets.** A four-set Venn cannot show every intersection with
   area; `upset` shows exclusive intersections, sorted.
+- **Density colouring: KDE up to ~30 000 points, histogram above.** `density_scatter` picks this
+  itself. At 6 000 points (QSQ Fig. 2a, b) the histogram mode looked blocky.
+- **Clip clouds at physical limits.** Raincloud KDE tails run past impossible values, such as
+  1 − R² > 1 on QSQ Fig. 2c. Pass `bounds`.
+- **Near-ceiling metrics go on a deviation axis.** R² values piled at 0.99–1.00 collapse into one
+  column. Plot 1 − R² on a log axis, which carries the same information.
+- **Style tokens differ between project copies** (QSQ `BLUE`, AI4S `RU`). `advanced.py` takes
+  whichever exists, so it drops into any project's `style.py` unchanged.
 - **One red per panel still holds.** Every function's `highlight` takes one index, and the colour
   maps avoid red.
 

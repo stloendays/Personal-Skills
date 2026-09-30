@@ -113,6 +113,7 @@ is not listed, run the intake table, build the first figure, then add an entry.
   absolute realized L∞, not L∞/range; plotting L∞/range gives 1.08 / 0.93.
   In Fig. 2d / Fig. 8c the y data are log10 values, so reference lines go at
   log10(10) = 1 and log10(1) = 0, not at 10 and 1.
+- **Fig. 2 rebuilt 2026-09-30** with `advanced.py` (density scatter, slope forest, raincloud of 1 - R^2, bubble matrix); new stats asserted in make_fig2.py, caption updated. Not committed.
 - **Status** 2026-09-30: Figs 1, 5, 7 extended with render rows, SI Fig. S9 and a TOC added,
   captions for the new panels written into `paper/FIGURE_CAPTIONS.md` / `SUPPLEMENTARY_FIGURE_CAPTIONS.md`,
   sheets and release docx/pdf rebuilt. Not yet committed.

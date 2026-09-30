@@ -22,7 +22,14 @@ from matplotlib.patches import Circle, Polygon, Rectangle
 from matplotlib.ticker import FuncFormatter
 from scipy import stats
 
-from style import DARK_B, DARK_G, GRID, INK, LINE, MID, OTHER, PALE_B, RED, RU
+import style as _S
+
+# Project style.py copies diverge in naming (QSQ calls the blue BLUE, AI4S calls it RU); take what exists.
+INK, MID, GRID, LINE, OTHER, RED = (_S.INK, _S.MID, _S.GRID, _S.LINE, _S.OTHER, _S.RED)
+DARK_B = getattr(_S, "DARK_B", "#5A6480")
+DARK_G = getattr(_S, "DARK_G", "#5E7A52")
+PALE_B = getattr(_S, "PALE_B", "#C6CCDC")
+RU = getattr(_S, "RU", getattr(_S, "BLUE", "#7789B7"))
 
 # Signed quantities: warm = increase / positive, cool = decrease / negative (QSQ convention).
 POS, NEG = "#D8894E", "#4F86B0"
@@ -175,8 +182,11 @@ def _kde(x, grid, bw=None):
 
 
 def raincloud(ax, data, labels, colors=None, highlight=None, orient="h", cloud=0.42, box_w=0.07,
-              rain=0.26, point_size=5.0, bw=None, value_label=None, show_mean=False):
+              rain=0.26, point_size=5.0, bw=None, value_label=None, show_mean=False, positions=None,
+              point_alpha=1.0, swarm_d=0.018, bounds=(-np.inf, np.inf)):
     """Half-violin (cloud) + slim box + every point (rain). Groups at integer positions.
+    `bounds` clips each cloud to a physical range (e.g. log10(1 - R^2) <= 0); the KDE tail must not
+    draw values the quantity cannot take.
 
     orient "h": groups on y, top to bottom in list order; "v": groups on x, left to right.
     The box shows median and IQR, whiskers to 1.5 IQR. Points use a deterministic swarm.
@@ -186,7 +196,10 @@ def raincloud(ax, data, labels, colors=None, highlight=None, orient="h", cloud=0
     allv = np.concatenate([np.asarray(d, float) for d in data])
     span = np.ptp(allv) or 1.0
     grid = np.linspace(allv.min() - 0.08 * span, allv.max() + 0.08 * span, 300)
-    pos = np.arange(n)[::-1] if orient == "h" else np.arange(n)
+    if positions is not None:
+        pos = np.asarray(positions, float)
+    else:
+        pos = np.arange(n)[::-1] if orient == "h" else np.arange(n)
 
     def xy(p, v):
         return (v, p) if orient == "h" else (p, v)
@@ -196,7 +209,7 @@ def raincloud(ax, data, labels, colors=None, highlight=None, orient="h", cloud=0
         dens = _kde(d, grid, bw)
         dens = dens / (dens.max() or 1) * cloud
         lo, hi = np.percentile(d, [0.5, 99.5])
-        keep = (grid >= lo - 0.05 * span) & (grid <= hi + 0.05 * span)
+        keep = (grid >= max(lo - 0.05 * span, bounds[0])) & (grid <= min(hi + 0.05 * span, bounds[1]))
         g, h = grid[keep], dens[keep]
         pv = np.r_[g, g[::-1]]
         pp = np.r_[p + box_w * 0.9 + h, np.full(len(g), p + box_w * 0.9)]
@@ -215,10 +228,10 @@ def raincloud(ax, data, labels, colors=None, highlight=None, orient="h", cloud=0
                 solid_capstyle="butt")
         if show_mean:
             ax.plot(*xy(p, d.mean()), marker="D", ms=2.2, mfc="white", mec=INK, mew=0.5, zorder=6)
-        off = swarm(d, d_val=0.018 * span, d_off=0.035, max_off=rain / 2)
+        off = swarm(d, d_val=swarm_d * span, d_off=0.035, max_off=rain / 2)
         base = p - box_w * 0.9 - rain / 2
         X, Y = xy(base + off, d)
-        ax.scatter(X, Y, s=point_size, color=c, edgecolor=_dark(c), lw=0.3, zorder=4)
+        ax.scatter(X, Y, s=point_size, color=c, edgecolor=_dark(c), lw=0.3, zorder=4, alpha=point_alpha)
     if orient == "h":
         ax.set_yticks(pos)
         ax.set_yticklabels(labels)
@@ -336,7 +349,8 @@ def mirror(ax, a, b, labels=("positive", "negative"), bins=30, colors=(DARK_B, O
 # --------------------------------------------------------------------------- comparisons
 
 def forest(ax, labels, est, lo, hi, null=0.0, weights=None, pooled=None, pooled_label="Pooled",
-           highlight=None, value_label=None, fmt="%.2f", text_x=1.03, header=None):
+           highlight=None, value_label=None, fmt="%.2f", text_x=1.03, header=None, numbers=True,
+           ms_range=(2.2, 3.0)):
     """Effect sizes with CIs, one row each, null line, optional pooled diamond and a numeric column.
 
     The numeric column is drawn outside the axes at `text_x` (axes fraction); leave room for it.
@@ -345,23 +359,25 @@ def forest(ax, labels, est, lo, hi, null=0.0, weights=None, pooled=None, pooled_
     y = np.arange(n)[::-1] + (1.3 if pooled is not None else 0)
     est, lo, hi = map(lambda v: np.asarray(v, float), (est, lo, hi))
     w = np.ones(n) if weights is None else np.asarray(weights, float)
-    ms = 2.2 + 3.0 * np.sqrt(w / w.max())
+    ms = ms_range[0] + ms_range[1] * np.sqrt(w / w.max())
     cols = _colors(n, [DARK_B] * n, highlight)
     ax.axvline(null, color=MID, lw=0.5, ls=(0, (3, 2)), zorder=1)
     for yi, e, l, h, m, c in zip(y, est, lo, hi, ms, cols):
         ax.plot([l, h], [yi, yi], color=c, lw=0.8, zorder=2, solid_capstyle="butt")
         ax.plot(e, yi, marker="s", ms=m, color=c, mec="white", mew=0.3, zorder=3)
-        ax.text(text_x, yi, _fmt_minus((fmt + " [" + fmt + ", " + fmt + "]") % (e, l, h)),
-                transform=ax.get_yaxis_transform(), fontsize=ANNOT, va="center", ha="left", color=INK)
+        if numbers:
+            ax.text(text_x, yi, _fmt_minus((fmt + " [" + fmt + ", " + fmt + "]") % (e, l, h)),
+                    transform=ax.get_yaxis_transform(), fontsize=ANNOT, va="center", ha="left", color=INK)
     ticks, labs = list(y), list(labels)
     if pooled is not None:
         pm, pl, ph = pooled
         ax.axhline(0.65, color=LINE, lw=0.5)
         ax.add_patch(Polygon([[pl, 0], [pm, 0.28], [ph, 0], [pm, -0.28]], closed=True, fc=INK, ec=INK,
                              lw=0.4, zorder=3))
-        ax.text(text_x, 0, _fmt_minus((fmt + " [" + fmt + ", " + fmt + "]") % (pm, pl, ph)),
-                transform=ax.get_yaxis_transform(), fontsize=ANNOT, va="center", ha="left", color=INK,
-                fontweight="bold")
+        if numbers:
+            ax.text(text_x, 0, _fmt_minus((fmt + " [" + fmt + ", " + fmt + "]") % (pm, pl, ph)),
+                    transform=ax.get_yaxis_transform(), fontsize=ANNOT, va="center", ha="left", color=INK,
+                    fontweight="bold")
         ticks.append(0)
         labs.append(pooled_label)
     ax.set_yticks(ticks)
@@ -370,7 +386,7 @@ def forest(ax, labels, est, lo, hi, null=0.0, weights=None, pooled=None, pooled_
         ax.get_yticklabels()[-1].set_fontweight("bold")
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.7 if pooled is not None else -0.7, y.max() + 0.7)
-    if header:
+    if header and numbers:
         ax.text(text_x, y.max() + 0.75, header, transform=ax.get_yaxis_transform(), fontsize=ANNOT,
                 ha="left", va="bottom", color=INK, fontweight="bold")
     if value_label:
@@ -491,17 +507,20 @@ def corr_triangle(ax, R, labels, cmap=DIVERGE, vmin=-1, vmax=1, p=None, alpha=0.
 
 
 def bubble_matrix(ax, S, C, rows, cols, cmap=DIVERGE, vmin=None, vmax=None, smax=60.0, s_ref=None,
-                  highlight=None, xrot=35):
+                  highlight=None, xrot=35, norm=None):
     """Dot matrix: size encodes one quantity (S >= 0), colour another (C). Rows top-down.
 
-    `highlight` = (i, j) outlines that one cell in red. Returns the scatter (a mappable).
+    `highlight` = (i, j) outlines that one cell in red. NaN cells are left empty (no data there).
+    `norm` (e.g. TwoSlopeNorm centred on a threshold) overrides vmin/vmax. Returns the scatter (a mappable).
     """
     S, C = np.asarray(S, float), np.asarray(C, float)
     nr, nc = S.shape
     s_ref = s_ref or np.nanmax(S)
     jj, ii = np.meshgrid(np.arange(nc), np.arange(nr))
-    sc = ax.scatter(jj.ravel(), (nr - 1 - ii).ravel(), s=smax * S.ravel() / s_ref, c=C.ravel(), cmap=cmap,
-                    vmin=vmin, vmax=vmax, edgecolor=INK, lw=0.3, zorder=3)
+    ok = (np.isfinite(S) & np.isfinite(C)).ravel()
+    kw = dict(norm=norm) if norm is not None else dict(vmin=vmin, vmax=vmax)
+    sc = ax.scatter(jj.ravel()[ok], (nr - 1 - ii).ravel()[ok], s=smax * S.ravel()[ok] / s_ref, c=C.ravel()[ok],
+                    cmap=cmap, edgecolor=INK, lw=0.3, zorder=3, **kw)
     if highlight is not None:
         i, j = highlight
         ax.add_patch(Rectangle((j - 0.5, nr - 1 - i - 0.5), 1, 1, fc="none", ec=RED, lw=0.9, zorder=4))
@@ -685,6 +704,36 @@ def upset(pg, x, y, w, h, sets, max_bars=12, highlight=None, bar_color=DARK_B, s
 
 
 # --------------------------------------------------------------------------- model evaluation
+
+def density_scatter(ax, x, y, logx=False, logy=False, method="auto", bins=90, cmap=SEQ, s=2.0, zorder=2,
+                    floor=0.08, **kw):
+    """Every point, coloured by local point density, densest drawn last.
+
+    method "kde" (smooth; default up to 30 000 points) colours by a Gaussian KDE evaluated at each point,
+    scaled to [0, 1]; "hist" (fast, for 10^5-10^6 points) by log10 of the count in its 2-D bin, which
+    looks blocky at small n. Density is computed in log space on log axes. `floor` keeps the sparsest
+    points off white. Rasterized, so the SVG stays small while text stays live.
+    """
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    u = np.log10(x) if logx else x
+    v = np.log10(y) if logy else y
+    if method == "auto":
+        method = "kde" if len(x) <= 30000 else "hist"
+    if method == "kde":
+        uv = np.vstack([u, v])
+        z = stats.gaussian_kde(uv)(uv)
+        z = floor + (1 - floor) * z / z.max()
+        vmax = 1.0
+    else:
+        H2, xe, ye = np.histogram2d(u, v, bins=bins)
+        ix = np.clip(np.searchsorted(xe, u, side="right") - 1, 0, bins - 1)
+        iy = np.clip(np.searchsorted(ye, v, side="right") - 1, 0, bins - 1)
+        z = np.log10(H2[ix, iy])
+        vmax = None
+    o = np.argsort(z, kind="stable")
+    return ax.scatter(x[o], y[o], c=z[o], s=s, cmap=cmap, lw=0, rasterized=True, zorder=zorder, vmin=0,
+                      vmax=vmax, **kw)
+
 
 def parity(ax, ref, pred, unit="", tol=None, density=True, cmap=SEQ, s=2.0, highlight=None,
            stats_loc=(0.04, 0.96), resid_inset=True, bins=80, lim=None):
