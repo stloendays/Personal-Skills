@@ -13,6 +13,8 @@ TIER0 = [
     "**/*protocol*.md",
     "**/*PROTOCOL*.md",
     "VERSION",
+    "include/*.h",
+    "include/*.hpp",
     "include/**/*.h",
     "include/**/*.hpp",
 ]
