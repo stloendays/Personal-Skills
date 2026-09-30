@@ -15,6 +15,10 @@ The split is real and deliberate: `render-venv` cannot compose, `pur_bridge_env`
 cannot render atoms. This is why the two-stage pattern exists. Do not try to
 merge them.
 
+Advanced chart types (raincloud, forest, UpSet, Taylor, ternary, clustered heatmap with
+dendrograms, parity density, free-energy diagram) need nothing beyond matplotlib + numpy + scipy:
+`assets/advanced.py`. Ternary no longer needs Origin; mpltern is not installed and not needed.
+
 Not installed anywhere, do not offer: seaborn, cairosvg, svgutils, ASE,
 adjustText, Inkscape. `convert` on PATH is Windows' own, **not** ImageMagick.
 
@@ -104,8 +108,7 @@ Installed at `D:\BaiduNetdiskDownload\Origin\Origin64.exe`; MCP checkout
 `docs/FIELD_NOTES.md`).
 
 **Default to matplotlib instead.** Origin earns its place only for plot types
-that are genuinely painful elsewhere — ternary diagrams, some 3D surface/contour
-work, Origin-native templates a collaborator already owns.
+that are genuinely painful elsewhere — some 3D surface/contour work, Origin-native templates a collaborator already owns.
 
 The MCP server process and the Origin-side bridge are separate. Start the Origin
 MCP Bridge Start App (or run the checkout's `addon.py` inside Origin) first;

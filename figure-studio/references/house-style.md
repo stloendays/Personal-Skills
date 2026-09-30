@@ -63,6 +63,9 @@ Rules:
 - Diverging palettes (RdYlBu and friends) centre on the null value, and the
   null must be stated in the caption.
 - Sequential data never gets a rainbow. Use a perceptually uniform ramp.
+- Ready-made maps in `advanced.py`: `DIVERGE` (navy–blue–white–orange–brown, white at the null,
+  no red/green), `SEQ` (white → navy) and `SEQ_G` (white → dark green). Signed changes use
+  `POS #D8894E` / `NEG #4F86B0`, so `RED` stays free for the one highlighted element.
 
 ## Per-project divergence
 

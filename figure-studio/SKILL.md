@@ -7,7 +7,9 @@ description: >-
   配图, 论文图, plot this, make a chart, build Figure 3, tidy this figure for
   submission, add a structure diagram. Owns the intake table, the verified local
   toolchain (matplotlib, RDKit, OVITO, Origin MCP), the per-project style
-  registry, panel composition, and the accumulated silent-failure list.
+  registry, panel composition, the accumulated silent-failure list, and a library
+  of advanced chart types (raincloud, forest, UpSet, Taylor, parity density,
+  ternary, clustered heatmap, corrplot, free-energy diagram, 高级图表).
 ---
 
 # Figure Studio
@@ -47,6 +49,8 @@ Then read the references you actually need:
 - `references/toolchain.md` — what is installed, which interpreter, when to use which
 - `references/house-style.md` — typography, palette, the `Page` contract
 - `references/composition.md` — panel grammar, chart-type choice, layouts that are not 2×2
+- `references/advanced-charts.md` — claim → advanced chart (raincloud, forest, UpSet, Taylor, parity,
+  ternary, clustered heatmap, free-energy diagram, …) implemented in `assets/advanced.py`
 - `references/traps.md` — verified silent failures; read before touching Origin
 - `projects/registry.md` — per-project visual identity
 
@@ -157,12 +161,18 @@ It is also the evidence for rule 1. Its first build drew an O···O contact tha
 cut straight through the donor's own C=O, under a caption reading N–H···O=C.
 Every call returned success. Looking at the PNG is what caught it.
 
+`assets/advanced_gallery.py` builds all 20 chart types in `advanced.py` on synthetic data
+(`AdvancedGallery_A/B/C`) and audits each page. Run it after editing `advanced.py` and look at the
+three PNGs. Its first build shipped a legend on the data, a colour-bar label on a Taylor diagram and a
+stats line running into the next panel. The audit caught none of them.
+
 ## Where figures live
 
 ```
 <project>/analysis/figures_composite/
     style.py            # project's visual system; copy, do not import across projects
     layout.py           # legend boxes and the overlap audit
+    advanced.py         # advanced chart types, if the project uses any
     chem.py             # skeletal primitives, if the project draws structures
     make_sheet.py       # composes the figures into one sheet (svg/pdf/png)
     figN/

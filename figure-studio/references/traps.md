@@ -4,6 +4,20 @@ Every entry here was hit for real on this machine. The common shape: **the call
 returns `ok` and the artifact is wrong.** That is why looking at the PNG is a
 rule and not a suggestion.
 
+## Advanced charts (`advanced.py`)
+
+**Contour `linestyles` does not take a dash tuple.** `ax.contour(..., linestyles=(0, (2, 2)))`
+raises `Do not know how to convert [0, (2, 2), ...] to dashes` in matplotlib 3.11. Use `"dashed"`.
+
+**The audit checks text against text only, and three defects slipped past it on the gallery's first
+build.** A dumbbell legend sat on the bottom rows (a sorted dumbbell has no free corner, so the
+legend now goes above the axes). A colour-bar label sat on a Taylor diagram's RMSE arcs. A one-line
+stats readout ran into the next panel. Contour labels (`clabel`) are in `ax.texts` and are audited;
+arcs, gridlines and data marks are not.
+
+**A mean label beside a violin covers the swarm.** Put the mean under the tick label
+(`violin_box_points` does), not next to the marker.
+
 ## Origin via the MCP
 
 Read this section in full before an Origin session. Fuller notes:

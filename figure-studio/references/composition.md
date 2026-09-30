@@ -94,6 +94,18 @@ station spacing, not smaller type.
 | Matrix of pairwise values | heatmap, diverging palette centred on the null | 3D surface |
 | Flow / budget between states | Sankey or waterfall | grouped bar |
 | Same quantity across many conditions | small multiples on shared axes | one crowded panel |
+| An effect across datasets / subgroups, with CI | forest plot | grouped bar with error bars |
+| Per-item change between two conditions | dumbbell | slopegraph, bump chart |
+| Overlap among 4+ sets | UpSet | 4- or 5-set Venn |
+| Many-point model vs. reference | density-coloured parity + residual inset | plain scatter that saturates |
+| Several models vs. one reference (s.d., r, RMSE) | Taylor diagram | three separate bar charts |
+| Property over a 3-component composition | ternary contour | three binary cuts |
+| Candidates over 4–8 objectives | parallel coordinates, one in red | radar |
+| Reaction energetics | free-energy step diagram | line plot through states |
+
+Implementations of the last eight, plus raincloud, ridgeline, mirror density, corrplot, bubble
+matrix, clustered heatmap, annotated scan grid, calibration and Pareto front, are in
+`assets/advanced.py`. The claim-to-function map is `references/advanced-charts.md`.
 
 ## Refuse to draw these
 
@@ -109,6 +121,9 @@ Each of these shipped in a real draft of this user's work and had to be pulled:
 - **A trend line through n = 3** without stating the model and its uncertainty.
 - **3D bars, 3D pies, or any 3D used for a 2D quantity.** 3D is for geometry —
   atoms, surfaces, real space. Never for decoration.
+- **Decorative chart types from chart galleries** (hiplot and similar): radar, pie, donut, rose,
+  moon, waffle, circular barplot, word cloud, streamgraph. They encode by angle or area where
+  position would do; the list with reasons is at the end of `advanced-charts.md`.
 - **Dual y-axes** unless the two series share units. The crossing point is an
   artifact of the scaling and reviewers read it as meaning.
 
