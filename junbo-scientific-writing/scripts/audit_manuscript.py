@@ -19,7 +19,7 @@ BLOCKER_PATTERNS = [
 ]
 
 WARNING_PATTERNS = [
-    (re.compile(r"^\s*\$\s*$", re.M), "Single-dollar display delimiter line found; use $ for display math"),
+    (re.compile(r"^\s*\$\s*$", re.M), "Single-dollar display delimiter line found; use $$ for display math"),
     (re.compile(r"evidence-grounded", re.I), "Consider whether 'evidence-grounded' is necessary or AI-generic"),
     (re.compile(r"AI-guided", re.I), "Consider whether 'AI-guided' is scientifically specific enough"),
     (
@@ -70,7 +70,7 @@ def audit(path: Path, repo_root: Path | None, *, final: bool = False) -> tuple[l
         else:
             warnings.append(message)
 
-    if text.count("$") % 2 != 0:
+    if text.count("$$") % 2 != 0:
         blockers.append("Unbalanced $$ display-math delimiters")
 
     captions = [int(x) for x in FIGURE_CAPTION_RE.findall(text)]
