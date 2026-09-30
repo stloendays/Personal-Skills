@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type {
   APIResponse,
@@ -22,11 +22,13 @@ import {
   extractDoi,
   filenameFromDisposition,
   hasPdfSignature,
+  hyphenateProxyHost,
   isTrustedSummonLink,
   isNusEresourcesIdentityGate,
   isNusAdfsSignInPage,
   isNusProxiedUrl,
   isAuthEndpointUrl,
+  isBotChallengePage,
   isBrowserSessionLost,
   isLikelySignInPage,
   isSafeExternalHttpUrl,
@@ -65,6 +67,7 @@ interface PageState {
   title: string;
   likelyLoginPage: boolean;
   likelyAccessDenied: boolean;
+  likelyBotChallenge: boolean;
   likelyNusAccessChoicePage: boolean;
   likelyNusAdfsSignInPage: boolean;
   pdfCandidates: Array<{ text: string; url: string }>;
@@ -138,6 +141,19 @@ export class NusBrowser {
     ]);
     process.env.PLAYWRIGHT_BROWSERS_PATH ||= this.config.browsersDir;
     const { chromium } = await import("playwright");
+
+    // Do not even try to launch on a profile another live server holds: a second
+    // Chromium on the same user-data-dir hands its request to the running one
+    // and exits, which opens stray tabs in, and disturbs, that other session.
+    const holder = await this.profileOwner();
+    if (holder && (await stat(path.join(this.config.profileDir, "lockfile")).then(() => true, () => false))) {
+      throw new Error(
+        `Cannot start the NUS browser profile at ${this.config.profileDir}. ` +
+          `It is held by another NUS Library process (pid ${holder.pid}, ${holder.program}, since ${holder.startedAt}): ` +
+          "another Claude/Codex session's MCP server or the GUI. Only one process can use the profile; " +
+          "ask the user to close that session or the GUI window, then retry.",
+      );
+    }
 
     let context: BrowserContext;
     try {
@@ -532,6 +548,10 @@ export class NusBrowser {
         }
         automationActions.push(`${route.via} route returned no PDF`);
         last = attempt;
+        // An anonymous direct hop meets the same bot check without the entitlement.
+        if (attempt.botCheck) {
+          return { ...attempt, automationActions, resolvedVia: "none" };
+        }
         const isFinalRoute = route === routes[routes.length - 1];
         if (!isFinalRoute || !keepPage || !last.requiresManualAction) await reclaim();
       }
@@ -655,6 +675,8 @@ export class NusBrowser {
       }
 
       const state = await this.pageState(page);
+      const challenged = await this.challengedPage(ownedPages, page, state);
+      if (challenged) return this.botCheckHandOff(paper, automationActions, challenged, state);
       // A licensed page reached through the proxy still renders the publisher's
       // "Sign in" header, so a sign-in signal alone must not end the attempt —
       // hand back to the user only once there is no PDF control left to click.
@@ -786,6 +808,42 @@ export class NusBrowser {
       instruction:
         "没有检测到下一步安全的 PDF/全文操作。浏览器会停在当前页面；请手动打开 PDF 后点击“保存当前 PDF”。",
       ...(await this.pageState(page)),
+    };
+  }
+
+  /** The owned page a publisher bounced through its bot check, if any. */
+  private async challengedPage(ownedPages: Iterable<Page>, current: Page, state?: PageState): Promise<Page | undefined> {
+    if (state?.likelyBotChallenge) return current;
+    for (const item of ownedPages) {
+      if (item.isClosed()) continue;
+      const title = await item.title().catch(() => "");
+      if (isBotChallengePage(title, item.url())) return item;
+    }
+    return undefined;
+  }
+
+  /**
+   * Stop at a publisher bot check. It targets automated browsers, so retrying
+   * only burns the route budget; the article goes back to the user instead.
+   */
+  private async botCheckHandOff(
+    paper: PaperResult | Record<string, unknown>,
+    automationActions: string[],
+    challenged: Page,
+    state: PageState,
+  ): Promise<Record<string, unknown>> {
+    const articleUrl = challenged.url().replace(/([?&])ref=cra_js_challenge[^&]*&?(fr=[^&]*&?)?/i, "$1").replace(/[?&]$/, "");
+    await challenged.bringToFront().catch(() => undefined);
+    return {
+      paper,
+      downloaded: false,
+      requiresManualAction: true,
+      botCheck: true,
+      articleUrl,
+      automationActions: [...automationActions, "Publisher bot check blocked the automated browser; stopped instead of retrying"],
+      instruction:
+        "出版商的人机验证拦下了自动浏览器（不会也不应绕过）。请在自己的浏览器里打开 articleUrl（已经过 NUS 代理），下载 PDF。",
+      ...state,
     };
   }
 
@@ -1078,6 +1136,9 @@ export class NusBrowser {
         page = afterClickAutomation.page;
         ownedPages.add(page);
         automationActions.push(...afterClickAutomation.actions);
+        // A bot check answers every further click the same way; stop clicking
+        // now and let the hand-off below report it.
+        if (await this.challengedPage(ownedPages, page)) break;
       }
 
       if (!officialFallbackTried) {
@@ -1105,6 +1166,20 @@ export class NusBrowser {
       }
 
       const state = canSearchLinks ? await this.pageState(page) : beforeSearchState;
+      const challenged = await this.challengedPage(ownedPages, page, state);
+      if (challenged) {
+        this.page = challenged;
+        const result = await this.botCheckHandOff(this.publicResult(paper), automationActions, challenged, state);
+        await emit("manual_required", "Publisher bot check blocked the automated browser", result);
+        return {
+          index,
+          title: paper.title,
+          status: "manual_required",
+          attempts: attempt,
+          elapsedSec: elapsedSec(),
+          result,
+        };
+      }
       const remainingMs = maxWaitMs - (Date.now() - started);
       if (remainingMs <= 0) {
         this.page = page;
@@ -1194,10 +1269,32 @@ export class NusBrowser {
       .waitForEvent("download", { timeout: 90_000 })
       .catch(() => undefined);
     let response: Response | null = null;
+    // Remember the navigation that failed, so a TLS error on a dotted proxy
+    // host part-way through a redirect chain can be retried on the hyphenated host.
+    let failedNavigation: string | undefined;
+    const onFailed = (request: { isNavigationRequest(): boolean; url(): string }) => {
+      if (request.isNavigationRequest()) failedNavigation = request.url();
+    };
+    page.on("requestfailed", onFailed);
     try {
       response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90_000 });
     } catch (error) {
-      if (!/Download is starting/i.test(String(error))) throw error;
+      const message = String(error);
+      // The error text varies (ERR_CERT_COMMON_NAME_INVALID, or "interrupted by
+      // another navigation to chrome-error://"), so key on the failed host itself.
+      const retry = failedNavigation ? hyphenateProxyHost(this.config.proxyOrigin, failedNavigation) : undefined;
+      if (retry) {
+        // Chromium commits its own error page right after the failure; navigating
+        // before that lands gets interrupted by it, so let it settle first.
+        await page.waitForURL(/^chrome-error:/, { timeout: 5_000 }).catch(() => undefined);
+        await page.waitForLoadState("domcontentloaded").catch(() => undefined);
+        response = await page.goto(retry, { waitUntil: "domcontentloaded", timeout: 90_000 }).catch((second) => {
+          if (!/Download is starting/i.test(String(second))) throw second;
+          return null;
+        });
+      } else if (!/Download is starting/i.test(message)) throw error;
+    } finally {
+      page.off("requestfailed", onFailed);
     }
     const immediateDownload = await Promise.race([
       downloadPromise,
@@ -1756,21 +1853,32 @@ export class NusBrowser {
     const anchors = page.locator(
       "a[href], button, [role='button'], input[type='button'], input[type='submit']",
     );
+    // Read every control in one round trip. Publisher pages carry hundreds of
+    // links, and five calls per link took minutes on ScienceDirect.
+    const controls = await anchors
+      .evaluateAll((elements) =>
+        elements.slice(0, 500).map((element) => {
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          const attribute = (name: string) => element.getAttribute(name) || "";
+          return {
+            visible: rect.width > 0 && rect.height > 0 && style.visibility !== "hidden",
+            text: `${(element as HTMLElement).innerText || ""} ${attribute("value")} ${attribute("aria-label")} ${attribute("title")}`
+              .replace(/\s+/g, " ")
+              .trim(),
+            href: attribute("href"),
+          };
+        }),
+      )
+      .catch(() => [] as Array<{ visible: boolean; text: string; href: string }>);
     const matches: Array<{ locator: Locator; score: number }> = [];
-    for (let i = 0; i < Math.min(await anchors.count(), 500); i += 1) {
-      const locator = anchors.nth(i);
-      if (!(await locator.isVisible().catch(() => false))) continue;
-      const text = `${await locator.innerText().catch(() => "")} ${
-        (await locator.getAttribute("value")) || ""
-      } ${
-        (await locator.getAttribute("aria-label")) || ""
-      } ${(await locator.getAttribute("title")) || ""}`.trim();
-      const href = (await locator.getAttribute("href")) || "";
+    controls.forEach((control, i) => {
+      if (!control.visible) return;
       // PDF links of cited or recommended papers name another article.
-      if (href && pointsToOtherArticle(href, page.url())) continue;
-      const score = scoreFullTextCandidate(text, href, templates.pdfLinkLabels);
-      if (score > 0) matches.push({ locator, score });
-    }
+      if (control.href && pointsToOtherArticle(control.href, page.url())) return;
+      const score = scoreFullTextCandidate(control.text, control.href, templates.pdfLinkLabels);
+      if (score > 0) matches.push({ locator: anchors.nth(i), score });
+    });
     return matches.sort((a, b) => b.score - a.score).map((item) => item.locator);
   }
 
@@ -1970,6 +2078,7 @@ export class NusBrowser {
         !likelyNusAccessChoicePage &&
         isLikelySignInPage(body, page.url(), hasVisiblePasswordField),
       likelyAccessDenied: /access denied|not authorized|no access|institutional access required/i.test(body),
+      likelyBotChallenge: isBotChallengePage(await page.title().catch(() => ""), page.url(), body),
       likelyNusAccessChoicePage,
       likelyNusAdfsSignInPage,
       pdfCandidates,

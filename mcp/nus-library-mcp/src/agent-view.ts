@@ -96,7 +96,14 @@ function jobNextStep(job: JobLike): string {
   if (job.status === "completed") {
     return "Every paper is downloaded and screened. Use each item's path and analysisJson; call nus_job_status with detail='full' only if the full sections are needed.";
   }
-  return "Some items need attention. manual_required pages stay open in the managed browser: the user can open the PDF there, then call nus_download_current_pdf. Failed items can be retried with nus_download_reference using their DOI.";
+  const botChecked = job.items.some((item) => /bot check/i.test(item.message || ""));
+  return (
+    "Some items need attention. " +
+    (botChecked
+      ? "Items whose message mentions a bot check were stopped by the publisher's check on automated browsers (never try to get past it): give the user each item's url (already through the NUS proxy) to download in their own browser, then call nus_analyze_pdf on the saved files. "
+      : "") +
+    "Other manual_required pages stay open in the managed browser: the user can open the PDF there, then call nus_download_current_pdf. Failed items can be retried with nus_download_reference using their DOI."
+  );
 }
 
 export function compactJob(job: JobLike, detail: Detail = "summary") {

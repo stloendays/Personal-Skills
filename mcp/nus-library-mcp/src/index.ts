@@ -63,11 +63,24 @@ function tool<T>(operation: () => Promise<T>) {
  * Add what the agent should do next to a single-paper browser result. The
  * browser layer's instruction text is written for the GUI's buttons.
  */
-function withNextStep(result: Record<string, unknown>) {
+function withNextStep(raw: Record<string, unknown>) {
+  // Signed CDN links carry kilobyte-long tokens that only cost context.
+  const result =
+    typeof raw.sourceUrl === "string" && raw.sourceUrl.length > 200
+      ? { ...raw, sourceUrl: raw.sourceUrl.split("?")[0] }
+      : raw;
   if (result.downloaded) {
     return {
       ...result,
       nextStep: `Saved to ${String(result.path)}. Call nus_analyze_pdf with this path for abstract/methods/results/conclusion.`,
+    };
+  }
+  if (result.botCheck) {
+    return {
+      ...result,
+      needsUser: true,
+      nextStep:
+        "The publisher's bot check blocked the automated browser for this PDF; do not try to get past it. Give the user articleUrl (already through the NUS proxy) to open in their own browser and save the PDF, then call nus_analyze_pdf on the saved file (nus_list_downloads with folder set to their download folder finds it).",
     };
   }
   if (result.requiresManualAction) {

@@ -97,6 +97,15 @@ PDF。它不会填写、读取或保存密码；若 NUS 登录页的账号和密
   进程占用时，错误里写明占用者的 pid、程序和启动时间（记录在 `browser-owner.json`）。
 - **不再点错论文**：出版商页面上指向其他 PII/DOI 的 PDF 链接（参考文献、推荐文章）不再作为候选。
 - **代理检查不堆标签页**：反复调用 `nus_proxy_status` 复用同一个登录页标签。
+- **出版商人机验证（Cloudflare「请稍候/Just a moment」、ScienceDirect `cra_js_challenge`）**：这类检查
+  针对自动化浏览器，MCP 识别后立即停手，不重试也不尝试绕过；结果带 `botCheck: true` 和已经过 NUS
+  代理的 `articleUrl`，由用户在自己的浏览器里下载，再用 `nus_analyze_pdf` 分析。实测 ScienceDirect
+  （Elsevier）会触发；ACS、Science、Springer、Wiley、AIP 经代理可以自动下载。
+- **多级代理主机名**：NUSearch+ 链接经 `login?url=` 会跳到 `dx.doi.org.libproxy1.nus.edu.sg` 这类多级
+  主机名，NUS 通配证书不覆盖，TLS 失败；现在自动改写成 `dx-doi-org.libproxy1.nus.edu.sg` 重试。
+- **找 PDF 按钮提速**：一次在页面内读取全部链接再打分，ScienceDirect 页面从约 2 分钟降到 1 秒级。
+- **同一资料夹只允许一个进程**：另一个活着的 MCP/GUI 持有资料夹时直接报错，不再启动第二个 Chromium
+  （第二个会把请求转交给正在运行的那个，打断它的下载）。
 
 `scripts\agent-smoke.mjs` 在不打开浏览器的前提下走一遍列表、状态、等待和 PDF 分析工具：
 

@@ -86,6 +86,26 @@ export function nusProxyUrl(proxyOrigin: string, target: string): string {
 }
 
 /** True once a URL has been routed onto the library proxy's rewritten host space. */
+/**
+ * Rewrite a dotted EZproxy host (pubs.aip.org.libproxy1.nus.edu.sg) to the
+ * hyphenated form (pubs-aip-org.libproxy1.nus.edu.sg). The proxy's wildcard
+ * certificate covers one label only, so the dotted form fails TLS. Returns
+ * undefined when the URL is not a dotted proxy host.
+ */
+export function hyphenateProxyHost(proxyOrigin: string, value: string): string | undefined {
+  try {
+    const proxyHost = new URL(proxyOrigin).hostname;
+    const url = new URL(value);
+    if (!url.hostname.endsWith(`.${proxyHost}`)) return undefined;
+    const prefix = url.hostname.slice(0, -(proxyHost.length + 1));
+    if (!prefix.includes(".")) return undefined;
+    url.hostname = `${prefix.replace(/\./g, "-")}.${proxyHost}`;
+    return url.toString();
+  } catch {
+    return undefined;
+  }
+}
+
 export function isNusProxiedUrl(proxyOrigin: string, value: string): boolean {
   try {
     const proxyHost = new URL(proxyOrigin).hostname;
@@ -242,6 +262,20 @@ export function isLikelySignInPage(
   } catch {
     return false;
   }
+}
+
+/**
+ * True when a publisher answered with a bot check (Cloudflare interstitial,
+ * ScienceDirect's cra_js_challenge bounce) instead of the content. The check
+ * is aimed at automated browsers, so the automation must stop and hand the
+ * article to the user rather than retry or try to get past it.
+ */
+export function isBotChallengePage(title: string, url: string, bodyText = ""): boolean {
+  if (/[?&]ref=cra_js_challenge\b/i.test(url)) return true;
+  if (/^\s*(?:(?:just a moment|attention required|verify you are human|one more step)\b|请稍候)/i.test(title)) return true;
+  return /verifying you are human|checking your browser before accessing|cf-chl-|challenge-platform/i.test(
+    bodyText.slice(0, 20_000),
+  );
 }
 
 /** True when the URL path is an identity-provider endpoint (not merely "author" in the path). */

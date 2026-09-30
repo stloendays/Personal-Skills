@@ -278,6 +278,7 @@ export class ResearchJobManager {
           item.url = event.url;
           const result = event.result as Record<string, unknown> | undefined;
           if (typeof result?.path === "string") item.path = result.path;
+          if (typeof result?.articleUrl === "string") item.url = result.articleUrl;
           job.updatedAt = new Date().toISOString();
           await this.persist(job);
         },

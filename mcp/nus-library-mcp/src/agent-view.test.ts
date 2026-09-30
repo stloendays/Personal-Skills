@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { compactJob, compactManifest, isDone, jobNeedsUser, preview, type JobLike } from "./agent-view.js";
 import { ManifestRunner } from "./manifest.js";
-import { isAuthEndpointUrl, pointsToOtherArticle } from "./utils.js";
+import { hyphenateProxyHost, isAuthEndpointUrl, isBotChallengePage, pointsToOtherArticle } from "./utils.js";
 
 function job(overrides: Partial<JobLike> = {}): JobLike {
   return {
@@ -132,4 +132,22 @@ test("isAuthEndpointUrl does not treat author paths as login", () => {
   assert.equal(isAuthEndpointUrl("https://pubs.acs.org/author/Smith"), false);
   assert.equal(isAuthEndpointUrl("https://login.libproxy1.nus.edu.sg/login?url=x"), true);
   assert.equal(isAuthEndpointUrl("https://vafs.u.nus.edu/adfs/ls/"), true);
+});
+
+test("isBotChallengePage recognises publisher bot checks only", () => {
+  assert.equal(isBotChallengePage("Ceria nanoclusters - ScienceDirect", "https://www-sciencedirect-com.libproxy1.nus.edu.sg/science/article/pii/S0039602816300231?ref=cra_js_challenge&fr=RR-16"), true);
+  assert.equal(isBotChallengePage("请稍候…", "https://pubs.aip.org/jcp/article/151/18/184703"), true);
+  assert.equal(isBotChallengePage("Just a moment...", "https://www.science.org/doi/10.1126/science.1191778"), true);
+  assert.equal(isBotChallengePage("Ceria nanoclusters - ScienceDirect", "https://www.sciencedirect.com/science/article/pii/S0039602816300231"), false);
+  assert.equal(isBotChallengePage("Article", "https://example.org/a", "Please sign in to continue"), false);
+});
+
+test("hyphenateProxyHost rewrites only dotted proxy hosts", () => {
+  const origin = "https://libproxy1.nus.edu.sg";
+  assert.equal(
+    hyphenateProxyHost(origin, "https://pubs.aip.org.libproxy1.nus.edu.sg/jcp/article/151/18/184703"),
+    "https://pubs-aip-org.libproxy1.nus.edu.sg/jcp/article/151/18/184703",
+  );
+  assert.equal(hyphenateProxyHost(origin, "https://pubs-aip-org.libproxy1.nus.edu.sg/x"), undefined);
+  assert.equal(hyphenateProxyHost(origin, "https://pubs.aip.org/x"), undefined);
 });
