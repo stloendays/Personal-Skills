@@ -1,9 +1,9 @@
 ---
-name: reproduce-rh-ceo2-vasp
-description: Plan, diagnose, validate, monitor, or archive the user's Rh-CeO2 VASP reproduction on NUS Vanda/PBS, including CeO2, Rh/Rh3 structures, H or CH4 adsorption, Bader/DOS, convergence, restarts, energy definitions, and Figure 2d.
+name: nus-research-meeting
+description: Plan, diagnose, validate, monitor, archive, or report the user's NUS Rh-CeO2 / Dynamic-SMSI VASP work on Vanda/PBS, including CeO2, Rh/Rh3 structures, CeOx layers or clusters on Rh(111), H or CH4 adsorption, Bader/DOS, convergence, restarts, energy definitions, Figure 2d, and the group-meeting (组会) decks, speaker notes, parameter slides and OVITO structure figures.
 ---
 
-# Rh-CeO2 VASP reproduction bridge
+# NUS research meeting bridge (Rh-CeO2 VASP work and group-meeting reports)
 
 This is a Claude-compatible bridge. The canonical detailed skill remains
 read-only at:
@@ -45,6 +45,21 @@ project rules supersede stale historical text in older README/status files.
 Bundled validators and references remain available under the canonical Codex
 skill directory. Treat them as read-only shared tooling; copy to a new Claude
 development location before any requested modification.
+
+## Group-meeting decks
+
+For any deck, speaker notes, parameter slide, literature screenshot, Dropbox
+upload or deliverable package, read `references/group-meeting-deck.md` in this
+skill first. Its main rules:
+
+- The title slide is centred, every slide carries its real page number, and
+  the slide text is in English.
+- Speaker notes are written by default, with the English paragraph first and
+  then the Chinese paragraph.
+- There is one "INCAR: key parameters" slide. It has no full INCAR, no
+  technical tags, no job-script/acceptance slide and no stage A.
+- Anything set from a source carries a screenshot of that source.
+- Every page is checked in the `Export-Slides.ps1` PNG export.
 
 ## Structure figures: framing contract (user-set 2026-09-19, revised 2026-09-24)
 

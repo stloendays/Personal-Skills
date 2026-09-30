@@ -1,9 +1,9 @@
 ---
-name: reproduce-rh-ceo2-vasp
-description: "Plan, run, diagnose, validate, and archive the user's Rh-CeO2 SMSI paper reproduction with VASP on NUS Vanda/PBS. Use for this project's CeO2 bulk or (111) slab, Rh/Rh3-CeO2 structures, vacancies, H/CH4 adsorption, Bader/DOS work, PBS submissions, convergence failures, energy-reference definitions, personal-allocation accounting, result handoff, or updates to lessons learned. Trigger on the Rh-CeO2 reproduction workspace, Vanda jobs, VASP inputs/outputs, or requests to continue reproducing the first paper."
+name: nus-research-meeting
+description: "Plan, run, diagnose, validate, archive, and report the user's NUS Rh-CeO2 / Dynamic-SMSI VASP work on Vanda/PBS, including the group-meeting (组会) decks and structure figures. Use for this project's CeO2 bulk or (111) slab, Rh/Rh3-CeO2 structures, CeOx layers or clusters on Rh(111), vacancies, H/CH4 adsorption, Bader/DOS work, PBS submissions, convergence failures, energy-reference definitions, personal-allocation accounting, result handoff, updates to lessons learned, and group-meeting PPT, speaker notes, parameter slides, and OVITO structure figures. Trigger on the Rh-CeO2 / ComputeChem workspace, Vanda jobs, VASP inputs/outputs, 组会 / group meeting / 汇报 decks, or requests to continue reproducing the first paper."
 ---
 
-# Rh-CeO2 VASP reproduction
+# NUS research meeting: Rh-CeO2 VASP work and group-meeting reports
 
 Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction choices, live calculations, diagnostic snapshots, and validated results. Optimize for scientific validity and bounded personal-allocation use, not merely successful job completion.
 
@@ -16,6 +16,7 @@ Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction 
 5. Read [references/evidence-gates.md](references/evidence-gates.md) before submitting, accepting, comparing, or reporting a run.
 6. Read [references/lessons-learned.md](references/lessons-learned.md) before changing optimization, restart, monitoring, or resource strategy.
 7. For the Rh/Rh3 stage, read [references/rh3-next-stage.md](references/rh3-next-stage.md) before creating structures or defining energies.
+8. For any group-meeting deck, speaker notes, parameter slide, literature screenshot, structure figure, Dropbox upload, or deliverable package, read [references/group-meeting-deck.md](references/group-meeting-deck.md) first. Its rules are the user's acceptance criteria.
 
 ## Respect authorization and evidence boundaries
 

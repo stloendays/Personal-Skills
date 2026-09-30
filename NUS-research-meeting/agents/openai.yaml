@@ -1,0 +1,4 @@
+interface:
+  display_name: "NUS research meeting"
+  short_description: "Rh-CeO2 / Dynamic-SMSI 的 Vanda/VASP 计算与组会汇报（PPT、备注、参数页、结构图）"
+  default_prompt: "Use $nus-research-meeting to plan, run, validate, archive, and report the next Rh-CeO2 VASP stage on Vanda, including the group-meeting deck."
