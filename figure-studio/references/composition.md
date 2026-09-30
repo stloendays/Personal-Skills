@@ -30,7 +30,7 @@ style: 183×122, 183×164, 183×168, 183×170.
 
 ## Layouts that are not a 2×2
 
-- **Hero + strip.** Full-width schematic on top (the mechanism, the workflow),
+- **Hero + strip.** Full-width schematic on top (the mechanism, or the workflow as a metro-map track),
   a row of 3–4 narrow data panels underneath. The workhorse for a paper's
   Figure 1.
 - **L-shape.** One tall panel on the left (a structure render, a heatmap), two
@@ -46,6 +46,40 @@ style: 183×122, 183×164, 183×168, 183×170.
 
 Gutters ~6–8 mm between panels, ~4 mm from the page edge to the panel letter.
 Panel letters lowercase bold 9 pt, top-left, outside the axes.
+
+## Workflows are designed, not boxed
+
+The user rejects box-and-arrow flowcharts outright, and also rejects a mechanically applied
+replacement: "不用这么死板，你想想办法，让这个流程图更好看一些" (2026-09-30). Treat a workflow schematic as a
+designed object: one visual idea that carries the logic, with the parameters as mathematical symbols.
+
+**Default: metro-map track** (`assets/track.py`, reference: QSQ Fig. 1b)
+
+```
+ Scientific target   Axis 1 . QSQ (soft green band)       Axis 2 . Compression (soft blue band)  Certified
+  rho, Q[rho], tau    rho+delta_k  f_m=max|dQ_k|  f_m<tau   rho~   dQ=Q[rho~]-Q[rho]  |dQ|<tau
+     o-------------------o-------------o-----------*---------o-------------o-----------*--------(v)
+  reference density   5 perturb.  stability floor   \      decoded    same analysis     \   eligible,
+                                           f_m>=tau  \                          |dQ|>=tau \  within tau
+                                                      * non-evaluable (red)                * eligible, not certified
+```
+
+- One line carries the object through the procedure; the line colour may change per section.
+- Stations = parameters: white ring node, italic serif symbol above, one short descriptor below.
+- Decisions = small solid nodes with the *passing* condition above; each failing verdict leaves as
+  a smooth Bezier curve that carries its *failing* condition and ends in a labelled terminal.
+- Stage groups = soft rounded bands with no outline, title above in the band's dark colour.
+- The success terminal is a larger filled node (a check mark is fine). One red per panel.
+- Small white chevrons on the line give direction without arrows.
+
+**Alternative for a single stage: parameter strip** (`assets/strip.py`): bold serif title, symbols
+separated by thin rules, descriptors below, one thin arrow under the row.
+
+Both: variables in `\mathit{}` (the house rc sets `mathtext.default = regular`); serif (Times / STIX)
+for the schematic is fine next to Arial data panels; descriptors in dark ink, never light grey (a light
+branch line takes darker text). No boxes, outlined fills, diamonds or yes/no arrows. Copy the asset
+into the project next to `style.py`. Look at the render: a track that crowds its labels needs wider
+station spacing, not smaller type.
 
 ## Choosing the chart type
 

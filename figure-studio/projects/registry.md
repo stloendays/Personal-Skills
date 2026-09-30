@@ -12,8 +12,16 @@ is not listed, run the intake table, build the first figure, then add an entry.
 - **Figures** `analysis/figures_composite/`
 - **Branch** `agent-v5-implementation` on `github.com/stloendays/PUR-NEW`
 - **Interpreter** `D:\Tools\pur_bridge_env\Scripts\python.exe`
-- **Style** `style.py` currently identical to Catalyst-Essay's. Shared pastel
-  system, one red per panel.
+- **Style** since 2026-09-26 the main Figures 1-5 use a semantic palette in
+  `style.py` (user-specified): blue = realization / state / temperature
+  response, orange = thermal-hold failure, green = validated / retained,
+  grey = null / inactive / inadmissible; VOI uses a grey-to-navy lightness ramp.
+  No red. The old pastel tokens stay for the supplementary figures.
+  Figures live on `main` (the paper line); use main's current terminology
+  ("rheological state identification", not "realization-aware").
+- **Trap found 2026-09-26** the inverted-rule-order rank-1 card is
+  `S1C01::M-HOLD-120` (E1 core), not the selected `S1C02`; read
+  `policy_rank_1_experiment_id` from the frozen deliberations, never infer it.
 - **Structures** 2D skeletal via `chem.py`, not 3D. The paper's claims are about
   repeat units and hydrogen bonding, which chemistry journals draw as skeletal
   formulae.
@@ -72,3 +80,39 @@ is not listed, run the intake table, build the first figure, then add an entry.
 - **Status** which figures are built, what the manuscript points at
 - **Cautions** files not to touch, numbers with a settled convention
 ```
+
+---
+
+## QoI / QSQ — stability-qualified compression benchmark (RhoCodec)
+
+- **Root** `D:\Research\QoI` (git worktree of the paper branch:
+  `D:\Research\QoI-paper-20260927`, branch `paper-20260927` tracking
+  `origin/paper/fourier-mechanism-integration-20260927`)
+- **Figures** `figures/composite/` — main Fig1–Fig8, FigS1–FigS8, two sheets,
+  `tables/` for SI Tables S1–S17 (html/pdf/docx)
+- **Interpreter** `D:\Tools\pur_bridge_env\Scripts\python.exe`; tables need
+  python-docx → `D:\Research\CatalystForge\.venv\Scripts\python.exe`
+- **Style** AI4S canon with a semantic palette: ZFP blue, SZ3 green, SPERR pale
+  blue; eligible/certified navy; screen-rejected / non-evaluable / the
+  threshold under discussion red (one per panel); Hartree green, Bader navy.
+- **Structures** 3D OVITO renders of real fields since 2026-09-30 (Fig. 1a, 5e, 7e, SI S9, TOC):
+  `figures/composite/render3d/` — `prep_fields.py` in the frozen venv
+  (`D:\Research\QoI-final4-local\venv`) regenerates rho, codec reconstructions and Bader labels and gates
+  them against the frozen rows and WP-B's pinned-stack re-solve; `build_kcn.py` / `build_gallery.py` in
+  render-venv. One material (KCN mp-676693) and one camera across Figs. 1/5/7. Delta sign colours
+  + `#D8894E` / - `#4F86B0`; reassigned voxels RED. Fig. 1b is the contract as a metro-map track
+  (`track.py` pattern, drawn inline in make_fig1.py), the reference implementation of the no-flowchart rule.
+- **Trap 2026-09-30** `safe_hartree` returns 4 pi rho(G)/G^2; the potential in eV is 14.40 x that (not
+  14.40/4pi). A shared isolevel is the honest choice for Delta V_H (both codecs are ~99 % low-G); a
+  per-codec level invents a shape contrast. OVITO isosurfaces need float64 voxel data; bonds across the
+  cell need `Periodic Image` = -round(f_j - f_i).
+- **Data layer** `figdata.py`; every script asserts the frozen anchors
+  (20.34×, 50.83×, 14,986 trials, 143/254, 0.557/0.601/1.033, 0.0776221,
+  63/63) before drawing.
+- **Trap** the frozen "pooled slope 1.02 / r 0.89" (Fig. 2b) is a regression on
+  absolute realized L∞, not L∞/range; plotting L∞/range gives 1.08 / 0.93.
+  In Fig. 2d / Fig. 8c the y data are log10 values, so reference lines go at
+  log10(10) = 1 and log10(1) = 0, not at 10 and 1.
+- **Status** 2026-09-30: Figs 1, 5, 7 extended with render rows, SI Fig. S9 and a TOC added,
+  captions for the new panels written into `paper/FIGURE_CAPTIONS.md` / `SUPPLEMENTARY_FIGURE_CAPTIONS.md`,
+  sheets and release docx/pdf rebuilt. Not yet committed.

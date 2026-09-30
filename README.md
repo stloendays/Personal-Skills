@@ -2,7 +2,7 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-09-29
+Last synchronized: 2026-09-30
 
 ## Current personal skills
 

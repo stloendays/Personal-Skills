@@ -95,7 +95,15 @@ deterministic; the layout is fast and iterated twenty times.
    reports real intersections. It catches the 20 % overlaps you read past. It
    does **not** check text against data marks, or data marks against each
    other — those you still have to see. An n = 6 strip once showed five dots.
-8. **A figure must not state more than the data shows.** Captions and in-figure
+8. **No box-and-arrow flowcharts, ever — and no rigid templates either.** (user, 2026-09-30:
+   "我非常不喜欢这张box-and-arrow flowchart"; then "不用这么死板…让这个流程图更好看一些".) Rounded boxes
+   joined by arrows, decision boxes and yes/no branches are out for every workflow, pipeline, method
+   or contract schematic. Design the schematic; the default is a **metro-map track**
+   (`assets/track.py`: one line, parameters as stations, soft bands grouping stages, failing verdicts
+   as curved branches carrying their condition). A plain **parameter strip** (`assets/strip.py`)
+   suits a single stage. See `references/composition.md` → "Workflows are designed, not boxed".
+   Reference implementation: QSQ Fig. 1b.
+9. **A figure must not state more than the data shows.** Captions and in-figure
    text describe what was measured. A mechanism that nothing measures does not
    go in a figure, however plausible.
 

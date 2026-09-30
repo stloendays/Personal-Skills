@@ -1,6 +1,6 @@
 ---
 name: junbo-research-gist
-description: Create or update Junbo Tong's concise, figure-led Chinese scientific GIST working documents while preserving prior chapter order and visual logic, replacing stale results with verified current evidence, maintaining canonical-story and reference discipline, and using numeric-only versioning.
+description: "Create or update Junbo Tong's research GIST working documents: concise, figure-led Chinese scientific briefs that preserve an existing GIST's chapter order and visual logic while replacing stale results with verified current evidence. Use when the user asks for a GIST, Gist工作文档, a v2/v3 update of an existing research brief, a Tencent/Word research summary built from a prior GIST, or a compact advisor-facing scientific story with figures and references. Preserve prior versions; version filenames only as v1, v2, v3, etc., never with labels such as 中文版、修订版、最终版、增补版 or 新版."
 ---
 
 # Junbo Research Gist

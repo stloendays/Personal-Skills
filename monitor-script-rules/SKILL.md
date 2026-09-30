@@ -80,7 +80,43 @@ and a generic list of categories to look for in any project.
 - Report: conclusion first, one table, actions, needs-attention, notes, next check time. No risk tails.
 - When everything is finished, the script writes the final result table, marks DONE, and disables its own task.
 
-## 5. Reference implementation
+## 5. Monitor hub (user, 2026-09-28): every monitor is shown in 监控总台
+
+Every monitor is registered in, displayed by and managed from the monitor hub (`D:\Research\Monitor`; user guide and
+the full contract: `D:\Research\Monitor\hub\monitor_hub_README.md` section 9). In addition to sections 1–4:
+
+- **Register** the project in `D:\Research\Monitor\hub\monitor_hub_projects.json` (adapter `generic`), with the
+  runner, the takeover records, the log, the final `results` and a read-only `live_query` where a server is involved.
+- **Status file**: write `hub_status.json` every round (schema `D:\Research\Monitor\hub\hub_status.schema.json`):
+  - `headline`;
+  - `table` with per-row `tags`;
+  - `attention` = only decisions the user must make;
+  - `working`;
+  - `error` = failures of the monitor itself;
+  - `done`;
+  - `results`.
+
+  The Markdown report of section 4 can stay alongside it.
+- **No console windows**:
+  - Task Scheduler actions are `conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File …`,
+    because `-WindowStyle Hidden` alone flashes a Windows Terminal window.
+  - Local loops run as cdesktop-detach jobs.
+  - Child processes are started hidden.
+- **UTF-8**: before redirecting claude/ssh output from pwsh, set
+  `[Console]::OutputEncoding = [Text.Encoding]::UTF8; $OutputEncoding = [Text.Encoding]::UTF8`.
+- **Takeover records** are stream-json (`--output-format stream-json --verbose`), saved as
+  `claude_takeover_<YYYYMMDD_HHMM>.jsonl` or as a detach job's `output.log`, so the hub shows every step live.
+- **Adjustable interval**: the scheduler's repetition, or `--interval <minutes>` plus `{interval}` in the
+  registry's `start_cmd`.
+- **Finish the job**:
+  1. At DONE, write every deliverable the request asked for (with denominators and failure counts).
+  2. Set `done: true` and list the files in `results`.
+  3. Stop the monitor.
+  4. Tell the user the results are on the hub's 最终结果 page.
+- **Verify** in the hub (or with `python D:\Research\Monitor\hub\monitor_hub.py --dump`): the project appears, its
+  first round is correct and no console window appears.
+
+## 6. Reference implementation
 
 **Takeover agent = Claude Code CLI** (user, 2026-09-24: "用cli来监控并操作"): run it headless (`claude.exe -p`),
 not as a desktop-app sidebar session; the sidebar branch in the round-2 example is legacy. Keep the information in
