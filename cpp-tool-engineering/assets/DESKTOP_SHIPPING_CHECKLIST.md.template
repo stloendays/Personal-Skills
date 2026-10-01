@@ -1,59 +1,163 @@
 # Desktop Shipping Checklist
 
-Use this checklist for a user-facing C++/Qt desktop release. Mark non-applicable items explicitly rather than silently skipping them.
+Use this checklist for a user-facing C++/Qt Windows release. Mark non-applicable items explicitly.
 
-## Identity
-- [ ] Canonical product name and application ID are stable
+## Identity, install and release
+- [ ] Canonical product/app ID is stable
 - [ ] Executable/window/taskbar icon included
-- [ ] System-tray icon included when background mode exists
-- [ ] Small-size icon rendering checked (16/24/32 px)
-- [ ] Version/build identity visible in About or diagnostics
-
-## Lifecycle
-- [ ] Single-instance guard and activation tested
-- [ ] Second launch focuses/activates the existing instance
-- [ ] Minimize/hide/close/quit semantics are defined
-- [ ] Close-to-tray behavior is user-visible and documented
-- [ ] Explicit Quit stops owned background services cleanly
-- [ ] Workers/threads have bounded shutdown
-- [ ] Crash/restart state is reconciled against live state
-- [ ] Sleep/wake and network reconnect behavior considered
-
-## Background and startup
-- [ ] Tray menu exposes Open, status, Settings and Quit
-- [ ] Important background events create actionable notifications
-- [ ] Auto-start/login behavior is opt-in and configurable
-- [ ] Auto-start uses the installed executable, not a developer/build path
-- [ ] Background launch mode does not create duplicate instances
-
-## User data and diagnostics
-- [ ] Mutable config/state/logs live outside managed install files
-- [ ] Settings are persisted and migration-safe
-- [ ] Logs are rotated/bounded and secrets are redacted
-- [ ] Open logs / Copy diagnostics is accessible to users
-- [ ] Project/workspace data is never treated as application payload
-
-## Windows UX
-- [ ] High-DPI tested at common scale factors
-- [ ] Multi-monitor restore cannot reopen off-screen
-- [ ] Unicode/non-English paths tested
-- [ ] Keyboard focus/tab order checked
-- [ ] Theme behavior matches product promise
-
-## Distribution
-- [ ] Installer/package generated from CI
-- [ ] Start menu/shortcut behavior verified
-- [ ] Uninstaller removes managed binaries without deleting project data
-- [ ] Auto-update package layout matches installed layout
-- [ ] Update staging/checksum/manifest verification succeeds
-- [ ] Rollback/last-known-good recovery tested
+- [ ] Tray/installer icons included when applicable
+- [ ] Version/build/commit visible in About or diagnostics
+- [ ] Installer/package reproducible
+- [ ] Start menu and shortcut policy verified
+- [ ] Upgrade-in-place and uninstall/reinstall behavior defined
+- [ ] User projects/results preserved by uninstall
 - [ ] Code signing applied when credentials are available
 
+## Update lifecycle
+- [ ] One authoritative version source
+- [ ] Update channels explicit
+- [ ] Manual update check available
+- [ ] Download uses staging
+- [ ] Archive and per-file manifest/hash/signature verification succeeds
+- [ ] Running binary replaced only after exit
+- [ ] Rollback/last-known-good recovery tested
+- [ ] Downgrade behavior explicit
+- [ ] Updater self-update path defined if needed
+- [ ] Development checkout with `.git` cannot self-overwrite
+- [ ] Installed-build update/restart smoke test passes
+
+## Lifecycle/background
+- [ ] Single-instance activation tested
+- [ ] Second launch forwards open/deep-link intent when applicable
+- [ ] Hide/close/quit/restart semantics defined
+- [ ] Tray behavior and explicit Quit tested when background mode exists
+- [ ] Auto-start is opt-in/configurable and uses installed executable
+- [ ] Safe mode exists when repeated-startup failure is plausible
+- [ ] Portable mode isolated from installed mode if supported
+- [ ] Sleep/wake/logoff/restart behavior considered
+
+## Settings, state and data
+- [ ] Mutable config/state/logs live outside managed install files
+- [ ] Settings schema/version/defaults defined
+- [ ] Window/layout state restores safely and never off-screen
+- [ ] Recent files/projects persisted if used
+- [ ] Autosave uses safe/atomic writes where needed
+- [ ] Undo/Redo or reversible delete exists for meaningful edits when applicable
+- [ ] Backup/export/import/restore defined where data matters
+- [ ] Configuration migrations tested
+- [ ] Reset paths explicit if supported
+- [ ] Log/cache/update/crash retention bounded
+- [ ] Automatic maintenance cannot delete project/result data silently
+
+## Logging/crash/diagnostics
+- [ ] Structured logging used
+- [ ] Version/build/correlation IDs included where useful
+- [ ] Logs rotate and redact secrets
+- [ ] Crash evidence/minidump captured where supported
+- [ ] Unclean shutdown detected and reconciled
+- [ ] Restore re-probes live external state
+- [ ] Open Logs available
+- [ ] Export Diagnostics available for support-heavy products
+- [ ] User-facing errors include next action
+- [ ] Error taxonomy includes code/severity/retryability when automation needs it
+
+## Network/dependencies
+- [ ] Network calls have timeout/cancellation
+- [ ] Retry/backoff bounded
+- [ ] Offline/degraded behavior explicit
+- [ ] Reconnect after sleep/network loss tested
+- [ ] Proxy modes supported when target environment requires them
+- [ ] Ambiguous timeouts reconciled to avoid duplicate external actions
+- [ ] Optional dependencies detected before use
+- [ ] Environment self-check explains missing Git/Python/Docker/CUDA/etc. where relevant
+
+## Windows UX
+- [ ] High-DPI and mixed-DPI multi-monitor tested
+- [ ] Unicode/non-English paths tested
+- [ ] Keyboard focus/tab order and shortcut conflicts checked
+- [ ] Tooltips use progressive disclosure without hiding blockers
+- [ ] Drag/drop, file associations, Explorer menu, Jump List, deep links tested if supported
+- [ ] Global search/Command Palette use stable IDs if supported
+- [ ] Theme behavior matches product promise
+- [ ] Docking/layout persistence and multi-window tested if supported
+
+## Visual system/accessibility
+- [ ] Default styling is minimalist black/white/gray unless established brand requires otherwise
+- [ ] Hierarchy relies on spacing, typography, alignment and neutral contrast
+- [ ] Ordinary screens avoid gradients, neon, rainbow status colors and excessive cards
+- [ ] Status remains understandable in grayscale
+- [ ] Primary/secondary/destructive action hierarchy is consistent
+- [ ] Spacing/radius/border/typography/surface tokens are consistent
+- [ ] Monitoring overview favors concise rows/timelines over decorative card mosaics
+- [ ] Keyboard-only essential flows work
+- [ ] Accessible names/roles exist
+- [ ] Critical state is not color-only
+- [ ] User-facing strings are localization-ready when i18n is in scope
+
+## Runtime/task management
+- [ ] Long work stays off UI thread
+- [ ] Explicit normalized task state machine exists
+- [ ] Stable task/run IDs exist
+- [ ] Cancellation semantics defined
+- [ ] Owned vs external process ownership explicit
+- [ ] Owned process-tree stop/kill tested
+- [ ] Resource metrics exposed when operationally useful
+- [ ] Heartbeat independent from progress
+- [ ] Stale/unresponsive thresholds defined
+- [ ] Watchdog recovery bounded and loop-safe if enabled
+- [ ] Retry centralized and idempotency-aware
+- [ ] Checkpoint/resume verified if supported
+- [ ] Task history preserves config/outcome/evidence
+- [ ] Workflow/DAG dependencies explicit where orchestration exists
+
+## Architecture/callable interfaces/extensibility
+- [ ] UI separated from core/application services
+- [ ] Meaningful operations exposed through stable callable application-service interfaces
+- [ ] GUI handlers do not contain the only business implementation
+- [ ] Service operations use typed/structured requests/results/errors
+- [ ] Long-running calls expose stable operation/run IDs and status/events
+- [ ] Read-only observation separated from mutation authority
+- [ ] Retryable mutations define idempotency/duplicate-call behavior
+- [ ] GUI restart cannot corrupt durable core state for long-running products
+- [ ] IPC versioned with stable message/correlation IDs when multi-process
+- [ ] CLI uses same application semantics as GUI
+- [ ] External API separates observation from mutation authority
+- [ ] Plugin manifest/API versioning exists if plugins supported
+- [ ] Plugin crash/trust/permission policy explicit
+- [ ] Event bus normalized if event-driven automation exists
+- [ ] Rule engine has scope/priority/loop prevention/audit if supported
+- [ ] Hooks have explicit input/timeout/logging/permission boundaries
+
+## Security/privacy
+- [ ] Normal operation does not require Administrator
+- [ ] Narrow elevation boundary used when privilege required
+- [ ] Secrets use Credential Manager/DPAPI or equivalent
+- [ ] Secrets absent from plain-text settings/logs/diagnostics
+- [ ] Update payloads verified before apply
+- [ ] Audit log records meaningful mutations when needed
+- [ ] Telemetry/crash collection disclosed and controllable when applicable
+- [ ] Local diagnostics distinguished from uploaded diagnostics
+
+## Monitor/agent
+- [ ] Overview -> Project -> Task -> Issue -> Agent run -> Evidence hierarchy coherent
+- [ ] Attention inbox distinct from warning/log noise
+- [ ] Timeline records detect/classify/action/restart/verify/resolve
+- [ ] Agent action completion is not treated as recovery success
+- [ ] Recovery independently verified against live state
+- [ ] Automatic recovery respects authority limits
+- [ ] Self-healing loops bounded
+- [ ] Agent/plugin/hook mutations attributable
+- [ ] Notifications deep-link to relevant task/issue when possible
+- [ ] Dashboard metrics backed by durable normalized history
+
 ## Release smoke
-- [ ] Clean install on a machine without the build tree
+- [ ] Clean install without build tree
 - [ ] First launch succeeds
 - [ ] Second launch activates existing instance
-- [ ] Close-to-tray works
-- [ ] Explicit Quit exits
-- [ ] Restart/update flow works
+- [ ] Close-to-tray works when enabled
+- [ ] Explicit Quit exits owned components
+- [ ] Crash/restart recovery safe
+- [ ] Update/restart works
+- [ ] Offline/reconnect path works when network features exist
 - [ ] Uninstall/reinstall works
+- [ ] No accidental developer-machine path dependencies

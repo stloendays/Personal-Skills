@@ -1,6 +1,6 @@
 ---
 name: cpp-tool-engineering
-description: Engineer and evolve production C++ tools and desktop applications with safe architecture, compatibility, and concurrent development. Use for C++/CMake/Qt CLI or GUI work; refactors and migrations; multi-agent or stacked-PR development; shared-file conflict prevention; monitoring/control UIs; local/main/child-agent integration; Windows desktop lifecycle features such as icons, tray/background mode, single-instance behavior, startup, settings and installers; CTest/CI; semantic versioning; self-update/auto-update; packaging; release automation; or compatibility audits across active branches.
+description: Engineer and evolve production C++ tools and Windows/Qt desktop applications with safe architecture, stable callable interfaces, compatibility, concurrent development, product lifecycle, monitoring/agent orchestration, auto-update, packaging, and release automation. Use for C++/CMake/Qt CLI or GUI work; refactors and migrations; multi-agent or stacked-PR development; shared-file conflict prevention; Windows productization; monitoring/control UIs; CLI/IPC/API/plugin/agent integration; CTest/CI; semantic versioning; self-update; packaging; release automation; or compatibility audits.
 ---
 
 # C++ Tool Engineering
@@ -10,9 +10,11 @@ Treat this skill as the engineering control plane for a C++ product that must ke
 ## Non-negotiable rules
 
 - Discover the live repository state before editing.
-- Treat CLI flags, serialized schemas, stable IDs, public headers, agent events, updater manifests, persisted settings, and install layout as contracts.
+- Treat CLI flags, serialized schemas, stable IDs, public headers, agent events, updater manifests, persisted settings, install layout, and external APIs as contracts.
 - Prefer additive compatibility over silent replacement.
 - Keep core logic independent from UI, platform details, project-specific parsers, and updater mechanics.
+- Expose meaningful product capabilities through stable callable application-service interfaces before binding them to GUI actions; reuse the same semantics across GUI, CLI, IPC, agents, plugins, and external adapters when applicable.
+- For new user-facing Qt/Windows UI without a stronger existing brand, default to a minimalist black-white-gray visual system with low visual noise and hierarchy driven by spacing, typography, alignment, and neutral contrast.
 - Isolate concurrent work by branch/worktree/PR. Use stacked branches for true dependencies.
 - Re-read shared files from the current integration head immediately before changing them.
 - Never repair a merge by restoring an older full-file snapshot over newer unrelated work.
@@ -23,7 +25,7 @@ Treat this skill as the engineering control plane for a C++ product that must ke
 
 ### 1. Classify the work
 
-Identify the active workstreams before touching code:
+Identify active workstreams before touching code:
 
 - core/domain library;
 - CLI/API;
@@ -56,12 +58,7 @@ If the repository state is dirty or another agent is actively editing the same s
 
 ### 3. Map contracts and ownership
 
-Before implementation, list every contract the change may affect. Classify each as:
-
-- unchanged semantics;
-- additive optional extension;
-- deprecated compatibility path;
-- explicit versioned breaking change with migration.
+Before implementation, list every contract the change may affect. Classify each as unchanged semantics, additive optional extension, deprecated compatibility path, or explicit versioned breaking change with migration.
 
 Do not silently rename, reinterpret, or delete existing fields, flags, events, files, install markers, or persisted values.
 
@@ -69,63 +66,49 @@ For parallel work, create an integration plan using `assets/INTEGRATION_PLAN.md.
 
 ### 4. Choose architecture boundaries
 
-Default to this dependency direction unless the existing repository has a stronger established pattern:
+Default to this dependency direction unless the repository has a stronger established pattern:
 
 ```text
-CLI / Qt UI
-    |
-application services + normalized model
-    |
-core domain/services
-   /              \
-adapters/platform  agent gateway
+Qt UI / CLI / Agent / Plugin / External API
+                    |
+          application services
+                    |
+        normalized model + core
+             /             \
+      adapters/platform   agent gateway
 
 updater/release lifecycle remains a separate subsystem
 ```
 
 Keep UI presentation out of core logic. Keep raw project/log parsing in adapters. Keep platform APIs behind narrow interfaces. Keep long-running work off the Qt UI thread.
 
-Read `references/cpp-architecture.md` for CMake layout, ownership, threading, public APIs, serialization and platform boundaries.
+Read `references/cpp-architecture.md` for CMake layout, ownership, threading, public APIs, serialization and platform boundaries. Read `references/interface-contracts.md` whenever features must be callable outside a single UI code path.
 
 ### 5. Implement local components before shared integration
 
-Prefer component-local additions first:
+Prefer component-local additions first: implementation/header pair before entrypoint wiring; adapter before normalized-schema changes; Qt model/view before top-level-window changes; tests/fixtures beside new behavior; updater helper before modifying startup/quit flow.
 
-- implementation/header pair before entrypoint wiring;
-- adapter before normalized-schema changes;
-- Qt model/view before top-level-window changes;
-- tests/fixtures beside the new behavior;
-- updater helper before modifying startup/quit flow.
-
-Treat these as high-conflict shared surfaces by default:
-
-- root/top-level CMake;
-- application entrypoints;
-- primary window/controller;
-- schemas/protocol docs;
-- CI workflows;
-- version/release files;
-- root README/governance.
-
-Patch shared surfaces last and minimally.
+Treat root CMake, application entrypoints, primary window/controller, schemas/protocol docs, CI workflows, version/release files, and root governance as high-conflict shared surfaces. Patch them last and minimally.
 
 ### 6. Protect shared files against stale writes
 
 Immediately before changing a shared file:
 
-1. re-read the file from the current target branch HEAD;
-2. compare it with the version used during planning;
+1. re-read it from current target branch HEAD;
+2. compare with the version used during planning;
 3. preserve unrelated targets, flags, tests, UI actions and workflows;
 4. reconcile concurrent deltas explicitly;
 5. inspect the resulting diff for rollback of unrelated work.
 
-Run `scripts/shared_file_guard.py --base <base> --head <head>` on local clones to identify contract/shared-file overlap.
+Run `scripts/shared_file_guard.py --base <base> --head <head>` on local clones.
 
 ### 7. Apply product-specific rules conditionally
 
-**Desktop/Qt shipping:** read `references/desktop-productization.md` and apply the applicable lifecycle requirements: application identity/icon, single instance, tray/background behavior, explicit Quit, startup, settings/log paths, crash recovery, notifications, installer/uninstaller, high-DPI/multi-monitor checks, and packaged-build smoke tests. Use `assets/DESKTOP_SHIPPING_CHECKLIST.md.template`.
+**Desktop/Qt shipping:** read `references/desktop-productization.md`, `references/windows-product-capabilities.md`, and `references/ui-visual-system.md`. First classify capabilities as required, recommended, optional, or not applicable. Cover applicable lifecycle, Windows integration, persistence, recovery, diagnostics, security, runtime, shell UX, extensibility, accessibility, and release concerns. Use `assets/DESKTOP_SHIPPING_CHECKLIST.md.template`.
 
-**Monitoring/control UI:** read `references/ui-monitoring.md`. Use the default drill-down `Overview -> Project -> Task -> Issue -> Agent run -> Raw evidence`. Keep progress, active issue, current recovery action, and required decisions visible without forcing users into logs.
+**Monitoring/control UI:** read `references/ui-monitoring.md` and `references/ui-visual-system.md`. Use the default drill-down `Overview -> Project -> Task -> Issue -> Agent run -> Raw evidence`. Keep progress, active issue, current recovery action, and required decisions visible without forcing users into logs.
+
+**Callable interfaces / automation:** read `references/interface-contracts.md`. Make the application-service layer the semantic source of truth; CLI, IPC, API, agent, and plugin adapters should invoke it instead of duplicating business logic.
 
 **Agent integration:** read `references/agent-integration.md`. Separate main agent, monitor/orchestrator, child agent, and deterministic automation. Use explicit commands/events and durable completion/escalation notifications. Do not equate `agent action finished` with `issue resolved`; verify recovery independently.
 
@@ -133,35 +116,17 @@ Run `scripts/shared_file_guard.py --base <base> --head <head>` on local clones t
 
 ### 8. Validate by layer
 
-Read `references/testing-ci.md` and cover the applicable layers:
-
-1. unit tests for pure/core logic;
-2. contract tests for CLI/schema/events/serialization;
-3. integration tests for platform, agent, updater and UI behavior;
-4. packaged release smoke tests.
-
-Keep representative legacy fixtures when backward compatibility matters.
+Read `references/testing-ci.md` and cover applicable unit, contract, integration, and packaged-release smoke tests. Keep representative legacy fixtures when backward compatibility matters.
 
 For a release candidate, run `scripts/release_preflight.py` against the canonical branch and intended tag/version before publishing.
 
 ### 9. Reconcile before PR/merge
 
-Before opening or updating a PR:
+Refresh parent branch/PR topology, compare current parent SHA with planning base, reconcile overlaps and contract changes, rerun affected tests, inspect the final diff for accidental rollback, and record base SHA/dependencies/contract impact/shared files/validation in the PR.
 
-1. refresh the parent branch/PR topology;
-2. compare current parent SHA with the original planning base;
-3. reconcile file overlap and contract changes;
-4. rerun affected tests;
-5. inspect the final diff for accidental rollback;
-6. record base SHA, dependencies, contract impact, shared files and validation in the PR.
-
-Use `assets/PULL_REQUEST_TEMPLATE.md.template`.
-
-Never merge stacked PRs out of dependency order.
+Use `assets/PULL_REQUEST_TEMPLATE.md.template`. Never merge stacked PRs out of dependency order.
 
 ### 10. Release only after integration
-
-Use this sequence for stable releases:
 
 ```text
 feature branches/PRs
@@ -195,8 +160,11 @@ Do not claim compatibility merely because the project compiled.
 ## Resource map
 
 - `references/cpp-architecture.md` — C++ layering, CMake, ownership, threading, public APIs, serialization and platform adapters.
+- `references/interface-contracts.md` — interface-first application services, CLI/IPC/API/plugin/agent adapters, structured commands/events, authority, versioning, compatibility, and integration tests.
 - `references/collaboration.md` — branch ownership, worktrees, stacked PRs, shared-file protocol and integration order.
-- `references/desktop-productization.md` — icon, tray/background mode, single instance, startup, settings/logs, installer, crash recovery and Windows polish.
+- `references/desktop-productization.md` — core desktop lifecycle and Windows shipping fundamentals.
+- `references/windows-product-capabilities.md` — complete Windows product capability catalog and maturity tiers.
+- `references/ui-visual-system.md` — minimalist black-white-gray UI system and acceptance rules.
 - `references/ui-monitoring.md` — monitoring/control-console information architecture and attention model.
 - `references/agent-integration.md` — main/monitor/child-agent roles, commands/events, authority, recovery verification and completion handoff.
 - `references/updates-releases.md` — versioning, update channels, verified packages, rollback and release rules.
@@ -207,4 +175,4 @@ Do not claim compatibility merely because the project compiled.
 - `assets/INTEGRATION_PLAN.md.template` — plan parallel branches/agents and merge order.
 - `assets/AGENTS.md.template` — repository governance starter.
 - `assets/PULL_REQUEST_TEMPLATE.md.template` — compatibility/integration PR checklist.
-- `assets/DESKTOP_SHIPPING_CHECKLIST.md.template` — desktop release checklist.
+- `assets/DESKTOP_SHIPPING_CHECKLIST.md.template` — desktop release acceptance checklist.
