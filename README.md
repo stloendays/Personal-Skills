@@ -2,14 +2,14 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-09-30
+Last synchronized: 2026-10-04
 
 ## Current personal skills
 
 | Skill | Purpose | Home | Status |
 |---|---|---|---|
 | `junbo-cv-tailor` | Role-specific CV/resume generation and audit using Junbo's evidence database and mandatory formatting/content rules. | ChatGPT | Active |
-| `junbo-scientific-writing` | Publication-first scientific manuscript writing, evidence/provenance control, statistics/model parity, equations, figures, Agent benchmark reporting, scientific-value protection, final-stage semantic naming, and export QA. | ChatGPT | Active |
+| `junbo-scientific-writing` | Publication-first scientific manuscript writing, evidence/provenance control, statistics/model parity, equations, figures, Agent benchmark reporting, scientific-value protection, final-stage semantic naming, and export QA. | ChatGPT | Active |\n| `experiment-gap-planner` | Publication-oriented experiment-gap planning: derive evidence-based expected/support/gray/failure ranges, freeze comparable Methods, generate fillable Excel/Word records, and adjudicate whether returned measurements support, bound, contradict, or cannot test the intended claim. | ChatGPT | Active |
 | `junbo-research-gist` | Figure-led Chinese advisor-facing research GIST documents with canonical-story, evidence, reference, and numeric-version control. | ChatGPT | Active |
 | `modular-slide-builder` | Reference-first modular PPT construction: blueprint -> independent transparent modules -> editable assembly -> visual QA -> asset ZIP. | ChatGPT | Active |
 | `cpp-tool-engineering` | Production-grade C++/CMake/Qt tool engineering: stable architecture, desktop productization (icon, tray/background, single instance, settings/logging/installer), multi-agent stacked-PR collaboration, compatibility CI, safe auto-update, packaging and release. | ChatGPT / Codex / Claude Code | Active |

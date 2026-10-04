@@ -1,0 +1,3 @@
+interface:
+  display_name: "Experiment Gap Planner"
+  short_description: "Plan missing experiments, target ranges, fillable records, and claim verdicts"
