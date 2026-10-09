@@ -172,8 +172,10 @@ document, carries a screenshot of the original (2026-09-24).
   number is right, and that nothing wraps, overflows or duplicates. A
   programmatic overflow check does not replace this.
 - **Dropbox upload** (LiGroup@NUS/.../TONG Junbo/Slides): the deck, plus minimal
-  inputs only (INCAR, KPOINTS, POSCAR, POTCAR species note, job script). No .py
-  files, no plotting scripts, no long README (2026-09-28).
+  inputs only (INCAR, KPOINTS, POSCAR, CONTCAR) for every start shown in the
+  deck, not only the lowest-energy one. No POTCAR species note and no job
+  script (2026-10-09: "之后不用再提了"). No .py files, no plotting scripts, no
+  long README (2026-09-28).
 - **Deliverable package** when a topic is finished:
   `<topic>_deliverable_<YYYYMMDD>` containing:
   - inputs and OUTCAR/OSZICAR/CONTCAR;
