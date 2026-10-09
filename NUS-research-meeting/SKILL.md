@@ -69,6 +69,8 @@ Use `IBRION=-1` and `NSW=0` for a new or uncertain geometry. Require the final e
 - Run a static calculation with `IBRION=-1`, `NSW=0`, and `LREAL=.FALSE.`.
 - Require the final electronic segment to reach `EDIFF`, a complete final force block, the declared maximum allowed force threshold, intact fixed atoms, a complete VASP timing footer, and PBS `Exit_status=0` when history is available.
 - Use only uniformly configured `LREAL=.FALSE.` results in adsorption, binding, vacancy, or reaction energy cycles.
+- Every energy that enters a comparison comes from this final static single point with `ISMEAR = 0`, `SIGMA = 0.05` (relaxations keep `ISMEAR = 1`, `SIGMA = 0.10`), for every term on both sides, including references reused from an earlier stage. A task that says no extra single point is "required" does not exempt a stage whose energies are compared with single-point energies (user, 2026-10-09; Stage 5 versus Stage 4).
+- Vacuum is at least 15 Å above the highest atom of the **final** geometry, not only the starting POSCAR. Measure it on CONTCAR after every relaxation; if relaxation pushed it below 15 Å, enlarge c for the final single point (user, 2026-10-09).
 
 ## Validate mechanically
 
