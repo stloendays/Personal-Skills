@@ -2,12 +2,13 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-10-04
+Last synchronized: 2026-10-15
 
 ## Current personal skills
 
 | Skill | Purpose | Home | Status |
 |---|---|---|---|
+| `dropbox-artifact-roundtrip` | Evidence-gated Dropbox cloud binary editing (PPTX/DOCX/PDF): newest-file resolution, raw-byte handoff, figure citations, validation, safe upload, and incident-based troubleshooting without assuming a local PC. | ChatGPT / Codex | Active |
 | `junbo-cv-tailor` | Role-specific CV/resume generation and audit using Junbo's evidence database and mandatory formatting/content rules. | ChatGPT | Active |
 | `junbo-scientific-writing` | Publication-first scientific manuscript writing, evidence/provenance control, statistics/model parity, equations, figures, Agent benchmark reporting, scientific-value protection, final-stage semantic naming, and export QA. | ChatGPT | Active |\n| `experiment-gap-planner` | Publication-oriented experiment-gap planning: derive evidence-based expected/support/gray/failure ranges, freeze comparable Methods, generate fillable Excel/Word records, and adjudicate whether returned measurements support, bound, contradict, or cannot test the intended claim. | ChatGPT | Active |
 | `junbo-research-gist` | Figure-led Chinese advisor-facing research GIST documents with canonical-story, evidence, reference, and numeric-version control. | ChatGPT | Active |
