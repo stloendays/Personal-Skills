@@ -1,0 +1,7 @@
+interface:
+  display_name: Junbo Author Profile
+  short_description: Junbo Tong's publication name, affiliation (NUS) and ORCID iD for author blocks, submission forms and creator metadata.
+policy:
+  products:
+  - codex
+  allow_implicit_invocation: true
