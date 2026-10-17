@@ -2,7 +2,7 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-10-16
+Last synchronized: 2026-10-17
 
 ## Current personal skills
 
@@ -21,6 +21,7 @@ Last synchronized: 2026-10-16
 | `vanda-hpc` | NUS Vanda/PBS operations across projects: allocation refresh with `~/hpc_login.sh`, per-project `#PBS -P` codes, verified queue table (billed vs `auto_free`), 72 h + STOPCAR-watchdog job template, home 40 G quota and scratch offload, diagnosis order, pause/resume, staging cleanup, dated incident record. | Claude Code | Active |
 | `windows-office-toolchain` | docx/pptx/PDF work on this Windows machine without Word, PowerPoint or LibreOffice: WPS COM export with TOC update, per-slide PNG export, pypdfium2 page renders and page search, markdown→docx converter, python-pptx recipes for WPS (real page numbers, grid tables), verified silent failures. | Claude Code | Active |
 | `delegate-to-claude-code` | Hand a task from a Claude Desktop / Fable session to the local headless Claude Code and get the result back (`ask-claude.ps1`). | Claude Code | Active |
+| `chrome-autolaunch` | Start the user's own Chrome (default profile, outside the caller's job object) when the Claude in Chrome extension reports "not connected", then retry; standing permission of 2026-10-17 to open Chrome without asking (`open-chrome.ps1`). | Claude Code | Active |
 | `nature-figures` | Origin 2024 / originlab MCP recipe for data figures. | Claude Code | Legacy, superseded by `figure-studio` |
 
 ## Personal MCP servers
