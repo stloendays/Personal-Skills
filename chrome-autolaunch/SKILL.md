@@ -33,5 +33,9 @@ hand the step back to the user.
   started from a cdesktop turn is not killed when the turn ends.
 - It never uses another profile, a remote-debugging port or flags that change the user's browser, and never closes
   or kills Chrome. Close only the tabs you opened (`tabs_close_mcp`), as the Chrome tools require.
+- Do not close the last tab of the Claude tab group when that window is Chrome's only window: Chrome then quits
+  ("The browser is shutting down", 2026-10-17). Leave that one tab open, or run the script again to restart Chrome.
+- Verified 2026-10-17: fresh start from a cdesktop turn → parent WmiPrvSE.exe, the extension connected on the first
+  `tabs_context_mcp` call.
 - The permission covers opening Chrome and pages for the task at hand. Sign-ins, purchases, sending messages and
   other actions keep their own confirmation rules.
