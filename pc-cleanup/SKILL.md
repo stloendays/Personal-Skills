@@ -65,15 +65,44 @@ Distilled from the 2026-10-04 cleanup: about 64 GB freed, about 4.6 GB archived 
 | Finished-task folders | `D:\Research\QoI-final4-local`, `QoI-mechanism-*`, old agent worktrees under `D:\Research\QoI\.claude\worktrees` | results/logs/provenance to the private GitHub repo; venvs and caches are not archived |
 | Snapshot zips | `D:\Database\Tony.zip`, `*_v1.0.zip` project snapshots | Verify git coverage; upload (unpacked when small) before deleting |
 | Caches | `D:\Tools\uv-cache`, `.claude-science\conda\pkgs`, `AppData\Local\npm-cache`, `.pnpm-store` | Regenerable; offer to clean, do not upload |
+| WeChat data | `D:\VX聊天记录\xwechat_files` (~32 GB; see "WeChat data" below) | Archive to Baidu incrementally into the user's existing tree; delete locally only on explicit approval |
 | Verified duplicates | `QoI-ext-cache\densities` vs worktree caches; zip vs extracted sibling folder | Keep one copy |
 
 ## Never touch
 
 - **Assistant state and history:** `C:\Users\ASUS\.codex`, `C:\Users\ASUS\.claude\projects`, `C:\Users\ASUS\.claude.json`, `AppData\Roaming\Claude\claude-code-sessions`, and the sidebar or session archive state.
-- **Personal and cloud-synced data:** `D:\VX聊天记录` / WeChat files (31 GB, personal chat history), and the OneDrive, Dropbox and BaiduSyncdisk link roots.
+- **Cloud-synced roots:** the OneDrive, Dropbox and BaiduSyncdisk link roots.
 - **Live repositories:** the `D:\Database\Tony` repo itself, and any active project repo or worktree (dated today or yesterday).
 - **System folders:** `Program Files`, Windows, and the driver stores (`C:\eSupport`, the Windows Installer cache `Downloaded Installations`).
 - **Never upload credential-bearing files:** Desktop `API-KEY*.txt`, `github-recovery-codes.txt`, `baidu.txt`, `id_*`, and sheets named like `代码_ssh_github_*`. Record them as "skipped: may contain credentials".
+
+## WeChat data
+
+The user wants WeChat history archived to Baidu Netdisk (user, 2026-10-19: "微信聊天记录可以上传到百度云盘呀").
+
+**Local layout:** `D:\VX聊天记录\xwechat_files`, about 32 GB, moved to D: on 2026-07-13. As a result most local mtimes read 2026-07-13, so mtime cannot tell what is new.
+- `Backup\wxid_j4jkl08ji2f722\...` (~17 GB): the phone chat-history backup.
+- `wxid_j4jkl08ji2f722_b34a\msg\file\<YYYY-MM>` (~6.7 GB): received files.
+- `msg\video\<YYYY-MM>` (~2.6 GB).
+- `msg\attach\<hash>` (~4.9 GB): images.
+- `db_storage` (~0.5 GB): encrypted message databases. Copy them only while WeChat is closed, because they are locked and change constantly.
+- Do not archive `cache`, `temp` or `apm_record`.
+
+**What is already in the cloud** (checked 2026-10-19; the user made both copies themselves, not through Claude):
+- `/来自：本地电脑/VX聊天记录/xwechat_files/`: a Baidu desktop-client backup from 2026-07-02 with the same tree as local. It is **partial**:
+  - `msg/file` holds only 2022-09 … 2024-02, 18 months; local runs to the current month;
+  - `msg/video` is missing;
+  - `db_storage` holds only bizchat/MMKV/session/message.
+- `/来自：微信备份/`: 14 images from WeChat's own "backup to netdisk" feature, 2026-04-29.
+
+**How to archive:**
+1. Compare local folders with the cloud tree first, by month folder name and by file name plus size; the listing is paged by 10. Upload only what is missing.
+2. Upload into the same `/来自：本地电脑/VX聊天记录/xwechat_files/...` paths, so the archive stays one tree.
+3. Choose the route by volume:
+   - The MCP uploader (~1.2 MB/s, one file per call) suits month folders and a few hundred files.
+   - The missing bulk (~15 GB, tens of thousands of attach images) suits the Baidu desktop client's folder backup. That is the user's own route; resuming it in the client finishes the tree.
+   - Afterwards, verify the result with MCP listings.
+4. Local deletion of WeChat data needs the user's explicit approval, after the cloud copy is verified. Prefer WeChat's own 设置 → 存储空间 → 管理 over raw file deletion, so the chat index stays consistent.
 
 ## Verify before deleting
 
