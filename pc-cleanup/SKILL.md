@@ -94,6 +94,11 @@ The user wants WeChat history archived to Baidu Netdisk (user, 2026-10-19: "微�
   - `msg/video` is missing;
   - `db_storage` holds only bizchat/MMKV/session/message.
 - `/来自：微信备份/`: 14 images from WeChat's own "backup to netdisk" feature, 2026-04-29.
+- 2026-10-19, through MCP: `msg/file` 2024-03 … 2026-10 was filled into the same tree (881 files, ~5.7 GB), so `msg/file` is now complete to 2026-10. Left local:
+  - rejected with 31039: `2024-03\顾家北100句 (密码：mixedfeelings).pdf` and `2024-08\StudentLibraryList_1724655621429-for Ella.xlsx`;
+  - skipped because it holds a private key: `2026-04\11.pem`.
+- Still missing from the cloud: `msg/video` (~2.6 GB), `msg/attach` (~4.9 GB) and `Backup` (~17 GB). These go through the desktop client.
+- For the next increment, start from the month after the newest cloud `msg/file` folder.
 
 **How to archive:**
 1. Compare local folders with the cloud tree first, by month folder name and by file name plus size; the listing is paged by 10. Upload only what is missing.
@@ -126,6 +131,11 @@ The user wants WeChat history archived to Baidu Netdisk (user, 2026-10-19: "微�
   - issue about 20 calls per message;
   - overwrite mode, so a repeated upload replaces the file instead of duplicating it.
 - **Baidu errno 31039 at create:** a content-level block, not the name; renaming does not help. Leave the file local, record it, and rename any placeholder list in the cloud to `_百度拒收未上传的N个文件.tsv`.
+- **NFD filenames:**
+  - WeChat keeps some names decomposed (e.g. `Programacio`+U+0301`n`), and the uploader normalizes the path to NFC, so it reports "本地文件不存在".
+  - Copy the file to a temp folder under `name.Normalize(FormC)`, upload that copy, then delete the temp folder.
+- **Pre-upload credential grep:** scan `.pem/.key/.txt/.sh/.py/.env` files for `PRIVATE KEY|api[_-]?key|secret|password|token`. Read the hits before skipping a file, because LAMMPS/shell variables named `token` are false positives.
+- **`baidu_netdisk_full` stalls after long upload runs**, and every call then returns "Command failed with no output". Restart it via `/mcp` before the listing check. Meanwhile, each uploader response (`status: success`, `fs_id`, `size` equal to the local size) is the per-file record.
 - **No delete tool in the Baidu MCP:** `file_move`/`file_rename` work, but empty leftover folders must be removed in the web UI.
 - **Archive root:** `/电脑清理归档_<YYYYMMDD>/` with subfolders `旧安装包`, `文档历史版本`, `求职简历历史版本`, `WPS自动备份`, `解压归档`, `快照压缩包`, plus `ARCHIVE_LOG.tsv` at the root.
 - **Server-side data (Vanda):** use `baidu_netdisk_remote` (parallel xpan, 15–25 MB/s); see the vanda-hpc skill. Anything staged on Vanda is removed after the results are back.
