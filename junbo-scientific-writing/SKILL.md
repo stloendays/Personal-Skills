@@ -182,6 +182,15 @@ Protect the value of a valid scientific result from unnecessary engineering-hist
 - Before adding a provenance caveat to main text, ask: **Does this detail change the scientific interpretation or prevent a false causal claim?** If not, omit it from the main narrative.
 - Preserve chronology rigorously in the Agent/provenance record. Strong scientific writing and exact provenance are complementary; do not trade one for the other.
 
+### No pre-registration wording rule (user, 2026-10-19)
+
+Do not mention pre-registration anywhere in the paper — main text, abstract, Methods, figure captions, SI, cover letter, or response letter.
+
+- Never write `pre-registered`, `preregistered`, `pre-registration`, `registered protocol`, `预注册`, or equivalent phrasing.
+- Describe the analysis directly by what it is (for example, the fixed evaluation protocol, the declared acceptance criteria, the held-out test) without labelling it as pre-registered.
+- Frozen protocols and registries remain repository/provenance records; they are not presented to readers as a pre-registration.
+- Before finalizing any manuscript file, search for `regist` and `预注册` and rewrite every hit.
+
 ### Scope-framing and limitation-discipline rule
 
 Define scope precisely without turning the manuscript into a disclaimer.
