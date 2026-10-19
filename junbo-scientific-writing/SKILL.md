@@ -1,3 +1,7 @@
+---
+name: junbo-scientific-writing
+description: Publication-first manuscript writing, auditing, and export rules for Junbo Tong's papers — claim-evidence discipline, statistics and equation-code parity, main text/SI/provenance separation, scope framing without disclaimers, no pre-registration wording, Word/Google Docs export. Use when drafting, revising, polishing or auditing a manuscript, abstract, SI, cover letter or advisor-facing paper text (写论文、改稿、润色、稿件审查).
+---
 
 # Junbo Scientific Writing
 
