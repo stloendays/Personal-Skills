@@ -23,6 +23,7 @@ Last synchronized: 2026-10-19
 | `delegate-to-claude-code` | Hand a task from a Claude Desktop / Fable session to the local headless Claude Code and get the result back (`ask-claude.ps1`). | Claude Code | Active |
 | `chrome-autolaunch` | Start the user's own Chrome (default profile, outside the caller's job object) when the Claude in Chrome extension reports "not connected", then retry; standing permission of 2026-10-17 to open Chrome without asking (`open-chrome.ps1`). | Claude Code | Active |
 | `tencent-docs` | Tencent Docs via Claude in Chrome: upload, in-place doc update keeping the link, the pinned Schedule sheet (timeline), quick-access pin, verified silent failures. | Claude Code | Active |
+| `pc-cleanup` | C:/D drive cleanup the user's way: read-only scan (`scan.py`/`report.py`: sizes, verified duplicates, large and version-named files), candidate catalogue from this machine, archive-first to Baidu Netdisk (unpacked) or a private GitHub repo with size verification, delete only the rows the user approves, monitor/git-coverage checks before deleting, never-touch list. | Claude Code | Active |
 | `nature-figures` | Origin 2024 / originlab MCP recipe for data figures. | Claude Code | Legacy, superseded by `figure-studio` |
 
 ## Personal MCP servers
