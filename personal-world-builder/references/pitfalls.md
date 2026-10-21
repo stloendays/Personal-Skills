@@ -42,6 +42,17 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Leaves missing right after a teleport | Particles live in world space; after a camera jump new ones trickle in at 1/lifetime | `leaves.restart()` when the camera moves more than 25 m in one frame |
 | Autumn leaves turned petal pink in summer | Old particles survived the season change and the colour ramp changed under them | `restart()` when the leaf kind changes |
 
+## Vehicles and interactions
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Could not board the canoe from the dock | The dock rail blocks the interact ray toward the boat below | Vehicles are also targeted by proximity: within 3.2 m and inside a 40° view cone (`_nearby_vehicle`) |
+| The canoe was stuck forever on a beach after a long session | An unattended boat drifted with the wind into shallow water; every later step was rejected as "not deep enough" | Moored boats do not drift; accept any step that makes the water under the hull deeper, so backing off works |
+| Sitting on the sofa did nothing | The ray hit the sofa's own collider (top 0.9 m) before the seat box | Seat boxes reach above the furniture collider so the ray from a standing eye hits them first |
+| Chimney smoke never appeared | A `GPUParticles3D` with these settings stayed frozen at its emitter (cause not found; same node tree as working fire) | Small effects (≤ 50 particles) use `CPUParticles3D`; always look at the effect in a screenshot, not just `emitting == true` |
+| A later test failed only in the full run | Earlier tests had already walked past a discovery point or moved the boat | Tests reset the state they assert on (erase the discovery, `place_at` the boat) |
+| A minimap "lake" sample point became land | A new islet covered the old sample coordinate | Sample terrain features away from anything the layout may add later |
+
 ## Geometry and the player
 
 | Problem | Cause | Avoid it |
