@@ -1,0 +1,72 @@
+# Dusk Lake pitfalls
+
+Each entry is a problem that actually happened in this project, its cause, and how to avoid it.
+
+## Godot / GDScript
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The door leaf stayed at the origin while the cabin moved into place | An `AnimatableBody3D` that is already in the tree does not follow its parent's later moves | Position the building in `_enter_tree()`, before its children enter the tree |
+| Parse error "cannot infer type" | `:=` assigned from a `Variant` (dictionary or array element) | Type the variable (`var r: Array = k["rect"]`, `for h: Rect2 in holes`) |
+| Multiline lambda would not parse | GDScript does not support it in that position | Use a named method; a one-line lambda is fine |
+| CSV files were imported as translations | Godot treats `*.csv` as a translation table | Commit a `.import` file with `importer="keep"` for `licenses.csv` and `manifest.csv` |
+| Shader failed to compile | A uniform array had a default value, which is not supported | Set arrays from script or use separate uniforms |
+| A test found 2 blockers where there were 4 | Sibling nodes with the same name were silently renamed `@Type@123` | Give unique names, or search with `find_children("*", "Type", true, false)` |
+| A test could not read MultiMesh instance colours headless | The data is not readable on the dummy renderer | Store a `meta` sample when building and test the meta |
+
+## Rendering
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The far shore was missing from lake reflections | SSR only reflects what is on screen | Add a lake `ReflectionProbe` (`UPDATE_ONCE`) and have the director refresh it when lighting changes |
+| VRAM went to about 4.9 GB | Reflection atlas size × count | Set `reflection_atlas` size 1024 and count 2 in `project.godot` |
+| Overcast days still had hard shadows | Shadow opacity was fixed | Use `shadow_opacity = 1 - overcast * 0.75` |
+| Poly Haven "tiles" looked brown and the bricks mossy | Picked by name, not by look | Look at the thumbnail before downloading; pool mosaic is procedural in `pool_tiles.gdshader` |
+| Caustics looked like a bright wireframe | Voronoi edge band too narrow and too strong | Use `smoothstep(0.22, 0, d2 - d1)` squared, strength about 0.3, and weaker on walls (`mix(0.45, 1, abs(n.y))`) |
+| Sand texture became stripes on the tank's front face | Top-down `xz` projection on a vertical face | Choose the projection plane by the world normal; caustics only on faces whose normal points up |
+| The underwater view was a blur | `textureLod(screen, uv, 1.2)` | Use LOD about 0.35 with tint strength about 0.42 |
+| Sunny shots were covered in glassy puddles | Wetness from the previous rain shot carried over, and the threshold was low | Puddles need `wetness > 0.7`; non-preset capture shots reset `ground_wetness` and `rain_recent` |
+| No rainbow, although `rainbow = 1.0` | Sun elevation 28° put the bow top at 42° − 28° = 14°, behind the trees; the camera also faced the wrong way | Use a preset with the sun at 8–15° (`Summer_Rainbow` 18:50) and the `antisolar` capture option |
+| Text was mirrored | A `Label3D` faces +Z and the camera saw its back | Never place bare labels; use `SignBoard` and set the yaw so the front faces the reader |
+| Sign text spilled outside the board | Board size was fixed while text wrapped to more lines; left-aligned wrapped `Label3D` starts at its origin, not centered | Measure with `font.get_multiline_string_size` first, size the board from that, and offset left-aligned blocks by −inner/2 |
+
+## Particles
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Snow flakes at startup in autumn | `preprocess` ran on particles created with `emitting = true` | Create every system with `emitting = false` |
+| Snow lingered after it stopped | `emitting` was rewritten every frame, which restarts the preprocess | Write `amount_ratio` and `emitting` only when the value changes (`_set_layer`) |
+| Rain fell indoors | — | Use a `GPUParticlesCollisionHeightField3D` that follows the camera, with rain on `COLLISION_HIDE_ON_CONTACT` |
+| Autumn leaves were almost invisible in the forest | The camera heightfield records tree canopies as ground, so leaves spawned inside it and were hidden at once | Put leaves on their own render layer (8) and remove that layer from the heightfield `cull_mask`; buildings add `GPUParticlesCollisionBox3D` leaf blockers with `cull_mask = 8` |
+| Leaves fell through roofs | Collision was turned off to fix the problem above | Use the per-building blockers: a box over the whole pool house, the two A-frame roof slopes plus an interior box for the cabin |
+| Leaves missing right after a teleport | Particles live in world space; after a camera jump new ones trickle in at 1/lifetime | `leaves.restart()` when the camera moves more than 25 m in one frame |
+| Autumn leaves turned petal pink in summer | Old particles survived the season change and the colour ramp changed under them | `restart()` when the leaf kind changes |
+
+## Geometry and the player
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The player could not swim out from under the glass tube | The tube bottom was 1.2 m above the basin floor, and the capsule is 1.8 m tall | Leave clearance of at least capsule height + 0.3 m below any overhead rim; the basin is now 2.65 m deep |
+| The ramp out of the basin was too steep to walk | 2.8 m rise over 2.4 m is 49°, above `floor_max_angle` 45° | Keep ramps at or below about 40°; extend the basin if needed |
+| The heightmap test failed by 1.66 m | Samples straddled the vertical step at a pit edge | Skip a ±1.5 m band around `pits` rects |
+| Grass and trees grew through building floors | Vegetation did not know about buildings | Add a `keepouts` rect for every building (vegetation, ground cover, rocks, animals) |
+| The door would not open in a test | The interact ray is 2.5 m and the test stood 2.6 m away | Start door tests about 1.4 m from the door |
+| A season jump kept winter snow | Snow cover was only melted over time | Clear `ground_snow` when jumping to a non-winter season |
+
+## Capture tool
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The view was from inside the player's head | The capture camera drew the body layer | Use cull mask `0xFFFFF & ~BODY_LAYER` except in character shots |
+| The outfit line-up appeared in later shots | The line-up node stayed in the scene | Set its visibility per shot |
+| The exterior shot was blocked by a tree trunk | The camera was outside the clearing | Put cameras inside the building's clearing radius; check with a screenshot |
+| Thunderstorm shot without a flash | Flashes are random in time | The `lightning` option forces `_flash_t = 0` two frames before saving |
+
+## Process
+
+- Look at every screenshot after every rendering change. Tests passed while text was mirrored, leaves were
+  invisible, and puddles covered sunny ground.
+- Milestone names follow the spec (M3 = audio and interaction). Do not call side work "M3". Use "M2 扩展" and the
+  `m2b_` prefix.
+- PRs stack on unmerged ones (base = previous feature branch). Merge only when the user asks.
+- The repository is public. No reference images, no unlicensed assets, no credentials.

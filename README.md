@@ -2,7 +2,7 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-10-20
+Last synchronized: 2026-10-21
 
 ## Current personal skills
 
@@ -26,6 +26,7 @@ Last synchronized: 2026-10-20
 | `pc-cleanup` | C:/D drive cleanup the user's way: read-only scan (`scan.py`/`report.py`: sizes, verified duplicates, large and version-named files), candidate catalogue from this machine, archive-first to Baidu Netdisk (unpacked) or a private GitHub repo with size verification, delete only the rows the user approves, monitor/git-coverage checks before deleting, never-touch list. | Claude Code | Active |
 | `nus-fetch` | Journal PDFs through the NUS Libraries EZproxy login with the local `D:\Tools
 us-fetch` tool: OpenAlex search, DOI batches, manifest with DOI/title checks, manual/assist route for bot-checked publishers, Elsevier API, and the saved-login design (password only in Windows Credential Manager, permanent, typed by the tool into NUS ADFS, never seen by an agent). | Claude Code | Active |
+| `personal-world-builder` | The personal 3D world "Dusk Lake / 暮色湖畔" (Godot 4.7.2, `stloendays/Myworld`): data-driven layout, terrain pits and keepouts, walk-in buildings and an underground aquarium, swimming, weather/seasons, blocky characters and animals, bilingual sign boards, test/screenshot/benchmark/stacked-PR workflow, and `references/pitfalls.md` (every bug this project hit, cause, and how to avoid it). | Claude Code | Active |
 | `nature-figures` | Origin 2024 / originlab MCP recipe for data figures. | Claude Code | Legacy, superseded by `figure-studio` |
 
 ## Personal MCP servers
