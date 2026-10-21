@@ -30,6 +30,17 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Text was mirrored | A `Label3D` faces +Z and the camera saw its back | Never place bare labels; use `SignBoard` and set the yaw so the front faces the reader |
 | Sign text spilled outside the board | Board size was fixed while text wrapped to more lines; left-aligned wrapped `Label3D` starts at its origin, not centered | Measure with `font.get_multiline_string_size` first, size the board from that, and offset left-aligned blocks by −inner/2 |
 
+## Performance
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| About 6.3 M triangles per frame although the scene is low-poly | One MultiMesh per tree model covering the whole map: frustum, shadow-cascade and omni-shadow culling all fail, and the stove's 6.5 m omni shadow redrew every tree six times | Chunk instanced vegetation into spatial cells (64 m here); check triangles in `Profile.tscn` after any vegetation change |
+| The underground aquarium still drew the whole forest | Nothing occluded it, and sun shadows kept rendering the trees above | Use the terrain occluder (conservative: per-vertex minimum height minus 0.5 m) and turn off sun shadows in enclosed zones |
+| The laptop ran hot with nothing happening on screen | No frame cap on a 165 Hz display | Default to a 60 FPS cap plus GPU-time-driven dynamic resolution; Benchmark and Profile lift the cap themselves |
+| Headless tests would crawl at real time | A frame cap also throttles `--fixed-fps` headless runs | `GameSettings.apply_display` forces `Engine.max_fps = 0` when headless |
+| A per-feature profile showed every toggle "saving" 2–4 ms | Back-to-back runs on a laptop drift with temperature by ±20% | Report deterministic counters (triangles, draw calls, GPU ms); warm up before the baseline; never claim a millisecond gain from a single run |
+| A test of chunk sizes read empty AABBs and transforms | MultiMesh data lives in the rendering server, and headless uses a dummy renderer | Tag chunks with metadata (`cell`) and test the grouping function directly |
+
 ## Particles
 
 | Problem | Cause | Avoid it |
