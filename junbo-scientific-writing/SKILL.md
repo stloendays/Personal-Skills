@@ -164,6 +164,23 @@ Before calling a manuscript submission-ready:
 
 Figure 1 should normally orient the scientific problem and workflow; central quantitative claims should receive dedicated result figures rather than being left only in prose.
 
+### Figure and table captions: short and descriptive (user, 2026-10-21)
+
+Write captions the way Nature-family papers do: a bold title sentence, then one short descriptive clause per panel, then
+one line of shared conditions. Example of the target density:
+
+> **Fig. 3 | Catalytic performance of various catalysts.** **a**, **b** CH₄ and CO₂ conversion over the samples at 650,
+> 700 and 750 °C. **c** Mass-specific activity of 0.6% Ir/CeO₂₋ₓ compared with other DRM catalysts. **d** Stability of
+> 0.6% Ir/CeO₂₋ₓ and 0.6% Ir/Al₂O₃ at 700 °C. Conditions: CH₄/CO₂/N₂ = 20/20/5 mL min⁻¹, GHSV = 240,000 mL g⁻¹ h⁻¹.
+
+- Say what each panel shows (quantity, systems, conditions), not what it proves. Results and numbers belong in the
+  Results text, not the caption.
+- Keep only what a reader needs to read the panel: axes or quantity, sample set, conditions, n, what error bars or
+  shading mean, and an abbreviation the panel uses.
+- No repeated headline numbers, no mechanism explanations, no source-file paths (paths go to Source Data or a
+  repository README).
+- Table captions follow the same rule: title sentence plus the definitions needed to read the columns.
+
 ## 10. Main text, SI, and provenance separation
 
 Main text: the scientific argument and decisive evidence.
@@ -305,6 +322,36 @@ Prefer conventional, explicit academic English over compressed or newly coined c
 - If an unfamiliar compound is not materially more precise than ordinary academic prose, expand it rather than defend the neologism. Naturalness and semantic clarity take priority over lexical novelty.
 
 Avoid decorative report styling, generic AI prose, and overuse of colon-heavy headings.
+
+### Abbreviations, punctuation and repetition (user, 2026-10-21)
+
+- **Abbreviate recurring technical terms.** Give the full term with the abbreviation at its first use in the main text
+  (and separately in the Abstract if it appears there), then use only the abbreviation: space-time yield (STY),
+  turnover frequency (TOF), synthetic natural gas (SNG) and named processes such as the Kellogg Advanced Ammonia
+  Process (KAAP). Do not shorten a cited paper's Supporting Information to SI when SI could be read as the
+  manuscript's own Supplementary Information. Use the short form in compound
+  modifiers as well (`STY leader`, not `space-time-yield leader`). Define an abbreviation only if it is used again.
+- **Few semicolons.** Use a semicolon occasionally, not as the default joint between clauses. Prefer two sentences or
+  a conjunction; never chain three clauses with semicolons.
+- **Do not repeat a qualifier the reader already has.** Once the text has established that the comparisons come from
+  published papers, stop writing `published` before every comparison, leader or catalyst; the same holds for
+  `measured`, `frozen`, `canonical` and similar labels.
+- **No pointer sentences.** Do not open a section with `Full details are given in the SI`; cite the SI item where a
+  specific detail is used.
+- **Describe what was done, not the plumbing.** Write `ACSA collects each paper and …`, not how files were downloaded
+  (library service, proxy, browser).
+- **Cross-references follow the target journal.** Nature-family journals spell out `Supplementary Table 6`,
+  `Supplementary Note 3`, `Supplementary Methods` and `Extended Data Fig. 4`; do not abbreviate them to `SI` or
+  `Table S6` there (`Table S6`/`Figure S4` belong to ACS, RSC and Elsevier styles). Reduce clutter instead by citing
+  the one SI item that carries the detail, not two or three in the same parenthesis.
+
+### Equations (user, 2026-10-21)
+
+- Write every formula in the canonical Markdown as LaTeX: display equations (`$$ … $$`) for any defined quantity that
+  the reader needs (regret, transfer index, decision criteria), inline `\( … \)` for short symbols. No ASCII forms
+  such as `d^−(n+m)`, `R = (J_a − J_b)/J_b` or `r_V(1 + φ_proc) > Π` in prose.
+- Converting the LaTeX to native Word equations (OMML) may wait until the final draft, but it must be done before the
+  manuscript is sent out; check the rendered PDF for any leftover `^`, `_`, `rac` or raw LaTeX.
 
 ## 14. Concrete top-journal benchmark
 
