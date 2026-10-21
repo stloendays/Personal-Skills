@@ -345,13 +345,42 @@ Avoid decorative report styling, generic AI prose, and overuse of colon-heavy he
   `Table S6` there (`Table S6`/`Figure S4` belong to ACS, RSC and Elsevier styles). Reduce clutter instead by citing
   the one SI item that carries the detail, not two or three in the same parenthesis.
 
+### Delete internal development vocabulary (user, 2026-10-21)
+
+The user, on removing the last `frozen`/`canonical` from the main text: "做的非常好，之后这种都要删". This is a deletion
+rule, not only a no-repetition rule, and it covers every reader-facing surface: Abstract, main text, Methods, figure and
+table captions, Extended Data, SI prose and SI table cells.
+
+- Delete or replace words that describe the project's development rather than the science: `frozen`, `canonical`,
+  `registered`, `upgraded`, `original campaign`, `primary/secondary run`, `anchor reproduced`, `self-check`, `v1.2`,
+  `S5`/`S6`, `PR #…`, commit hashes, branch, run or file names, and dates of internal decisions.
+- Replace each with what the reader needs to know, or with nothing: `the frozen results` → `the results of the
+  hand-built cases`; `canonical costs` → `baseline costs`; `frozen prices` → `model prices`; `frozen descriptor` →
+  `reference descriptor`; `the frozen model` → `the model`.
+- Before every build, search the reader-facing files for these words and rewrite every hit. Provenance stays in the
+  repository (README, STATUS, source captions such as `SI_TABLES_SOURCES.md`).
+
+### Keep the SI short: no development-only material (user, 2026-10-21)
+
+The user: "压缩SI，别那么长，不必要的就不用加，有些只是开发的时候会用到". The SI carries what a reader or reviewer needs to
+check a claim: the full result behind each main-text number, the model definitions, the data tables and the robustness
+tests that bear on a conclusion.
+
+- Leave out material that only served development: reproductions of earlier numbers on a new code path, agreement of
+  a surrogate or response surface with exact runs, cross-checks between two implementations, bookkeeping of which
+  variant was computed when, superseded settings, and long lists of variants that all give the same answer.
+- Summarize a robustness battery as one sentence with its range (`across 12 variants the count stays between 41 and
+  56 of 81`) instead of a clause per variant; put the per-variant numbers in a table only if a reviewer would need them.
+- State each number once. If a Supplementary Note repeats a Methods sentence or a table caption, keep it in one place.
+
 ### Equations (user, 2026-10-21)
 
 - Write every formula in the canonical Markdown as LaTeX: display equations (`$$ … $$`) for any defined quantity that
   the reader needs (regret, transfer index, decision criteria), inline `\( … \)` for short symbols. No ASCII forms
   such as `d^−(n+m)`, `R = (J_a − J_b)/J_b` or `r_V(1 + φ_proc) > Π` in prose.
-- Converting the LaTeX to native Word equations (OMML) may wait until the final draft, but it must be done before the
-  manuscript is sent out; check the rendered PDF for any leftover `^`, `_`, `rac` or raw LaTeX.
+- The Catalyst-Essay builders convert the LaTeX to native Word equations (OMML) with `tools/omml.py`; in other
+  projects do the same before the manuscript is sent out. Check the rendered PDF for any leftover `^`, `_`,
+  `rac` or raw LaTeX.
 
 ## 14. Concrete top-journal benchmark
 
