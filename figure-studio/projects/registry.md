@@ -66,6 +66,11 @@ is not listed, run the intake table, build the first figure, then add an entry.
   TiO₂(110), all to scale, one support and one camera.
 - **Element colours** Ti `#9DACCB`, O `#DADADA`, Au `#D6B25A`.
 - Fig 1 carries its own copy of `style.py`; Figs 2–6 share the parent one.
+- **Palette 2026-10-21** (user: "变得更好看，美观不单调"): deeper Fe green `#6E9F60` / dark `#467238`, Ru blue `#5677B5` /
+  dark `#304C86`, Os `#97ABD4`, RED `#D9474F`; methanol states take a warm family (`#D47A2C`, `#E8AE5E`, `#F2D29C`,
+  `#8A5638`; style.AMB*), Au gold `#C9A23F`. Fig 2a is a metro-map track (track.py copied next to style.py); bar
+  panels became dot + CI plots where n is small; the 12 ammonia disagreements are a waffle, one square each.
+  Labels follow the short, top-journal style: no development words (canonical, frozen, Top-1, p05).
 
 ---
 
@@ -85,9 +90,9 @@ is not listed, run the intake table, build the first figure, then add an entry.
 
 ## QoI / QSQ — stability-qualified compression benchmark (RhoCodec)
 
-- **Root** `D:\Research\QoI` (git worktree of the paper branch:
-  `D:\Research\QoI-paper-20260927`, branch `paper-20260927` tracking
-  `origin/paper/fourier-mechanism-integration-20260927`)
+- **Root (current, 2026-10-03)** `D:\Research\QoI-workflow-polish-20261003`, branch
+  `paper/workflow-polish-20261003` (manuscript line; the 09-30 figure line `paper-20260927` was ported in
+  figure-only via `paper/figure-port-20261003`). Older worktree: `D:\Research\QoI-paper-20260927`.
 - **Figures** `figures/composite/` — main Fig1–Fig8, FigS1–FigS8, two sheets,
   `tables/` for SI Tables S1–S17 (html/pdf/docx)
 - **Interpreter** `D:\Tools\pur_bridge_env\Scripts\python.exe`; tables need
@@ -114,6 +119,47 @@ is not listed, run the intake table, build the first figure, then add an entry.
   In Fig. 2d / Fig. 8c the y data are log10 values, so reference lines go at
   log10(10) = 1 and log10(1) = 0, not at 10 and 1.
 - **Fig. 2 rebuilt 2026-09-30** with `advanced.py` (density scatter, slope forest, raincloud of 1 - R^2, bubble matrix); new stats asserted in make_fig2.py, caption updated. Not committed.
+- **2026-10-03 redraw (unified style):** Fig. 1b is now qualification -> certification -> diagnosis on one track,
+  three outcome lines (certified green / not certified grey / non-evaluable red) terminating in a diagnosis band,
+  Arial text (symbols Arial italic) like the data panels. Fig. 3 = a per-material floor vs fresh exceedance
+  fraction, b the admission bound p(1-p)^5 with every material on the curve + log histogram, c/d equal-search and
+  threshold risks. Fig. 4a rainclouds of both floors (no slopegraph). Fig. 5d density scatter; 5f floors under the
+  three all-electron-reference contracts (zero floors drawn left of an axis break) + partition-vs-joint parity.
+  Fig. 8 discrete contracts never joined by lines; 8c every certified row as a per-codec swarm; 8d stacked
+  eligible / non-evaluable bars. SI Fig. S10 certifying writer (cost-retention plane, waterfall, shortfall strip).
+  Outcome labels are exactly certified / not certified / non-evaluable.
+- **Trap 2026-10-03** `layout.audit` measures an `Annotation`'s box including its arrow path, so an annotated
+  label can "overlap" text the arrow merely passes. Draw the arrow with `annotate("", ...)` and the label with
+  `ax.text`. `advanced.density_scatter` already passes `rasterized=True`; passing it again raises.
 - **Status** 2026-09-30: Figs 1, 5, 7 extended with render rows, SI Fig. S9 and a TOC added,
   captions for the new panels written into `paper/FIGURE_CAPTIONS.md` / `SUPPLEMENTARY_FIGURE_CAPTIONS.md`,
   sheets and release docx/pdf rebuilt. Not yet committed.
+
+---
+
+## PolyAnchor — certified sparse characterization of polymer property curves (approved 2026-10-08)
+
+- **Root** `D:\Research\PolyAnchor`; figure worktree `D:\Research\PolyAnchor-figs`, branch `figures-and-manuscript`
+- **Figures** `figures/` (`style.py`, `layout.py`, `advanced.py`, `track.py` copied from the skill;
+  `style_polyanchor.py` palette + `FIGURE_SETS`; `colorcheck.py` CVD/ΔE checks; `figdata.py` loaders that assert
+  the frozen numbers; `figN/make_figN.py`); intake `docs/figures/INTAKE.md`, captions `docs/figures/CAPTIONS.md`
+- **Interpreter** `D:\Tools\pur_bridge_env\Scripts\python.exe`
+- **Size** 180 mm double / 88 mm single, house typography unchanged
+- **Palette (final hexes)**
+  datasets PUR hot-melt `#2F5B8A`, PU `#3FA697`, SPE `#8966A5`, melt viscosity `#928115` (muted gold),
+  solvent sorption `#83285B` (plum; moved 2026-10-08 in phase 2b from olive #546518, which read as one hue family with melt);
+  methods family prior k=1/2/3 `#1F4E79` / `#4A84B0` / `#9CC4DE`, pooled `#A7AE93` (slate grey-green),
+  two-point `#EFA256`, family-slope `#6E647D`, descriptor-only `#707877`, ChemArr `#612D15`;
+  states certified `#2E7458`, measure more `#F5D342` (amber-yellow), gate-rejected `#4A4A4A`, non-evaluable `#C4C8CD`;
+  Fig. 5 decisions correct `#2E7458`, wrong `#6B6F76`, abstained `#F5D342`; RED `#EB6969` once per panel.
+- **Checks** every pair inside a `FIGURE_SETS` entry (colours that can share a figure) has ΔE00 ≥ 15 normal and ≥ 8
+  protan/deutan/tritan (`figures/palette_checks.csv`; all 171 pairs in `palette_pairs.csv`). Seven pairs miss the
+  bar globally and never share a figure by design: PUR/k1 (same blue, 4.6), SPE/k2 (deutan 2.6), SPE/slope,
+  k3/non-evaluable, PUR/certified (tritan 7.8), sorption/gate-rejected (deutan 5.1), sorption/k1 (protan 6.8). Do not put datasets and methods in one figure's colour key.
+- **Structures** none
+- **Status** phase 2b done 2026-10-08 (reviewer revisions: sorption plum, Fig 1c size key, sans track, Fig 3 density-trimmed clouds, Fig 4a alpha sweep, Fig 5 certified-wrong category); manuscript prose is phase 3.
+- **Cautions** per-curve errors in `results/chemarr_baseline/per_curve.csv` are ln units (÷ ln 10 for decades).
+  FDR panels plot `mean_fold_FDP`, never `mean_FDR_pooled`; α = 0.05/0.1/0.2 in `results/fdr_alpha_sweep/` (38 min single process). Group-conformal headline is
+  construction family/min/any, gate score, cal_folds = 2. `ranking_pairs_spe.csv` leaves 57 k = 2 pairs empty
+  (not evaluable): never `astype(bool)` them. SMILES contain commas: parse CSVs, never `cut -d,`. PUR labels: only
+  E1-E3, R01-R03, +P. Error axes start at 10⁻²; smaller errors sit on the floor.
