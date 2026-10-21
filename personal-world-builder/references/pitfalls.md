@@ -53,6 +53,23 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | The door would not open in a test | The interact ray is 2.5 m and the test stood 2.6 m away | Start door tests about 1.4 m from the door |
 | A season jump kept winter snow | Snow cover was only melted over time | Clear `ground_snow` when jumping to a non-winter season |
 
+## Tests
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The whole test run hung for 10 minutes with no PASS lines | A parse error in `TestRunner.gd` (again `:=` from a Variant, e.g. `parts["arm_r"].visible`) stops the runner script from loading, and the scene never quits | Type every test variable that reads a dictionary value (`var ok: bool = ...`); wrap runs in `timeout` and grep the log for `SCRIPT ERROR` first |
+| A frustum check failed headless although the screenshot showed the hands | The headless viewport is 64 × 64, so `Camera3D.is_position_in_frustum` uses a square aspect | Test against the game aspect yourself: `abs(y/z) < tan(fov/2)` and `abs(x/z) < tan(fov/2) * 16/9` |
+| A test run overwrote or depended on the user's own settings | `GameSettings` loads `user://settings.json` at startup | `TestRunner` calls `GameSettings.reset_defaults()` first and uses `set_value(..., save = false)` |
+
+## First-person arms
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Arms covered the bottom third, then vanished, after guessed poses | Euler angles chosen by eye | Solve the pose in camera space: choose the hand point (e.g. 0.21, −0.27, −0.41), then pitch and yaw from the arm direction (rotation order YXZ, the arm grows along −Y); confirm with a player-camera screenshot |
+| Arms could clip into walls | A full-size viewmodel reaches about 0.6 m in front of the eye | Scale the arms model to 0.4 and bring it closer: perspective is identical, and the hand stays inside the 0.35 m capsule |
+| Arms were darkened by the player's own shadow | The shadow-only body encloses the near-camera arms | Give the arms a material copy with `disable_receive_shadows`, `cast_shadow` off, and a dedicated render layer (16) that third-person and capture cameras exclude |
+| Camera head-bob did nothing | A camera under a `SpringArm3D` has its position rewritten every frame | Bob the head pivot instead of the camera |
+
 ## Capture tool
 
 | Problem | Cause | Avoid it |
@@ -61,6 +78,9 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | The outfit line-up appeared in later shots | The line-up node stayed in the scene | Set its visibility per shot |
 | The exterior shot was blocked by a tree trunk | The camera was outside the clearing | Put cameras inside the building's clearing radius; check with a screenshot |
 | Thunderstorm shot without a flash | Flashes are random in time | The `lightning` option forces `_flash_t = 0` two frames before saving |
+| Benchmark numbers stuck at about 165 FPS | V-sync was on and the display runs at 165 Hz; the first pool-house record was published with capped numbers | `Benchmark.gd` disables v-sync itself; compare runs only with v-sync off, and expect ±10–20% noise between runs |
+| Leaves fell inside the underground aquarium | The pool-house leaf blocker stopped at ground level | Extend leaf blockers down over basements |
+| The developer panel ran off the bottom of the screen | Too many sections for 900 px | Put long panels in a `ScrollContainer` sized to the viewport |
 
 ## Process
 

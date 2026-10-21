@@ -88,7 +88,9 @@ buildings, signs or tests. Every entry there cost a debugging round.
    "$g" --headless --path . --fixed-fps 60 res://tests/TestRunner.tscn
    ```
 
-   The exit code must be 0. `--fixed-fps 60` is required so physics steps are deterministic.
+   The exit code must be 0. `--fixed-fps 60` is required so physics steps are deterministic. The full run takes
+   about 8 minutes. While iterating, run single checks with `DUSK_TEST_ONLY=_test_xxx[,_test_yyy]`. Always wrap
+   runs in `timeout`: a parse error in the runner makes it hang instead of failing.
 3. Add tests for the new behaviour in `tests/TestRunner.gd`. Drive the player with the autopilot:
    - `_walk_to(xz)` for walking;
    - `_move_to(xyz, timeout, horizontal)` for swimming.
@@ -98,7 +100,9 @@ buildings, signs or tests. Every entry there cost a debugging round.
    - `house` for building-local cameras;
    - `antisolar` for rainbows;
    - `lightning`;
-   - `animal: <species>`.
+   - `animal: <species>`;
+   - `player: [x, z]` with `heading`, `pitch` and optional `y`, `dev` or `settings`, to shoot through the player's
+     own camera with the HUD, minimap and first-person arms.
 
    Render them:
 
@@ -168,6 +172,17 @@ buildings, signs or tests. Every entry there cost a debugging round.
 - Add it to `weather.json`. It needs every key in `WeatherController.BLEND_KEYS`, including `lightning`.
 - Add it to `ClimateData.WEATHER_IDS` and to the season weights. Add a preset for the screenshot and the test.
 
+**Player-facing settings, keys and dev tools**
+- Settings live in `GameSettings.DEFAULTS`. Change them with `set_value(key, value)`, which clamps, applies and saves
+  to `user://settings.json`.
+- Add the matching control in `PauseMenu` with `_slider`, `_check` or `_option`; `_refresh` keeps it in sync when
+  a hotkey changes the value.
+- New keys go in `GameSettings.ACTIONS`.
+- Gate developer-only features on `GameSettings.developer_mode` (F2). That flag is never saved.
+- Teleport targets are `world_layout.json → dev_spots`.
+- The minimap draws buildings from the layout sections. Give a new building a footprint in
+  `Minimap._draw_map`.
+
 **A sign**
 - Add a `signs.json` entry with `title_zh`, `title_en`, `body_zh` and `body_en`.
 - Place it:
@@ -178,8 +193,8 @@ buildings, signs or tests. Every entry there cost a debugging round.
 
 ## Machine notes
 
-- Windows. Use Git Bash for `sed` and `grep`. **There is no `python` on PATH**, so use `sed`, the Edit tool or a
-  Godot script for edits.
+- Windows. Use Git Bash for `sed`, `grep` and `perl`; Git Bash ships perl, and `perl -0pi -e` handles multi-line
+  edits. **There is no `python` on PATH.** Use the Edit tool for text containing apostrophes or Chinese quotes.
 - PowerShell double-quoted strings break on Chinese curly quotes. Edit files containing them with the Edit tool.
 - A capture run opens a real window for 10–90 s. It ends with a harmless `rendering_device.cpp` leak line on quit.
 - The repo's Git identity is repo-local: `stloendays` with the noreply email.
