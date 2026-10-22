@@ -107,15 +107,21 @@ buildings, signs or tests. Every entry there cost a debugging round.
    Render them:
 
    ```bash
-   "$g" --path . --resolution 1600x900 res://devtools/CaptureShots.tscn -- <prefix>
+   "$g" --path . --resolution 1600x900 --position 100000,100000 res://devtools/CaptureShots.tscn -- <prefix>
    ```
+
+   Every `res://devtools/` scene parks its window off-screen, without focus or mouse capture, and never follows the
+   player's fullscreen setting (`GameSettings._park_dev_window()`), so the user can keep working while it runs.
+   `--position 100000,100000` keeps the first 2–4 s before the park down to a corner. Never pass `-f`/`--fullscreen`
+   or `--maximized` to a dev run. Set `DUSK_SHOW_WINDOW=1` only when the user wants to watch. General rules:
+   the `quiet-debugging` skill.
 
    **Open and look at every screenshot yourself.** Most bugs in this project were only visible in pictures: mirrored
    text, invisible particles, stretched textures, a camera inside a tree.
 5. Run the benchmark when rendering changed, then put the table in the milestone doc:
 
    ```bash
-   "$g" --path . --resolution 1920x1080 res://devtools/Benchmark.tscn
+   "$g" --path . --resolution 1920x1080 --position 100000,100000 res://devtools/Benchmark.tscn
    ```
 
    Add a spot for any new building. When memory, loading or hitches are in question, also run
@@ -200,5 +206,5 @@ buildings, signs or tests. Every entry there cost a debugging round.
 - PowerShell double-quoted strings break on Chinese curly quotes. Edit files containing them with the Edit tool.
 - In a `perl -0pi -e '...'` replacement, a GDScript line continuation written as `\\\n` came out as a literal
   backslash-n, and the test runner then hung on the parse error. Write continuation lines with the Edit tool.
-- A capture run opens a real window for 10–90 s. It ends with a harmless `rendering_device.cpp` leak line on quit.
+- A capture run lasts 10–90 s in an off-screen window; it ends with a harmless `rendering_device.cpp` leak line on quit.
 - The repo's Git identity is repo-local: `stloendays` with the noreply email.

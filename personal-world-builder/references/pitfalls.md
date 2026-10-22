@@ -112,6 +112,12 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Benchmark numbers stuck at about 165 FPS | V-sync was on and the display runs at 165 Hz; the first pool-house record was published with capped numbers | `Benchmark.gd` disables v-sync itself; compare runs only with v-sync off, and expect ±10–20% noise between runs |
 | Leaves fell inside the underground aquarium | The pool-house leaf blocker stopped at ground level | Extend leaf blockers down over basements |
 | The developer panel ran off the bottom of the screen | Too many sections for 900 px | Put long panels in a `ScrollContainer` sized to the viewport |
+| A capture run covered the user's whole screen and saved 2560×1600 shots | The user's `settings.json` has `"fullscreen": true`, and `apply_display()` applied it to dev runs | Parked dev windows skip the fullscreen switch; never run dev tools fullscreen |
+| The user's mouse jumped to the Godot window and was locked inside it | `Main._ready()` sets `MOUSE_MODE_CAPTURED`; Godot's Windows backend then calls `ClipCursor` and `SetCursorPos` whether or not the window has focus | Every mouse-mode change goes through `GameSettings.can_grab_mouse()`, which is false for headless and parked dev runs |
+| Moving the window in an autoload's `_enter_tree` did nothing | `DisplayServer.window_set_position()` there was overwritten by the root `Window` node's cached position | Move and flag the window through `get_window()` (`position`, `set_flag(Window.FLAG_NO_FOCUS)`) |
+| `--position -10000,-10000` still opened the window on screen | Godot clamps the creation position so at least a third of the window is on a screen | Pass `--position 100000,100000` (bottom-right corner) and let the park move it off-screen 2–4 s later |
+| A capture started with `--wid <hidden window>` hung at startup with idle CPU | Godot's embedded-window path; cause not traced further | Do not use `--wid` to hide dev windows |
+| Parked and on-screen benchmark runs differed by up to ±50% per spot, in both directions | Run-to-run noise on this laptop, not a systematic offset (whole-run mean FPS 81.6 shown vs 83.5 parked) | Compare benchmark numbers only between runs made the same way, back to back |
 
 ## Process
 
