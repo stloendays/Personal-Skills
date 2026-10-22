@@ -118,7 +118,9 @@ buildings, signs or tests. Every entry there cost a debugging round.
    "$g" --path . --resolution 1920x1080 res://devtools/Benchmark.tscn
    ```
 
-   Add a spot for any new building.
+   Add a spot for any new building. When memory, loading or hitches are in question, also run
+   `res://devtools/MemProbe.tscn` (load time, VRAM, process memory, frame-time p99 and hitches on a walk around
+   the whole map). New external textures must be imported VRAM-compressed with mipmaps.
 6. Update the docs, in Chinese:
    - the milestone record in `docs/`;
    - README progress, keys and file table;
@@ -196,5 +198,7 @@ buildings, signs or tests. Every entry there cost a debugging round.
 - Windows. Use Git Bash for `sed`, `grep` and `perl`; Git Bash ships perl, and `perl -0pi -e` handles multi-line
   edits. **There is no `python` on PATH.** Use the Edit tool for text containing apostrophes or Chinese quotes.
 - PowerShell double-quoted strings break on Chinese curly quotes. Edit files containing them with the Edit tool.
+- In a `perl -0pi -e '...'` replacement, a GDScript line continuation written as `\\\n` came out as a literal
+  backslash-n, and the test runner then hung on the parse error. Write continuation lines with the Edit tool.
 - A capture run opens a real window for 10–90 s. It ends with a harmless `rendering_device.cpp` leak line on quit.
 - The repo's Git identity is repo-local: `stloendays` with the noreply email.

@@ -40,6 +40,15 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Headless tests would crawl at real time | A frame cap also throttles `--fixed-fps` headless runs | `GameSettings.apply_display` forces `Engine.max_fps = 0` when headless |
 | A per-feature profile showed every toggle "saving" 2–4 ms | Back-to-back runs on a laptop drift with temperature by ±20% | Report deterministic counters (triangles, draw calls, GPU ms); warm up before the baseline; never claim a millisecond gain from a single run |
 | A test of chunk sizes read empty AABBs and transforms | MultiMesh data lives in the rendering server, and headless uses a dummy renderer | Tag chunks with metadata (`cell`) and test the grouping function directly |
+| "The game is laggy" but the benchmark said 120 FPS | Another program (a TTS job) held about 6 GB of the 8 GB VRAM; the game's 1–1.9 GB overflowed and paged, so every frame took 90 ms | Check `nvidia-smi` and CPU load before profiling; keep the game's VRAM small; the user's real config is 2560×1600 fullscreen, so measure there |
+| 57 Poly Haven textures took 4 MB of VRAM each, with no mipmaps | They are loaded from script, so Godot's "detect 3D" never switched them from lossless to VRAM compression | Set `compress/mode=2`, `mipmaps/generate=true`, `compress/normal_map=1` for `_nor_` maps in the `.import` files (BC1 0.7 MB, BC5 1.4 MB); `_test_memory` enforces it |
+| Startup took 15 s | `WorldTerrain.height_at` read JSON dictionaries on every call (17 µs) and the builders call it hundreds of thousands of times | Parse layout data into packed arrays once (5 µs); keep the formula and its order so results stay bit-identical, and compare a checksum before and after |
+| Ground cover placement was slow | Every candidate computed height, slope and path distance before the random keep test | The suitability is 0 or the kind factor, so reject `keep > kind_factor` first; same result, most meadow candidates end there |
+| Season change and build were slow with tens of thousands of instances | One `set_instance_transform` / `set_instance_color` call per instance | `ForestBuilder.fill_instances` writes `mm.buffer` once (16 floats: 3 basis rows with origin, then RGBA) and keeps it in meta; recolor edits the colours and uploads once |
+| A 24 ms frame every time the sun moved 2.5° | The lake reflection probe re-renders all 6 faces in one frame, with shadows. Poking a property re-renders too, but also in one frame — `UPDATE_ONCE` is not time-sliced here | Turn probe shadows off (17 ms); verify a probe refresh by measuring lake brightness after a day → night switch, not by trusting the API |
+| A 3–5 ms spike every 5 s | `find_children` over 7000 nodes to find new lights | React to `get_tree().node_added` instead of polling the whole tree |
+| Process "private bytes" stayed at about 2.2 GB whatever was changed | It is the graphics driver: the same scene headless uses 260 MB, and it does not change with VRAM or resolution | Report Godot static memory and VRAM; don't chase driver memory |
+| Removing render features showed no VRAM change, then a big drop later | Render buffers are only reallocated on certain changes (AA, scale), so per-toggle deltas are misattributed | Attribute VRAM with one change at a time from a fresh start, or by changing the 3D scale |
 
 ## Particles
 
@@ -112,3 +121,25 @@ Each entry is a problem that actually happened in this project, its cause, and h
   `m2b_` prefix.
 - PRs stack on unmerged ones (base = previous feature branch). Merge only when the user asks.
 - The repository is public. No reference images, no unlicensed assets, no credentials.
+
+## Parallel sessions
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Two sessions wrote screenshots with the same `m2f_` prefix | Each picked "the next letter" on its own | Check `git status` and `docs/screenshots/` in the main checkout and other worktrees before choosing a prefix |
+| Benchmark GPU time crept from 4 ms to 25 ms in the second half of a run | Another session's Godot window was rendering at the same time | Before benchmarking, check for other `Godot_*` processes and rerun when none are left |
+| Removing the first-person action bar on user feedback | A permanent row of buttons covered the view | Keep emotes behind a key (G radial wheel); show nothing on screen until it is opened |
+| A merge made the owner's game switch to English | The co-op branch set `language` default to `en`; the owner's settings file had no language key | Default `language = "auto"` (system language); never change a user-visible default without checking `user://settings.json` |
+| Translation coverage check would fail on a Chinese system | `tr(text) == text` is true for every string when the locale is zh | Switch to `en` inside the check and restore `auto` after |
+| `tr()` in a static function | Parse error: non-static call | Use `TranslationServer.translate()` in static helpers |
+| Drawn or formatted text stayed Chinese in English mode | Only `Control.text` is auto-translated, and only on an exact msgid match | Wrap `draw_string` text and format templates in `tr()` before `%` |
+
+## Release and auto-update
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| A self-update `.cmd` would break under `D:\个人世界` | cmd reads batch files in the OEM code page | The updater writes a UTF-8-with-BOM PowerShell script (`Updater.update_script`) |
+| GitHub `releases/latest` returned 404 before the first release | No release yet | Treat 404 as "no downloadable release", not as a network failure |
+| Data JSON missing from an exported build | `all_resources` skips non-resource files | `export_presets.cfg` include filter `data/*.json, data/**/*.json`; exclude `docs/*`, `tests/*`, `devtools/*` |
+| Verifying a self-update end to end | — | Copy `dist/DuskLake.exe` to a Chinese-named folder, run `--headless -- --skip-menu --pretend-version 0.0.1 --update-now --no-relaunch`, then compare SHA-256 with the release asset |
+| A new area looked ugly by day | Glow-heavy fantasy props read as plastic in daylight | The fairy glade is a night-only event (`FairyGlade.should_appear`); check day and night screenshots for any new area |
