@@ -31,6 +31,15 @@ its date and the job where it was seen.
   row into extra columns. Escape it or move the expression into a formula run.
 - **`python` on PATH is the Microsoft Store stub.** It prints an install hint
   and exits. Call `D:\Research\CatalystForge\.venv\Scripts\python.exe`.
+- **Line endings change behind your back** (2026-10-24, Catalyst-Essay). Git Bash `sed -i` on a CRLF file
+  wrote it back with LF, so `git diff` showed every line changed. Python `Path.read_text`/`write_text` in text
+  mode on Windows does the reverse: an LF file comes back CRLF. Use the Edit tool, or
+  `read_bytes().decode()` / `write_bytes()` and replace `\n` with `\r\n` in the search strings when the file
+  has CRLF. Check with `file <path>` and `git diff --stat` before committing.
+- **Python stdout is GBK in this console.** Printing `ø`, `ü` or `–` from a script raises
+  `UnicodeEncodeError: 'gbk' codec`. Set `PYTHONIOENCODING=utf-8` for the run.
+- **`find_pages.py` cannot match across a line break.** "through the financing of its metal" was reported NOT
+  FOUND because the PDF wraps it. Search a fragment that sits on one line, or render the page and look.
 - **Chinese console encoding.** When pwsh redirects a native program's UTF-8
   output, it decodes it as GBK, so `R²` shows as `R虏`. Set
   `[Console]::OutputEncoding = [Text.Encoding]::UTF8` first.
@@ -49,6 +58,12 @@ its date and the job where it was seen.
 
 ## Files
 
+- **Uploads over the limit fail late.** Notion answered "File size of 10.548 MiB exceeds the limit of 5 MiB"
+  only after the POST; Tencent Docs takes at most 10 MB per `file_upload` call. Check the size first and use
+  `scripts/shrink_docx.py` (2026-10-26).
+- **A stale PDF looks finished.** On 2026-10-24 the manuscript PDF was built at 15:03, and the user's figure
+  edits were saved from 15:13 to 15:30, so the "latest" PDF had none of them. Before calling a build current,
+  compare its time with the newest `*.tweaks.json` and figure PNG/SVG/PDF it embeds, and rebuild if any is newer.
 - **PermissionError on save** means the file is open in WPS. Write a new file
   name and leave the WPS process alone.
 - **Never overwrite a user-edited document.** Write a dated or versioned file

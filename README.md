@@ -2,7 +2,7 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-10-22
+Last synchronized: 2026-10-26
 
 ## Current personal skills
 
@@ -19,15 +19,18 @@ Last synchronized: 2026-10-22
 | `figure-studio` | Publication figures for this machine's research projects: intake table, verified local toolchain (matplotlib, RDKit, OVITO, Origin MCP), per-project style registry, panel composition, silent-failure list, and `assets/advanced.py`: 20 advanced chart types adapted from the hiplot.cn catalogue (raincloud, forest, UpSet, Taylor, parity density, ternary, clustered heatmap, free-energy diagram, ...) with a gallery self-test. | Claude Code | Active |
 | `NUS-research-meeting` | Evidence-gated Rh-CeO2 / Dynamic-SMSI VASP work on NUS Vanda/PBS (contract, staged workflow, validators, lessons learned) and the group-meeting reports: deck layout, bilingual speaker notes, key-parameter slide, literature screenshots, structure figures, delivery (`references/group-meeting-deck.md`). `claude-bridge.md` is the Claude Code bridge. Renamed from `reproduce-rh-ceo2-vasp` on 2026-09-30. | Codex (+ Claude bridge) | Active |
 | `vanda-hpc` | NUS Vanda/PBS operations across projects: allocation refresh with `~/hpc_login.sh`, per-project `#PBS -P` codes, verified queue table (billed vs `auto_free`), 72 h + STOPCAR-watchdog job template, home 40 G quota and scratch offload, diagnosis order, pause/resume, staging cleanup, dated incident record. | Claude Code | Active |
-| `windows-office-toolchain` | docx/pptx/PDF work on this Windows machine without Word, PowerPoint or LibreOffice: WPS COM export with TOC update, per-slide PNG export, pypdfium2 page renders and page search, markdown→docx converter, python-pptx recipes for WPS (real page numbers, grid tables), verified silent failures. | Claude Code | Active |
-| `delegate-to-claude-code` | Hand a task from a Claude Desktop / Fable session to the local headless Claude Code and get the result back (`ask-claude.ps1`). | Claude Code | Active |
+| `windows-office-toolchain` | docx/pptx/PDF work on this Windows machine without Word, PowerPoint or LibreOffice: WPS COM export with TOC update, per-slide PNG export, pypdfium2 page renders and page search, markdown→docx converter, python-pptx recipes for WPS (real page numbers, grid tables), `scripts/shrink_docx.py` for size-limited uploads, verified silent failures (line endings, stale PDFs, GBK stdout). | Claude Code | Active |
+| `delegate-to-claude-code` | Hand a task from a Claude Desktop / Fable session to the local headless Claude Code and get the result back (`ask-claude.ps1`), and running jobs later or unattended (desktop scheduled tasks need their permission mode set or a first "Run now"). | Claude Code | Active |
 | `chrome-autolaunch` | Start the user's own Chrome (default profile, outside the caller's job object) when the Claude in Chrome extension reports "not connected", then retry; standing permission of 2026-10-17 to open Chrome without asking (`open-chrome.ps1`). | Claude Code | Active |
-| `tencent-docs` | Tencent Docs via Claude in Chrome: upload, in-place doc update keeping the link, the pinned Schedule sheet (timeline), quick-access pin, verified silent failures. | Claude Code | Active |
+| `tencent-docs` | Tencent Docs via Claude in Chrome: upload (shrinking files over 10 MB), checking a converted doc's pages and word count, in-place doc update keeping the link, the pinned Schedule sheet (timeline), quick-access pin, verified silent failures. | Claude Code | Active |
 | `pc-cleanup` | C:/D drive cleanup the user's way: read-only scan (`scan.py`/`report.py`: sizes, verified duplicates, large and version-named files), candidate catalogue from this machine, archive-first to Baidu Netdisk (unpacked) or a private GitHub repo with size verification, delete only the rows the user approves, monitor/git-coverage checks before deleting, never-touch list. | Claude Code | Active |
 | `nus-fetch` | Journal PDFs through the NUS Libraries EZproxy login with the local `D:\Tools
 us-fetch` tool: OpenAlex search, DOI batches, manifest with DOI/title checks, manual/assist route for bot-checked publishers, Elsevier API, and the saved-login design (password only in Windows Credential Manager, permanent, typed by the tool into NUS ADFS, never seen by an agent). | Claude Code | Active |
 | `personal-world-builder` | The personal 3D world "Dusk Lake / 暮色湖畔" (Godot 4.7.2, `stloendays/Myworld`): data-driven layout, terrain pits and keepouts, walk-in buildings and an underground aquarium, swimming, weather/seasons, blocky characters and animals, bilingual sign boards, test/screenshot/benchmark/stacked-PR workflow, and `references/pitfalls.md` (every bug this project hit, cause, and how to avoid it). | Claude Code | Active |
 | `quiet-debugging` | Debug, screenshot, benchmark and browse while the user keeps working on the same laptop: never fullscreen, no focus stealing or mouse capture, windows parked off-screen, built-in browser pane, no computer-use; the proven Godot recipe (creation-position clamp, park via the root `Window` node, fullscreen-setting skip, mouse-capture gate) and `scripts/probe-window.ps1`, which measures window exposure, foreground time and cursor clipping of any launched command. | Claude Code | Active |
+| `notion-sync` | Private Notion knowledge bases through the Notion connector: project root pages, next numbered status page, root status callout, PDF attachments within the 5 MiB free-workspace limit. | Claude Code | Active |
+| `team-dispatch` | Divide work between the main session and Codex CLI, agy and headless Claude: task files, review duty, quota fallback, partner pitfalls (Codex upgrade, worktree commits, scheduled runs). | Claude Code | Active |
+| `figure-tweak` | Make matplotlib paper figures hand-editable in the FigureTweak (论文调图) browser editor and debug it; stale manuscript builds after edits; the user's tweaks are their own commits. | Claude Code | Active |
 | `nature-figures` | Origin 2024 / originlab MCP recipe for data figures. | Claude Code | Legacy, superseded by `figure-studio` |
 
 ## Personal MCP servers

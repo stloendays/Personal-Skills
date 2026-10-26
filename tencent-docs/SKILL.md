@@ -1,6 +1,6 @@
 ---
 name: tencent-docs
-description: Work in the user's Tencent Docs (docs.qq.com) through Claude in Chrome — upload docx/xlsx to 云盘, update an existing online doc in place (keep its link), keep the project Schedule sheet, pin items to 快速访问. Use for 腾讯文档, 导入腾讯文档, 更新 Gist, Schedule 表, Log Book.
+description: Work in the user's Tencent Docs (docs.qq.com) through Claude in Chrome — upload docx/xlsx to 云盘 (shrinking files over 10 MB), check the converted doc's pages and word count, update an existing online doc in place (keep its link), keep the project Schedule sheet, pin items to 快速访问. Use for 腾讯文档, 导入腾讯文档, 上传论文到腾讯文档, 同步腾讯文档, 更新 Gist, Schedule 表, Log Book.
 ---
 
 # Tencent Docs
@@ -21,7 +21,25 @@ Chrome: if the tools say "not connected", run the `chrome-autolaunch` skill firs
 1. Open `https://docs.qq.com/desktop/` and click 上传; this creates the hidden `input[type=file]`.
 2. Locate the input with `find` ("file input element") and call `file_upload` with its ref. Do not click 选择文件,
    because that opens the native picker. The size limit is under 10 MB per call.
-3. docx and xlsx files convert to online docs and sheets in 腾讯文档/云盘. Read the new link from the row's `<a href>`.
+3. docx and xlsx files convert to online docs and sheets in 腾讯文档/云盘. Read the new link from the row's `<a href>`:
+   `[...document.querySelectorAll('a[href]')].map(a=>[a.innerText.trim(), a.href]).filter(x=>/<file stem>/.test(x[0]))`.
+
+**Over 10 MB** (a manuscript with 600 dpi figures is ~18 MB): upload a copy made with
+`C:\Users\ASUS\.claude\skills\windows-office-toolchain\scripts\shrink_docx.py` (3.3 MB for the 18 MB manuscript,
+figures still legible). Keep the full-resolution file as the deliverable.
+
+**Upload progress lies.** The panel can sit at "0/1 项文件正在上传 0.00 B/s" while the file is already done.
+Zoom on the panel header: "N 项文件上传成功" is the real signal. Do not upload again on the speed reading.
+
+**Check the converted doc.** Open it and read the status bar with JS:
+`document.body.innerText.match(/共\s*\d+\s*页|\d[\d,]*\s*个字/g)`. The counts grow while the doc renders: a
+46-page manuscript first read "17 页, 5,978 字" and settled after about 40 s; a 67-page SI needed about 60 s. Read
+twice and accept the value once two reads agree. The page count can differ from the Word build by one page. To
+look at a figure page, scroll the largest scrollable element with JS (`el.scrollTop = el.scrollHeight * 0.7`)
+rather than keys, which would type into the doc.
+
+**A new manuscript version is a new online doc** named with its date (`Manuscript_NCE_2026-10-26`). Do not
+overwrite the Gist, Log Book or Schedule docs with it, and record the links in the project's `PROJECT_STATE.md`.
 
 ## Update an existing online doc in place (keep the link)
 
@@ -45,4 +63,8 @@ There is no "import into this doc" option. Update the doc like this:
   表格. If something goes wrong, ctrl+z until the undo button is grey.
 - **Screenshots time out while a large doc renders.** Use JS on `document.body.innerText` to read the status bar
   (共 N 页, N 个字).
+- **"Security check failed: the page navigated to a different domain"** on the first screenshot after
+  `navigate` to docs.qq.com: the site bounces through a sign-in check. Call `tabs_context_mcp` again, then retry.
+- **`location.reload()` inside `javascript_tool`** aborts the evaluation ("Inspected target navigated"). Reload
+  in one call and read the page in the next.
 - **Closing the last tab of the Claude tab group quits Chrome** when that is the only window. Leave it open.

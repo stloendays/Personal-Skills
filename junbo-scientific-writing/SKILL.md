@@ -413,6 +413,51 @@ Before delivery, compare at minimum:
 
 Resolve conflicts using the source-of-truth hierarchy in Section 1.
 
+### Logic-consistency pass (2026-10-24, NCE manuscript)
+
+When the user asks whether the paper still contradicts itself, check these. Each was found in a manuscript whose
+numbers all passed an automated audit:
+
+- **The PDF holds the latest figures.** Compare the build time with the newest figure files and `*.tweaks.json`.
+  The editor does not rebuild documents.
+- **A heading must not contradict its own section.** "Ru … loses on the price of its metal" headed a section that
+  ended with supported Ru/C winning, and repeated a later heading almost word for word.
+- **Do not undercut your own method elsewhere.** "Descriptor kinetics are not enough" sat in the Ru/C section,
+  while the literature count, 8 of whose 12 reversals were Ru against Fe, used descriptor kinetics. State the
+  specific reason for switching models instead of a general verdict on the other model.
+- **One sentence, one basis.** "16–115 times more active, far beyond its scaling relation" mixed measured rate laws
+  (16) with descriptor kinetics (115, where the scaling relation lives). Give each number with its own basis.
+- **The same quantity at two states must name the state.** Metal cost 0.204/4.09 in the text (common reference
+  state) against 0.125/1.819 in the figure (each optimum).
+- **A count in a figure and a count in the text must be connected.** "90 papers read" in Fig. 2a against "50
+  papers" in the text: say that 50 of the 90 supply comparisons.
+- **A plotted range must use the text's basis.** ED Fig. 10 shaded published loop designs at 4.92–10.25%
+  (including methanol and water) while the text gave 4.4–9.8% (CO, CH₄ and N₂, the basis of the model limit).
+- **Every plotted literature point needs a citation and must agree with the text's range.** Fig. 6a plotted
+  Cs–Ru/YSZ at 10-fold in the promoter row, while the text said promotion gives 65–134-fold and cited no source
+  for it.
+- **Two values of "the same" threshold from two models need the reason next to the figure.** The all-Ru/C
+  break-even was 2.46%/y in the adiabatic three-bed converter and 4.57%/y in the isothermal loop. The cause, a
+  460 °C Ru/C limit, was shown by rerunning at 500 and 530 °C (4.32 and 4.96%/y).
+- **A claim that holds only under the main setting** (the bed order at the reference rate, with Ru/C capped at
+  460 °C) is reported in the user's chat summary, not written into the paper as a caveat.
+
+Robustness checks that turn out unfavourable stay in the repository with their analysis folder and are not
+written into the paper (user, 2026-10-24: "结果不利就不做"). Report them to the user in chat.
+
+### Word limits and reference compression
+
+- **Budget words before adding.** With the main text at the limit, every added clause is paid for by a cut, using
+  the same counter as the audit (whitespace words, headings and display-equation lines excluded). Cut previews of
+  later sections and repeated numbers first.
+- **Reduce references without losing support.** Drop, in this order: the second citation where one already supports
+  the point; citations attached to Methods asides that the method does not need; reviews used only as background.
+  A reference that the SI still cites stays in the pool, numbered after the main list. The manuscript builder
+  leaves it out, and the SI builder numbers its own list.
+- **Hard-coded reference numbers outside the three renumbered files** (for example "ref. 31" in a script that
+  writes Extended Data captions) do not follow a renumbering. Grep for `ref\. \d` and `\[\d` in figure and caption
+  scripts after every renumbering.
+
 ## Resources
 
 - `references/manuscript-rules.md`: detailed section-by-section writing and audit rules.

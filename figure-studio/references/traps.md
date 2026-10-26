@@ -278,3 +278,15 @@ extension: Chrome picks the screenshot format from it (`.png.new` fails,
 files pinned by an evidence-state manifest are provenance; rewriting them
 breaks the recorded hashes. Anonymize everything else, and say which categories
 were kept and why.
+
+## Render manifests on Windows
+
+**A SHA-256 render manifest made in a Windows working copy fails on a clean
+checkout** (Catalyst-Essay, 2026-09-22: 14 of 33 entries failed). Git had
+converted the SVG/CSV files, and the manifests themselves, to CRLF on checkout,
+so the hashes described bytes the repository never held. Cover the manifests and
+every file they list in `.gitattributes` (`-text` or `eol=lf`), recompute the
+hashes from repository bytes (`git show HEAD:<path> | sha256sum`), and keep a CI
+job that verifies the manifests on a fresh checkout. When a figure changes,
+recompute its manifest entry in the same commit, or CI goes red later
+(a Fig. 3 colour change on 2026-10-21 left its hash stale until 2026-10-23).

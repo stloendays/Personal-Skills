@@ -77,6 +77,12 @@ title slide were all found only by looking.
   - formulas: Cambria Math.
   - Heading styles need `outlineLevel`, otherwise the TOC field finds nothing.
   - `‖` renders badly in Times New Roman, so put it in a Cambria Math run.
+- **Upload size limits** (Tencent Docs 10 MB per file, Notion free workspace 5 MiB per attachment): make a copy
+  with `scripts/shrink_docx.py IN.docx OUT.docx` (figures to 1800 px, JPEG q84; an 18 MB manuscript became
+  3.3 MB), export its PDF with `render_docx.ps1` (4.7 MB), and look at one figure page before uploading. Keep the
+  full-resolution files as the deliverable.
+- **`render_docx.ps1` saves the docx it converts** (fields and TOC updated). Run it on the build output, not on a
+  file the user is editing.
 - **Revision view of a supervisor's docx:** open it through `KWps.Application`
   and `ExportAsFixedFormat(pdf, 17)`. The PDF keeps the revision and comment
   balloons, so it shows who changed what. Crop from that PDF.
@@ -111,6 +117,9 @@ Read `references/traps.md` before shipping. The short list:
 - `\uXXXX` in Edit/Write strings becomes the literal character.
 - A `|` inside a markdown table cell splits the row.
 - Justified CJK text letter-spaces a line that holds a long unbroken token.
+- Git Bash `sed -i` rewrites a CRLF file with LF line ends (whole-file diff); Python `Path.write_text` on Windows
+  turns an LF file into CRLF. Edit with the Edit tool or binary read/write, and check `git diff --stat`.
+- `find_pages.py` misses a phrase that wraps across lines in the PDF; search a shorter fragment.
 
 ## Scripts
 
@@ -120,6 +129,7 @@ Read `references/traps.md` before shipping. The short list:
 | `scripts/Export-Slides.ps1` | pwsh | pptx → `slide-NN.png` (or PDF) via WPS, read-only |
 | `scripts/pdf2png.py` | CatalystForge venv | PDF pages → PNG |
 | `scripts/find_pages.py` | CatalystForge venv | strings → page numbers |
+| `scripts/shrink_docx.py` | CatalystForge venv | docx copy with downscaled JPEG figures for size-limited uploads |
 | `assets/md2docx.js` | node + `docx` | markdown → A4 docx with cover, TOC, tables, formulas and figures |
 
 The desktop copy `C:\Users\ASUS\Desktop\Export-Slides.ps1` is the same script.

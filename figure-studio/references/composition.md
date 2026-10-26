@@ -45,6 +45,26 @@ style: 183×122, 183×164, 183×168, 183×170.
   often a 2×2 factorial. Use it because the argument is 2×2, not by default.
 
 Gutters ~6–8 mm between panels, ~4 mm from the page edge to the panel letter.
+
+## One grid per page (user, 2026-10-12)
+
+"这个C按理说应当居中，目前有点丑，你学习一下优秀论文是如何排版的，形成自己的审美" — about a full-width bar panel
+pushed right by long tick labels, with its frame stretched past 100 % to hold annotation text. What well-set
+figures do, and what every page here must do:
+
+- **Axes edges sit on one grid.** On a 183 mm page: left-column axes 14–84 mm, right-column axes 108–178 mm, a
+  full-width panel 14–178 mm, panel letters at 2 mm and 96 mm, titles at the axes' left edge. A row of three uses
+  three equal widths spanning 14–178 mm. Sibling panels get equal widths unless the argument says otherwise.
+- **Labels must not push the axes off the grid.** For horizontal bars with long category names, put the name above
+  its bar, inside the axes, left-aligned with a hairline inset — not as a y tick label.
+- **The frame encloses the data range only.** Never extend xlim past 1.0 or past the last category to make room
+  for text. Write values inside the bar segment (white on the dark fill, ink on the pale one), next to the bar
+  end, or above the bar on the right.
+- **Axis ranges follow the data.** A count axis ends ~30 % above the largest value, in integer ticks; a histogram's
+  x range ends ~5 % past the populated bins. Do not keep a range sized for an earlier, larger dataset.
+- **Annotations go where the data cannot be.** Above the diagonal of a bound-vs-cost plot, the empty corner of a
+  descending series, or the legend. A label on a reference line that sits among the points belongs in the legend.
+- Then run `layout.audit` and look at the PNG; the audit does not see text on data marks.
 Panel letters lowercase bold 9 pt, top-left, outside the axes.
 
 ## Workflows are designed, not boxed

@@ -147,6 +147,48 @@ submission artifacts; the sheet is for reading them together.
 Send the PNG to the user with `SendUserFile` when the figure is built or
 meaningfully changed — not on every intermediate save.
 
+## The figure editor — every figure must stay editable
+
+The user adjusts finished figures by hand in a browser editor (BioRender-like: layers, properties, colours,
+drag and drop). The edits are **data**, re-applied on every render, so the script stays the source and a rerun
+never loses them. Every figure built with this skill must work with it:
+
+- **Save through `Page.save(here, stem)`** (or call `tweak.apply(fig, here, stem)` right before `savefig` when a
+  script does not use `Page`). It reads `<stem>.tweaks.json`, applies it, tags every artist with an SVG id and
+  writes `<stem>.tweak_keys.json` with the render command. Never `savefig` around it.
+- **One script drawing several figures** passes the arguments that redraw just one:
+  `pg.save(HERE, stem, rerun_args=[str(n)])`, and the script must accept them.
+- **Save with `facecolor=fig.get_facecolor()`**, not a literal colour, so a background chosen in the editor holds.
+- **Build what should be editable as real artists**: labels as `ax.text`/`ax.annotate` (leader lines as
+  `annotate(..., arrowprops=...)` so the line follows the label), category labels as tick labels, keys as
+  `legend`, markers as `scatter`. Give series a `label=` — the editor shows it as the layer name.
+- Keep text strings stable between runs; a text's key is its string, and a changed string orphans its edits
+  (the render prints "tweaks: ... match no artist any more").
+- **Commit `<stem>.tweaks.json`** with the figure; it is part of the figure.
+- **Figures not drawn by a script** (Origin, R, a PNG from elsewhere): `figure_tweak.py --overlay <file.svg|png>` (or the editor's “＋ 外部图”) puts an annotation layer on top — text, arrows, brackets, boxes — and writes `<stem>_annotated.svg/png/pdf`; the source is never changed. Prefer redrawing in matplotlib when the data exist.
+- A project copies `assets/tweak.py` next to its `style.py`, and `assets/figure_tweak.py` +
+  `assets/figure_tweak.html` into its `tools/`. Run `python tools/figure_tweak.py --root <figures folder>`;
+  an optional `<root>/figure_labels.json` maps stems to the paper's figure numbers. Two figures with the same stem
+  under one root (QoI: `composite/fig7/Fig7` and `nc/fig7/Fig7`) are told apart by their path below the root, and
+  the labels file may key any figure by that path; its order is the order the editor lists them in.
+- **The user opens it through FigureTweak 论文调图** (desktop shortcut → `D:\Tools\FigureTweak\FigureTweak.exe`;
+  source and releases: `D:\Research\FigureTweak`, public `github.com/stloendays/FigureTweak`, which is the canonical
+  copy of `figure_hub.*` and `onboard.py`; `figure_tweak.*` and `tweak.py` are developed here and copied there).
+  A start page lists every paper with editable figures (git repository = paper, worktree = version) with
+  thumbnails, and opens the editor with a paper switcher. **New paper: 接入新论文** on its figures folder, or drop
+  the folder on the exe — it hooks `Page.save`, adds `tweak.py`, re-renders and compares PNGs pixel by pixel, and
+  writes `figure_labels.json`. Registry and names: `%LOCALAPPDATA%\figure_hub\papers.json`. Details and debugging
+  table: the `figure-tweak` skill. Port 8766; a second launch reuses the server.
+- **Mathtext labels** (`$\tau$`, `$10^{-3}$`) are written to the SVG as one `<tspan>` per glyph; the editor handles
+  them since FigureTweak 1.0 (before, a reworded or restored one turned into a 16 px letter-spaced line).
+
+What the editor can change: move or resize a whole chart (panel letters stay), move texts, axis titles,
+legends and tick/category columns; reword (multi-line or joined into one line), resize, bold/italic, align
+left/centre/right and rotate any text or tick column; insert new text; recolour one object or the whole figure
+(old colour -> new, so colour-coded series keep their coding); line width (a chart's frame separately from its
+data), opacity, show/hide; marker area (marker positions are data and never move); chart and canvas background
+and its opacity; line style (solid, dashed with set dash/gap, dotted, dash-dot), the markers on a line (shape, size, edge, hollow); the colour map and colour range of heat maps, contours and colour-coded scatters (colorbars follow their chart and keep their tick wording). Multi-select with align/distribute, snapping guides, an overlap check, undo/redo. Insert arrows, lines/leaders, significance brackets (*, **, n.s.) and rounded boxes; a format painter; and a cross-figure consistency check (panel letters, titles, axis titles, tick labels, legends) that can set one size for all outliers. The consistency check reads the base font sizes recorded by tweak.apply, so keep the same role at the same size in a new figure from the start.
+
 ## Self-test
 
 `assets/example_figure.py` exercises all three paths — RDKit structure,
@@ -171,6 +213,7 @@ stats line running into the next panel. The audit caught none of them.
 ```
 <project>/analysis/figures_composite/
     style.py            # project's visual system; copy, do not import across projects
+    tweak.py            # editor hand-edits layer; Page.save calls it
     layout.py           # legend boxes and the overlap audit
     advanced.py         # advanced chart types, if the project uses any
     chem.py             # skeletal primitives, if the project draws structures

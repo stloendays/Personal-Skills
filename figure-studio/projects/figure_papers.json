@@ -1,0 +1,16 @@
+{
+ "_comment": "figure_hub.py: folders scanned for editable figures (*.tweak_keys.json) and the display name of each paper. A paper is keyed by its repository's main checkout; its git worktrees are listed as versions. Folders added with the launcher's 添加文件夹 button are kept in %LOCALAPPDATA%\\figure_hub\\config.json, not here.",
+ "scan_roots": [
+  "D:/Research",
+  "D:/论文-AI4S",
+  "C:/Users/ASUS/Documents",
+  "D:/OneDrive - National University of Singapore/ComputeChem"
+ ],
+ "papers": {
+  "D:/论文-AI4S/Catalyst-Essay": {"name": "催化剂经济杠杆", "subtitle": "Catalyst-Essay · 氨 / 甲醇合成 · AI4S"},
+  "D:/Research/QoI": {"name": "QoI / QSQ 稳定性压缩基准", "subtitle": "QoI · Nature Communications 稿"},
+  "D:/Research/PUR-NEW": {"name": "PUR 流变状态识别", "subtitle": "PUR-NEW · 聚氨酯配方 Agent"},
+  "D:/Research/PolyAnchor": {"name": "PolyAnchor", "subtitle": "聚合物性质曲线的稀疏表征"},
+  "D:/Research/RhoCodec": {"name": "RhoCodec", "subtitle": "DFT 电荷密度压缩"}
+ }
+}
