@@ -161,9 +161,35 @@ user's wording is a question, confirm before touching them.
 - **Monitor lightly.** Use PBS state and OSZICAR while a job runs, and read
   the full OUTCAR only at milestones. Frequent shared-filesystem reads caused
   ssh and I/O timeouts.
+- **Status questions ("计算进度"): run `vstat`.** Do not compose
+  `qstat | grep` / `grep F= OSZICAR` one-liners:
+  `ssh vanda 'vstat /scratch/junbotong/<campaign>/inputs'`.
+  - It is installed at `~/bin/vstat` → `~/bin/vaspmon/` (source:
+    `scripts/vaspmon/`, README there). It finds every folder with an INCAR.
+  - One row per calculation:
+    - PBS id, state and elapsed time; stage;
+    - ionic steps, SCF steps, F and E0, Fmax on free atoms, magnetisation;
+    - converged (single points: SCF finished inside NELM);
+    - time since OSZICAR changed; fatal markers;
+    - NEB images relative to image 00.
+  - Footer: home and scratch quota, and the allocation (refreshed silently).
+  - It reads only the OUTCAR tail. 20 jobs take about 7 s. `--json` gives the
+    same data as JSON.
+  - Fmax and E0 come from the current OUTCAR, often the final single point, so
+    Fmax can differ from the relaxation value a monitor accepted.
 - **Scheduled monitors** follow the `monitor-script-rules` skill and are
   registered in the 监控总台 (`D:\Research\Monitor`). The Rh-CeO2 cadence is
   every 5 h.
+  - **A new campaign uses `vaspmon`**: `runner.py <campaign.json>` with an
+    optional hooks module, `local/monitor_local.ps1 -Config <campaign.local.json>`
+    and the generic `local/claude_takeover.ps1`. Start one with
+    `new_campaign.py`, then edit the config. Do not write a new 850-line monitor.
+  - Ported examples: `campaigns/stage7.*` (chain policy, report-only) and
+    `campaigns/d3.*` (segmented relaxation, auto-resume).
+  - On 2026-10-27, stage 7 (296 lines of config and hooks) gave a REPORT table
+    identical to the 862-line `monitor_stage7.py` on all 20 live jobs.
+  - `verify_live_stage7.py` is the parity check to reuse when porting an old
+    monitor.
 - **Pausing a campaign** takes all three steps:
   1. `touch <root>/monitor/PAUSE` on Vanda;
   2. `Disable-ScheduledTask <task>` on Windows, otherwise the monitor

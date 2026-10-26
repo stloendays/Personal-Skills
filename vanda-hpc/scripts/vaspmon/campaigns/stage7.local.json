@@ -1,0 +1,23 @@
+{
+  "campaign": "stage-7",
+  "task_name": "vanda-stage7-monitor-5h",
+  "remote_folder": "/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015",
+  "local_folder": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\monitor",
+  "tool_folder": "D:\\Research\\Personal-Skills-wt-vaspmon\\vanda-hpc\\scripts\\vaspmon",
+  "remote_tool_folder": "~/bin/vaspmon",
+  "campaign_config": "D:\\Research\\Personal-Skills-wt-vaspmon\\vanda-hpc\\scripts\\vaspmon\\campaigns\\stage7.json",
+  "remote_config": "campaigns/stage7.json",
+  "project_root": "D:\\OneDrive - National University of Singapore\\ComputeChem",
+  "claude": "D:\\Download\\npm-global\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
+  "interval_h": 5,
+  "timeout_min": 150,
+  "expected_count": 20,
+  "table_remote": "results/stage7_table.md",
+  "energies_remote": "E_stage7.txt",
+  "table_local": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\results\\stage7_table.md",
+  "energies_local": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\results\\E_stage7.txt",
+  "table_label": "Stage-7 results table (20 jobs)",
+  "energies_label": "Stage-7 energies E0 (txt)",
+  "toast_title": "Vanda stage-7",
+  "protocol": "D:\\OneDrive - National University of Singapore\\ComputeChem\\DynSMSI_stage7_first_CH_cleavage_20261015\\monitor\\monitor_stage7.py"
+}

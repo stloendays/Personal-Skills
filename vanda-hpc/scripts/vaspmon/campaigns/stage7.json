@@ -1,0 +1,158 @@
+{
+  "name": "stage-7",
+  "root": "/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015",
+  "inputs": "inputs",
+  "mode": "auto-resume",
+  "policy": "chain",
+  "max_auto": 4,
+  "fmax_accept": 0.02,
+  "fix_tol": 0.001,
+  "stall_h": 2,
+  "home_attn": 90,
+  "scratch_attn": 85,
+  "project": "CFP04-CF-046",
+  "hooks": "stage7_hooks.py",
+  "submission_log": "SUBMISSION_stage7.txt",
+  "stages": [
+    {
+      "name": "stageA_spinSP",
+      "accept": "aborting loop because EDIFF is reached"
+    },
+    {
+      "name": "stageB_relax",
+      "accept": "reached required accuracy"
+    },
+    {
+      "name": "stageC_SP",
+      "accept": "aborting loop because EDIFF is reached"
+    }
+  ],
+  "results": {
+    "table": "results/stage7_table.md",
+    "energies": "E_stage7.txt",
+    "expected_count": 20,
+    "title": "# DynSMSI stage 7：CH₄ 首次 C–H 断裂（四模型）结果表"
+  },
+  "systems": [
+    {
+      "name": "A0_ref",
+      "kind": "ref",
+      "folder": "A0_ref",
+      "jid": "1460278"
+    },
+    {
+      "name": "A1_CH4_top",
+      "kind": "ch4",
+      "folder": "A1_CH4_top",
+      "jid": "1460279"
+    },
+    {
+      "name": "A2_CH3top_Hfcc",
+      "kind": "dis",
+      "folder": "A2_CH3top_Hfcc",
+      "jid": "1460280"
+    },
+    {
+      "name": "B0_ref",
+      "kind": "ref",
+      "folder": "B0_ref",
+      "jid": "1460281"
+    },
+    {
+      "name": "B1_CH4_Ce",
+      "kind": "ch4",
+      "folder": "B1_CH4_Ce",
+      "jid": "1460282"
+    },
+    {
+      "name": "B2_CH4_Os",
+      "kind": "ch4",
+      "folder": "B2_CH4_Os",
+      "jid": "1460283"
+    },
+    {
+      "name": "B3_CH3Ce_HOs",
+      "kind": "dis",
+      "folder": "B3_CH3Ce_HOs",
+      "jid": "1460284"
+    },
+    {
+      "name": "B4_CH3Os_HOs",
+      "kind": "dis",
+      "folder": "B4_CH3Os_HOs",
+      "jid": "1460285"
+    },
+    {
+      "name": "C0_ref",
+      "kind": "ref",
+      "folder": "C0_ref",
+      "jid": "1460286"
+    },
+    {
+      "name": "C1_CH4_perimRh",
+      "kind": "ch4",
+      "folder": "C1_CH4_perimRh",
+      "jid": "1460287"
+    },
+    {
+      "name": "C2_CH4_Ce",
+      "kind": "ch4",
+      "folder": "C2_CH4_Ce",
+      "jid": "1460288"
+    },
+    {
+      "name": "C3_CH3perimRh_HOt",
+      "kind": "dis",
+      "folder": "C3_CH3perimRh_HOt",
+      "jid": "1460289"
+    },
+    {
+      "name": "C4_CH3perimRh_Hfcc",
+      "kind": "dis",
+      "folder": "C4_CH3perimRh_Hfcc",
+      "jid": "1460290"
+    },
+    {
+      "name": "C5_CH3Ce_HOt",
+      "kind": "dis",
+      "folder": "C5_CH3Ce_HOt",
+      "jid": "1460291"
+    },
+    {
+      "name": "C6_CH3farRh_Hfcc",
+      "kind": "dis",
+      "folder": "C6_CH3farRh_Hfcc",
+      "jid": "1460292"
+    },
+    {
+      "name": "D0_CeO2_111",
+      "kind": "sup",
+      "folder": "D0_CeO2_111",
+      "jid": "1460293"
+    },
+    {
+      "name": "D1_Ce2O3_hO_2Odown",
+      "kind": "sup",
+      "folder": "D1_Ce2O3_hO_2Odown",
+      "jid": "1460294"
+    },
+    {
+      "name": "D2_Ce2O3_hO_1Odown",
+      "kind": "sup",
+      "folder": "D2_Ce2O3_hO_1Odown",
+      "jid": "1460295"
+    },
+    {
+      "name": "D3_Ce2O3_gasgeom",
+      "kind": "sup",
+      "folder": "D3_Ce2O3_gasgeom",
+      "jid": "1460296"
+    },
+    {
+      "name": "G_CH4",
+      "kind": "gas",
+      "folder": "G_CH4",
+      "jid": "1460297"
+    }
+  ]
+}
