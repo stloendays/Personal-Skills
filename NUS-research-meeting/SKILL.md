@@ -17,6 +17,7 @@ Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction 
 6. Read [references/lessons-learned.md](references/lessons-learned.md) before changing optimization, restart, monitoring, or resource strategy.
 7. For the Rh/Rh3 stage, read [references/rh3-next-stage.md](references/rh3-next-stage.md) before creating structures or defining energies.
 8. For any group-meeting deck, speaker notes, parameter slide, literature screenshot, structure figure, Dropbox upload, or deliverable package, read [references/group-meeting-deck.md](references/group-meeting-deck.md) first. Its rules are the user's acceptance criteria.
+9. For any Dynamic-SMSI calculation (stages 2-7: CeOx layers/clusters on Rh(111) or CeO2(111), CH4 end states, ordinary NEB / CI-NEB, monitors), read [references/vasp-workflow-playbook.md](references/vasp-workflow-playbook.md) first: the supervisor's and the user's binding rules, the stage chain and acceptance gates, and the dated table of every failure met so far with its rule.
 
 ## Respect authorization and evidence boundaries
 

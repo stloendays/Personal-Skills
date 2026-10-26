@@ -1,6 +1,6 @@
 ---
 name: nus-research-meeting
-description: Plan, diagnose, validate, monitor, archive, or report the user's NUS Rh-CeO2 / Dynamic-SMSI VASP work on Vanda/PBS, including CeO2, Rh/Rh3 structures, CeOx layers or clusters on Rh(111), H or CH4 adsorption, Bader/DOS, convergence, restarts, energy definitions, Figure 2d, and the group-meeting (组会) decks, speaker notes, parameter slides and OVITO structure figures.
+description: Plan, diagnose, validate, monitor, archive, or report the user's NUS Rh-CeO2 / Dynamic-SMSI VASP work on Vanda/PBS, including CeO2, Rh/Rh3 structures, CeOx layers or clusters on Rh(111) and CeO2(111), H or CH4 adsorption, C-H cleavage end states, ordinary NEB and CI-NEB, Bader/DOS, convergence, restarts, energy definitions, Figure 2d, and the group-meeting (组会) decks, speaker notes, parameter slides and OVITO structure figures. Holds the supervisor's and the user's binding rules and every VASP/monitor pitfall met so far.
 ---
 
 # NUS research meeting bridge (Rh-CeO2 VASP work and group-meeting reports)
@@ -18,15 +18,24 @@ project rules supersede stale historical text in older README/status files.
 
 - Codex and Claude coexist; do not modify the canonical Codex skill during
   ordinary Claude work.
-- For every Rh-CeO2 Vanda CPU job, refresh the allocation with the user's
+- For every Vanda CPU job, refresh the allocation with the user's
   helper as the project AGENTS.md says
   (`ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'`,
   never read the script or print its output; ask the user for
   `ssh -tt vanda amgr login` only if the helper fails), then require fresh
-  `hpc project` evidence for `CFP03-CF-126` and `junbotong`, positive balance,
-  exact `#PBS -P CFP03-CF-126`, and post-submit accounting
-  (`qstat -f` shows `project = CFP03-CF-126`). Never copy credentials and never
-  silently use a personal allocation.
+  `hpc project` evidence for the line's code and `junbotong`, positive balance,
+  the exact `#PBS -P` line, and post-submit accounting (`qstat -f` shows the
+  same project). Codes: Rh-CeO2 paper reproduction `CFP03-CF-126`;
+  Dynamic-SMSI personal topic stage 4 onward `CFP04-CF-046`. Never copy
+  credentials and never silently use a personal allocation.
+- **Before any Dynamic-SMSI calculation, read `references/vasp-workflow-playbook.md`**:
+  the supervisor's rules (cluster = amorphous, layer = crystalline, ISPIN 2,
+  ordinary NEB before CI-NEB, follow the weekly plan literally), the user's
+  input contract (ENCUT 450, no MAGMOM without literature, ISMEAR 1/0.10 relax
+  and 0/0.05 final single point, z = 0 with >= 15 A vacuum, references rerun
+  with the same settings, CFP04-CF-046), the standard A/B/C stage chain and
+  acceptance gates, and the dated table of every SCF, geometry, script,
+  monitor, NEB and connectivity failure with the rule it produced.
 - Read-only diagnosis is allowed. Submission/continuation needs the user's
   authority for the particular calculation and all live gates.
 - New project PBS scripts use 72 hours walltime with the watchdog at 250200 s

@@ -1,0 +1,178 @@
+# VASP workflow playbook (Dynamic-SMSI / Rh-CeOx on Vanda)
+
+Everything the user and the supervisor have required, every failure already paid for, and the tricks that work.
+Collected 2026-10-26 from the project memory (stages 1-7, 2026-08 to 2026-10), the Codex
+`reproduce-rh-ceo2-vasp/references/lessons-learned.md`, the stage-7 monitor takeover notes and the 10-22 to 10-26
+sessions. Cluster operations (ssh, allocation, queues, quota) live in the `vanda-hpc` skill; deck and figure rules in
+`group-meeting-deck.md`. Each item carries the date it was set or learned.
+
+## 1. Binding requirements
+
+### Supervisor (highest priority, never relax or "improve")
+
+- Follow the supervisor's plan documents literally: `discussion progress-20260806.docx` (Dropbox, with Xiaoyan Li's
+  revisions) and the dated weekly plans in GitHub `stloendays/Computational-Chemistry/Rh-CeOx-SMSI/weekly_plans/`.
+  Do not extend the main line, reorder steps or swap models on your own (2026-09-24).
+- Amorphous CeOx/SMSI = Ce2O3 **cluster** on Rh; crystalline SMSI = Ce2O3 **layer** on Rh. Never use a periodic layer
+  as the amorphous model (2026-09-24). The SMSI overlayer is treated as reduced Ce2O3-type ceria; CeO2-type models are
+  support/reference/control only.
+- **ISPIN = 2 in every stage** of every new job, restart, refinement and reference. ISPIN 1 results are history only;
+  no `INCAR_stageA_nospin` pre-step (2026-09-24).
+- Kinetics: **ordinary NEB first (`LCLIMB = .FALSE.`) -> review the path -> CI-NEB only on credible paths** -> one
+  imaginary mode. Report "ordinary-NEB estimate", "CI-NEB refined" and "TS validated" separately; a running NEB is
+  "running", never "finished" (2026-10-15).
+- Stage 7 scope is the first C-H cleavage only (CH4* -> CH3* + H*/OH*) on models A-D; CH3->CH2, CO2 dissociation,
+  MvK cycles and microkinetics are deferred until the supervisor asks (2026-10-15).
+- Model letters changed between stages: stage 7 has **B = Ce4O6 layer L6/Rh p(3x3), C = Ce2O3 cluster C3a/Rh p(4x4)**,
+  the reverse of stage 6. Check the letters of the stage you are in.
+- Tell Xiaoyan Li / the user before any large campaign; stage 6 waited for her confirmation of five items (2026-10-13).
+
+### User's input contract (all new calculations)
+
+| Item | Rule | Since |
+|---|---|---|
+| ENCUT | 450 eV; 400 eV results never enter a 450 eV comparison | 2026-09-24 |
+| Spin | ISPIN 2 | 2026-09-24 |
+| MAGMOM | not written unless a paper supports the value (then cite it); ISPIN 2 default = 1 uB/atom | 2026-09-30 |
+| U | PBE+U on Ce 4f, Ueff = 5 eV (Dudarev), LMAXMIX 6 | stage 2 |
+| Smearing | relaxation ISMEAR 1 / SIGMA 0.10; the final static single point that gives the energy ISMEAR 0 / SIGMA 0.05 | 2026-09-28 |
+| Slab geometry | bottom atom plane at z = 0, all vacuum above, >= 15 A above the top atom; regenerate inputs from CONTCAR with z re-zeroed and selective dynamics kept | 2026-09-24 |
+| References | rerun every reference (clean slab, gas molecules) with the batch's exact settings and cell; never reuse an old value | 2026-10-01 |
+| Walltime | 72 h, watchdog at 250200 s writes LSTOP (relax) / LABORT (single point) | 2026-09-22, reconfirmed 09-28 |
+| Project code | Dynamic-SMSI stage 4 onward `CFP04-CF-046`; Rh-CeO2 paper reproduction `CFP03-CF-126` | 2026-09-28 |
+| Dispersion | main line without D3; D3 only as the sensitivity test | 2026-10-13 |
+| Large models | relax at the Gamma point (KPAR 1, NCORE 6), final single point on the full mesh (ISTART 0, ICHARG 1) - user decision for the 150-atom D models | 2026-10-17 |
+| DRM atmosphere | CH4:CO2 = 1:1 is a fixed, continuously flowing feed; compute Delta mu_O from that feed at 850 C, 1 bar (DRM -3.62, CO2 -1.95 eV); never write "outlet ratio unknown / assumed" | 2026-10-20 |
+| Delta mu_O formula | cite Reuter & Scheffler PRB 65, 035406 (2001), NIST-JANAF, Wang-Maxisch-Ceder PRB 73, 195107 (2006) wherever the formula appears | 2026-09-22 |
+
+### User's working rules
+
+- Report in Chinese, results first, no risk/caveat tail, no defensive notes (global rules).
+- Act, do not ask, for routine in-protocol steps; ask only for decisions that change science or cost (submitting a
+  new campaign, changing physics). A user question phrased with doubt ("不是叫你...吗") is not an instruction to change
+  running jobs: confirm before irreversible edits (2026-09-28 walltime lesson).
+- When the user names the supervisor as the source, execute exactly as written.
+- The monitor may auto-resume within protocol (same physics, no atom moves, no deletions) (2026-10-17).
+- Stage A (spin single-point pre-convergence) is allowed but never shown: not in Dropbox, decks or deliverables
+  (2026-09-28).
+- Sync at milestones without being asked: small inputs/results to GitHub `stloendays/Computational-Chemistry`,
+  conclusions and plans to the Notion page "计算化学｜VASP、Rh–CeO₂、表面吸附与 SMSI", inputs to Dropbox only on request
+  and minimal (INCAR/KPOINTS/POSCAR/job.pbs, no .py, no stage A).
+- Before building any initial structure, read the paper's structure figures and geometry tables and copy the bond
+  lengths/sites into the build script with their source (2026-08 Wang Fig. 2 lesson).
+- Preserve every failed attempt and output: move to a dated `failed_*` or `*_rN` backup, never delete.
+
+## 2. Standard chain and acceptance
+
+One PBS job per system runs a chain (`run_stage <tag> <STOPKEY> <check>` in `job.pbs`):
+
+1. `stageA_spinSP` - ALGO All, NELM 500, EDIFF 1E-5, ISTART 0/ICHARG 2 (MAXMIX 40 only here).
+2. `stageB_relax` - reads A's WAVECAR (ISTART 1, ICHARG 1), IBRION 2 POTIM 0.20 (FIRE IOPT 7 for flat Ce/metal
+   surfaces in stage 2), NSW 400, EDIFFG -0.02, LDIPOL off during relaxation.
+3. `cp POSCAR POSCAR_start; cp CONTCAR POSCAR`
+4. `stageC_SP` - ISMEAR 0 / SIGMA 0.05, EDIFF 1E-6, NSW 0. Its `energy(sigma->0)` is the energy used.
+
+Exit codes from the chain: 3 = SCF not converged, 4 = relaxation not converged / watchdog, 2 = missing input,
+127 = script error. `Exit_status = 0` alone proves nothing.
+
+Acceptance (all required): "reached required accuracy" in the **newest** relaxation segment, "EDIFF is reached" in
+the single point, free-atom Fmax <= 0.02 eV/A (fixed atoms excluded), fixed atoms unmoved against POSCAR_start, Ce
+moments ~0 (Ce4+) or ~1 (Ce3+) with no 0.3-0.8 values, |m(Rh)| <= 0.3, adsorbate intact (C-H count, no desorption,
+no spontaneous dissociation, no H2/O2 formation).
+
+Energies: `E_ads = E(CH4*) - E(parent) - E(CH4,g)`; `dE = E(FS) - E(lowest CH4*)` within one model and cell; never
+compare raw totals across cells or compositions; E_int = E(CexOy/Rh) - E(CexOy) - E(Rh).
+
+Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 appended to `results/E_final_sp.txt`
+-> `analyse_stage7.py` -> `render_stage7_ms.py` (render-venv) -> `build_deck_*.py` -> `Export-Slides.ps1` check.
+
+## 3. Problems already met, and the rule each produced
+
+### Electronic structure / SCF
+
+| Date | Problem | Rule |
+|---|---|---|
+| 09-10 | LDIPOL on metal/oxide slabs caused SCF charge sloshing | LDIPOL off during relaxation; dipole only in statics if wanted |
+| 09-11, 10-16 | Stage-A spin single points of Ce3+ systems hit NELM 500 (11 stage-7 jobs) | Not a cluster event: resume stage A from WAVECAR with only `ISTART 1, ICHARG 0` changed (`INCAR_stageA_spinSP_r1`, `job_resumeA.pbs`); stage-4 L6 then converged in 340 steps |
+| 10-19 | B2 stage A still drifting: 4f occupation creeping ~0.03 eV / 500 steps, moment stable at 4 Ce3+ | user's option 2: fifth resume switches stage A to ALGO Normal only |
+| 10-06 | BRMIX divergence at ionic step 12 | MAXMIX 40 keeps mixing history across ionic steps: keep MAXMIX in stage A only; resume from the last good CONTCAR without it |
+| 09-21, 09-23 | A restart from an old non-spin WAVECAR reset the Ce spins (I1: mag 4.00 -> 2.04, Ce 4 up -> 3 up 1 down) | Never restart a spin run from a non-spin or other-system WAVECAR; report the spin state with the energy |
+| 09-29 | Ce4O7 seeds gave 3 f1 Ce and one reversed spin (total mag -1.0) | Read per-Ce moments, not only the total |
+| 09-30 | O2: no MAGMOM = 2*1.0 bit for bit; MAGMOM 0 gives the non-magnetic solution 1.114 eV higher | Keep O2 triplet; MAGMOM stays unset |
+| 09-08 | Same Rh3/CeO2+H geometry has two SCF solutions (mag ~0 vs NUPDOWN 2, 0.039 eV apart) | Check spin-state alternatives when an energy matters at the 0.05 eV level |
+| 08-17 | Metallic occupancy oscillation stopped one pair member (tetrahedron) | Never pair a converged and an unconverged member; recompute both with one smearing |
+
+### Geometry / models
+
+| Date | Problem | Rule |
+|---|---|---|
+| 09-19 | Starting configurations of one composition differed by 0.8-1.3 eV (10a/10b, 30a-30d) | Three or four starts per composition; D1-D3 differ by 1.0-1.4 eV |
+| 09-19 | Free Ce4O6 film reconstructs to A-type Ce2O3 but on Rh it is not the lowest | Free-film ground state is not the supported ground state |
+| 09-24 | In p(3x3) the cluster sits 2.3 A from its periodic image | Clusters and adsorbates beside clusters use p(4x4) (nearest image 4.9-7.9 A) |
+| 08-27 | A good Rh3 triangle sat on the wrong O registration | Audit adsorbate-support registration (outermost layer only) before and after relaxing |
+| 08-18 | Same "fcc" CH3 label relaxed into two basins 0.42 eV apart | Test a few heights/orientations before blaming the functional |
+| 10-05 | An energy rise of 0.15 eV at one CG step | IBRION 2 trial step overshooting the minimum; the next steps fall back. Not divergence, do not intervene |
+| 10-25 | D3 slowed to 2-4.5 h per ionic step late in the relaxation | Many SCF steps per ionic step (4f); energy still falls - wait, the monitor resumes at the walltime |
+
+### Scripts, monitors and files
+
+| Date | Problem | Rule |
+|---|---|---|
+| 09-30 | Truncated PBS names did not match: the monitor resubmitted running jobs | Track jobs by PBS id from `SUBMISSION_*.txt` and by the full `#PBS -N` name |
+| 10-16 | "Simultaneous death" alarm for jobs that all hit NELM 500 | Before blaming the cluster, check whether each job stopped at NELM |
+| 10-19 | Auto-resume scripts cut `job.pbs` before the `run_stage` function definition: Exit 127, nothing ran | Split job scripts at the first `run_stage` *call*; test a generated resume script before relying on it |
+| 10-21, 10-23 | Acceptance read the stale first-segment OUTCAR (C1 Fmax 0.078) although `OUTCAR_stageB_relax_r2` had converged; state.json kept the old verdict | Always judge the newest `OUTCAR_<stage>*`; after fixing an acceptance bug, re-validate the stored "stopped" states |
+| 10-22 | D1 table mixed a 2x2x1 single-point energy with Gamma-point relaxation energies | Compare like with like: same k mesh and smearing for every number in one table |
+| 10-25 | `build_stage7.py` imports `stage6_DRM_CH4_paths_20261013`, but the folder is now `DynSMSI_stage6_...`; the stage-2 PBS template is gone | New scripts add the renamed path to `sys.path` and take the PBS header from a stage-7 job; do not edit historical scripts |
+| 10-25 | `open(f, "w").write(... open(f).read() ...)` truncated the file before reading it | Read into a variable first, then open for writing |
+| 10-25 | Windows text mode wrote CRLF into INCAR/job.pbs | Normalise every generated file to LF before upload |
+| 10-26 | `seq -w 1 6` gives 1..6, not 01..06 | Use `seq -f %02g` for image directories |
+| 10-26 | `energy(sigma->0)` is printed at every electronic step, so a profile read mid-SCF energies (-1044 eV) | Take the value after "FREE ENERGIE OF THE ION-ELECTRON SYSTEM" (one per ionic step); count ionic steps the same way |
+
+### NEB (stage 7, 2026-10-26)
+
+| Problem | Rule |
+|---|---|
+| A endpoints had NBANDS 387; the NEB raised it to 388, VASP warned "trying to continue reading WAVECAR, but it might fail", image 04 froze at -1508 eV with a constant rms(c) | Start images from endpoint WAVECARs only when NBANDS is unchanged (even); otherwise ISTART 0, ICHARG 2 |
+| Ce3+ images started from scratch may localise Ce3+ elsewhere | For Ce systems with even NBANDS: images 01-03 get the IS WAVECAR, 04-06 the FS WAVECAR, ISTART 1, ICHARG 0, NBANDS = endpoint |
+| First SCF step of a far image (B04) took ~20 min and energies swing by hundreds of eV in the first iterations | Normal for a non-self-consistent start; judge after ~15 SCF steps |
+| A 2-node NEB was put on system hold ("too many failed attempts", Exit -10, run_count 21, no output) | Node-side failure: users cannot `qrls -h s`; qdel and resubmit unchanged (the monitor now does this when VASP never started) |
+| The stage monitor did not know NEB jobs | `monitor_stage7.py` NEB section: state, profile, LSTOP auto-resume (image CONTCAR -> POSCAR, backups `_rN`, <= 4), mark converged bands "待路径审查"; never starts CI-NEB |
+
+### Connectivity and cluster
+
+| Date | Problem | Rule |
+|---|---|---|
+| 10-23 | `ssh vanda` refused the public key (22:23) and the relay tunnel (127.0.0.1:2222) was down at the same time; monitors failed | Credentials are the user's: report, ask the user to log in with password + MFA and check `~/.ssh/authorized_keys`; jobs keep running meanwhile |
+| 10-26 | Per-user limit is 6 **running** jobs across all projects (qoi jobs count too) | Check `qstat -u junbotong` before promising a start; extra jobs queue |
+| 10-26 | Scratch filesystem 97 % full overall, user quota 500 G | WAVECAR copies for NEB (6 x 2 GB per path) are fine in scratch, never in home |
+
+## 4. Working tricks
+
+- **Interpreters:** CatalystForge venv `D:\Research\CatalystForge\.venv\Scripts\python.exe` (ase 3.29, scipy,
+  matplotlib, python-pptx); render venv `D:\Tools\render-venv\Scripts\python.exe` (ovito only). Plain `python` is
+  the Store stub. On Vanda, plain `python3` (no ase).
+- **Progress check without heavy I/O:** `grep F= OSZICAR | tail`, SCF count of the current ionic step with
+  `awk '/F=/{n=0;next}/^(DAV|RMM)/{n++}END{print n}' OSZICAR`, step time from `grep LOOP+ OUTCAR | tail -3`.
+- **Stage files:** each stage keeps `OSZICAR_<tag>`, `OUTCAR_<tag>`; resumes add `_rN`. `.o<jobid>` holds
+  `stage=... end=... rc=` lines and `watchdog_stop`.
+- **Parallel layouts:** 36 ranks, KPAR 4 / NCORE 3 for 4-k-point slabs; Gamma-only relaxations KPAR 1 / NCORE 6;
+  NEB on 2 nodes = 12 ranks per image, KPAR 2 / NCORE 6.
+- **Gamma relax + full-mesh single point** cut a D ionic step from 2-4 h to 0.5-1.3 h at 150 atoms.
+- **Endpoint builders** reuse the stage-6 site logic (`ch4`, `ch3`, `add`, `tidy`); `tidy` flags the intended
+  methoxy C-O bond (1.43 A) as a contact - expected, as in B4.
+- **NEB build** (`build_neb.py`): match the FS H atoms onto the IS H by minimum summed displacement, unwrap in-plane,
+  6 IDPP images, endpoint OUTCARs (newest relaxation segment, same ISMEAR 1) in 00/ and 07/. Report the largest atom
+  moves (B: the transferred H travels 4.3 A) and the shortest pair in the images (< 0.9 A = overlap).
+- **NEB INCAR:** the model's own relaxation INCAR plus IMAGES 6, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3,
+  POTIM 0, IOPT 7, EDIFFG -0.05, NSW 500, LCHARG .FALSE.; VTST binary
+  `vasp_632_vtst_solpp_beef_std`; VTST perl scripts on PATH (`nebef.pl`, `nebresults.pl`; no gnuplot).
+- **Driver:** `DynSMSI_stage7_first_CH_cleavage_20261015\stage7_next.py` (`d-parent`, `d-endpoints [--submit]`,
+  `neb A B C [--submit]`); refuses to overwrite existing Vanda directories; logs every qsub to
+  `SUBMISSION_stage7.txt`.
+- **Monitors:** Windows task `vanda-stage7-monitor-5h` -> `monitor_stage7.ps1` -> Vanda `monitor_stage7.py`;
+  ATTENTION starts a headless Claude takeover; status in `monitor\status_latest.md`, hub id `vanda-stage7`.
+  Running the monitor by hand (`python3 monitor_stage7.py` in the monitor dir after `hpc_login.sh`) is the fastest
+  way to trigger an in-protocol resume.
+- **Spin-density figures** are rho_up - rho_down from CHGCAR's second block; OVITO isosurfaces need `--stride 3`,
+  alpha 0.35, 6 samples/pixel and ~2.6 A padding.

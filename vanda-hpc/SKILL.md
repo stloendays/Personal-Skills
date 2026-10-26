@@ -31,6 +31,10 @@ This skill covers **how** to get it onto Vanda and back without incident.
 - **An SSH failure is not a compute failure.** Login-node and shared-filesystem
   timeouts have happened while jobs ran normally. Never resubmit or kill a job
   because ssh failed. Check PBS history first.
+- **"Permission denied (publickey…)"** (2026-10-23) means the key login itself
+  was refused. Retry once, then try the relay (`ssh relay`, then `ssh vanda`
+  from there). If both fail, tell the user: they log in with password + MFA and
+  check `~/.ssh/authorized_keys`. Never inspect, copy or regenerate keys.
 
 ## Allocation: refresh it yourself
 
@@ -77,6 +81,10 @@ research line charges a different allocation:
 | `auto_free` | `cpu_serial` (1 cpu, 20 GB, ≤168 h, 32 running/user), `cpu_parallel` (≤160 cpus, 2 running/user), `gpu` (≤2 GPUs, ≤48 h, 2 running/user) | **free** (`queue_charge_rate = 0`) | Bader, chgsum and other serial post-processing; small GPU jobs |
 | `autox` | `batch_cpux`, `batch_gpux` | charged | — |
 
+- The 6-running-jobs limit on `batch_cpu` counts **all** of the user's
+  projects (QoI jobs included); check `qstat -u junbotong` before promising a
+  start. Multi-node jobs are allowed (`select=2:ncpus=36:mpiprocs=36`, used for
+  NEB with 12 ranks per image).
 - Execution queues are `from_route_only`. `qsub -q cpu_serial` is refused, so
   always submit to a route queue.
 - Serial post-processing uses `#PBS -q auto_free` with
@@ -108,7 +116,10 @@ user's wording is a question, confirm before touching them.
 
 1. **Several jobs died in the same minute, or you see Exit −3 / "job held,
    too many failed attempts to run" / `No space left on device`:** check the
-   home quota first. See below.
+   home quota first. See below. If the quota is fine and the held job never
+   wrote output (Exit −10 on 2026-10-26), it was a node start failure: qdel and
+   resubmit unchanged. If the "simultaneous" jobs all stopped at NELM, it is an
+   SCF limit, not a cluster event.
 2. **A job queues for a long time:** run
    `qstat -Qf batch_cpu | grep state_count`. `qstat -a` shows only your own
    jobs, so an empty-looking queue is an illusion (195 jobs were queued when it
@@ -183,7 +194,12 @@ this cleanup rule.
   `/nfs/home/svu/junbotong/software/vasp/NUS_HPC_VASP/vasp_632_vtst_solpp_beef_std`
   with `module load intel/2021b`.
 - Bader: `/nfs/home/svu/junbotong/opt/bader-1.05/bader`
-- VTST scripts: `/nfs/home/svu/junbotong/opt/vtstscripts`
+- VTST scripts: `/nfs/home/svu/junbotong/opt/vtstscripts`, identical to
+  `henkelmangroup/vtstscripts` main on 2026-10-19 and on PATH through
+  `~/.bashrc.d/30-vtst.sh` (`nebmake.pl`, `nebef.pl`, `nebresults.pl` work;
+  `nebmake.py` cannot parse VASP CONTCARs, so use the `.pl` scripts). A GitHub `curl`
+  on the login node hung until ssh reset (2026-10-19), so download locally and `scp`. No gnuplot, so
+  `nebresults.pl` writes the data but no plot. No system VASP/VTST module exists.
 - VASPKIT: `~/bin/vaspkit` (1.5.1)
 - Post-processing conda env: `/home/svu/junbotong/software/conda-envs/vasp-post`
 - POTCAR, WAVECAR, CHGCAR and VASP binaries stay on the server. Never put
