@@ -22,6 +22,7 @@ document wins over the defaults below.
 | **whiteboard 白板实操** | Product first ("一个人用 AI 做的"), then a dark hand-drawn whiteboard panned by the camera, laser-pointer strokes, bilingual subtitles | `style3/STYLE_GUIDE.md` (r1) | `style3/demo.html` |
 | **manga commentary 漫画解说** | Comic panels as shots, third-person storytelling about 5.3 字/秒, one line per shot | `manga/` (`narration.json`, `render.py`, `post.md`) | `manga/ep2–ep4`, `baki/` |
 | **apple-trailer 苹果风宣传片** | Music only; short lines on white cards; footage in a rounded screen that grows; flat illustrations from ChatGPT that dissolve into footage; app-icon logo | **skill `apple-style-trailer`** | `dusklake_v2/` |
+| **toy-world 3D 玩具世界** (Blender) | Pastel pink-lavender world, a round block character hopping across app-icon keycaps and floating code cards, low dolly with very shallow focus, music only; ends with "这条视频是它自己做的" | `style4/STYLE_GUIDE.md`, scene script `style4/keys.py` (Blender `-b -P`, Eevee) | `style4/out/style4_keys.mp4` (5 s trial) |
 
 When the user brings a new reference video, break it down into a new `styleN/STYLE_GUIDE.md` covering:
 - size and fps;
@@ -78,15 +79,6 @@ node render.mjs --cover                                                        #
 - 科普 series (paper-zine, dark-minimal): plain or solid backgrounds, no glow, gradients or grain, and schematic drawings are marked "示意". The apple-trailer style overrides this with the user's own illustration sample.
 - Large media never goes into git: `tools/media.py pack / upload / restore`, Release `media-v1`. Secrets and browser sessions never go in either (`publish/.chrome-publish`, `client_secret*.json`, `token*.json`).
 - Debug windows stay off-screen and unfocused (`quiet-debugging`).
-
-## Coding rules (user, 2026-10-26; applies to all code)
-
-"入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意。"
-
-- **Validate once, at the entry point.** Check inputs where they enter (CLI arguments, file or config load, API/IPC boundary, public function). Code past that point trusts the validated values: no re-checking the same value for null, empty or range in callees.
-- **No try/catch abuse.** Catch only where the code can actually handle or translate the error (top-level reporting, a real retry or fallback, a boundary that must not throw). Do not wrap blocks just to log-and-rethrow, swallow errors, or "be safe".
-- **Do not extract one-off logic.** Logic used in one place stays inline. Extract a function only when it is reused, or when it names a genuinely separate concept the caller needs.
-- **Ask before low-probability defense.** Guards for cases the entry validation already rules out (impossible states, rare race or IO edge cases, extra fallbacks) are proposed to the user with the concrete scenario, not added silently. Likely failure modes the task actually depends on are still handled.
 
 ## Publishing to 小红书 / 抖音
 
