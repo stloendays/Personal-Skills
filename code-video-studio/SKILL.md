@@ -1,0 +1,89 @@
+---
+name: code-video-studio
+description: Make the user's code-rendered videos and animations (做动画、做视频、科普短片、解说、宣传片) in the tony-video-studio workflow (D:\Research\TonyVideo) — Canvas page drawn frame by frame, headless Chrome → ffmpeg, scripted voice (IndexTTS-2 / CosyVoice3 + Whisper take picking), numpy music, -14 LUFS mix — and pick one of the registered house styles (paper-zine 科普, dark-minimal research, whiteboard walkthrough, manga commentary, Apple-style trailer). Use for 做动画, 做视频, 做一期, 科普视频, 解说视频, 宣传片, 短片, 风格, film.html, render.mjs.
+---
+
+# Code video studio（代码做动画）
+
+Every film is a folder in `D:\Research\TonyVideo` (repo `tony-video-studio`; its README lists the episodes). The picture is
+`film.html`, a Canvas page whose frames are pure functions of time. `render.mjs` drives headless Chrome, several pages in
+parallel, and pipes PNG frames into ffmpeg. Voice, music, effects and mix are scripts. Any episode rebuilds from its
+folder. Start a new film by copying the closest episode folder of the chosen style.
+
+## Pick a style first
+
+A style decides the canvas, palette, type, motion, narration and music. Each style has its own document, and that
+document wins over the defaults below.
+
+| Style | 一句话 | Spec | Example |
+|---|---|---|---|
+| **paper-zine 纸质手账科普** (default for Tony 科普) | Beige old paper, one object explained in the centre, colour-block chapter covers, black-and-red climax, stamps, marker notes, a gift at the end | `style/STYLE_GUIDE.md`, kit `style/kit.js`, board `style/board.html` | `figures/`, `paper30/`, `taoci/`, `lowgpa/`, `ai4sci/` |
+| **dark-minimal 深色极简研究** | Near-black, thin white frames, one coral accent, paper figures as evidence, no mascot and no music | `style2/STYLE_GUIDE.md` | `style2/` sample |
+| **whiteboard 白板实操** | Product first ("一个人用 AI 做的"), then a dark hand-drawn whiteboard panned by the camera, laser-pointer strokes, bilingual subtitles | `style3/STYLE_GUIDE.md` (r1) | `style3/demo.html` |
+| **manga commentary 漫画解说** | Comic panels as shots, third-person storytelling about 5.3 字/秒, one line per shot | `manga/` (`narration.json`, `render.py`, `post.md`) | `manga/ep2–ep4`, `baki/` |
+| **apple-trailer 苹果风宣传片** | Music only; short lines on white cards; footage in a rounded screen that grows; flat illustrations from ChatGPT that dissolve into footage; app-icon logo | **skill `apple-style-trailer`** | `dusklake_v2/` |
+
+When the user brings a new reference video, break it down into a new `styleN/STYLE_GUIDE.md` covering:
+- size and fps;
+- structure with timings;
+- copy rules and words per second;
+- palette, type and motion;
+- sound.
+
+Add it as a row here, with a 5-second replica.
+
+## Pipeline (narrated styles)
+
+```
+narration.json ─ voice_ix.py gen (IndexTTS-2, 3 takes/line) ─ voice_ix.py build (Whisper picks the clearest take) ─► out/voice/*.wav + timing.js
+film.html (actions hang on spoken words: WT(scene, "台词片段")) ─ render.mjs ─► out/film.mp4 + out/cues.json
+music.py (numpy score, effects placed from cues) ─► out/music.wav + out/sfx.wav
+mix.py (voice EQ/compression, music ducked under voice, -14 LUFS) ─► out/<name>_final.mp4
+```
+
+- **Voices**:
+  - IndexTTS-2 at `D:\Tools\index-tts`; it needs about 9 GB of free commit memory, and the `run_*.ps1` scripts wait for it.
+  - CosyVoice3 in `D:\Tools\tts-venv`, instruct mode.
+  - edge-tts only as a fallback.
+  - Never clone the user's voice unless asked. They rejected "Tony's voice" and also their own voice for the game trailer.
+- **Take picking**: Whisper `small` (`D:\Models\whisper`). Compare in toneless pinyin, keep takes at or below about 6 % error, and prefer the most lively one.
+- **Music-only styles** (apple-trailer): no `timing.js`. The plan is written in bars, and `music.py` uses the same bar grid.
+
+## film.html contract (all styles)
+
+- `window.__fps`, `__NDRAW`, `__size`, `__frame(i)` (returns a PNG data URL), `__frameTo(i)`, `__cues()`, `__cover()`, `__ready`.
+- Frames must not depend on wall time: use a hash for random, and an LRU cache for footage frames.
+- Footage from Godot or screen recordings is a JPEG sequence listed by `media_index.py` → `media_index.js`. `node overruns.mjs` must print `[]`.
+- Font: `C:/Windows/Fonts/NotoSansSC-VF.ttf` (Noto Sans SC VF, 100–900); a copy is in the repo `fonts/`.
+
+## Commands
+
+```powershell
+node render.mjs --sheet 1.2,3.4,... --cols 4 --w 360 [--out out/check/x.jpg]   # contact sheet: look at it
+node render.mjs --workers 6                                                    # full render -> out/film.mp4
+node render.mjs --cover                                                        # cover (= first second of the film)
+..\.venv\Scripts\python.exe music.py; ..\.venv\Scripts\python.exe mix.py
+```
+
+## House rules (every style)
+
+- **Cover = the first ~1 s of the film.**
+- **No 句号 or line-end punctuation in on-screen text** (2026-10-25). Use spaces between the words of one line; break lines instead of ending them with commas.
+- Script rules:
+  - no "讲清楚 / 带你看懂" openers;
+  - little "你";
+  - no closing summary and no comment-section call to action.
+- Every number on screen must match a captured source page. Credits go in the episode's `CREDITS.md`, not on screen.
+- Sound: clarity first, never squeeze the speech speed for lip sync. Loudness is -14 LUFS.
+- 科普 series (paper-zine, dark-minimal): plain or solid backgrounds, no glow, gradients or grain, and schematic drawings are marked "示意". The apple-trailer style overrides this with the user's own illustration sample.
+- Large media never goes into git: `tools/media.py pack / upload / restore`, Release `media-v1`. Secrets and browser sessions never go in either (`publish/.chrome-publish`, `client_secret*.json`, `token*.json`).
+- Debug windows stay off-screen and unfocused (`quiet-debugging`).
+
+## Before delivering
+
+1. Contact sheets of every section, plus 960-px frames of text-heavy shots. Look at them.
+2. `grep "。"` over the on-screen strings.
+3. ffmpeg `ebur128`: I ≈ -14 LUFS, true peak ≤ -1 dB. The video and audio durations match.
+4. Send the film with SendUserFile. Anything over 30 MB also gets a CRF-23 share copy, because phones only receive files up to 30 MB.
+5. Say what was not checked: the model cannot listen, so the music and the voice timbre are unheard.
+6. Update the episode `README.md` and the repo's episode table.
