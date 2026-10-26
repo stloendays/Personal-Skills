@@ -79,6 +79,28 @@ node render.mjs --cover                                                        #
 - Large media never goes into git: `tools/media.py pack / upload / restore`, Release `media-v1`. Secrets and browser sessions never go in either (`publish/.chrome-publish`, `client_secret*.json`, `token*.json`).
 - Debug windows stay off-screen and unfocused (`quiet-debugging`).
 
+## Publishing to 小红书 / 抖音
+
+**User rules (2026-10-26).**
+- **No download address or external link anywhere in a post**: not in the title, caption or topics, and not on screen in the video (no URL on the end card, no QR code). The platforms throttle posts that send people elsewhere. Say "免费" without saying where.
+- **Publish directly; no confirmation needed.** After publishing, tell the user what went out and send the success screenshot.
+
+**How.**
+- Script: `publish/real_upload.mjs --video <mp4> --platforms xhs[,douyin] --meta publish/meta/<name>.json --publish`.
+- The meta file holds `title` (小红书 ≤ 20 characters), `desc` and `tags`.
+- What the script does:
+  - refuses meta that contains a link;
+  - uploads the real file from disk (no size cap), with the first frame as the default cover, so the cover rule above covers it;
+  - fills the text and clicks 发布;
+  - waits for the success page and saves `publish/_session/<platform>_published.png`.
+- Without `--publish` it stops before 发布.
+
+**Login.**
+- The profile is `publish/.chrome-publish`; a login made there persists.
+- Log in through a **normal** Chrome window: `chrome.exe --user-data-dir=D:\Research\TonyVideo\publish\.chrome-publish https://creator.xiaohongshu.com/login`. The user scans, then closes the window.
+- A QR login inside the automated (puppeteer) window never completes. That was seen twice, on 2026-10-25 for 抖音 and on 2026-10-26 for 小红书.
+- Never read, copy or print the profile's cookies. The profile is git-ignored.
+
 ## Before delivering
 
 1. Contact sheets of every section, plus 960-px frames of text-heavy shots. Look at them.
