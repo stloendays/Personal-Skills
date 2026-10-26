@@ -188,3 +188,15 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | `PROJECT_STATE.md` still said #23–#26 were open after they were merged | The state file is written by the session that opens the PR; the merge happens later in another session | Check `gh pr list --state all` before reporting; whoever merges updates the state line in the same turn |
 | Notion said the project was "规划中, not implemented" five days and 26 PRs later | Notion was synced only on 10-21/10-22; no step in the workflow did it | Sync step 9 of the workflow when the user asks; tasks M0–M5 carry their real status |
 | Two sessions on the same project at once (release + sync) | The user starts work from several sessions | Read-only in another session's worktree; write only to your own worktree, the skill, Notion, and the workspace notes |
+
+## Paddler's letters and the stone cottage (2026-10-26)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Every new English string was reported missing although it was in `locale/en.tsv` | The game loads `locale/en.po` (`project.godot → locale/translations`); `en.tsv` is only the source | After editing `en.tsv`, run `bash devtools/make_po.sh`, then `--import` |
+| The translation check flagged a comment as an untranslated string | Its regex takes anything between two quotes on one line: `var showing := ""  ## … 或 "chart"` | Keep quotes out of trailing comments on lines that hold a string literal |
+| A book placed on the bookcase "top" floated 5 cm above the top board | Kenney `bookcaseOpen`'s four posts rise above the top shelf, so the AABB top is not the shelf | Read shelf heights from up-facing vertices (top shelf 0.85 of 0.88 here), not from the AABB |
+| The islet shot came out almost black | The tin sat in front of the tent under a tree; the player camera stood inside the foliage | Before placing a prop in an existing area, take a high free-camera overview shot of the spot |
+| A warm patch of light on the grass outside the cottage at night | An omni light without shadows lights everything within range, walls included | Give a lamp inside a small house shadows, or keep its range inside the room |
+| The chimney poked into the room once the cottage became hollow | It was built for a solid block house, from below the roof | When a closed building gets an interior, check the roof, chimney and gable from inside |
+| A test variable hung the whole run again | `var ok := hud.toast_text() != ""` on an untyped `get_node()` result | Type it (`var ok: bool = str(hud.toast_text()) != ""`) |

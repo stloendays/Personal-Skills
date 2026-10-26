@@ -58,6 +58,8 @@ Read before you start:
 | New-game rules | `GameRules` autoload (5 modes, options, presets), `SaveManager` → `user://saves/world.json` (schema v5) |
 | Play systems | `data/play/fish.json`, `treasure.json`, `challenges.json`, `achievements.json`; cooking at the cabin stove |
 | Photo list | F12, `data/photo/subjects.json` |
+| Story (world-view threads) | `data/story/letters.json`, `PaddlerStory` (letters placed from `world_layout.json → letters`), `LetterSpot`, `LetterPanel` (letters and the star chart), `CottageDoor` (ring lock) |
+| Translations | Source rows in `locale/en.tsv`; the game loads `locale/en.po`, rebuilt with `bash devtools/make_po.sh` |
 | Co-op | Player-hosted rooms, protocol 3, guests follow the host's rules and cannot travel between worlds |
 | Release and self-update | `Updater`, `export_presets.cfg`, `dist/DuskLake.exe` + `.sha256` on GitHub Releases |
 
