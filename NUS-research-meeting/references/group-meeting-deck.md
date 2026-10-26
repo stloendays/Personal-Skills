@@ -16,11 +16,24 @@ style suggestions. Each item carries the date the user set it.
 The system `python` is the Microsoft Store stub. Always call one of the two
 interpreters above by absolute path.
 
-Reference implementation: `ComputeChem\DynSMSI_stage3_units_CH4_20260924\组会_stage3_20260924\build_stage3_deck.py`
-holds the helpers (`new_deck`, `add_slide`, `title`, `para`, `table`, `pic`,
-`lit`, `notes`, `source`). Later decks import it, for example
-`DynSMSI_stage4_Ce4Ox_layers_20260928\组会_stage4_20260929\build_stage4_deck.py`.
-Start a new deck from these helpers instead of writing new ones.
+**Build every new deck with `deckkit`** (`scripts/deckkit/`, README there; 2026-10-27).
+- The library holds the helpers and one function per slide kind:
+  - `title_slide`, `table_slide`, `figure_slide`, `states_slide`;
+  - `param_slide`, which reads INCAR and KPOINTS;
+  - `lit_slide`, `compare_slide`, `energy_diagram_slide`, `placeholder`.
+- The rules on this page are built into the library's defaults, so a meeting's script holds content only.
+- Import it with `sys.path.insert(0, r'C:\Users\ASUS\.claude\skills\NUS-research-meeting\scripts')`, then
+  `from deckkit import ...`.
+- `examples/deck_20261029.py` rebuilds the 29 Oct deck identically: `compare.py` reports no differences.
+- After building, run
+  `cfpy C:\Users\ASUS\.claude\skills\NUS-research-meeting\scripts\deckkit\check.py <deck.pptx> --png-dir <dir>`.
+  It writes a JSON of rule findings and one `contact_sheet.jpg` of all slides. Look at the contact sheet and at the
+  flagged slides only, not at every page.
+- On the 1029 deck the checker reports 17 findings, all real:
+  - table body text at 15–17 pt against 12–14;
+  - two tables on slide 4;
+  - notes length.
+- The stage-3 and stage-4 builders remain as history. Do not copy helpers from them.
 
 ## Slides
 
