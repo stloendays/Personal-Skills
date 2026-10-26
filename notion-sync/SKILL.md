@@ -21,6 +21,25 @@ description: Sync project status, manuscript versions and advisor notes into the
 
 Find a root from any known sub-page: `notion-fetch` on it returns `<ancestor-path>` with the parent's url.
 
+## Collect the content with the script first
+
+Do not assemble a sync by reading `PROJECT_STATE.md`, `git log` and `gh pr list` by hand. Run:
+
+```bash
+cfpy ~/.claude/skills/notion-sync/scripts/sync_digest.py "<project root>" [--since YYYY-MM-DD] [--doc <pdf/docx> ...] [--mark]
+```
+
+The script prints Markdown covering:
+- the newest worktree's branch and HEAD;
+- commits since the last sync, and files changed per top-level folder;
+- open PRs, the first 10;
+- the dated `PROJECT_STATE.md` sections newer than the last sync, plus the undated 待办 / pending sections;
+- page and word counts of the `--doc` files.
+
+Without `--since`, it starts from the date in `<root>/.sync_state.json`, or from 7 days ago. Pass `--mark` on the
+final run, once the page exists. Read that output only, then write the page from it. The same digest serves Tencent
+Docs Gist updates and daily summaries.
+
 ## Adding a status page
 
 1. `notion-fetch` the root and read the highest sub-page number. Numbers have been reused by mistake (two 23s,
