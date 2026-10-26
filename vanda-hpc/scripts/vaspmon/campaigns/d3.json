@@ -1,0 +1,60 @@
+{
+  "name": "D3 敏感性",
+  "root": "/scratch/junbotong/Dynamic_SMSI_D3_sensitivity_20261013",
+  "inputs": "relax_D3",
+  "mode": "auto-resume",
+  "policy": "segmented",
+  "max_auto": 4,
+  "fmax_accept": 0.02,
+  "fix_tol": 0.001,
+  "stall_h": 2,
+  "home_attn": 90,
+  "scratch_attn": 85,
+  "project": "CFP04-CF-046",
+  "hooks": "d3_hooks.py",
+  "submission_log": "SUBMISSION_D3.txt",
+  "stages": [
+    {
+      "name": "stageB_relax_D3",
+      "accept": "reached required accuracy"
+    },
+    {
+      "name": "final_sp_D3",
+      "accept": "aborting loop because EDIFF is reached"
+    }
+  ],
+  "results": {
+    "table": "results/D3_relaxed_table.md",
+    "energies": "E_D3_relaxed.txt",
+    "expected_count": 3,
+    "title": "# D3 敏感性结果表"
+  },
+  "systems": [
+    {
+      "name": "L6_Ce4O6_Rh",
+      "kind": "layer",
+      "folder": "L6_Ce4O6_Rh",
+      "key": "L6",
+      "pbs": "d3_L6_"
+    },
+    {
+      "name": "L7i_Ce4O7_Rh_vacInt",
+      "kind": "layer",
+      "folder": "L7i_Ce4O7_Rh_vacInt",
+      "key": "L7i",
+      "pbs": "d3_L7i"
+    },
+    {
+      "name": "L8_Ce4O8_Rh",
+      "kind": "layer",
+      "folder": "L8_Ce4O8_Rh",
+      "key": "L8",
+      "pbs": "d3_L8_"
+    }
+  ],
+  "reference_root": "/scratch/junbotong/Dynamic_SMSI_stage4_Ce4Ox_layers_20260928/inputs",
+  "max_sp_resume": 1,
+  "max_seg": 3,
+  "max_crash": 2,
+  "max_hold": 2
+}
