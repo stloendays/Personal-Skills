@@ -71,7 +71,8 @@ deterministic; the layout is fast and iterated twenty times.
 
 Before building or changing a figure, read `references/house-style.md` → "The user's figure feedback": every
 item there (whitespace, separable panels, out-of-range points, the 2026-10-23 mark-up, no AI-feel text cards, no
-3D icons, asset sourcing and review) was asked for or rejected by the user on a real figure.
+3D icons, asset sourcing and review, no text backgrounds, one frame and outline style, bold legends) was asked
+for or rejected by the user on a real figure.
 
 1. **Look at the PNG before reporting done.** `Read` the output image. Every
    tool here returns success on operations that produce a broken figure —

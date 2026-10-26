@@ -130,6 +130,19 @@ Every item is something the user asked for or rejected on a real figure. Apply t
 - **Magnify the key window and stack comparable spectra** (2026-10-26, from two published panels the user sent):
   `zoom_inset` + `shift_arrow` for a small decisive difference, `stacked` (sloped backgrounds, per-trace names and
   values, optional oblique offset) for series. Learn the layout, not the colours. See `advanced-charts.md`.
+- **Text never has a background** (2026-10-26: "数字要确保都是无背景的"). No white or tinted `bbox` behind a
+  label or number, and no white stroke halo (`patheffects.withStroke`): in a reader with a tinted page (eye-care
+  mode) the box shows, and it cuts frame lines and data. Put the label where it is free, move it into the legend or
+  the key beside the panel, widen the axis so an end label sits inside the frame, or pick a text colour that reads
+  on the local fill (`advanced.contrast_ink`). `tweak.apply` strips white halos and edgeless white boxes by default;
+  boxes with an edge (a schematic tag) stay.
+- **Frames and outlines are one style** (2026-10-26: "外框的风格都要一致"): every chart is a full box at 0.6 pt in
+  INK (`boxed`), no panel open or thicker than its neighbours; within a figure every marker has the same outline
+  width (0.6 pt); a highlight ring sits a constant gap outside the marker it rings (`ring = (sqrt(s) + 4.5)²`), not a
+  fixed area. A label must never mask part of a frame line.
+- **Legends are bold by default** (2026-10-26). `tweak.apply` sets legend text bold before the figure is keyed, so
+  the editor shows bold as the base; a hand-built key next to a panel is written bold too. If a bold legend reaches
+  data, move it out (above the panel, two columns) rather than unbolding it.
 - **No undefined symbol on a figure** ("laboratory X" → "laboratory conversion", 2026-10-24).
 - **Variety and beauty**: not only bar and line charts. Show a series of the same property as a column of panels for
   direct comparison, and use structure renders where they help (2026-09-04, 09-21, 09-23).

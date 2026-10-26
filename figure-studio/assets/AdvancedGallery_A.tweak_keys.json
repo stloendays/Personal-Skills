@@ -2,11 +2,7 @@
 "meta": {
 "stem": "AdvancedGallery_A",
 "script": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets\\advanced_gallery.py",
-"args": [
-"a",
-"b",
-"c"
-],
+"args": [],
 "python": "D:\\Tools\\pur_bridge_env\\Scripts\\python.exe",
 "cwd": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets",
 "tweak_version": "1.1",
@@ -2340,7 +2336,7 @@
 "key": "ax@112,67,30,40/legend/0",
 "kind": "legend",
 "fontsize": 5.4,
-"weight": "normal",
+"weight": "bold",
 "role": "legend",
 "frame": false,
 "colors": [

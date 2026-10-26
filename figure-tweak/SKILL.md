@@ -105,6 +105,11 @@ get their own sections.
 | Lines joining two charts do not follow a dragged chart | They were fixed at script time. Draw them at draw time from the current positions (`advanced._ZoomLeaders`), so the re-render after "保存并重新出图" re-attaches them |
 | Re-render fails in the editor | The render log (出图日志) shows the script's last lines; the command is in `<stem>.tweak_keys.json` → `meta` |
 
+**House defaults in `tweak.apply`** (`_house_defaults`, 2026-10-26): before a figure is keyed, legend text is set
+bold and white stroke halos and edgeless white boxes behind text are removed. The editor therefore records bold as a
+legend's base weight; a weight or box set in `tweaks.json` still wins. Copy the updated `tweak.py` into every
+project that has its own copy (Catalyst-Essay `figures/composite/tweak.py` has it) and into the FigureTweak repo.
+
 A figure's user edits (`*.tweaks.json`) are the user's work in progress. Commit them only when the user says so, in
 their own commit, separate from code or text changes, and never revert or "clean up" them.
 

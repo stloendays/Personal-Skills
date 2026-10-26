@@ -2,11 +2,7 @@
 "meta": {
 "stem": "AdvancedGallery_B",
 "script": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets\\advanced_gallery.py",
-"args": [
-"a",
-"b",
-"c"
-],
+"args": [],
 "python": "D:\\Tools\\pur_bridge_env\\Scripts\\python.exe",
 "cwd": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets",
 "tweak_version": "1.1",
@@ -2416,7 +2412,7 @@
 "key": "ax@88,147,54,36/legend/0",
 "kind": "legend",
 "fontsize": 5.4,
-"weight": "normal",
+"weight": "bold",
 "role": "legend",
 "frame": false,
 "colors": [
@@ -3475,7 +3471,7 @@
 "key": "ax@14,81,60,44/legend/0",
 "kind": "legend",
 "fontsize": 5.4,
-"weight": "normal",
+"weight": "bold",
 "role": "legend",
 "frame": false,
 "colors": [
@@ -5896,8 +5892,8 @@
 "#5a6480",
 "#4c556d",
 "#eb6969",
-"#ffffff",
 "#1b1b1b",
+"#ffffff",
 "#d6d6d6"
 ],
 "box": [
@@ -6000,8 +5996,7 @@
 "weight": "normal",
 "role": "text",
 "colors": [
-"#eb6969",
-"#ffffff"
+"#eb6969"
 ]
 },
 "tw_c1d3683a0cbf": {
@@ -6152,7 +6147,7 @@
 "key": "ax@75,14,52,42/legend/0",
 "kind": "legend",
 "fontsize": 5.4,
-"weight": "normal",
+"weight": "bold",
 "role": "legend",
 "frame": false,
 "colors": [

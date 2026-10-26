@@ -290,7 +290,7 @@
 "key": "ax@13,12,52,54/legend/0",
 "kind": "legend",
 "fontsize": 5.6,
-"weight": "normal",
+"weight": "bold",
 "role": "legend",
 "frame": false,
 "colors": [
@@ -1483,8 +1483,8 @@
 102.8
 ],
 "ylim": [
--0.1336599209984628,
-2.3793770627258004
+-0.13235816617182145,
+2.398197072830485
 ],
 "xscale": "linear",
 "yscale": "linear",

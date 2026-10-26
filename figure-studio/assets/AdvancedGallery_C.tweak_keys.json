@@ -3,8 +3,6 @@
 "stem": "AdvancedGallery_C",
 "script": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets\\advanced_gallery.py",
 "args": [
-"a",
-"b",
 "c"
 ],
 "python": "D:\\Tools\\pur_bridge_env\\Scripts\\python.exe",
@@ -20,12 +18,12 @@
 "#eb6969",
 "#5a6480",
 "#6b6f76",
+"#e1e4ec",
 "#eeeff4",
 "#d4d8e4",
-"#99a6c7",
-"#e1e4ec",
 "#c6ccdc",
 "#afb9d1",
+"#99a6c7",
 "#8393bd",
 "#7081af",
 "#64739f",
@@ -34,61 +32,62 @@
 "#3f496f",
 "#343d5e",
 "#29304d",
-"#62719e",
-"#c3cadb",
-"#e1e4ed",
-"#edeff4",
-"#f1f2f6",
-"#f4f5f8",
-"#606f9b",
-"#bfc6d9",
-"#dee1ea",
-"#eaecf2",
 "#f0f1f5",
-"#f2f3f7",
-"#5b6995",
-"#b4bdd4",
-"#d7dbe6",
-"#e5e7ef",
-"#ebedf3",
-"#4e5a85",
-"#9ca8c8",
-"#cad0df",
+"#f3f4f7",
+"#63729e",
+"#c3cadb",
+"#f4f5f8",
+"#61719d",
+"#c2c9da",
+"#e1e4ed",
+"#eceef3",
+"#5d6c98",
+"#b7bfd5",
+"#dadee8",
+"#e6e8ef",
+"#edeff4",
+"#eef0f4",
+"#4c5882",
+"#9aa7c8",
+"#c9cfde",
+"#d6dbe6",
 "#dbdfe9",
-"#dde0ea",
+"#dfe2eb",
 "#232a45",
-"#5c6a96",
-"#798bb8",
-"#8e9cc2",
+"#5d6b97",
+"#788ab7",
+"#909fc3",
 "#98a5c6",
+"#9ca8c8",
 "#b3b8c0",
 "#f3f4f8",
-"#f3f4f7",
+"#f2f3f7",
+"#f1f2f6",
 "#f0f2f6",
 "#eff0f5",
-"#eef0f4",
-"#eceef3",
+"#ebedf3",
 "#ebedf2",
+"#eaecf2",
 "#e9ebf1",
 "#e8ebf1",
 "#e8eaf1",
 "#e7e9f0",
 "#e6e9f0",
-"#e6e8ef",
+"#e5e7ef",
 "#e4e7ee",
 "#e3e6ee",
 "#e3e6ed",
 "#e2e5ed",
 "#e0e3ec",
-"#dfe2eb",
 "#dee2eb",
+"#dee1ea",
+"#dde0ea",
 "#dce0ea",
 "#dbdee9",
-"#dadee8",
 "#d9dde8",
 "#d9dde7",
 "#d8dce7",
-"#d6dbe6",
+"#d7dbe6",
 "#d6dae6",
 "#d5d9e5",
 "#d4d9e5",
@@ -104,22 +103,22 @@
 "#ccd2e0",
 "#ccd1df",
 "#cbd0df",
-"#c9cfde",
+"#cad0df",
 "#c9cede",
 "#c8cedd",
 "#c7cddd",
 "#c7ccdc",
 "#c4cbdb",
-"#c2c9da",
 "#c1c8da",
+"#bfc6d9",
 "#bec5d8",
 "#bdc4d8",
 "#bcc3d7",
 "#bbc2d7",
 "#b9c1d6",
 "#b8c0d5",
-"#b7bfd5",
 "#b6bed4",
+"#b4bdd4",
 "#b3bcd3",
 "#b2bbd3",
 "#b1bad2",
@@ -138,14 +137,13 @@
 "#9fabca",
 "#9eaac9",
 "#9da9c9",
-"#9aa7c8",
 "#97a4c6",
 "#95a3c5",
 "#94a2c5",
 "#93a1c4",
 "#92a0c3",
-"#909fc3",
 "#8f9dc2",
+"#8e9cc2",
 "#8d9bc1",
 "#8b9ac1",
 "#8a99c0",
@@ -161,7 +159,7 @@
 "#7d8eba",
 "#7b8db9",
 "#7a8cb8",
-"#788ab7",
+"#798bb8",
 "#7789b7",
 "#7688b6",
 "#7587b5",
@@ -188,14 +186,14 @@
 "#6675a2",
 "#6575a1",
 "#6474a0",
-"#63729e",
-"#61719d",
+"#62719e",
 "#61709c",
+"#606f9b",
 "#5f6e9a",
 "#5f6d99",
 "#5e6d98",
-"#5d6c98",
-"#5d6b97",
+"#5c6a96",
+"#5b6995",
 "#5a6994",
 "#5a6893",
 "#596792",
@@ -213,9 +211,9 @@
 "#505d87",
 "#4f5c86",
 "#4e5b85",
+"#4e5a85",
 "#4d5984",
 "#4c5983",
-"#4c5882",
 "#4b5781",
 "#4a557f",
 "#49557e",
@@ -638,8 +636,8 @@
 "#ffffff"
 ]
 },
-"tw_9c07e0041b49": {
-"key": "ax@6,68,104,46/text/0.215",
+"tw_f03b3a26736b": {
+"key": "ax@6,68,104,46/text/0.204",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -674,8 +672,8 @@
 "#1b1b1b"
 ]
 },
-"tw_c91d8e70c542": {
-"key": "ax@6,68,104,46/text/3",
+"tw_7423f8f52f78": {
+"key": "ax@6,68,104,46/text/2.95",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -686,8 +684,8 @@
 "#1b1b1b"
 ]
 },
-"tw_559df70edf3d": {
-"key": "ax@6,68,104,46/text/0.539",
+"tw_646648e58baa": {
+"key": "ax@6,68,104,46/text/0.536",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -710,8 +708,8 @@
 "#1b1b1b"
 ]
 },
-"tw_92505a5f6d6c": {
-"key": "ax@6,68,104,46/text/40.2",
+"tw_c9c2a572c925": {
+"key": "ax@6,68,104,46/text/51.7",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -722,8 +720,8 @@
 "#1b1b1b"
 ]
 },
-"tw_f9142edf3552": {
-"key": "ax@6,68,104,46/text/394",
+"tw_c0935d45c6d4": {
+"key": "ax@6,68,104,46/text/399",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -746,8 +744,8 @@
 "#1b1b1b"
 ]
 },
-"tw_6d1a9f4b822d": {
-"key": "ax@6,68,104,46/text/0.00354",
+"tw_99d368ff9c29": {
+"key": "ax@6,68,104,46/text/0.00463",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -758,8 +756,8 @@
 "#1b1b1b"
 ]
 },
-"tw_5f1bfe42cb6e": {
-"key": "ax@6,68,104,46/text/0.3",
+"tw_2b19f53a498e": {
+"key": "ax@6,68,104,46/text/0.294",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -794,8 +792,8 @@
 "#1b1b1b"
 ]
 },
-"tw_103b932140a3": {
-"key": "ax@6,68,104,46/text/0.102",
+"tw_af4c20544e93": {
+"key": "ax@6,68,104,46/text/0.112",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -907,9 +905,9 @@
 "background": "#ffffff",
 "colors": [
 "#6b6f76",
-"#ffffff",
 "#1b1b1b",
 "#5a6480",
+"#ffffff",
 "#eb6969"
 ]
 },
@@ -922,8 +920,7 @@
 "weight": "normal",
 "role": "text",
 "colors": [
-"#6b6f76",
-"#ffffff"
+"#6b6f76"
 ]
 },
 "tw_788a8fe64b52": {
@@ -1309,10 +1306,9 @@
 "rotation": 0.0,
 "ha": "left",
 "fontsize": 5.3,
-"weight": "normal",
+"weight": "bold",
 "role": "text",
 "colors": [
-"#1b1b1b",
 "#ffffff"
 ]
 },
@@ -1322,10 +1318,9 @@
 "rotation": 0.0,
 "ha": "left",
 "fontsize": 5.3,
-"weight": "normal",
+"weight": "bold",
 "role": "text",
 "colors": [
-"#1b1b1b",
 "#ffffff"
 ]
 },
@@ -1335,10 +1330,9 @@
 "rotation": 0.0,
 "ha": "left",
 "fontsize": 5.3,
-"weight": "normal",
+"weight": "bold",
 "role": "text",
 "colors": [
-"#1b1b1b",
 "#ffffff"
 ]
 },
@@ -1348,10 +1342,9 @@
 "rotation": 0.0,
 "ha": "left",
 "fontsize": 5.3,
-"weight": "normal",
+"weight": "bold",
 "role": "text",
 "colors": [
-"#1b1b1b",
 "#ffffff"
 ]
 },
@@ -1361,10 +1354,9 @@
 "rotation": 0.0,
 "ha": "left",
 "fontsize": 5.3,
-"weight": "normal",
+"weight": "bold",
 "role": "text",
 "colors": [
-"#1b1b1b",
 "#ffffff"
 ]
 },
@@ -1721,36 +1713,34 @@
 "xminor": false,
 "yminor": false,
 "colors": [
-"#62719e",
+"#63729e",
 "#c3cadb",
-"#e1e4ed",
-"#edeff4",
-"#f1f2f6",
-"#f4f5f8",
-"#606f9b",
-"#bfc6d9",
-"#dee1ea",
-"#eaecf2",
+"#e1e4ec",
 "#f0f1f5",
-"#f2f3f7",
-"#5b6995",
-"#b4bdd4",
-"#d7dbe6",
-"#e5e7ef",
-"#ebedf3",
-"#eeeff4",
-"#4e5a85",
-"#9ca8c8",
-"#cad0df",
-"#d4d8e4",
+"#f3f4f7",
+"#f4f5f8",
+"#61719d",
+"#c2c9da",
+"#e1e4ed",
+"#eceef3",
+"#5d6c98",
+"#b7bfd5",
+"#dadee8",
+"#e6e8ef",
+"#edeff4",
+"#eef0f4",
+"#4c5882",
+"#9aa7c8",
+"#c9cfde",
+"#d6dbe6",
 "#dbdfe9",
-"#dde0ea",
+"#dfe2eb",
 "#232a45",
-"#5c6a96",
-"#798bb8",
-"#8e9cc2",
+"#5d6b97",
+"#788ab7",
+"#909fc3",
 "#98a5c6",
-"#99a6c7",
+"#9ca8c8",
 "#ffffff",
 "#1b1b1b",
 "#eb6969"
@@ -1762,8 +1752,8 @@
 311.81
 ]
 },
-"tw_1d90e9d860b9": {
-"key": "ax@100,14,60,38/text/64.8",
+"tw_e9501bf26528": {
+"key": "ax@100,14,60,38/text/65.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1786,8 +1776,8 @@
 "#ffffff"
 ]
 },
-"tw_4fd664e468bd": {
-"key": "ax@100,14,60,38/text/32.5",
+"tw_18eeeaf7304c": {
+"key": "ax@100,14,60,38/text/32.9",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1798,8 +1788,8 @@
 "#1b1b1b"
 ]
 },
-"tw_069563290868": {
-"key": "ax@100,14,60,38/text/28.2",
+"tw_d1c6e44a4452": {
+"key": "ax@100,14,60,38/text/28.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1810,8 +1800,8 @@
 "#1b1b1b"
 ]
 },
-"tw_31c9bf56f939": {
-"key": "ax@100,14,60,38/text/26.2",
+"tw_7298033bcef4": {
+"key": "ax@100,14,60,38/text/26.4",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1834,8 +1824,8 @@
 "#1b1b1b"
 ]
 },
-"tw_8bb0d5e094cf": {
-"key": "ax@100,14,60,38/text/47.4",
+"tw_692e78ef1bd3": {
+"key": "ax@100,14,60,38/text/48.4",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1846,8 +1836,8 @@
 "#ffffff"
 ]
 },
-"tw_64e46d31c80f": {
-"key": "ax@100,14,60,38/text/25.5",
+"tw_a0c3936c3bbd": {
+"key": "ax@100,14,60,38/text/25.9",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1858,8 +1848,8 @@
 "#1b1b1b"
 ]
 },
-"tw_760b988e466a": {
-"key": "ax@100,14,60,38/text/15.3",
+"tw_7c7e718ff39d": {
+"key": "ax@100,14,60,38/text/15.9",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1870,8 +1860,8 @@
 "#1b1b1b"
 ]
 },
-"tw_7abb58af52fd": {
-"key": "ax@100,14,60,38/text/12.1",
+"tw_e706166c5eb2": {
+"key": "ax@100,14,60,38/text/11.4",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1882,8 +1872,8 @@
 "#1b1b1b"
 ]
 },
-"tw_676d13375046": {
-"key": "ax@100,14,60,38/text/9.4",
+"tw_49a805546644": {
+"key": "ax@100,14,60,38/text/9.8",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1894,8 +1884,8 @@
 "#1b1b1b"
 ]
 },
-"tw_a621f3499c5c": {
-"key": "ax@100,14,60,38/text/8.9",
+"tw_fe981f8ad752": {
+"key": "ax@100,14,60,38/text/8.5",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1906,8 +1896,8 @@
 "#1b1b1b"
 ]
 },
-"tw_3ec6ec4e17d1": {
-"key": "ax@100,14,60,38/text/42.8",
+"tw_c90622d210bc": {
+"key": "ax@100,14,60,38/text/42.2",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1918,8 +1908,8 @@
 "#ffffff"
 ]
 },
-"tw_8f8f77908037": {
-"key": "ax@100,14,60,38/text/20.5",
+"tw_707d3cc04488": {
+"key": "ax@100,14,60,38/text/20.3",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1930,8 +1920,8 @@
 "#1b1b1b"
 ]
 },
-"tw_a8e1f58ec8f2": {
-"key": "ax@100,14,60,38/text/10.9",
+"tw_398a54c87e46": {
+"key": "ax@100,14,60,38/text/10.2",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1954,8 +1944,8 @@
 "#1b1b1b"
 ]
 },
-"tw_d2d8dfadfa52": {
-"key": "ax@100,14,60,38/text/4.0",
+"tw_70a6be9727a4": {
+"key": "ax@100,14,60,38/text/3.6",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1966,8 +1956,8 @@
 "#1b1b1b"
 ]
 },
-"tw_24085755cec1": {
-"key": "ax@100,14,60,38/text/3.1",
+"tw_b87949d2dac0": {
+"key": "ax@100,14,60,38/text/3.2",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1978,8 +1968,8 @@
 "#1b1b1b"
 ]
 },
-"tw_6410c4c14af7": {
-"key": "ax@100,14,60,38/text/40.8",
+"tw_25f0daa42c0c": {
+"key": "ax@100,14,60,38/text/40.7",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -1990,8 +1980,8 @@
 "#ffffff"
 ]
 },
-"tw_1c8b4b4ee914": {
-"key": "ax@100,14,60,38/text/18.1",
+"tw_f2174dc8f8bf": {
+"key": "ax@100,14,60,38/text/18.0",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2002,8 +1992,8 @@
 "#1b1b1b"
 ]
 },
-"tw_b8c609a5223b": {
-"key": "ax@100,14,60,38/text/8.6",
+"tw_5a33d4493fad": {
+"key": "ax@100,14,60,38/text/7.8",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2014,8 +2004,8 @@
 "#1b1b1b"
 ]
 },
-"tw_27497bb2691b": {
-"key": "ax@100,14,60,38/text/4.5",
+"tw_8f11b3a380ad": {
+"key": "ax@100,14,60,38/text/4.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2026,8 +2016,8 @@
 "#1b1b1b"
 ]
 },
-"tw_e76ce57aa334": {
-"key": "ax@100,14,60,38/text/2.5",
+"tw_d4a3e889cba7": {
+"key": "ax@100,14,60,38/text/2.6",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2050,8 +2040,8 @@
 "#1b1b1b"
 ]
 },
-"tw_832d8e24e83d": {
-"key": "ax@100,14,60,38/text/40.2",
+"tw_1a8528be9c8f": {
+"key": "ax@100,14,60,38/text/40.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2062,8 +2052,8 @@
 "#ffffff"
 ]
 },
-"tw_b6ba8bbb35c6": {
-"key": "ax@100,14,60,38/text/17.4",
+"tw_7c086086df85": {
+"key": "ax@100,14,60,38/text/17.7",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2074,8 +2064,8 @@
 "#1b1b1b"
 ]
 },
-"tw_f0754a361e15": {
-"key": "ax@100,14,60,38/text/7.5",
+"tw_6dc6e3e779b8": {
+"key": "ax@100,14,60,38/text/8.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2086,8 +2076,8 @@
 "#1b1b1b"
 ]
 },
-"tw_7cee69bdac70": {
-"key": "ax@100,14,60,38/text/3.4",
+"tw_60ddc7f80422": {
+"key": "ax@100,14,60,38/text/2.7",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2098,8 +2088,8 @@
 "#1b1b1b"
 ]
 },
-"tw_27272b15bf51": {
-"key": "ax@100,14,60,38/text/1.9",
+"tw_debbe71ab47e": {
+"key": "ax@100,14,60,38/text/1.7",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2110,8 +2100,8 @@
 "#1b1b1b"
 ]
 },
-"tw_60b2f961fac9": {
-"key": "ax@100,14,60,38/text/0.8",
+"tw_33a66c883d09": {
+"key": "ax@100,14,60,38/text/1.1",
 "kind": "text",
 "rotation": 0.0,
 "ha": "center",
@@ -2264,40 +2254,38 @@
 "ls": "-",
 "cmap": "house_seq",
 "clim": [
-0.8100439471753776,
-64.75642363963513
+1.076704899540338,
+65.1187192285429
 ],
 "colors": [
-"#62719e",
+"#63729e",
 "#c3cadb",
-"#e1e4ed",
-"#edeff4",
-"#f1f2f6",
-"#f4f5f8",
-"#606f9b",
-"#bfc6d9",
-"#dee1ea",
-"#eaecf2",
+"#e1e4ec",
 "#f0f1f5",
-"#f2f3f7",
-"#5b6995",
-"#b4bdd4",
-"#d7dbe6",
-"#e5e7ef",
-"#ebedf3",
-"#eeeff4",
-"#4e5a85",
-"#9ca8c8",
-"#cad0df",
-"#d4d8e4",
+"#f3f4f7",
+"#f4f5f8",
+"#61719d",
+"#c2c9da",
+"#e1e4ed",
+"#eceef3",
+"#5d6c98",
+"#b7bfd5",
+"#dadee8",
+"#e6e8ef",
+"#edeff4",
+"#eef0f4",
+"#4c5882",
+"#9aa7c8",
+"#c9cfde",
+"#d6dbe6",
 "#dbdfe9",
-"#dde0ea",
+"#dfe2eb",
 "#232a45",
-"#5c6a96",
-"#798bb8",
-"#8e9cc2",
+"#5d6b97",
+"#788ab7",
+"#909fc3",
 "#98a5c6",
-"#99a6c7",
+"#9ca8c8",
 "#ffffff"
 ]
 },
