@@ -2,21 +2,33 @@
 name: personal-world-builder
 description: >-
   Build and extend the user's personal 3D world "Dusk Lake / 暮色湖畔" (Godot 4.7.2,
-  GDScript, D:\个人世界\DuskLake, public repo stloendays/Myworld): the data-driven layout,
-  terrain, buildings with walk-in interiors and underground rooms, swimming, weather and
-  seasons, blocky characters and animals, bilingual sign boards, automated checks,
-  screenshots, benchmark and stacked PRs. Holds the accumulated pitfalls of this project
-  and how to avoid them. Use for any work on the personal world or a similar Godot
-  world-building project. Triggers: 个人世界, 暮色湖畔, Dusk Lake, Myworld, 我的世界,
-  加一个屋子, 新建筑, 天气, 季节, 小动物, 人物形象, 换装, 游泳, 水族馆, 立牌, Godot 场景.
+  GDScript, D:\个人世界\DuskLake, public repo stloendays/Myworld): the lakeside hub and its
+  gate worlds (Cloudsea Isles, Amber Dunes, Atlantis), the data-driven layout, terrain,
+  buildings with walk-in interiors and underground rooms, swimming, weather and seasons,
+  blocky characters and animals, scroll signs, quests and the talking totem, play systems
+  (fishing, treasure, challenges, achievements), new-game rules, saves, co-op, the
+  self-updating exe release, automated checks, screenshots, benchmark and stacked PRs.
+  Holds the world-view (lore bible) and the accumulated pitfalls of this project. Use for
+  any work on the personal world or a similar Godot world-building project. Triggers:
+  个人世界, 暮色湖畔, Dusk Lake, Myworld, 我的世界, 加一个屋子, 新建筑, 新地图, 新世界,
+  云海浮岛, 琥珀沙丘, 亚特兰蒂斯, 世界观, 剧情, 图腾, 卷轴, 立牌, 天气, 季节, 小动物,
+  人物形象, 换装, 游泳, 水族馆, 钓鱼, 玩法, 新建游戏, 存档, 联机, 发版, Godot 场景.
 ---
 
 # Personal world builder (Dusk Lake)
 
-The world is a 250 × 250 m lakeside map with a forest, a lake, a dock, an A-frame cabin, and a glass pool house.
-The pool house pool connects through a glass tube to an underground aquarium. Indoor and outdoor share one scene and
-one coordinate system. Read [references/pitfalls.md](references/pitfalls.md) before changing rendering, particles,
-buildings, signs or tests. Every entry there cost a debugging round.
+The hub is a 250 × 250 m lakeside map: a forest, a lake with a dock and an islet, an A-frame cabin, a glass pool
+house whose pool connects through a glass tube to an underground aquarium, a snow peak, the totem cave, a creek and
+a gorge, a stone cottage and a night-only fairy glade. Indoor and outdoor share one scene and one coordinate system.
+Gates on the lake lead to three smaller worlds built on `MiniWorld`: Cloudsea Isles (cave light gate), Amber Dunes
+(Sand Gate) and Atlantis (stone ring at the bottom of the aquarium's ocean tank).
+
+Read before you start:
+
+- [references/pitfalls.md](references/pitfalls.md) before changing rendering, particles, buildings, signs, worlds or
+  tests. Every entry there cost a debugging round.
+- [references/worldview.md](references/worldview.md) before writing a new world, scroll text, totem lines, quests
+  or collectible lore. It holds the premise, tone rules, recurring motifs and the open story threads.
 
 ## Where things are
 
@@ -27,8 +39,27 @@ buildings, signs or tests. Every entry there cost a debugging round.
 | Godot 4.7.2 | `D:\个人世界\tools\Godot_4.7.2\Godot_v4.7.2-stable_win64_console.exe` (console build prints logs) |
 | Blender 5.2.2 | `D:\个人世界\tools\blender-5.2.2-windows-x64\blender.exe` (cabin model script `devtools/blender/build_cabin.py`) |
 | Spec / handoff | `DuskLake/docs/DEVELOPMENT_SPEC.md`, `docs/AGENT_HANDOFF.md` (M0 … M4) |
+| Milestone records | `docs/*.md`, one per PR (e.g. `V0_5.md`, `ATLANTIS.md`); plans as `docs/PLAN_*.md`; ideas in `idea/` |
+| Worktrees | One per job: `D:\个人世界\DuskLake-<topic>` on its own branch. `DuskLake` itself stays on `main` for the user's desktop shortcut |
+| Notion | Project page 「Dusk Lake｜Godot 3D 私人湖畔世界」 in the 项目 database, with linked 文档 (world-view, problem summary, plan) and 任务 rows |
 | Private package | `D:\个人世界\Dusk_Lake_Developer_Package\` — the two reference images `assets/references/01_*`, `02_*` must never reach the public repo |
 | Desktop shortcuts | 暮色湖畔 Dusk Lake, Dusk Lake 编辑器, Godot 4.7.2, Blender 5.2, 个人世界 文件夹 |
+| Skill backup | Private repo `stloendays/Personal-Skills`, clone `D:\Research\Personal-Skills` (copy this folder there and commit) |
+
+## What exists (systems and where they live)
+
+| System | Main code / data |
+|---|---|
+| Boot, loading screen, opening cutscene, lobby, fades | `scenes/boot/Boot.tscn`, `scripts/ui/BootLoader.gd`, `Fade` |
+| Travel between worlds | `WorldTravel` (unload, clear caches, threaded load), `data/worlds/worlds.json` |
+| Gate worlds | `MiniWorld` subclasses `World02/03/04.gd`, data in `data/worlds/cloudsea.json`, `dunes.json`, `atlantis.json` |
+| Quests and the totem | `data/quests/quests.json`, dialogue box, quest tracker, journal (J: quests, field guide, collections, play — fish and treasure clues, lore, achievements) |
+| Night sky | `StarField`, `data/sky/constellations.json` (look 1.5 s on a clear night to learn one) |
+| New-game rules | `GameRules` autoload (5 modes, options, presets), `SaveManager` → `user://saves/world.json` (schema v5) |
+| Play systems | `data/play/fish.json`, `treasure.json`, `challenges.json`, `achievements.json`; cooking at the cabin stove |
+| Photo list | F12, `data/photo/subjects.json` |
+| Co-op | Player-hosted rooms, protocol 3, guests follow the host's rules and cannot travel between worlds |
+| Release and self-update | `Updater`, `export_presets.cfg`, `dist/DuskLake.exe` + `.sha256` on GitHub Releases |
 
 ## Architecture rules that keep the world consistent
 
@@ -65,8 +96,9 @@ buildings, signs or tests. Every entry there cost a debugging round.
 - **Materials go through `ArtMaterials`.** External models go in `assets/imported/`. Every imported file needs a
   row in `assets/licenses.csv`; test QA-10 enforces this. Use CC0 sources only (Kenney, Poly Haven).
 - **Text in the world is always on a sign.** Use `SignBoard.create(id, "stand" | "lectern" | "wall", width, scale)`
-  with Chinese and English in `signs.json`. Never place a bare `Label3D` in the air. A test fails on any `Label3D`
-  without a `SignBoard` ancestor.
+  with Chinese and English in `signs.json`. Since v0.5 every sign is a scroll that unrolls when the player walks up.
+  Never place a bare `Label3D` in the air. A test fails on any `Label3D` without a `SignBoard` ancestor. Write the
+  text by the rules in [references/worldview.md](references/worldview.md).
 - **Blocky style.** People and animals share `BlockyMesh`. The style is Minecraft-like but the designs are original.
   - Pixel boxes with vertex colour plus a 16 × 16 noise texture.
   - Appearance slots: face, hair, hat, top, bottom, shoes, back.
@@ -74,8 +106,10 @@ buildings, signs or tests. Every entry there cost a debugging round.
 
 ## Workflow for every change
 
-1. Read `PROJECT_STATE.md` and the project `AGENTS.md`. Work on a feature branch. If the previous PR is not merged
-   yet, stack the new branch on it and say so in the PR.
+1. Read `PROJECT_STATE.md` and the project `AGENTS.md`, then check what is actually merged (`gh pr list --state all`)
+   because the state file can lag behind merges. Check for other running sessions and their worktrees
+   (`git worktree list`); never edit, stash or commit in another job's worktree. Work on a feature branch in a new
+   worktree. If the previous PR is not merged yet, stack the new branch on it and say so in the PR.
 2. Implement, then run the following from `DuskLake\`. Set `g` to the console Godot path first:
 
    ```bash
@@ -139,6 +173,20 @@ buildings, signs or tests. Every entry there cost a debugging round.
    `🤖 Generated with Claude Code` footer. **Do not merge until the user says so.**
 8. Report to the user in Chinese: what was built, the test count, the FPS, the PR link and 4–6 screenshots
    (SendUserFile).
+9. When the user asks to sync: update the Notion project page (status, timeline, links), the linked 文档 pages
+   (world-view, problem summary, plan) and the 任务 rows; copy new pitfalls and lore into this skill.
+
+## Releasing a version (only when the user asks)
+
+1. Merge the PRs in the order the user gives, then pull `main` in the release worktree.
+2. Bump the version in `project.godot` (`config/version="X.Y.Z"`) and `export_presets.cfg`
+   (`application/file_version` and `product_version`, `X.Y.Z.0`). Co-op only connects equal versions, so say so in
+   the release notes when the protocol changed.
+3. Export `dist/DuskLake.exe`, write `dist/DuskLake.exe.sha256`, then
+   `gh release create vX.Y.Z dist/DuskLake.exe dist/DuskLake.exe.sha256` with Chinese notes.
+4. Verify the self-update end to end from the previous release's exe in a Chinese-named folder with a space
+   (see pitfalls → release): the hash must match the asset, no leftover files, and the next start says it is up to date.
+5. Update the `PROJECT_STATE.md` release line and the Notion project page.
 
 ## Adding things — checklists
 
@@ -208,3 +256,13 @@ buildings, signs or tests. Every entry there cost a debugging round.
   backslash-n, and the test runner then hung on the parse error. Write continuation lines with the Edit tool.
 - A capture run lasts 10–90 s in an off-screen window; it ends with a harmless `rendering_device.cpp` leak line on quit.
 - The repo's Git identity is repo-local: `stloendays` with the noreply email.
+
+**Another world (v0.5)**
+- Register it in `data/worlds/worlds.json` (`scene`, `data`, `arrivals`) and give the lake a gate (`world_layout.json` section + a gate script, like `DuneGate`).
+- Subclass `MiniWorld`: `height_at()` (return `-INF` over void), `build_world()`, `map_color()`, `draw_map()`. Positions live in the world's JSON (`pois`, `items`, `signs`, `spawns`, `gate`, `map_rect`).
+- `MiniWorld` already brings the player, HUD, pause menu, minimap, world map, compass, journal, chat, fall-back to the last safe spot and collectibles.
+- Tests: add a `_check_<world>()` to `_test_world_travel` that walks every bridge or ramp both ways and checks memory after returning to the lake.
+
+**Signs are scrolls (v0.5)**: `SignBoard.create()` builds a scroll that unrolls within 3.6 m (wall plaques 9 m). Its frame is wider than the old board, so keep it 1.5 m off walking routes.
+
+**New-game rules (v0.5)**: options, modes and presets live in `GameRules`; systems ask it (`flag()`, `get_rule()`). A new rule needs a translation row in `locale/en.tsv`, a check in `_test_game_rules`, and must survive `sanitize()`.

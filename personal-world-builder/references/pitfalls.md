@@ -13,6 +13,8 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Shader failed to compile | A uniform array had a default value, which is not supported | Set arrays from script or use separate uniforms |
 | A test found 2 blockers where there were 4 | Sibling nodes with the same name were silently renamed `@Type@123` | Give unique names, or search with `find_children("*", "Type", true, false)` |
 | A test could not read MultiMesh instance colours headless | The data is not readable on the dummy renderer | Store a `meta` sample when building and test the meta |
+| Signs floated in the sky, the canoe vanished, bridges flickered (2026-10-24) | The editor re-saved `Main.tscn` with a 37.6° rotation on the root `Main` (someone dragged it in the viewport); local-space terrain tilted, `global_position`-placed props did not | `Main.anchor_to_origin()` resets the root and its 3D children in `_enter_tree`; root and `World` carry `_edit_lock_`; a test rejects any transform in `Main.tscn`. When a user reports "everything is misplaced", run `git status` in their checkout first |
+| Screen-space checks in headless tests gave nonsense | The headless viewport is 64×64, so `unproject_position` uses a square aspect | Project manually with the camera FOV and a 16:9 aspect |
 
 ## Rendering
 
@@ -149,3 +151,40 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Data JSON missing from an exported build | `all_resources` skips non-resource files | `export_presets.cfg` include filter `data/*.json, data/**/*.json`; exclude `docs/*`, `tests/*`, `devtools/*` |
 | Verifying a self-update end to end | — | Copy `dist/DuskLake.exe` to a Chinese-named folder, run `--headless -- --skip-menu --pretend-version 0.0.1 --update-now --no-relaunch`, then compare SHA-256 with the release asset |
 | A new area looked ugly by day | Glow-heavy fantasy props read as plastic in daylight | The fairy glade is a night-only event (`FairyGlade.should_appear`); check day and night screenshots for any new area |
+
+## v0.5 (2026-10-25): other worlds, scrolls, new-game rules
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| A generated island top was invisible from above and the player fell through it | Godot's front face is the side where the triangle winds clockwise; my polar fan wound counter-clockwise seen from above (right-hand normal up = back face) | For a grid with i along +X and j along +Z use `(a, a+1, a+nx)`; check a new mesh from above in a screenshot before writing tests. Trimesh collision for generated ground: `backface_collision = true` |
+| The player stopped 2 m before the end of a rope bridge that climbs to a higher island | The deck slopes down outward, so a bridge head set back from the edge passes *under* the island's lip; a 3 cm lip on a 35° deck already reads as a wall | Put the bridge head on the rim (0.15 m in), lift it 0.18 m, and add a short landing plank down to the ground inside; walk every bridge both ways in a test |
+| The player could not step from a ramp onto a temple tier | The ramp top was 0.2 m inside the tier edge, leaving an 8 cm step at the edge | End ramps exactly on the edge (slightly above); CharacterBody3D has no step-up |
+| Rotating sun made a shadow edge blink 15 times in 2 s while standing still | Directional shadow maps re-rasterise every frame as the light turns | Update the sun (and moon) direction in 0.15° steps (`EnvironmentDirector.sun_step_deg`) |
+| Foliage and plank seams flickered about twice as much for players as in the probe | Dynamic resolution keeps FSR on at 100 %, and FSR's default sharpness 0.2 amplifies aliasing; FlickerProbe turned dynamic resolution off | `fsr_sharpness = 2.0` at 100 %, ramp it in only as the scale drops; run the probe with `dynres` to match players |
+| A probe comparison run produced nonsense (dusk lighting in a noon shot) | Scripts and `project.godot` were being edited while that Godot process was starting | Never edit code while a measurement run is starting; rerun anything that overlapped an edit |
+| `Identifier "PhotoList" not declared` right after adding a `class_name` file | The global class cache is only refreshed by an import | Run `--headless --import` after adding any new `class_name` script |
+| Static helpers (`ClimateData`) broke in the editor after reading a new autoload | `@tool` scripts call them in the editor, where autoloads do not exist | Reach autoloads from static code through `Engine.get_main_loop().root.get_node_or_null(...)` and `call()`, and return data-file defaults in the editor |
+| Opening the world map in a test suddenly travelled to another world | The test clicked world-list entries that used to be "planned" and are now open | When a world opens, update tests that relied on it being closed |
+| A wider scroll frame blocked the snow-peak summit path | New sign geometry is wider than the old board | After changing sign geometry, rerun the walking tests that pass near signs |
+| Interactables in another world lost their state after travelling back | `Interactable._ready` re-registered the fresh state over the saved one | Adopt the saved state from `WorldState.interactables` when it exists (deferred `apply_state`) |
+
+## Atlantis and more play (2026-10-26)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Intermittent "Attempting to initialize the wrong RID" / "Parameter m is null" lines in headless runs after adding objects to the cabin and pool house | `Main._enter_tree` starts threaded Kenney preloads; the headless dummy renderer's mesh/material RID owners are not thread-safe, so loader threads and the main thread building props collided (2 of 3 runs) | `ArtMaterials.preload_kenney` skips threaded loads when headless; check intermittent errors with 3–5 repeated `DUSK_TEST_ONLY=_test_scripts_load` runs, not one |
+| "The welcome line still says Dusk Lake" in other worlds | `WorldTravel.current_world` was only set by travel; capture tools instantiate world scenes directly | The world root declares itself in `_enter_tree` (`Main` and `MiniWorld`) |
+| UI connected to an Autoload signal threw "data.tree is null" | The capture tool removes `Main` from the tree (not freed), and `Play.changed` still called `JournalPanel._refresh` | Guard refreshes with `is_inside_tree()` |
+| A 1.3 m jump at the start of a rail ride broke the max-step check | The rider snapped from where they stood to the path start | `RailRide` blends from the entry point over the first 0.4 s and starts slow |
+| Free-camera shots in Atlantis showed only water or a canal wall | Camera eye fell inside a canal ring (ground there is −2.8) or above the sea surface plane | Pick eyes on land rings (check the ring radii) and below `sea.top` |
+| The world-04 node budget (≤ 30 % of the lake) was exceeded | One node per column/aqueduct segment | Columns as two MultiMeshes + one StaticBody with many shapes; aqueduct trough and water as one SurfaceTool mesh each |
+| Two quoted-heredoc `cat <<'EOF'` blocks failed with "unexpected EOF" in Bash | Very long heredocs with Chinese quotes/apostrophes in this tool | Write long snippets with the Write tool to the scratchpad, then `cat >>` |
+
+## Scheduled runs, state and syncing (2026-10-26)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The Atlantis scheduled task sat waiting for a permission prompt from 23:30 to 01:13 and built nothing | The task was created from a message that did not come from the desktop app, so its Bypass permission mode was not saved | After creating a scheduled task, read it back with `list_scheduled_tasks` and confirm the permission mode; when a run shows no tool output after its first command, check it for a pending approval |
+| `PROJECT_STATE.md` still said #23–#26 were open after they were merged | The state file is written by the session that opens the PR; the merge happens later in another session | Check `gh pr list --state all` before reporting; whoever merges updates the state line in the same turn |
+| Notion said the project was "规划中, not implemented" five days and 26 PRs later | Notion was synced only on 10-21/10-22; no step in the workflow did it | Sync step 9 of the workflow when the user asks; tasks M0–M5 carry their real status |
+| Two sessions on the same project at once (release + sync) | The user starts work from several sessions | Read-only in another session's worktree; write only to your own worktree, the skill, Notion, and the workspace notes |
