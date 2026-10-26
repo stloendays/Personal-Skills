@@ -44,6 +44,11 @@ $r = .\ask-claude.ps1 "读一下 PROJECT_STATE.md，总结当前阻塞项" -Dir 
     nothing since means it is waiting on a prompt. Read it with `mcp__ccd_session_mgmt__list_events`.
   - Before doing the work elsewhere, stop the stuck run (`mcp__ccd_session_mgmt__stop_session`) so two agents never
     work in the same worktree.
+- **"过 N 小时开始，不用我审批，做完为止"** (the user's usual form, 2026-10-22, 10-25): create a one-time task at that
+  time with the whole plan in its prompt, have the user set its permission mode now, and tell the user the task's
+  name and time. If the work may outlast the usage window ("额度达到之后等下一个5小时就继续"), add a second one-time
+  task about 5 h later that resumes from the project's `PROJECT_STATE.md` / `PLAN.md`, and have every run record its
+  progress there before it ends.
 - **A job that must run unattended** (no one to approve): use `ask-claude.ps1` with an explicit `-Permissions`
   inside a dedicated worktree, launched through `C:\Users\ASUS\.claude\tools\cdesktop-detach.ps1`, and register it in
   the 监控总台 when it needs watching.

@@ -83,7 +83,7 @@ showed 3-4 A of vacuum on models that have 19-20 A ("上面的真空层真的没
 - **Two styles coexist** (user, 2026-09-24); neither replaces the other:
   - white-background style, `DynSMSI_stage2_interfaces_20260910/results/render_stage2.py`:
     colour-coded bonds, faded Rh-Rh, bond-length labels from `labels.json`,
-    side + top views, bottom row resting on the frame line (0.6 A);
+    side + top views, atoms placed as Materials Studio does (bottom atom centres on the bottom line; the 0.6 Å offset of 2026-09-17/19 was replaced on 09-24);
   - Materials Studio style, `.../results/render_ms_style.py`: black background,
     thin white cell lines, CPK/Jmol element colours, MS ball-and-stick sticks
     coloured half-and-half by atom (`--nobonds` gives plain balls), one front

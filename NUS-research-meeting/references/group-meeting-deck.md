@@ -109,8 +109,15 @@ The values on this slide follow the project input conventions:
 
 ## Literature and supervisor sources
 
-Anything set from a paper, or from the supervisor's `discussion progress`
-document, carries a screenshot of the original (2026-09-24).
+Every operating setting taken from a paper carries the paper's screenshot, and every result that the
+literature supports carries the supporting paper (2026-09-24, extended 2026-10-20: "里面可以加一些你的操作文献依据，和结
+果的支撑文献（目前暂时没有的结果不用找）"). Each reaction path or mechanism on a slide has computational-chemistry
+literature behind it (2026-10-14).
+
+- **Not sources** (2026-10-13 and 10-20, replacing the 09-24 rule): the supervisor's own documents (discussion
+  progress, plans, task notes) are never quoted or screenshotted on a slide, and basic method references (PBE, PAW,
+  DFT+U, NEB, D3, JANAF and the like) are not listed.
+- Do not search literature for results that have not been computed yet.
 
 - Reference implementation: `extract_literature.py` next to the deck builder.
   It writes `lit/*.png` and `sources.json`.
@@ -124,13 +131,20 @@ document, carries a screenshot of the original (2026-09-24).
   balloons, then crop. Use the Dropbox version as the source of truth.
 - Each screenshot carries one source line: "Source: author, journal volume,
   page (year), Fig./Table/Section". The last slide lists the full references,
-  including the method references (PBE, PAW, DFT+U, the optimiser, the dipole
-  correction).
+  for the settings and results shown (not the basic method references, see above).
 - Convert screenshots above ~700 kB to JPEG (quality 92, 4:4:4) so the deck
   stays under the 10 MB upload limit.
 - Paper screenshots are copyrighted. They never go to a public repository.
 
 ## Content boundaries
+
+- **Unfinished parts get a placeholder**, an empty cell or a dashed box on the slide where the result will go; the
+  slide is not dropped (2026-09-07, 09-30, 10-20).
+- **What was computed today goes into Next plan**, not onto the result slides (2026-09-19).
+- **Plots for Prof. Li's tasks and group meetings show the core data only**: no explanatory sentences, shaded
+  guide bands or title sentences on the plot, and a comparison plot includes every system already computed on the
+  same scale (2026-10-13: "图上不要有废话，只保留最核心的数据"; the supervisor asked "这个图是不是没画全？"). This
+  rule is for this line of work only.
 
 - No "Issues found" slide and no rework narrative ("first attempt gave…")
   (2026-09-02). Write methods as the current state. Report a real scientific

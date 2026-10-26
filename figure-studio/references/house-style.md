@@ -106,3 +106,42 @@ Framed legends are allowed. `layout.legend(...)` gives the house form: 0.5 pt
 600 dpi, white facecolor, `svg` + `pdf` + `png` written together by
 `Page.save()`. Never hand-edit the exported SVG as a way of fixing layout —
 change the script and re-export, or the fix is lost on the next build.
+
+## The user's figure feedback (distilled 2026-10-26)
+
+Every item is something the user asked for or rejected on a real figure. Apply them to every new figure.
+
+- **No large empty areas inside a figure** (2026-09-23; "这个a和e留白太多", 10-22; Fig. 2b "形状，留白太多",
+  10-23). Fill a panel with its data, shrink it, or change its shape; do not leave a quarter of a panel blank.
+- **Panels and text stay separable.** Every panel must be adjustable on its own (2026-09-02). Save a schematic also
+  as an editable PPTX for the user's final placement (10-20), and when asked, assemble the whole set as a PPTX with
+  each panel as a separate draggable picture (Catalyst-Essay `tools/make_figures_pptx.py`,
+  `tools/svg_panel_to_pptx.py`, 10-23).
+- **Points outside the axis range**: draw them outside the frame with an arrow and give their values in the caption
+  ("Ag and Au lie above the axis range; their log₁₀ bed volumes are 43 and 45", 2026-10-23).
+- **From the user's PPT mark-up of 2026-10-23** (Catalyst-Essay Figs. 1–3):
+  - rank-against-rank panels get two rank axes, with the labels moved outside;
+  - table panels: centred group headers and a rule under the table;
+  - a rendered structure sits above the zoom lines that point to it;
+  - forest and dot charts: thicker points and lines, and a vertical rule beside the legend;
+  - annotations move out of the data area;
+  - a flowchart the user draws replaces the generated one; the metro-line default applies only to flowcharts
+    Claude designs.
+- **No undefined symbol on a figure** ("laboratory X" → "laboratory conversion", 2026-10-24).
+- **Variety and beauty**: not only bar and line charts. Show a series of the same property as a column of panels for
+  direct comparison, and use structure renders where they help (2026-09-04, 09-21, 09-23).
+- **No "AI-feel" text cards**: no icon with a three-line description block, no pastel conclusion callout, no subtitle
+  that restates the chart. Conclusions go into the caption or the text (2026-09-30).
+- **No 3D icons and no 3D charts**; the flat style is the final choice (2026-09-30, later the same day than "有时候我会
+  喜欢一些3D的图表"). The 3D look of OVITO structure renders is a different matter and stays.
+- **Schematic assets** (2026-10-20):
+  - source in this order: a real image with its background removed → that image clarified or completed by GPT →
+    only then a tightly constrained generated image;
+  - review every generated asset before it goes into a figure;
+  - no clip-art shields, magnifiers or objects "shown for the sake of showing";
+  - use your own aesthetic judgement;
+  - do not merge a figure PR before the user has approved the look ("目前非常的丑，这个先不合并了").
+- **The user's figure edits are theirs**: never overwrite or revert a `*.tweaks.json`; commit it only when asked, in
+  its own commit (2026-10-23/24).
+- Group-meeting figures for the NUS Rh-CeO₂ work follow stricter rules (core data only); see the
+  `NUS-research-meeting` skill.

@@ -443,7 +443,17 @@ numbers all passed an automated audit:
   460 °C) is reported in the user's chat summary, not written into the paper as a caveat.
 
 Robustness checks that turn out unfavourable stay in the repository with their analysis folder and are not
-written into the paper (user, 2026-10-24: "结果不利就不做"). Report them to the user in chat.
+written into the paper (user, 2026-10-24: "结果不利就不做"). Report them to the user in chat. Headline results and
+every basis the advisor asked for are still reported at their real values; see
+`references/user-and-advisor-rules.md` → "Unfavourable results: the boundary".
+
+### The user's and the advisor's standing rules
+
+`references/user-and-advisor-rules.md` holds every rule the user and the advisor have given for manuscripts, with
+dates: framing (plant-level optimum, three optima, the Agent's place), counting rules fixed before counting, both
+bases reported, fitted-range comparisons, printed values first, extraction-accuracy wording, the boundary for
+unfavourable results, and the writing process (Claude rewrites the prose as the last step; keep the full version
+before compressing). Read it before revising a manuscript or an advisor-facing document.
 
 ### Word limits and reference compression
 
@@ -463,4 +473,5 @@ written into the paper (user, 2026-10-24: "结果不利就不做"). Report them 
 - `references/manuscript-rules.md`: detailed section-by-section writing and audit rules.
 - `references/equation-and-export-audit.md`: formula/code parity, Pandoc/DOCX, and equation QA.
 - `references/agent-benchmark-reporting.md`: denominator discipline, baselines, attribution, and cross-model reporting.
+- `references/user-and-advisor-rules.md`: the user's and the advisor's standing manuscript rules, with dates and the current resolution of conflicting ones.
 - `scripts/audit_manuscript.py`: deterministic pre-export audit for common manuscript blockers.
