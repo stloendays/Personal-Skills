@@ -17,6 +17,7 @@ description: Sync project status, manuscript versions and advisor notes into the
 | Project | Root page | Convention |
 |---|---|---|
 | Catalyst-Essay (`D:\论文-AI4S`) | `Catalyst Economic Leverage Project — 项目知识库`, id `3c4c0ee7c03e813cb569fefc0b1f157e` | numbered sub-pages `NN｜YYYY-MM-DD 主题` (38 = 2026-10-26 manuscript), sub-pages of a page as `NNa`; status callouts stacked at the top of the root, newest first |
+| QoI / RhoCodec (`D:\Research\QoI*`, `stloendays/QoI`) | `RhoCodec 项目现状同步（更新至 2026-10-04）`, id `3d1c0ee7c03e81ab85c4dfd2b8cb4340` | dated sub-pages `YYYY-MM-DD→MM-DD 主题` (latest: `2026-10-25→10-26 两轮算法升级`, revision 12); older dated `##` sections at the top of the root are history; from 2026-10-26 a status callout per sync is prepended to the root |
 
 Find a root from any known sub-page: `notion-fetch` on it returns `<ancestor-path>` with the parent's url.
 
