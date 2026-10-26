@@ -33,7 +33,7 @@ sessions. Cluster operations (ssh, allocation, queues, quota) live in the `vanda
 |---|---|---|
 | ENCUT | 450 eV; 400 eV results never enter a 450 eV comparison | 2026-09-24 |
 | Spin | ISPIN 2 | 2026-09-24 |
-| MAGMOM | not written unless a paper supports the value (then cite it); ISPIN 2 default = 1 uB/atom | 2026-09-30 |
+| MAGMOM | not written unless a paper supports the value (then cite it); ISPIN 2 default = 1 uB/atom. Exception: Ce-containing NEB bands use Ce 1 / others 0 | 2026-09-30; NEB 2026-10-27 |
 | U | PBE+U on Ce 4f, Ueff = 5 eV (Dudarev), LMAXMIX 6 | stage 2 |
 | Smearing | relaxation ISMEAR 1 / SIGMA 0.10; the final static single point that gives the energy ISMEAR 0 / SIGMA 0.05 | 2026-09-28 |
 | Slab geometry | bottom atom plane at z = 0, all vacuum above, >= 15 A above the top atom; regenerate inputs from CONTCAR with z re-zeroed and selective dynamics kept | 2026-09-24 |
@@ -135,6 +135,7 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
 |---|---|
 | Endpoint WAVECARs copied into the images (01-03 IS, 04-06 FS, ISTART 1, ICHARG 0) to keep the Ce3+ localisation: images next to the ends converged, every image farther away broke - A04 -1508 eV and B05 -1220 eV with a frozen rms(c), C04 -3.8e7 eV, B02/B03 at NELM 300 - and B/C lost 9 h without one ionic step (first blamed on A's odd NBANDS, which was not the cause) | **NEB images start from scratch: ISTART 0, ICHARG 2, default NBANDS.** Check the Ce3+ count per image at the review gate instead |
 | No ionic step after hours | Look at every image's OSZICAR: SCF count, dE, rms(c); one stuck image holds the whole band |
+| From scratch without MAGMOM (default 1 uB on every atom) the Ce-containing images converged into high-spin states: B06 -326.5 eV vs ~-353, total mag 31-42 (endpoints 4); C01 -452 vs ~-502 eV, mag 58 (endpoints 2). The endpoints never met this because stage A (ALGO All, NELM 500) settled the spin first | **Ce-containing NEB: MAGMOM = 1 on every Ce, 0 elsewhere** (user-approved exception to the no-MAGMOM rule, 2026-10-27, stage-4 precedent; valid when all Ce of both endpoints are Ce3+ - check the endpoint moments first, e.g. for model D). Metal-only bands (A) need nothing |
 | A 2-node NEB was put on system hold ("too many failed attempts", Exit -10, run_count 21, no output) | Node-side failure: users cannot `qrls -h s`; qdel and resubmit unchanged (the monitor now does this when VASP never started) |
 | The stage monitor did not know NEB jobs | `monitor_stage7.py` NEB section: state, profile, LSTOP auto-resume (image CONTCAR -> POSCAR, backups `_rN`, <= 4), mark converged bands "待路径审查"; never starts CI-NEB |
 
