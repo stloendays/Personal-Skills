@@ -78,6 +78,7 @@ Register it in the 监控总台 if it needs watching.
 
 - **Heavy computation does not run on this laptop.** Send it to GitHub Actions, Vanda, the advisor group's allocation or a cloud session ("你提交到github action上来做吧，别在本地跑了", 2026-09-17; "还是像以前一样放老师组里跑吧", 09-08; "之后都用服务器来算", 10-23). Heavy analysis branches go to cloud sessions with draft PRs (2026-10-06/12); self-contained local jobs (code, documents, reruns that fit the laptop) go to the partner CLIs here.
 - **No self-initiated hash/SHA checks, smoke tests or defensive code** ("禁止自行加入哈希/SHA、smoke test、防御性编程", 2026-09-05, repeated 09-07, 09-10, 09-18). Write task files to run the real job directly. Checks that a project's own rules or records require (render manifests, frozen-bundle hashes) still run.
+- **Every coding task file carries the coding rules** ("入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意", 2026-10-26): validate once at the entry point, no repeated null checks or try/catch abuse, no helper functions for one-off logic, and low-probability defensive code is proposed back, not added. Reviewing a partner's diff includes checking these.
 - GPU-suitable work goes to the GPUs, and fixes go to the root cause (2026-09-06, global WORKFLOW_RULES).
 
 ## Quota exhaustion

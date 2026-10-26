@@ -4,6 +4,10 @@ Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code
 
 Last synchronized: 2026-10-26
 
+## Global coding rules (2026-10-26)
+
+"入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意。" Validate once at the entry point; no repeated null checks or try/catch abuse; no helper functions for one-off logic; ask before adding low-probability defensive code. The full section is in every code-writing skill: `cpp-tool-engineering`, `personal-world-builder`, `research-upgrade-loop`, `figure-studio`, `code-video-studio`, `monitor-script-rules`, and (for partner task files) `team-dispatch`.
+
 ## Current personal skills
 
 | Skill | Purpose | Home | Status |

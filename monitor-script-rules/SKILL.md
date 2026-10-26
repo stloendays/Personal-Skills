@@ -29,6 +29,15 @@ the project's own history rather than from guesses.
 3. **Agent takeover** — when the report has ATTENTION items, the local wrapper starts a headless Claude in the
    background (section 2). INFO items are shown but never start an agent.
 
+## Coding rules (user, 2026-10-26; applies to all code)
+
+"入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意。"
+
+- **Validate once, at the entry point.** Check inputs where they enter (CLI arguments, file or config load, API/IPC boundary, public function). Code past that point trusts the validated values: no re-checking the same value for null, empty or range in callees.
+- **No try/catch abuse.** Catch only where the code can actually handle or translate the error (top-level reporting, a real retry or fallback, a boundary that must not throw). Do not wrap blocks just to log-and-rethrow, swallow errors, or "be safe".
+- **Do not extract one-off logic.** Logic used in one place stays inline. Extract a function only when it is reused, or when it names a genuinely separate concept the caller needs.
+- **Ask before low-probability defense.** Guards for cases the entry validation already rules out (impossible states, rare race or IO edge cases, extra fallbacks) are proposed to the user with the concrete scenario, not added silently. Likely failure modes the task actually depends on are still handled.
+
 ## 2. Claude takeover contract
 
 - Launch: `claude.exe -p --dangerously-skip-permissions`, prompt passed on **stdin** (no quoting problems with Chinese,
