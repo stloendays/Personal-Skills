@@ -32,6 +32,7 @@ standalone copies ship with this skill: `assets/logo.js` (the app-icon logo, `Du
 | Screen | Footage in a 16:9 rounded rect (radius 34, soft shadow) on paper, under a line of text; it grows to full frame over ~0.9 s |
 | Captions on footage | Bottom-left, white 46 px title and 30 px subtitle, soft shadow |
 | Cuts | Hard cuts on bar/beat lines. Illustration → footage of the same place is a 0.6 s dissolve |
+| Measured reference | Apple's own web timings (stagger, rise, easing, scroll holds, blur, radii), measured with REA: `references/apple-web-motion.md` |
 | Logo | App-icon mark plus wordmark: `logo.js` → `DuskLogo.draw(ctx, 'A'|'B', cx, cy, scale, {p})`. 'A' is icon left with text right (title card); 'B' is icon on top (end card). A bare orange lantern next to text was rejected as ugly |
 | End card | Logo B, then "v… 现已推出". **No URL, download address or QR code**: it gets the post throttled (user, 2026-10-26). Fade to black in the last 0.8 s |
 

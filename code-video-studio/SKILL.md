@@ -59,6 +59,50 @@ mix.py (voice EQ/compression, music ducked under voice, -14 LUFS) ─► out/<na
 
 ## Commands
 
+**Use `studio.py` for every new episode** (2026-10-27; `studio/README.md`).
+- **The style is an option.** `studio/styles/<name>.json` covers paper-zine, dark-minimal, whiteboard, manga,
+  apple-trailer and toy-world, and sets:
+  - canvas size and fps;
+  - pipeline steps;
+  - voice engine;
+  - mix parameters;
+  - which checks apply.
+- **A new style is a new JSON file**, plus its `styleN/STYLE_GUIDE.md`.
+- **An episode's `studio.json` overrides any key**, for example `{"style": "paper-zine", "voice": {...}}`.
+- **Do not copy `render.mjs` / `voice_ix.py` / `mix.py` into a new folder.** `music.py` stays per episode and imports
+  `studio/synth.py`.
+
+```powershell
+tvpy studio.py styles                                   # list the registered styles
+tvpy studio.py new <folder> --style <name> [--from <episode>]
+tvpy studio.py voice gen|build --ep <folder>            # engine from style/episode; waits for IndexTTS memory
+tvpy studio.py render --ep <folder> [--sheet 1.2,3.4 --cols 4 --w 360] [--cover] [--workers N]
+tvpy studio.py music --ep <folder>; tvpy studio.py mix --ep <folder>
+tvpy studio.py check --ep <folder>                      # delivery checks -> out/check/check.json + section sheets
+tvpy studio.py all --ep <folder>                        # the style's pipeline in order
+```
+
+**How to run them.**
+- Every step runs in the foreground. Piped, it prints only its outcome line, so do not poll logs with
+  `until grep`.
+- `check` covers:
+  - loudness -14 ± 0.5 LUFS, true peak ≤ -1 dB;
+  - video and audio durations within one frame;
+  - true black (`pix_th` 0.03: night cards are not black) and freezes;
+  - 。 or line-end ，、；： in on-screen CJK strings (narration counts only for subtitled styles);
+  - links;
+  - cover = first frame;
+  - one contact sheet per section;
+  - a CRF-23 share copy over 30 MB.
+- **Look at the section sheets the check writes, and only at the flagged items.**
+
+**Parity.** On 2026-10-27, `studio` matched the episode scripts:
+- lowgpa and dusklake_v2 sheets are pixel-identical;
+- the lowgpa mix is equal within 0.0 LU;
+- the lowgpa `timing.js` rebuilt from cached takes is byte-identical.
+
+Older episodes keep their own scripts. The commands below are theirs.
+
 ```powershell
 node render.mjs --sheet 1.2,3.4,... --cols 4 --w 360 [--out out/check/x.jpg]   # contact sheet: look at it
 node render.mjs --workers 6                                                    # full render -> out/film.mp4
