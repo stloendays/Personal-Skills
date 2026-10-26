@@ -101,6 +101,8 @@ get their own sections.
 | Background colour from the editor not kept | `savefig(facecolor="white")` literal; use `self.fig.get_facecolor()` |
 | Word/PDF still shows the old figure | The editor re-renders the figure files only; documents that embed them are not rebuilt. Compare the build time with the newest `*.tweaks.json` and figure file, then rebuild the manuscript (2026-10-24: a 15:03 PDF missed edits saved 15:13–15:30) |
 | Real figure off although the editor showed it aligned | The preview drew text differently from matplotlib (v5 dropped `text-anchor` and weight; fixed 2026-10-24), so the user's drags compensated for a wrong preview. Fix the preview, then subtract the compensation from those entries (by measured text width) and keep every other edit |
+| Selection box of a chart far larger than the chart | An artist inside it draws a long path that is clipped (a copied full-length curve in a zoom inset): SVG `getBBox` ignores clipping. Draw only the visible stretch (`advanced.zoom_inset` does) |
+| Lines joining two charts do not follow a dragged chart | They were fixed at script time. Draw them at draw time from the current positions (`advanced._ZoomLeaders`), so the re-render after "保存并重新出图" re-attaches them |
 | Re-render fails in the editor | The render log (出图日志) shows the script's last lines; the command is in `<stem>.tweak_keys.json` → `meta` |
 
 A figure's user edits (`*.tweaks.json`) are the user's work in progress. Commit them only when the user says so, in

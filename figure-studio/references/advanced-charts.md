@@ -95,6 +95,15 @@ learn: "必要关键的部分要会放大。有些图表的对比可以倾斜一
   of 0.5 eV over 70 eV, a 5% white-line change), keep the full curve and add `zoom_inset`: a dashed box on the
   region, two dashed leaders to the near edge of the inset, the same curves drawn thicker. Copy only the curves the
   comparison is about (`include=`), so a reference that merely crosses the window stays out.
+- **The inset stays editable.** It is an ordinary page axes (`pg.ax`), so the figure editor lists it as its own
+  chart ("图表 a 27×27 mm") that can be dragged and resized, and its copied curves and labels as separate layers.
+  Its two leaders are drawn when the figure is drawn, from wherever the inset is then, so after a drag in the editor
+  (`<stem>.tweaks.json` → `"ax@.../axes": {"dx_mm", "dy_mm"}`) "保存并重新出图" joins the box to the side that now
+  faces it (verified in the editor on 2026-10-26). Only the stretch of each curve inside the window is copied: an
+  SVG bounding box ignores clipping, and full-length copies made the inset's selection box cover half the figure.
+- **Place the inset in the panel's empty corner** and check that it hides no data: in Catalyst-Essay Fig. 3f the
+  first try sat on two cost lines and its tick labels ran into the main axis; an inset without tick labels, with
+  the window's key values written on it, read better. State the window in the caption ("Inset, 0.5–3% purge").
 - **Direction of change** goes in the inset as wide translucent arrows (`shift_arrow`), one colour per change, a
   pair of opposite arrows for a reversible switch, and a short bold label in the free band above the curves. Leave
   that band by setting the inset's y range about 60% above the top curve.

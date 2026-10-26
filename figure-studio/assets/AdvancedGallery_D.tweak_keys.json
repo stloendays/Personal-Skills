@@ -469,6 +469,7 @@
 "marker": "None",
 "ms": 6.0,
 "lw_pt": 1.25,
+"name": "fresh",
 "colors": [
 "#89aa7b"
 ]
@@ -480,6 +481,7 @@
 "marker": "None",
 "ms": 6.0,
 "lw_pt": 1.25,
+"name": "gas A",
 "colors": [
 "#5a6480"
 ]
@@ -491,6 +493,7 @@
 "marker": "None",
 "ms": 6.0,
 "lw_pt": 1.25,
+"name": "gas A + B",
 "colors": [
 "#7789b7"
 ]
@@ -502,6 +505,7 @@
 "marker": "None",
 "ms": 6.0,
 "lw_pt": 1.25,
+"name": "gas B",
 "colors": [
 "#9daccb"
 ]
@@ -513,6 +517,7 @@
 "marker": "None",
 "ms": 6.0,
 "lw_pt": 1.25,
+"name": "gas B + A",
 "colors": [
 "#acbf9f"
 ]

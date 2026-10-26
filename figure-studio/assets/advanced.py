@@ -1082,16 +1082,22 @@ def zoom_inset(pg, ax, xlim, ylim, rect_mm, ticks=False, box_color=RED, line_col
     axes. The inset is an ordinary page axes, so the figure editor can move and resize it.
     Returns the inset axes.
     """
-    from matplotlib.patches import ConnectionPatch
-
     axin = pg.ax(*rect_mm)
     if copy_lines:
         for ln in ax.get_lines():
-            x, y = ln.get_data()
+            x, y = (np.asarray(v, float) for v in ln.get_data())
             if len(np.atleast_1d(x)) < 3 or (include is not None and ln.get_label() not in include):
                 continue
-            axin.plot(x, y, color=ln.get_color(), lw=ln.get_linewidth() * lw_scale, ls=ln.get_linestyle(),
-                      zorder=ln.get_zorder(), solid_capstyle="round")
+            # keep only the stretch inside the window (plus one point either side, so lines still reach the frame):
+            # an SVG bounding box ignores clipping, and a full-length copy made the editor's selection box of the
+            # inset cover half the figure
+            inside = (x >= min(xlim)) & (x <= max(xlim)) & (y >= min(ylim)) & (y <= max(ylim))
+            keep = inside | np.roll(inside, 1) | np.roll(inside, -1)
+            if not keep.any():
+                continue
+            yk = np.where(keep, y, np.nan)
+            axin.plot(x, yk, color=ln.get_color(), lw=ln.get_linewidth() * lw_scale, ls=ln.get_linestyle(),
+                      zorder=ln.get_zorder(), solid_capstyle="round", label=ln.get_label())
     axin.set_xlim(*xlim)
     axin.set_ylim(*ylim)
     for s in axin.spines.values():
@@ -1102,25 +1108,41 @@ def zoom_inset(pg, ax, xlim, ylim, rect_mm, ticks=False, box_color=RED, line_col
         axin.set_yticks([])
     ax.add_patch(Rectangle((xlim[0], ylim[0]), xlim[1] - xlim[0], ylim[1] - ylim[0], fill=False, ec=box_color,
                            lw=0.8, ls=(0, (3, 2)), zorder=8))
-    # pick the box corners that face the inset, so the two leaders never cross the box or each other
-    fig = pg.fig
-    box = ax.transData.transform([[xlim[0], ylim[0]], [xlim[1], ylim[1]]])
-    ins = axin.get_window_extent()
-    bx, by = box.mean(axis=0)
-    ix, iy = (ins.x0 + ins.x1) / 2, (ins.y0 + ins.y1) / 2
-    w_box, h_box = abs(box[1, 0] - box[0, 0]), abs(box[1, 1] - box[0, 1])
-    if abs(ix - bx) / max(ins.width + w_box, 1) >= abs(iy - by) / max(ins.height + h_box, 1):
-        side_box = xlim[1] if ix > bx else xlim[0]
-        side_in = 0.0 if ix > bx else 1.0
-        pairs = [((side_box, ylim[0]), (side_in, 0.0)), ((side_box, ylim[1]), (side_in, 1.0))]
-    else:
-        side_box = ylim[1] if iy > by else ylim[0]
-        side_in = 0.0 if iy > by else 1.0
-        pairs = [((xlim[0], side_box), (0.0, side_in)), ((xlim[1], side_box), (1.0, side_in))]
-    for pa, pb in pairs:
-        fig.add_artist(ConnectionPatch(xyA=pa, coordsA=ax.transData, xyB=pb, coordsB=axin.transAxes,
-                                       color=line_color, lw=0.6, ls=(0, (3, 2)), zorder=7))
+    pg.fig.add_artist(_ZoomLeaders(ax, axin, xlim, ylim, line_color))
     return axin
+
+
+class _ZoomLeaders(Line2D):
+    """The two dashed leaders from a zoom box to its inset. The corners are chosen when the figure is drawn, from
+    where the inset is at that moment, so an inset moved or resized in the figure editor (tweaks.json) is joined
+    from the side that faces it. A Line2D in display coordinates, so the editor lists it as one dashed line."""
+
+    def __init__(self, ax, axin, xlim, ylim, color):
+        from matplotlib.transforms import IdentityTransform
+        super().__init__([], [], color=color, lw=0.6, ls=(0, (3, 2)), zorder=7, transform=IdentityTransform())
+        self._zoom = (ax, axin, xlim, ylim)
+
+    def _corners(self, renderer):
+        ax, axin, (x0, x1), (y0, y1) = self._zoom
+        box = ax.transData.transform([[x0, y0], [x1, y1]])
+        bl, tr = box.min(axis=0), box.max(axis=0)
+        ins = axin.get_window_extent(renderer)
+        bx, by = (bl + tr) / 2
+        ix, iy = (ins.x0 + ins.x1) / 2, (ins.y0 + ins.y1) / 2
+        horizontal = (abs(ix - bx) / max(ins.width + tr[0] - bl[0], 1)
+                      >= abs(iy - by) / max(ins.height + tr[1] - bl[1], 1))
+        if horizontal:                       # inset beside the box: join the facing vertical edges
+            xb = tr[0] if ix > bx else bl[0]
+            xi = ins.x0 if ix > bx else ins.x1
+            return [(xb, bl[1]), (xi, ins.y0)], [(xb, tr[1]), (xi, ins.y1)]
+        yb = tr[1] if iy > by else bl[1]     # inset above or below: join the facing horizontal edges
+        yi = ins.y0 if iy > by else ins.y1
+        return [(bl[0], yb), (ins.x0, yi)], [(tr[0], yb), (ins.x1, yi)]
+
+    def draw(self, renderer):
+        a, b = self._corners(renderer)
+        self.set_data([a[0][0], a[1][0], np.nan, b[0][0], b[1][0]], [a[0][1], a[1][1], np.nan, b[0][1], b[1][1]])
+        super().draw(renderer)
 
 
 def shift_arrow(ax, xy_from, xy_to, color=DARK_B, alpha=0.55, width=1.0, text=None, text_xy=None, size=ANNOT + 1.4,
