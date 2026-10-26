@@ -200,3 +200,9 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | A warm patch of light on the grass outside the cottage at night | An omni light without shadows lights everything within range, walls included | Give a lamp inside a small house shadows, or keep its range inside the room |
 | The chimney poked into the room once the cottage became hollow | It was built for a solid block house, from below the roof | When a closed building gets an interior, check the roof, chimney and gable from inside |
 | A test variable hung the whole run again | `var ok := hud.toast_text() != ""` on an untyped `get_node()` result | Type it (`var ok: bool = str(hud.toast_text()) != ""`) |
+
+## Flicker probe readings (2026-10-26)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| "The creek bridge still flickers 4–5 % while walking" was reported as an open bug for two days | The probe's blink rule (luminance jumps and jumps back) also fires on near grass, railings and fast creek foam that move 10+ px per frame when the camera slides 3 cm; hiding the bridge left the number unchanged, hiding ground cover cut it to 1.6 %, a 1 cm step cut it to 0.2–0.4 % | Before fixing a probe number, split it: `hide=cover,water,bridges,forest,fauna,shadows` and `step=0.01`; only what survives a slow step and does not drop when you hide motion-heavy layers is real flicker (`docs/FLICKER_BRIDGE.md`) |
