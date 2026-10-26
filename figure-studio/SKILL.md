@@ -208,7 +208,7 @@ cut straight through the donor's own C=O, under a caption reading N–H···O=C
 Every call returned success. Looking at the PNG is what caught it.
 
 `assets/advanced_gallery.py` builds all 20 chart types in `advanced.py` on synthetic data
-(`AdvancedGallery_A/B/C`) and audits each page. Run it after editing `advanced.py` and look at the
+(`AdvancedGallery_A/B/C/D`; D = magnified insets and spectrum stacks) and audits each page. Run it after editing `advanced.py` and look at the
 three PNGs. Its first build shipped a legend on the data, a colour-bar label on a Taylor diagram and a
 stats line running into the next panel. The audit caught none of them.
 

@@ -15,7 +15,7 @@ from scipy import stats
 
 import advanced as A
 import layout as L
-from style import DARK_B, FE, OS, OTHER, RED, RU, INK, Page
+from style import DARK_B, FE, MID_G, OS, OTHER, PALE_B, RED, RU, INK, Page
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(7)
@@ -236,7 +236,86 @@ def page_c():
     pg.save(HERE, "AdvancedGallery_C")
 
 
+def page_d():
+    """Spectra: a magnified key window with direction arrows, an offset stack with sloped backgrounds and fitted
+    components, and an oblique (staggered) stack."""
+    pg = Page(183.0, 74.0)
+    A.demo_stamp(pg)
+    g = lambda x, c, w, h: h * np.exp(-0.5 * ((x - c) / w) ** 2)  # noqa: E731
+
+    # a: edge spectra with a magnified white line
+    e = np.linspace(5700, 5770, 700)
+    edge = lambda c: 1 / (1 + np.exp(-(e - c) / 1.6))  # noqa: E731
+    sets = [("ref. oxide", OTHER, edge(5727) + g(e, 5735, 3.0, 0.25), 1.0),
+            ("ref. fluoride", RED, edge(5719) + g(e, 5723.5, 1.4, 1.1) - g(e, 5737, 4, 0.25), 1.0),
+            ("fresh", FE, edge(5721) + g(e, 5724.5, 2.2, 0.42), 1.0),
+            ("gas A", DARK_B, edge(5721) + g(e, 5724.5, 2.2, 0.47), 1.0),
+            ("gas A + B", RU, edge(5721) + g(e, 5724.5, 2.2, 0.44), 1.0),
+            ("gas B", OS, edge(5721.6) + g(e, 5725, 2.2, 0.36), 1.0),
+            ("gas B + A", MID_G, edge(5721.4) + g(e, 5724.8, 2.2, 0.39), 1.0)]
+    ax = pg.ax(13, 12, 52, 54)
+    for name, c, y, w in sets:
+        ax.plot(e, y, color=c, lw=1.0 * w, label=name)
+    ax.set_xlim(5700, 5770)
+    ax.set_ylim(-0.05, 2.3)
+    ax.set_yticks([])
+    ax.set_xlabel("Energy (eV)")
+    ax.set_ylabel("Normalized absorption (a.u.)")
+    ax.legend(loc="upper left", fontsize=5.6, handlelength=1.4, borderaxespad=0.3, labelspacing=0.25)
+    win = (e > 5722.5) & (e < 5727.5)
+    tops = [y[win].max() for _, _, y, _ in sets[2:]]
+    top, low = max(tops), min(tops) - 0.07
+    axin = A.zoom_inset(pg, ax, (5722.5, 5727.5), (low - 0.02, top + 0.16), (37, 37, 27, 27),
+                        include=[n for n, _, _, _ in sets[2:]])
+    # reversible switches as paired translucent arrows in the free band above the curves, one pair per gas
+    for xu, xd, lab, c in ((5723.2, 5723.95, "A ↔ A+B", DARK_B), (5725.95, 5726.7, "B ↔ B+A", OS)):
+        A.shift_arrow(axin, (xu, top + 0.01), (xu, top + 0.09), color=c, width=0.8)
+        A.shift_arrow(axin, (xd, top + 0.09), (xd, top + 0.01), color=c, width=0.8)
+        axin.text((xu + xd) / 2, top + 0.105, lab, fontsize=6.0, fontweight="bold", ha="center", va="bottom")
+    pg.letter("a", 2, 71)
+
+    # b: offset stack with sloped backgrounds, fitted components and a value per trace
+    be = np.linspace(925, 877, 400)
+    comps_c = [(916.7, 1.1), (907.5, 2.5), (903.8, 1.2), (901.0, 1.2), (898.4, 1.1), (888.6, 2.5),
+               (885.2, 1.2), (882.5, 1.1)]
+    ax = pg.ax(82, 12, 45, 54)
+    ys, comps, raws, bases, notes = [], [], [], [], []
+    for k, r in enumerate([0.09, 0.14, 0.19, 0.23]):
+        h = np.array([0.55, 0.22, 0.10 + r, 0.45, 0.62, 0.30, 0.12 + r, 0.70])
+        base = np.interp(be, [877, 925], [0.18 - 0.02 * k, 0.02])
+        parts = [g(be, c, w, hh) for (c, w), hh in zip(comps_c, h)]
+        env = base + np.sum(parts, axis=0)
+        cols = [PALE_B if i not in (2, 6) else FE for i in range(len(parts))]
+        comps.append([(base + p, cl) for p, cl in zip(parts, cols)])
+        ys.append(env)
+        raws.append(env + rng.normal(0, 0.012, len(be)))
+        bases.append(base)
+        notes.append("ratio = %.2f" % r)
+    lv = A.stacked(ax, be, ys, ["3.0% M/S", "2.0% M/S", "0.6% M/S", "0.2% M/S"], offset=0.98, baselines=bases,
+                   components=comps, raw=raws, notes=notes, colors=[DARK_B] * 4, invert_x=True, label_x=924.5)
+    ax.set_ylim(-0.32, lv[0] + 0.9)
+    ax.set_xlabel("Binding energy (eV)")
+    pg.letter("b", 70, 71)
+
+    # c: oblique stack (staggered in x and y) of patterns across a series
+    t2 = np.linspace(20, 80, 900)
+    pk = [(28.6, 1.0), (33.1, 0.3), (47.5, 0.55), (56.4, 0.45), (69.4, 0.12), (76.7, 0.2)]
+    pats = [sum(g(t2, c + 0.06 * k, 0.28 + 0.05 * k, hh) for c, hh in pk) + rng.normal(0, 0.006, len(t2))
+            for k in range(5)]
+    ax = pg.ax(143, 12, 37, 54)
+    A.stacked(ax, t2, pats, ["600 °C", "500 °C", "400 °C", "300 °C", "fresh"], offset=0.32, dx=2.2,
+              colors=[RU, RU, RU, RU, RED], lw=0.7, label_at="end")
+    ax.set_xlim(18, 80 + 4 * 2.2 + 14)
+    ax.set_xticks([20, 40, 60, 80])
+    ax.set_xlabel("2θ (°)")
+    pg.letter("c", 133, 71)
+
+    L.audit(pg.fig)
+    pg.save(HERE, "AdvancedGallery_D", rerun_args=["d"])
+
+
 if __name__ == "__main__":
-    page_a()
-    page_b()
-    page_c()
+    import sys
+    pages = {"a": page_a, "b": page_b, "c": page_c, "d": page_d}
+    for key in (sys.argv[1:] or list(pages)):
+        pages[key]()

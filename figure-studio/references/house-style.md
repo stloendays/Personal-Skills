@@ -127,6 +127,9 @@ Every item is something the user asked for or rejected on a real figure. Apply t
   - annotations move out of the data area;
   - a flowchart the user draws replaces the generated one; the metro-line default applies only to flowcharts
     Claude designs.
+- **Magnify the key window and stack comparable spectra** (2026-10-26, from two published panels the user sent):
+  `zoom_inset` + `shift_arrow` for a small decisive difference, `stacked` (sloped backgrounds, per-trace names and
+  values, optional oblique offset) for series. Learn the layout, not the colours. See `advanced-charts.md`.
 - **No undefined symbol on a figure** ("laboratory X" → "laboratory conversion", 2026-10-24).
 - **Variety and beauty**: not only bar and line charts. Show a series of the same property as a column of panels for
   direct comparison, and use structure renders where they help (2026-09-04, 09-21, 09-23).

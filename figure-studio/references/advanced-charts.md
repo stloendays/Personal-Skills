@@ -4,7 +4,7 @@
 catalogue (https://hiplot.cn/basic, /advance; ~170 basic and ~130 advanced modules, mostly R/Shiny
 for biomedicine). The ideas were taken over and rebuilt for this machine's matplotlib stack. The
 catalogue's styling, seaborn and R were not. `assets/advanced_gallery.py` builds every function on
-synthetic data (`AdvancedGallery_A/B/C.{svg,pdf,png}`). Run it after changing `advanced.py` and look
+synthetic data (`AdvancedGallery_A/B/C/D.{svg,pdf,png}`; D holds the spectra helpers; `advanced_gallery.py d` builds one page). Run it after changing `advanced.py` and look
 at all three PNGs.
 
 Copy `advanced.py` into the project next to `style.py` and `layout.py`. It imports the palette
@@ -34,6 +34,9 @@ from `style`, so a project palette flows through.
 | A property over a three-component composition | `Ternary` (`contourf`, `scatter`) | Ternary Diagram | alloy / mixed-oxide composition maps |
 | Activity over two descriptors | `map2d` | Contour (XY) | 2D volcano over ΔE_C, ΔE_O |
 | Energetics along a reaction path | `energy_profile` (`ts`, `pds`) | (catalysis convention) | free-energy diagram with the potential-determining step |
+| The decisive difference sits in a small window of a curve (edge shift, white-line height, a shoulder) | `zoom_inset` + `shift_arrow` | (XANES/XPS convention; user example 2026-10-26) | XANES white line under gas A ↔ A+B; a d-band shoulder; a loss-curve tail |
+| Several spectra or patterns are compared across loading, temperature or treatment | `stacked` (`baselines`, `components`, `raw`, `notes`) | (XPS/XRD convention; user example 2026-10-26) | Ce 3d stacks with Ce³⁺ ratio per sample; XRD across calcination temperature |
+| Many similar traces whose features would overlap in a plain stack | `stacked(..., dx=...)` oblique stack | (waterfall convention, 2D) | XRD or Raman series; spectra along a reaction coordinate |
 
 Helpers: `compare` (Welch / Mann–Whitney / paired t with Hedges' g and a bootstrap 95 % CI),
 `p_text`, `swarm` (deterministic beeswarm), `cbar` (house colour bar in an axes you place),
@@ -82,3 +85,24 @@ either encodes a quantity as angle or area where position would do, or draws a l
 categorical states. See "Refuse to draw these" in `composition.md`. Sankey is legitimate for
 flows, but there is no good static matplotlib renderer here; if one is needed, build it by hand
 with `PathPatch` ribbons.
+
+## Magnifying a key region and stacking spectra (user, 2026-10-26)
+
+The user sent a XANES panel with a magnified white line and an XPS panel with offset Ce 3d stacks as the style to
+learn: "必要关键的部分要会放大。有些图表的对比可以倾斜一下（颜色不需要模仿）". The colours stay the house palette.
+
+- **Magnify where the claim lives.** When the difference that matters is small against the full range (an edge shift
+  of 0.5 eV over 70 eV, a 5% white-line change), keep the full curve and add `zoom_inset`: a dashed box on the
+  region, two dashed leaders to the near edge of the inset, the same curves drawn thicker. Copy only the curves the
+  comparison is about (`include=`), so a reference that merely crosses the window stays out.
+- **Direction of change** goes in the inset as wide translucent arrows (`shift_arrow`), one colour per change, a
+  pair of opposite arrows for a reversible switch, and a short bold label in the free band above the curves. Leave
+  that band by setting the inset's y range about 60% above the top curve.
+- **Offset stacks for series comparison.** `stacked` puts each trace on its own level, draws its sloped background
+  (the tilt that makes an XPS stack read at a glance), fills fitted components, keeps the measured points as small
+  hollow markers under the fit, writes the sample name under the left end of each trace and one value per trace
+  ("ratio = 0.09") under the right end. Choose the offset so that the gap under every trace holds its name and
+  value; the y axis carries no ticks. Binding-energy axes run high → low (`invert_x=True`).
+- **Oblique stack** (`dx`): each upper trace also moves right, so peaks of neighbouring traces separate; labels go
+  after the trace ends (`label_at="end"`), the front trace keeps the true x scale, and the ticks stop where the data
+  stop.

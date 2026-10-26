@@ -1069,6 +1069,149 @@ def map2d(ax, X, Y, Z, levels=14, cmap=SEQ, points=None, labels=None, highlight=
     return m
 
 
+# --------------------------------------------------------------------------- spectra: zoom insets, stacks
+
+def zoom_inset(pg, ax, xlim, ylim, rect_mm, ticks=False, box_color=RED, line_color=INK, lw_scale=1.25,
+               copy_lines=True, include=None):
+    """Magnify a key region of `ax` in a separate axes placed at `rect_mm` (x, y, w, h in page millimetres).
+
+    The region gets a dashed box on the parent, and two dashed leader lines join it to the near edge of the inset,
+    as in XANES/XPS figures where the shift sits in a small window. The parent's lines are copied into the inset
+    (thicker by `lw_scale`) unless `copy_lines=False`; `include` limits the copy to lines with those labels, so
+    reference curves that only cross the window stay out of the inset. Draw extra marks (labels, `shift_arrow`) on the returned
+    axes. The inset is an ordinary page axes, so the figure editor can move and resize it.
+    Returns the inset axes.
+    """
+    from matplotlib.patches import ConnectionPatch
+
+    axin = pg.ax(*rect_mm)
+    if copy_lines:
+        for ln in ax.get_lines():
+            x, y = ln.get_data()
+            if len(np.atleast_1d(x)) < 3 or (include is not None and ln.get_label() not in include):
+                continue
+            axin.plot(x, y, color=ln.get_color(), lw=ln.get_linewidth() * lw_scale, ls=ln.get_linestyle(),
+                      zorder=ln.get_zorder(), solid_capstyle="round")
+    axin.set_xlim(*xlim)
+    axin.set_ylim(*ylim)
+    for s in axin.spines.values():
+        s.set_linewidth(0.6)
+        s.set_color(INK)
+    if not ticks:
+        axin.set_xticks([])
+        axin.set_yticks([])
+    ax.add_patch(Rectangle((xlim[0], ylim[0]), xlim[1] - xlim[0], ylim[1] - ylim[0], fill=False, ec=box_color,
+                           lw=0.8, ls=(0, (3, 2)), zorder=8))
+    # pick the box corners that face the inset, so the two leaders never cross the box or each other
+    fig = pg.fig
+    box = ax.transData.transform([[xlim[0], ylim[0]], [xlim[1], ylim[1]]])
+    ins = axin.get_window_extent()
+    bx, by = box.mean(axis=0)
+    ix, iy = (ins.x0 + ins.x1) / 2, (ins.y0 + ins.y1) / 2
+    w_box, h_box = abs(box[1, 0] - box[0, 0]), abs(box[1, 1] - box[0, 1])
+    if abs(ix - bx) / max(ins.width + w_box, 1) >= abs(iy - by) / max(ins.height + h_box, 1):
+        side_box = xlim[1] if ix > bx else xlim[0]
+        side_in = 0.0 if ix > bx else 1.0
+        pairs = [((side_box, ylim[0]), (side_in, 0.0)), ((side_box, ylim[1]), (side_in, 1.0))]
+    else:
+        side_box = ylim[1] if iy > by else ylim[0]
+        side_in = 0.0 if iy > by else 1.0
+        pairs = [((xlim[0], side_box), (0.0, side_in)), ((xlim[1], side_box), (1.0, side_in))]
+    for pa, pb in pairs:
+        fig.add_artist(ConnectionPatch(xyA=pa, coordsA=ax.transData, xyB=pb, coordsB=axin.transAxes,
+                                       color=line_color, lw=0.6, ls=(0, (3, 2)), zorder=7))
+    return axin
+
+
+def shift_arrow(ax, xy_from, xy_to, color=DARK_B, alpha=0.55, width=1.0, text=None, text_xy=None, size=ANNOT + 1.4,
+                bold=True):
+    """A wide, translucent block arrow for the direction of a change (an edge shift, a peak gain, a ratio rise),
+    with an optional label. Coordinates are data coordinates of `ax`. One arrow per change; pair two arrows in
+    opposite directions to show a reversible switch (gas A ↔ gas B)."""
+    ax.annotate("", xy=xy_to, xytext=xy_from,
+                arrowprops=dict(arrowstyle="simple,head_length=0.9,head_width=1.0,tail_width=0.45",
+                                mutation_scale=11 * width, fc=color, ec="none", alpha=alpha, shrinkA=0, shrinkB=0),
+                zorder=9)
+    if text:
+        tx, ty = text_xy if text_xy is not None else xy_from
+        ax.text(tx, ty, text, fontsize=size, fontweight="bold" if bold else "normal", color=INK, ha="center",
+                va="center", zorder=10)
+
+
+def stacked(ax, x, ys, labels, offset=None, dx=0.0, colors=None, baselines=None, components=None, raw=None,
+            notes=None, top_first=True, label_x=None, note_x=None, lw=1.1, comp_alpha=0.35, raw_size=2.2,
+            label_size=ANNOT + 1.0, note_size=ANNOT + 0.6, invert_x=False, ylabel="Intensity (a.u.)",
+            label_at="below"):
+    """Offset stack of comparable curves (XPS, XRD, Raman, spectra across loadings or treatments).
+
+    ys:          list of 1-D arrays on the common x (the fitted envelope or the measured curve).
+    offset:      vertical step between traces (default 1.1 × the largest trace range).
+    dx:          horizontal step per trace for an oblique (staggered, tilted) stack; 0 for a plain vertical stack.
+    baselines:   per trace, an array or (y_left, y_right) for a sloped linear background, drawn as a thin line;
+                 a sloped background is what makes an XPS stack read "tilted".
+    components:  per trace, list of (y_component, colour) filled down to the baseline (fitted peaks).
+    raw:         per trace, measured points drawn as small hollow markers under the fit.
+    notes:       per trace, a short value printed under the right end ("Ce$^{3+}$ ratio = 0.09").
+    label_at:    "below" (default): the name under the left end of its trace, in the gap above the next trace,
+                 as in XPS stacks; "above": over the left end; "end": after the right end of the trace (oblique
+                 stacks, leave room with xlim).
+    The y axis carries no ticks (arbitrary units). With dx > 0 the upper traces move right, so the front (lowest)
+    trace keeps the true x scale. Leave enough offset that the gap under each trace holds its name and note.
+    Returns the vertical offsets used.
+    """
+    n = len(ys)
+    colors = colors or [DARK_B] * n
+    rng_ = max(float(np.nanmax(y) - np.nanmin(y)) for y in ys)
+    step = 1.1 * rng_ if offset is None else offset
+    order = list(range(n))
+    levels = [(n - 1 - k) * step if top_first else k * step for k in order]
+    x = np.asarray(x, float)
+    lo_x, hi_x = (x.max(), x.min()) if invert_x else (x.min(), x.max())
+    lx = label_x if label_x is not None else lo_x
+    nx = note_x if note_x is not None else hi_x
+    for k in order:
+        off, sh = levels[k], dx * (n - 1 - k if top_first else k)   # upper traces move right
+        xs = x + sh
+        if baselines is not None and baselines[k] is not None:
+            b = baselines[k]
+            base = np.interp(x, [x.min(), x.max()], b) if len(b) == 2 and len(x) != 2 else np.asarray(b, float)
+        else:
+            base = np.zeros_like(x)
+        if components is not None and components[k]:
+            for yc, c in components[k]:
+                ax.fill_between(xs, base + off, np.asarray(yc) + off, color=c, alpha=comp_alpha, lw=0, zorder=2)
+                ax.plot(xs, np.asarray(yc) + off, color=c, lw=0.5, zorder=3)
+        if baselines is not None and baselines[k] is not None:
+            ax.plot(xs, base + off, color=MID, lw=0.6, zorder=3)
+        if raw is not None and raw[k] is not None:
+            ax.scatter(xs, np.asarray(raw[k]) + off, s=raw_size, facecolors="none", edgecolors=OTHER, lw=0.35,
+                       zorder=4, rasterized=True)
+        ax.plot(xs, np.asarray(ys[k]) + off, color=colors[k], lw=lw, zorder=5, label=labels[k])
+        srt = np.argsort(x)
+        y_at = float(np.interp(lx, x[srt], np.asarray(ys[k])[srt]))
+        b_at = float(np.interp(lx, x[srt], base[srt]))
+        # ha refers to the screen, so a label at the left end reads rightwards even on an inverted axis
+        if label_at == "above":
+            ax.text(lx + sh, off + max(y_at, b_at) + 0.12 * step, labels[k], fontsize=label_size,
+                    fontweight="bold", color=INK, ha="left", va="bottom", zorder=6)
+        elif label_at == "end":
+            y_end = float(np.interp(nx, x[srt], np.asarray(ys[k])[srt]))
+            ax.text(nx + sh + 0.015 * abs(x.max() - x.min()) * (-1 if invert_x else 1), off + y_end, labels[k],
+                    fontsize=label_size, fontweight="bold", color=INK, ha="left", va="center", zorder=6)
+        else:
+            ax.text(lx + sh, off + min(y_at, b_at) - 0.05 * step, labels[k], fontsize=label_size,
+                    fontweight="bold", color=INK, ha="left", va="top", zorder=6)
+        if notes is not None and notes[k]:
+            b_end = float(np.interp(nx, x[srt], base[srt]))
+            ax.text(nx + sh, off + b_end - 0.05 * step, notes[k], fontsize=note_size, fontweight="bold", color=INK,
+                    ha="right", va="top", zorder=6)
+    if invert_x:
+        ax.invert_xaxis()
+    ax.set_yticks([])
+    ax.set_ylabel(ylabel)
+    return levels
+
+
 def demo_stamp(pg, text="SYNTHETIC DEMO DATA — not a result", y_mm=None):
     """Loud label for demo figures. A demo composite was once mistaken for a manuscript figure."""
     y = 1.5 if y_mm is None else y_mm

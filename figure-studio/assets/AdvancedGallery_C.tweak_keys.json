@@ -1,0 +1,2924 @@
+{
+"meta": {
+"stem": "AdvancedGallery_C",
+"script": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets\\advanced_gallery.py",
+"args": [
+"a",
+"b",
+"c"
+],
+"python": "D:\\Tools\\pur_bridge_env\\Scripts\\python.exe",
+"cwd": "C:\\Users\\ASUS\\.claude\\skills\\figure-studio\\assets",
+"tweak_version": "1.1",
+"size_mm": [
+183.0,
+124.0
+],
+"palette": [
+"#1b1b1b",
+"#ffffff",
+"#eb6969",
+"#5a6480",
+"#6b6f76",
+"#eeeff4",
+"#d4d8e4",
+"#99a6c7",
+"#e1e4ec",
+"#c6ccdc",
+"#afb9d1",
+"#8393bd",
+"#7081af",
+"#64739f",
+"#576590",
+"#4a5680",
+"#3f496f",
+"#343d5e",
+"#29304d",
+"#62719e",
+"#c3cadb",
+"#e1e4ed",
+"#edeff4",
+"#f1f2f6",
+"#f4f5f8",
+"#606f9b",
+"#bfc6d9",
+"#dee1ea",
+"#eaecf2",
+"#f0f1f5",
+"#f2f3f7",
+"#5b6995",
+"#b4bdd4",
+"#d7dbe6",
+"#e5e7ef",
+"#ebedf3",
+"#4e5a85",
+"#9ca8c8",
+"#cad0df",
+"#dbdfe9",
+"#dde0ea",
+"#232a45",
+"#5c6a96",
+"#798bb8",
+"#8e9cc2",
+"#98a5c6",
+"#b3b8c0",
+"#f3f4f8",
+"#f3f4f7",
+"#f0f2f6",
+"#eff0f5",
+"#eef0f4",
+"#eceef3",
+"#ebedf2",
+"#e9ebf1",
+"#e8ebf1",
+"#e8eaf1",
+"#e7e9f0",
+"#e6e9f0",
+"#e6e8ef",
+"#e4e7ee",
+"#e3e6ee",
+"#e3e6ed",
+"#e2e5ed",
+"#e0e3ec",
+"#dfe2eb",
+"#dee2eb",
+"#dce0ea",
+"#dbdee9",
+"#dadee8",
+"#d9dde8",
+"#d9dde7",
+"#d8dce7",
+"#d6dbe6",
+"#d6dae6",
+"#d5d9e5",
+"#d4d9e5",
+"#d3d7e4",
+"#d2d7e3",
+"#d1d6e3",
+"#d1d5e2",
+"#d0d5e2",
+"#cfd4e2",
+"#ced4e1",
+"#ced3e1",
+"#cdd2e0",
+"#ccd2e0",
+"#ccd1df",
+"#cbd0df",
+"#c9cfde",
+"#c9cede",
+"#c8cedd",
+"#c7cddd",
+"#c7ccdc",
+"#c4cbdb",
+"#c2c9da",
+"#c1c8da",
+"#bec5d8",
+"#bdc4d8",
+"#bcc3d7",
+"#bbc2d7",
+"#b9c1d6",
+"#b8c0d5",
+"#b7bfd5",
+"#b6bed4",
+"#b3bcd3",
+"#b2bbd3",
+"#b1bad2",
+"#aeb8d1",
+"#adb7d0",
+"#acb6d0",
+"#aab5cf",
+"#a9b4cf",
+"#a8b3ce",
+"#a7b1cd",
+"#a5b0cd",
+"#a4afcc",
+"#a3aecc",
+"#a2adcb",
+"#a1acca",
+"#9fabca",
+"#9eaac9",
+"#9da9c9",
+"#9aa7c8",
+"#97a4c6",
+"#95a3c5",
+"#94a2c5",
+"#93a1c4",
+"#92a0c3",
+"#909fc3",
+"#8f9dc2",
+"#8d9bc1",
+"#8b9ac1",
+"#8a99c0",
+"#8998bf",
+"#8897bf",
+"#8696be",
+"#8595be",
+"#8494bd",
+"#8292bc",
+"#8091bb",
+"#7f90bb",
+"#7e8fba",
+"#7d8eba",
+"#7b8db9",
+"#7a8cb8",
+"#788ab7",
+"#7789b7",
+"#7688b6",
+"#7587b5",
+"#7586b4",
+"#7485b3",
+"#7385b2",
+"#7284b1",
+"#7283b1",
+"#7182b0",
+"#7081ae",
+"#6f80ad",
+"#6e7fac",
+"#6d7eab",
+"#6d7daa",
+"#6c7daa",
+"#6b7ca9",
+"#6b7ba8",
+"#6a7aa7",
+"#6979a6",
+"#6979a5",
+"#6878a4",
+"#6777a4",
+"#6676a3",
+"#6675a2",
+"#6575a1",
+"#6474a0",
+"#63729e",
+"#61719d",
+"#61709c",
+"#5f6e9a",
+"#5f6d99",
+"#5e6d98",
+"#5d6c98",
+"#5d6b97",
+"#5a6994",
+"#5a6893",
+"#596792",
+"#586691",
+"#586591",
+"#56648f",
+"#55638e",
+"#55628d",
+"#54618c",
+"#53618b",
+"#53608b",
+"#525f8a",
+"#515e89",
+"#515d88",
+"#505d87",
+"#4f5c86",
+"#4e5b85",
+"#4d5984",
+"#4c5983",
+"#4c5882",
+"#4b5781",
+"#4a557f",
+"#49557e",
+"#48547d",
+"#48537d",
+"#47537c",
+"#46527b",
+"#46517a",
+"#455179",
+"#455078",
+"#444f77",
+"#434f76",
+"#434e75",
+"#424d74",
+"#424d73",
+"#414c72",
+"#404b71",
+"#404a70",
+"#3f4a70",
+"#3e486e",
+"#3d486d",
+"#3d476c",
+"#3c466b",
+"#3b466a",
+"#3b4569",
+"#3a4468",
+"#3a4467",
+"#394366",
+"#384265",
+"#384164",
+"#374164",
+"#374063",
+"#363f62",
+"#353f61",
+"#353e60",
+"#343d5f",
+"#333c5d",
+"#323b5c",
+"#323b5b",
+"#313a5a",
+"#303959",
+"#303858",
+"#2f3858",
+"#2f3757",
+"#2e3656",
+"#2d3655",
+"#2d3554",
+"#2c3453",
+"#2c3452",
+"#2b3351",
+"#2a3250",
+"#2a324f",
+"#29314e",
+"#28304c",
+"#272f4b",
+"#272e4b",
+"#262d4a",
+"#252d49",
+"#252c48",
+"#242b47",
+"#242b46"
+],
+"style_palette": {
+"INK": "#1b1b1b",
+"MID": "#6b6f76",
+"GRID": "#e4e4e4",
+"FE": "#89aa7b",
+"RU": "#7789b7",
+"OS": "#9daccb",
+"OTHER": "#b3b8c0",
+"RED": "#eb6969",
+"TINT_G": "#e4ecde",
+"TINT_B": "#e3e7f0",
+"PAPER": "#f0eeef",
+"PALE_B": "#c6ccdc",
+"PALE_G": "#cbd7c3",
+"MID_G": "#acbf9f",
+"LINE": "#d6d6d6",
+"DARK_G": "#5e7a52",
+"DARK_B": "#5a6480"
+},
+"cmaps": {
+"paper_blue": [
+"#ffffff",
+"#e4e8f1",
+"#c9d0e2",
+"#aeb9d4",
+"#92a1c5",
+"#7789b7",
+"#7182ac",
+"#6b7aa1",
+"#667396",
+"#606b8b",
+"#5a6480"
+],
+"paper_green": [
+"#ffffff",
+"#e8eee5",
+"#d0ddca",
+"#b9ccb0",
+"#a1bb95",
+"#89aa7b",
+"#80a073",
+"#78976a",
+"#6f8d62",
+"#66835a",
+"#5e7a52"
+],
+"paper_red": [
+"#ffffff",
+"#fdf0f0",
+"#fbe1e1",
+"#f9d2d2",
+"#f7c3c3",
+"#f5b4b4",
+"#f3a5a5",
+"#f19696",
+"#ef8787",
+"#ed7878",
+"#eb6969"
+],
+"paper_div": [
+"#5a6480",
+"#7a8299",
+"#9ca2b3",
+"#bcc0cc",
+"#dee0e6",
+"#fffefe",
+"#fbe1e1",
+"#f7c2c2",
+"#f3a5a5",
+"#ef8686",
+"#eb6969"
+],
+"viridis": [
+"#440154",
+"#482475",
+"#414487",
+"#355f8d",
+"#2a788e",
+"#21918c",
+"#22a884",
+"#44bf70",
+"#7ad151",
+"#bddf26",
+"#fde725"
+],
+"cividis": [
+"#00224e",
+"#083370",
+"#35456c",
+"#4f576c",
+"#666970",
+"#7d7c78",
+"#948e77",
+"#aea371",
+"#c8b866",
+"#e5cf52",
+"#fee838"
+],
+"magma": [
+"#000004",
+"#140e36",
+"#3b0f70",
+"#641a80",
+"#8c2981",
+"#b73779",
+"#de4968",
+"#f7705c",
+"#fe9f6d",
+"#fecf92",
+"#fcfdbf"
+],
+"plasma": [
+"#0d0887",
+"#41049d",
+"#6a00a8",
+"#8f0da4",
+"#b12a90",
+"#cc4778",
+"#e16462",
+"#f2844b",
+"#fca636",
+"#fcce25",
+"#f0f921"
+],
+"Blues": [
+"#f7fbff",
+"#e3eef9",
+"#d0e1f2",
+"#b7d4ea",
+"#94c4df",
+"#6aaed6",
+"#4a98c9",
+"#2e7ebc",
+"#1764ab",
+"#084a91",
+"#08306b"
+],
+"Greens": [
+"#f7fcf5",
+"#e9f7e5",
+"#d3eecd",
+"#b8e3b2",
+"#98d594",
+"#73c476",
+"#4bb062",
+"#2f974e",
+"#157f3b",
+"#006428",
+"#00441b"
+],
+"Reds": [
+"#fff5f0",
+"#fee5d8",
+"#fdcab5",
+"#fcab8f",
+"#fc8a6a",
+"#fb694a",
+"#f14432",
+"#d92523",
+"#bc141a",
+"#980c13",
+"#67000d"
+],
+"Oranges": [
+"#fff5eb",
+"#fee9d4",
+"#fdd9b4",
+"#fdc38d",
+"#fda762",
+"#fd8c3b",
+"#f3701b",
+"#e25508",
+"#c54102",
+"#9e3303",
+"#7f2704"
+],
+"Purples": [
+"#fcfbfd",
+"#f2f0f7",
+"#e2e2ef",
+"#cecfe5",
+"#b6b6d8",
+"#9e9ac8",
+"#8683bd",
+"#7262ac",
+"#61409b",
+"#4f1f8b",
+"#3f007d"
+],
+"Greys": [
+"#ffffff",
+"#f3f3f3",
+"#e2e2e2",
+"#cecece",
+"#b5b5b5",
+"#959595",
+"#7a7a7a",
+"#5f5f5f",
+"#404040",
+"#1d1d1d",
+"#000000"
+],
+"YlGnBu": [
+"#ffffd9",
+"#f1faba",
+"#d6efb3",
+"#abdeb7",
+"#73c8bd",
+"#40b5c4",
+"#2498c1",
+"#2072b1",
+"#234da0",
+"#1f2f87",
+"#081d58"
+],
+"YlOrRd": [
+"#ffffcc",
+"#fff1a9",
+"#fee187",
+"#feca66",
+"#feab49",
+"#fd8c3c",
+"#fc5b2e",
+"#ed2e21",
+"#d41020",
+"#b00026",
+"#800026"
+],
+"RdBu_r": [
+"#053061",
+"#2065ab",
+"#4393c3",
+"#90c4dd",
+"#d1e5f0",
+"#f7f6f6",
+"#fddbc7",
+"#f3a481",
+"#d6604d",
+"#b1182b",
+"#67001f"
+],
+"coolwarm": [
+"#3b4cc0",
+"#5977e3",
+"#7b9ff9",
+"#9ebeff",
+"#c0d4f5",
+"#dddcdc",
+"#f2cbb7",
+"#f7ac8e",
+"#ee8468",
+"#d65244",
+"#b40426"
+],
+"PuOr_r": [
+"#2d004b",
+"#532687",
+"#8073ac",
+"#b1aad1",
+"#d8daeb",
+"#f7f7f6",
+"#fee0b6",
+"#fcb761",
+"#e08214",
+"#b25706",
+"#7f3b08"
+],
+"BrBG": [
+"#543005",
+"#8b500a",
+"#bf812d",
+"#dec17b",
+"#f6e8c3",
+"#f4f5f5",
+"#c7eae5",
+"#7fccc0",
+"#35978f",
+"#01655d",
+"#003c30"
+]
+}
+},
+"ids": {
+"tw_d68eaea8b80e": {
+"key": "fig/figure",
+"kind": "figure",
+"background": "#ffffff"
+},
+"tw_c1c16ab653dc": {
+"key": "fig/text/SYNTHETIC DEMO DATA — not a result",
+"kind": "text",
+"rotation": 0.0,
+"ha": "right",
+"fontsize": 6.5,
+"weight": "bold",
+"role": "title",
+"colors": [
+"#eb6969"
+]
+},
+"tw_baf809446449": {
+"key": "fig/text/a",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_d32497f654bd": {
+"key": "fig/text/b",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_aaeadab076f2": {
+"key": "fig/text/c",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_f87265c5d97a": {
+"key": "fig/text/d",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 9.0,
+"weight": "bold",
+"role": "letter",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_f3f08c997608": {
+"key": "ax@6,68,104,46/axes",
+"kind": "axes",
+"panel": "a",
+"background": "#ffffff",
+"colors": [
+"#b3b8c0",
+"#eb6969",
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_9c07e0041b49": {
+"key": "ax@6,68,104,46/text/0.215",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_abaaf44e57a1": {
+"key": "ax@6,68,104,46/text/1.39",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_b7cabff0627d": {
+"key": "ax@6,68,104,46/text/overpot. (V) (inv.)",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_c91d8e70c542": {
+"key": "ax@6,68,104,46/text/3",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_559df70edf3d": {
+"key": "ax@6,68,104,46/text/0.539",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_06da46917076": {
+"key": "ax@6,68,104,46/text/stability (h)",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_92505a5f6d6c": {
+"key": "ax@6,68,104,46/text/40.2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_f9142edf3552": {
+"key": "ax@6,68,104,46/text/394",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_7637e176e366": {
+"key": "ax@6,68,104,46/text/cost ($/g) (inv.)",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_6d1a9f4b822d": {
+"key": "ax@6,68,104,46/text/0.00354",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_5f1bfe42cb6e": {
+"key": "ax@6,68,104,46/text/0.3",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_5ca7ecbff5c2": {
+"key": "ax@6,68,104,46/text/E$_{hull}$ (eV) (inv.)",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_4b65ecbbc8c8": {
+"key": "ax@6,68,104,46/text/0.899",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_103b932140a3": {
+"key": "ax@6,68,104,46/text/0.102",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_db2fb133165c": {
+"key": "ax@6,68,104,46/text/selectivity",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "bold",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_d77cc1a5afc8": {
+"key": "ax@6,68,104,46/scatter/0",
+"kind": "scatter",
+"ls": "-",
+"colors": [
+"#eb6969"
+]
+},
+"tw_3422559c2c31": {
+"key": "ax@6,68,104,46/collection/0",
+"kind": "collection",
+"ls": "-",
+"colors": [
+"#b3b8c0"
+]
+},
+"tw_b7735a148bba": {
+"key": "ax@6,68,104,46/line/0",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 1.2,
+"colors": [
+"#eb6969"
+]
+},
+"tw_f64869dec674": {
+"key": "ax@6,68,104,46/line/1",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_5ebb72fedd06": {
+"key": "ax@6,68,104,46/line/2",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_912c3eb11899": {
+"key": "ax@6,68,104,46/line/3",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_defa3a1815e8": {
+"key": "ax@6,68,104,46/line/4",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_b9a44d79ee1a": {
+"key": "ax@6,68,104,46/line/5",
+"kind": "line",
+"ls": "-",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.6,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_62c5f424e929": {
+"key": "ax@126,70,42,42/axes",
+"kind": "axes",
+"panel": "b",
+"background": "#ffffff",
+"colors": [
+"#6b6f76",
+"#ffffff",
+"#1b1b1b",
+"#5a6480",
+"#eb6969"
+]
+},
+"tw_2851f67bd327": {
+"key": "ax@126,70,42,42/text/1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.0,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#6b6f76",
+"#ffffff"
+]
+},
+"tw_788a8fe64b52": {
+"key": "ax@126,70,42,42/text/REF",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_b81896dda443": {
+"key": "ax@126,70,42,42/text/M1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_c46f630c6c16": {
+"key": "ax@126,70,42,42/text/M2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_026f67dda89c": {
+"key": "ax@126,70,42,42/text/M3",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_1c2f64af4b82": {
+"key": "ax@126,70,42,42/text/M4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_1353b24ab2d3": {
+"key": "ax@126,70,42,42/text/correlation",
+"kind": "text",
+"rotation": 315.0,
+"ha": "center",
+"fontsize": 6.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_9d2da9e0bd6a": {
+"key": "ax@126,70,42,42/text/normalized s.d.",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 6.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_3db6cc4c033e_0": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_1": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.2",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_2": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.4",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_3": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.6",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_4": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.8",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_5": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.9",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_6": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.95",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_7": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "0.99",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e_8": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"member": "1",
+"group": "tw_3db6cc4c033e",
+"axis": "x",
+"side": 1
+},
+"tw_3db6cc4c033e": {
+"key": "ax@126,70,42,42/xticks",
+"kind": "ticks",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "ticks",
+"axis": "x",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_308a7f5b4a97_0": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "0.0",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_1": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "0.2",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_2": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "0.4",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_3": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "0.6",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_4": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "0.8",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_5": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "1.0",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_6": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "1.2",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97_7": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"member": "1.4",
+"group": "tw_308a7f5b4a97",
+"axis": "y",
+"side": 1
+},
+"tw_308a7f5b4a97": {
+"key": "ax@126,70,42,42/yticks",
+"kind": "ticks",
+"fontsize": 6.0,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_75fdee6b70f4": {
+"key": "ax@126,70,42,42/collection/0",
+"kind": "collection",
+"ls": "--",
+"cmap": "unnamed",
+"clim": [
+0.25,
+1.0
+],
+"colors": [
+"#6b6f76"
+]
+},
+"tw_62ce92eb4289": {
+"key": "ax@126,70,42,42/line/0",
+"kind": "line",
+"ls": "--",
+"marker": "None",
+"ms": 6.0,
+"lw_pt": 0.5,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_55cb24fbb060": {
+"key": "ax@126,70,42,42/line/1",
+"kind": "line",
+"ls": "-",
+"marker": "*",
+"ms": 6.0,
+"lw_pt": 1.5,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_2fe8f189b669": {
+"key": "ax@126,70,42,42/line/2",
+"kind": "line",
+"ls": "none",
+"marker": "o",
+"ms": 3.6,
+"lw_pt": 1.5,
+"colors": [
+"#5a6480",
+"#ffffff"
+]
+},
+"tw_102774c16a8e": {
+"key": "ax@126,70,42,42/line/3",
+"kind": "line",
+"ls": "none",
+"marker": "o",
+"ms": 3.6,
+"lw_pt": 1.5,
+"colors": [
+"#eb6969",
+"#ffffff"
+]
+},
+"tw_94d8d43b4a11": {
+"key": "ax@126,70,42,42/line/4",
+"kind": "line",
+"ls": "none",
+"marker": "o",
+"ms": 3.6,
+"lw_pt": 1.5,
+"colors": [
+"#5a6480",
+"#ffffff"
+]
+},
+"tw_6255286ec04d": {
+"key": "ax@126,70,42,42/line/5",
+"kind": "line",
+"ls": "none",
+"marker": "o",
+"ms": 3.6,
+"lw_pt": 1.5,
+"colors": [
+"#5a6480",
+"#ffffff"
+]
+},
+"tw_9140247b2966": {
+"key": "ax@16,13,40,40/axes",
+"kind": "axes",
+"panel": "c",
+"background": "#ffffff",
+"frame": "full",
+"tickdir": "in",
+"grid": "none",
+"sides": [
+"bottom",
+"left"
+],
+"xlim": [
+-2.5,
+0.5
+],
+"ylim": [
+-1.5,
+1.5
+],
+"xscale": "linear",
+"yscale": "linear",
+"xminor": false,
+"yminor": false,
+"colors": [
+"#eeeff4",
+"#e1e4ec",
+"#d4d8e4",
+"#c6ccdc",
+"#afb9d1",
+"#99a6c7",
+"#8393bd",
+"#7081af",
+"#64739f",
+"#576590",
+"#4a5680",
+"#3f496f",
+"#343d5e",
+"#29304d",
+"#ffffff",
+"#1b1b1b",
+"#eb6969"
+],
+"box": [
+45.35,
+201.26,
+158.74,
+314.65
+]
+},
+"tw_d4f62ff78bc0": {
+"key": "ax@16,13,40,40/text/M1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_a8012949e01c": {
+"key": "ax@16,13,40,40/text/M2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_0ca8e2127301": {
+"key": "ax@16,13,40,40/text/M3",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_70b605ce6a93": {
+"key": "ax@16,13,40,40/text/M4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_3c93497ceb1f": {
+"key": "ax@16,13,40,40/text/M5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "left",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b",
+"#ffffff"
+]
+},
+"tw_a068284eb145": {
+"key": "ax@16,13,40,40/text/Δ$\\mathit{E}_\\mathrm{C}$ (eV)",
+"kind": "axislabel",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 7.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_fc79777ec27a": {
+"key": "ax@16,13,40,40/text/Δ$\\mathit{E}_\\mathrm{O}$ (eV)",
+"kind": "axislabel",
+"rotation": 90.0,
+"ha": "center",
+"fontsize": 7.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_edc5207dc73e_0": {
+"key": "ax@16,13,40,40/xticks",
+"kind": "ticks",
+"member": "−2",
+"group": "tw_edc5207dc73e",
+"axis": "x",
+"side": 1
+},
+"tw_edc5207dc73e_1": {
+"key": "ax@16,13,40,40/xticks",
+"kind": "ticks",
+"member": "−1",
+"group": "tw_edc5207dc73e",
+"axis": "x",
+"side": 1
+},
+"tw_edc5207dc73e_2": {
+"key": "ax@16,13,40,40/xticks",
+"kind": "ticks",
+"member": "0",
+"group": "tw_edc5207dc73e",
+"axis": "x",
+"side": 1
+},
+"tw_edc5207dc73e": {
+"key": "ax@16,13,40,40/xticks",
+"kind": "ticks",
+"fontsize": 6.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "x",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_6f4a051207b0_0": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "−1.5",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_1": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "−1.0",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_2": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "−0.5",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_3": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "0.0",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_4": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "0.5",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_5": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "1.0",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0_6": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"member": "1.5",
+"group": "tw_6f4a051207b0",
+"axis": "y",
+"side": 1
+},
+"tw_6f4a051207b0": {
+"key": "ax@16,13,40,40/yticks",
+"kind": "ticks",
+"fontsize": 6.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_59cd0796a913": {
+"key": "ax@16,13,40,40/scatter/0",
+"kind": "scatter",
+"ls": "-",
+"colors": [
+"#ffffff",
+"#1b1b1b"
+]
+},
+"tw_1bee799aea36": {
+"key": "ax@16,13,40,40/scatter/1",
+"kind": "scatter",
+"ls": "-",
+"colors": [
+"#eb6969",
+"#ffffff"
+]
+},
+"tw_0d204dfd5133": {
+"key": "ax@16,13,40,40/collection/0",
+"kind": "collection",
+"ls": "-",
+"cmap": "house_seq",
+"clim": [
+-4.200000000000001,
+0.0
+],
+"colors": [
+"#eeeff4",
+"#e1e4ec",
+"#d4d8e4",
+"#c6ccdc",
+"#afb9d1",
+"#99a6c7",
+"#8393bd",
+"#7081af",
+"#64739f",
+"#576590",
+"#4a5680",
+"#3f496f",
+"#343d5e",
+"#29304d"
+]
+},
+"tw_4f9d109688bd": {
+"key": "ax@16,13,40,40/collection/1",
+"kind": "collection",
+"ls": "--",
+"cmap": "unnamed",
+"clim": [
+-4.200000000000001,
+0.0
+],
+"colors": [
+"#ffffff"
+]
+},
+"tw_2e38efd1210c": {
+"key": "ax@58,17,2,32/axes",
+"kind": "axes",
+"panel": "c",
+"background": "#ffffff",
+"colorbar_of": "ax@16,13,40,40/axes",
+"cb_orient": "vertical",
+"colors": [
+"#1b1b1b",
+"#eeeff4",
+"#e1e4ec",
+"#d4d8e4",
+"#c6ccdc",
+"#afb9d1",
+"#99a6c7",
+"#8393bd",
+"#7081af",
+"#64739f",
+"#576590",
+"#4a5680",
+"#3f496f",
+"#343d5e",
+"#29304d",
+"#ffffff"
+]
+},
+"tw_6d0955e0acac": {
+"key": "ax@58,17,2,32/text/log rate (a.u.)",
+"kind": "axislabel",
+"rotation": 90.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_7ad0622501aa_0": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−4.2",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_1": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−3.6",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_2": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−3.0",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_3": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−2.4",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_4": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−1.8",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_5": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−1.2",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_6": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "−0.6",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa_7": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"member": "0.0",
+"group": "tw_7ad0622501aa",
+"axis": "y",
+"side": 2
+},
+"tw_7ad0622501aa": {
+"key": "ax@58,17,2,32/yticks",
+"kind": "ticks",
+"fontsize": 6.0,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 2,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_5bf073fc4787": {
+"key": "ax@58,17,2,32/collection/0",
+"kind": "collection",
+"ls": "-",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_54187fc1ea35": {
+"key": "ax@58,17,2,32/collection/1",
+"kind": "collection",
+"ls": "-",
+"colors": [
+"#eeeff4",
+"#e1e4ec",
+"#d4d8e4",
+"#c6ccdc",
+"#afb9d1",
+"#99a6c7",
+"#8393bd",
+"#7081af",
+"#64739f",
+"#576590",
+"#4a5680",
+"#3f496f",
+"#343d5e",
+"#29304d"
+]
+},
+"tw_ab128f379223": {
+"key": "ax@100,14,60,38/axes",
+"kind": "axes",
+"panel": "d",
+"background": "#ffffff",
+"frame": "none",
+"tickdir": "in",
+"grid": "none",
+"sides": [
+"bottom",
+"left"
+],
+"xlim": [
+0.0,
+6.0
+],
+"ylim": [
+0.0,
+5.0
+],
+"xscale": "linear",
+"yscale": "linear",
+"xminor": false,
+"yminor": false,
+"colors": [
+"#62719e",
+"#c3cadb",
+"#e1e4ed",
+"#edeff4",
+"#f1f2f6",
+"#f4f5f8",
+"#606f9b",
+"#bfc6d9",
+"#dee1ea",
+"#eaecf2",
+"#f0f1f5",
+"#f2f3f7",
+"#5b6995",
+"#b4bdd4",
+"#d7dbe6",
+"#e5e7ef",
+"#ebedf3",
+"#eeeff4",
+"#4e5a85",
+"#9ca8c8",
+"#cad0df",
+"#d4d8e4",
+"#dbdfe9",
+"#dde0ea",
+"#232a45",
+"#5c6a96",
+"#798bb8",
+"#8e9cc2",
+"#98a5c6",
+"#99a6c7",
+"#ffffff",
+"#1b1b1b",
+"#eb6969"
+],
+"box": [
+283.46,
+204.09,
+453.54,
+311.81
+]
+},
+"tw_1d90e9d860b9": {
+"key": "ax@100,14,60,38/text/64.8",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_4f3d4aafd92a": {
+"key": "ax@100,14,60,38/text/42.4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_4fd664e468bd": {
+"key": "ax@100,14,60,38/text/32.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_069563290868": {
+"key": "ax@100,14,60,38/text/28.2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_31c9bf56f939": {
+"key": "ax@100,14,60,38/text/26.2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_17645c841ee1": {
+"key": "ax@100,14,60,38/text/25.8",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_8bb0d5e094cf": {
+"key": "ax@100,14,60,38/text/47.4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_64e46d31c80f": {
+"key": "ax@100,14,60,38/text/25.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_760b988e466a": {
+"key": "ax@100,14,60,38/text/15.3",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_7abb58af52fd": {
+"key": "ax@100,14,60,38/text/12.1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_676d13375046": {
+"key": "ax@100,14,60,38/text/9.4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_a621f3499c5c": {
+"key": "ax@100,14,60,38/text/8.9",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_3ec6ec4e17d1": {
+"key": "ax@100,14,60,38/text/42.8",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_8f8f77908037": {
+"key": "ax@100,14,60,38/text/20.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_a8e1f58ec8f2": {
+"key": "ax@100,14,60,38/text/10.9",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_e213d7f55dd7": {
+"key": "ax@100,14,60,38/text/6.1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_d2d8dfadfa52": {
+"key": "ax@100,14,60,38/text/4.0",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_24085755cec1": {
+"key": "ax@100,14,60,38/text/3.1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_6410c4c14af7": {
+"key": "ax@100,14,60,38/text/40.8",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_1c8b4b4ee914": {
+"key": "ax@100,14,60,38/text/18.1",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_b8c609a5223b": {
+"key": "ax@100,14,60,38/text/8.6",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_27497bb2691b": {
+"key": "ax@100,14,60,38/text/4.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_e76ce57aa334": {
+"key": "ax@100,14,60,38/text/2.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_b7ceb9f22286": {
+"key": "ax@100,14,60,38/text/1.6",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_832d8e24e83d": {
+"key": "ax@100,14,60,38/text/40.2",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#ffffff"
+]
+},
+"tw_b6ba8bbb35c6": {
+"key": "ax@100,14,60,38/text/17.4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_f0754a361e15": {
+"key": "ax@100,14,60,38/text/7.5",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_7cee69bdac70": {
+"key": "ax@100,14,60,38/text/3.4",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_27272b15bf51": {
+"key": "ax@100,14,60,38/text/1.9",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_60b2f961fac9": {
+"key": "ax@100,14,60,38/text/0.8",
+"kind": "text",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 5.3,
+"weight": "normal",
+"role": "text",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_e995fe1e793a": {
+"key": "ax@100,14,60,38/text/cutoff energy (eV)",
+"kind": "axislabel",
+"rotation": 0.0,
+"ha": "center",
+"fontsize": 7.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_20568314d124": {
+"key": "ax@100,14,60,38/text/k-point mesh",
+"kind": "axislabel",
+"rotation": 90.0,
+"ha": "center",
+"fontsize": 7.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_8a616eb1c2f4_0": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "300",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4_1": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "350",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4_2": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "400",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4_3": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "450",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4_4": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "500",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4_5": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"member": "550",
+"group": "tw_8a616eb1c2f4",
+"axis": "x",
+"side": 1
+},
+"tw_8a616eb1c2f4": {
+"key": "ax@100,14,60,38/xticks",
+"kind": "ticks",
+"fontsize": 6.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "x",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_2c084067c843_0": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"member": "6×6×1",
+"group": "tw_2c084067c843",
+"axis": "y",
+"side": 1
+},
+"tw_2c084067c843_1": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"member": "5×5×1",
+"group": "tw_2c084067c843",
+"axis": "y",
+"side": 1
+},
+"tw_2c084067c843_2": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"member": "4×4×1",
+"group": "tw_2c084067c843",
+"axis": "y",
+"side": 1
+},
+"tw_2c084067c843_3": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"member": "3×3×1",
+"group": "tw_2c084067c843",
+"axis": "y",
+"side": 1
+},
+"tw_2c084067c843_4": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"member": "2×2×1",
+"group": "tw_2c084067c843",
+"axis": "y",
+"side": 1
+},
+"tw_2c084067c843": {
+"key": "ax@100,14,60,38/yticks",
+"kind": "ticks",
+"fontsize": 6.5,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 1,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_69631984cdc2": {
+"key": "ax@100,14,60,38/collection/0",
+"kind": "collection",
+"ls": "-",
+"cmap": "house_seq",
+"clim": [
+0.8100439471753776,
+64.75642363963513
+],
+"colors": [
+"#62719e",
+"#c3cadb",
+"#e1e4ed",
+"#edeff4",
+"#f1f2f6",
+"#f4f5f8",
+"#606f9b",
+"#bfc6d9",
+"#dee1ea",
+"#eaecf2",
+"#f0f1f5",
+"#f2f3f7",
+"#5b6995",
+"#b4bdd4",
+"#d7dbe6",
+"#e5e7ef",
+"#ebedf3",
+"#eeeff4",
+"#4e5a85",
+"#9ca8c8",
+"#cad0df",
+"#d4d8e4",
+"#dbdfe9",
+"#dde0ea",
+"#232a45",
+"#5c6a96",
+"#798bb8",
+"#8e9cc2",
+"#98a5c6",
+"#99a6c7",
+"#ffffff"
+]
+},
+"tw_b1d69ceb7ee8": {
+"key": "ax@100,14,60,38/patch/0",
+"kind": "patch",
+"ls": "-",
+"colors": [
+"#eb6969"
+]
+},
+"tw_59d8065889a5": {
+"key": "ax@163,17,2,32/axes",
+"kind": "axes",
+"panel": "d",
+"background": "#ffffff",
+"colorbar_of": "ax@100,14,60,38/axes",
+"cb_orient": "vertical",
+"colors": [
+"#1b1b1b",
+"#f4f5f8",
+"#f3f4f8",
+"#f3f4f7",
+"#f2f3f7",
+"#f1f2f6",
+"#f0f2f6",
+"#f0f1f5",
+"#eff0f5",
+"#eef0f4",
+"#eeeff4",
+"#edeff4",
+"#eceef3",
+"#ebedf3",
+"#ebedf2",
+"#eaecf2",
+"#e9ebf1",
+"#e8ebf1",
+"#e8eaf1",
+"#e7e9f0",
+"#e6e9f0",
+"#e6e8ef",
+"#e5e7ef",
+"#e4e7ee",
+"#e3e6ee",
+"#e3e6ed",
+"#e2e5ed",
+"#e1e4ed",
+"#e1e4ec",
+"#e0e3ec",
+"#dfe2eb",
+"#dee2eb",
+"#dee1ea",
+"#dde0ea",
+"#dce0ea",
+"#dbdfe9",
+"#dbdee9",
+"#dadee8",
+"#d9dde8",
+"#d9dde7",
+"#d8dce7",
+"#d7dbe6",
+"#d6dbe6",
+"#d6dae6",
+"#d5d9e5",
+"#d4d9e5",
+"#d4d8e4",
+"#d3d7e4",
+"#d2d7e3",
+"#d1d6e3",
+"#d1d5e2",
+"#d0d5e2",
+"#cfd4e2",
+"#ced4e1",
+"#ced3e1",
+"#cdd2e0",
+"#ccd2e0",
+"#ccd1df",
+"#cbd0df",
+"#cad0df",
+"#c9cfde",
+"#c9cede",
+"#c8cedd",
+"#c7cddd",
+"#c7ccdc",
+"#c6ccdc",
+"#c4cbdb",
+"#c3cadb",
+"#c2c9da",
+"#c1c8da",
+"#bfc6d9",
+"#bec5d8",
+"#bdc4d8",
+"#bcc3d7",
+"#bbc2d7",
+"#b9c1d6",
+"#b8c0d5",
+"#b7bfd5",
+"#b6bed4",
+"#b4bdd4",
+"#b3bcd3",
+"#b2bbd3",
+"#b1bad2",
+"#afb9d1",
+"#aeb8d1",
+"#adb7d0",
+"#acb6d0",
+"#aab5cf",
+"#a9b4cf",
+"#a8b3ce",
+"#a7b1cd",
+"#a5b0cd",
+"#a4afcc",
+"#a3aecc",
+"#a2adcb",
+"#a1acca",
+"#9fabca",
+"#9eaac9",
+"#9da9c9",
+"#9ca8c8",
+"#9aa7c8",
+"#99a6c7",
+"#98a5c6",
+"#97a4c6",
+"#95a3c5",
+"#94a2c5",
+"#93a1c4",
+"#92a0c3",
+"#909fc3",
+"#8f9dc2",
+"#8e9cc2",
+"#8d9bc1",
+"#8b9ac1",
+"#8a99c0",
+"#8998bf",
+"#8897bf",
+"#8696be",
+"#8595be",
+"#8494bd",
+"#8393bd",
+"#8292bc",
+"#8091bb",
+"#7f90bb",
+"#7e8fba",
+"#7d8eba",
+"#7b8db9",
+"#7a8cb8",
+"#798bb8",
+"#788ab7",
+"#7789b7",
+"#7688b6",
+"#7587b5",
+"#7586b4",
+"#7485b3",
+"#7385b2",
+"#7284b1",
+"#7283b1",
+"#7182b0",
+"#7081af",
+"#7081ae",
+"#6f80ad",
+"#6e7fac",
+"#6d7eab",
+"#6d7daa",
+"#6c7daa",
+"#6b7ca9",
+"#6b7ba8",
+"#6a7aa7",
+"#6979a6",
+"#6979a5",
+"#6878a4",
+"#6777a4",
+"#6676a3",
+"#6675a2",
+"#6575a1",
+"#6474a0",
+"#64739f",
+"#63729e",
+"#62719e",
+"#61719d",
+"#61709c",
+"#606f9b",
+"#5f6e9a",
+"#5f6d99",
+"#5e6d98",
+"#5d6c98",
+"#5d6b97",
+"#5c6a96",
+"#5b6995",
+"#5a6994",
+"#5a6893",
+"#596792",
+"#586691",
+"#586591",
+"#576590",
+"#56648f",
+"#55638e",
+"#55628d",
+"#54618c",
+"#53618b",
+"#53608b",
+"#525f8a",
+"#515e89",
+"#515d88",
+"#505d87",
+"#4f5c86",
+"#4e5b85",
+"#4e5a85",
+"#4d5984",
+"#4c5983",
+"#4c5882",
+"#4b5781",
+"#4a5680",
+"#4a557f",
+"#49557e",
+"#48547d",
+"#48537d",
+"#47537c",
+"#46527b",
+"#46517a",
+"#455179",
+"#455078",
+"#444f77",
+"#434f76",
+"#434e75",
+"#424d74",
+"#424d73",
+"#414c72",
+"#404b71",
+"#404a70",
+"#3f4a70",
+"#3f496f",
+"#3e486e",
+"#3d486d",
+"#3d476c",
+"#3c466b",
+"#3b466a",
+"#3b4569",
+"#3a4468",
+"#3a4467",
+"#394366",
+"#384265",
+"#384164",
+"#374164",
+"#374063",
+"#363f62",
+"#353f61",
+"#353e60",
+"#343d5f",
+"#343d5e",
+"#333c5d",
+"#323b5c",
+"#323b5b",
+"#313a5a",
+"#303959",
+"#303858",
+"#2f3858",
+"#2f3757",
+"#2e3656",
+"#2d3655",
+"#2d3554",
+"#2c3453",
+"#2c3452",
+"#2b3351",
+"#2a3250",
+"#2a324f",
+"#29314e",
+"#29304d",
+"#28304c",
+"#272f4b",
+"#272e4b",
+"#262d4a",
+"#252d49",
+"#252c48",
+"#242b47",
+"#242b46",
+"#232a45",
+"#ffffff"
+]
+},
+"tw_eee1ebba960a": {
+"key": "ax@163,17,2,32/text/|ΔE| to tightest (meV/atom)",
+"kind": "axislabel",
+"rotation": 90.0,
+"ha": "center",
+"fontsize": 6.0,
+"weight": "normal",
+"role": "axislabel",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_4bbc1f4d14dc_0": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "10",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc_1": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "20",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc_2": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "30",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc_3": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "40",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc_4": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "50",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc_5": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"member": "60",
+"group": "tw_4bbc1f4d14dc",
+"axis": "y",
+"side": 2
+},
+"tw_4bbc1f4d14dc": {
+"key": "ax@163,17,2,32/yticks",
+"kind": "ticks",
+"fontsize": 6.0,
+"weight": "normal",
+"role": "ticks",
+"axis": "y",
+"side": 2,
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_71481b0df40a": {
+"key": "ax@163,17,2,32/collection/0",
+"kind": "collection",
+"ls": "-",
+"colors": [
+"#1b1b1b"
+]
+},
+"tw_84ee33f9f6a1": {
+"key": "ax@163,17,2,32/collection/1",
+"kind": "collection",
+"ls": "-",
+"colors": [
+"#f4f5f8",
+"#f3f4f8",
+"#f3f4f7",
+"#f2f3f7",
+"#f1f2f6",
+"#f0f2f6",
+"#f0f1f5",
+"#eff0f5",
+"#eef0f4",
+"#eeeff4",
+"#edeff4",
+"#eceef3",
+"#ebedf3",
+"#ebedf2",
+"#eaecf2",
+"#e9ebf1",
+"#e8ebf1",
+"#e8eaf1",
+"#e7e9f0",
+"#e6e9f0",
+"#e6e8ef",
+"#e5e7ef",
+"#e4e7ee",
+"#e3e6ee",
+"#e3e6ed",
+"#e2e5ed",
+"#e1e4ed",
+"#e1e4ec",
+"#e0e3ec",
+"#dfe2eb",
+"#dee2eb",
+"#dee1ea",
+"#dde0ea",
+"#dce0ea",
+"#dbdfe9",
+"#dbdee9",
+"#dadee8",
+"#d9dde8",
+"#d9dde7",
+"#d8dce7",
+"#d7dbe6",
+"#d6dbe6",
+"#d6dae6",
+"#d5d9e5",
+"#d4d9e5",
+"#d4d8e4",
+"#d3d7e4",
+"#d2d7e3",
+"#d1d6e3",
+"#d1d5e2",
+"#d0d5e2",
+"#cfd4e2",
+"#ced4e1",
+"#ced3e1",
+"#cdd2e0",
+"#ccd2e0",
+"#ccd1df",
+"#cbd0df",
+"#cad0df",
+"#c9cfde",
+"#c9cede",
+"#c8cedd",
+"#c7cddd",
+"#c7ccdc",
+"#c6ccdc",
+"#c4cbdb",
+"#c3cadb",
+"#c2c9da",
+"#c1c8da",
+"#bfc6d9",
+"#bec5d8",
+"#bdc4d8",
+"#bcc3d7",
+"#bbc2d7",
+"#b9c1d6",
+"#b8c0d5",
+"#b7bfd5",
+"#b6bed4",
+"#b4bdd4",
+"#b3bcd3",
+"#b2bbd3",
+"#b1bad2",
+"#afb9d1",
+"#aeb8d1",
+"#adb7d0",
+"#acb6d0",
+"#aab5cf",
+"#a9b4cf",
+"#a8b3ce",
+"#a7b1cd",
+"#a5b0cd",
+"#a4afcc",
+"#a3aecc",
+"#a2adcb",
+"#a1acca",
+"#9fabca",
+"#9eaac9",
+"#9da9c9",
+"#9ca8c8",
+"#9aa7c8",
+"#99a6c7",
+"#98a5c6",
+"#97a4c6",
+"#95a3c5",
+"#94a2c5",
+"#93a1c4",
+"#92a0c3",
+"#909fc3",
+"#8f9dc2",
+"#8e9cc2",
+"#8d9bc1",
+"#8b9ac1",
+"#8a99c0",
+"#8998bf",
+"#8897bf",
+"#8696be",
+"#8595be",
+"#8494bd",
+"#8393bd",
+"#8292bc",
+"#8091bb",
+"#7f90bb",
+"#7e8fba",
+"#7d8eba",
+"#7b8db9",
+"#7a8cb8",
+"#798bb8",
+"#788ab7",
+"#7789b7",
+"#7688b6",
+"#7587b5",
+"#7586b4",
+"#7485b3",
+"#7385b2",
+"#7284b1",
+"#7283b1",
+"#7182b0",
+"#7081af",
+"#7081ae",
+"#6f80ad",
+"#6e7fac",
+"#6d7eab",
+"#6d7daa",
+"#6c7daa",
+"#6b7ca9",
+"#6b7ba8",
+"#6a7aa7",
+"#6979a6",
+"#6979a5",
+"#6878a4",
+"#6777a4",
+"#6676a3",
+"#6675a2",
+"#6575a1",
+"#6474a0",
+"#64739f",
+"#63729e",
+"#62719e",
+"#61719d",
+"#61709c",
+"#606f9b",
+"#5f6e9a",
+"#5f6d99",
+"#5e6d98",
+"#5d6c98",
+"#5d6b97",
+"#5c6a96",
+"#5b6995",
+"#5a6994",
+"#5a6893",
+"#596792",
+"#586691",
+"#586591",
+"#576590",
+"#56648f",
+"#55638e",
+"#55628d",
+"#54618c",
+"#53618b",
+"#53608b",
+"#525f8a",
+"#515e89",
+"#515d88",
+"#505d87",
+"#4f5c86",
+"#4e5b85",
+"#4e5a85",
+"#4d5984",
+"#4c5983",
+"#4c5882",
+"#4b5781",
+"#4a5680",
+"#4a557f",
+"#49557e",
+"#48547d",
+"#48537d",
+"#47537c",
+"#46527b",
+"#46517a",
+"#455179",
+"#455078",
+"#444f77",
+"#434f76",
+"#434e75",
+"#424d74",
+"#424d73",
+"#414c72",
+"#404b71",
+"#404a70",
+"#3f4a70",
+"#3f496f",
+"#3e486e",
+"#3d486d",
+"#3d476c",
+"#3c466b",
+"#3b466a",
+"#3b4569",
+"#3a4468",
+"#3a4467",
+"#394366",
+"#384265",
+"#384164",
+"#374164",
+"#374063",
+"#363f62",
+"#353f61",
+"#353e60",
+"#343d5f",
+"#343d5e",
+"#333c5d",
+"#323b5c",
+"#323b5b",
+"#313a5a",
+"#303959",
+"#303858",
+"#2f3858",
+"#2f3757",
+"#2e3656",
+"#2d3655",
+"#2d3554",
+"#2c3453",
+"#2c3452",
+"#2b3351",
+"#2a3250",
+"#2a324f",
+"#29314e",
+"#29304d",
+"#28304c",
+"#272f4b",
+"#272e4b",
+"#262d4a",
+"#252d49",
+"#252c48",
+"#242b47",
+"#242b46",
+"#232a45"
+]
+}
+}
+}
