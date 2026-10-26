@@ -101,6 +101,16 @@ node render.mjs --cover                                                        #
 - A QR login inside the automated (puppeteer) window never completes. That was seen twice, on 2026-10-25 for 抖音 and on 2026-10-26 for 小红书.
 - Never read, copy or print the profile's cookies. The profile is git-ignored.
 
+**Pitfalls met on the first 小红书 publish (2026-10-26). All are fixed in the script; keep them fixed.**
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The window is black for the user, and the 暂存离开 / 发布 bar never renders | Windows stops painting a covered or background Chrome window | Launch flags `--disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling` |
+| "要恢复页面吗？Chrome 未正确关闭" | A force-killed earlier run | Mark the profile's `exit_type: Normal` before launch, pass `--hide-crash-restore-bubble`, and always `browser.close()`, on errors too. Stop a stuck run by killing the node PID only as a last resort |
+| A location permission bubble covers the page | The publish page asks for geolocation | `overridePermissions(origin, ['geolocation'])` for the creator origins |
+| 发布 never found by `querySelectorAll`, `pierce/` or `::-p-text` | 暂存离开 / 发布 live inside `<xhs-publish-btn>` with a **closed** shadow root | DevTools protocol `DOM.getDocument {depth: -1, pierce: true}`, find the text node 发布, `DOM.getBoxModel` of its parent, then `page.mouse.click` at its centre |
+| One topic stays plain text (`#联机游戏` not blue) | Enter pressed before the topic suggestion list appeared | Wait 3 s after typing each `#topic`, then Enter. The page text shows `#tag[话题]#` when it took |
+
 ## Before delivering
 
 1. Contact sheets of every section, plus 960-px frames of text-heavy shots. Look at them.
