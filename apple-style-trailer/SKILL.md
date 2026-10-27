@@ -87,6 +87,7 @@ Keep a feature claim only if it is true and measured (the iGPU FPS came from `Be
 ## Checks before delivering
 
 - Contact sheets (`node render.mjs --sheet t1,t2,… --cols 6 --w 320`), plus 960-px frames for text, logo and code shots.
+  Run `vcheck <sheet> --rules frame` before reading them (skill `visual-check`).
 - Grep the plan for `。`: no on-screen string may contain it.
 - `ebur128`: I ≈ -14 LUFS.
 - Send the full file and the share copy with SendUserFile.

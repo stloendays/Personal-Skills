@@ -15,7 +15,8 @@ The user works on the same machine while Claude debugs (user, 2026-10-22: "è°ƒè¯
 2. **Never take the keyboard focus or the mouse.** A debug window gets a no-focus / no-activate flag, and the app
    must not capture, confine or warp the cursor in a debug run.
 3. **Keep the window off the visible screen.** Render normally, but park the window outside every monitor. Take
-   screenshots from the app's own render buffer, never from the screen.
+   screenshots from the app's own render buffer, never from the screen. Check them with `vcheck` (skill
+   `visual-check`) before reading them.
 4. **Browser:** use the built-in browser pane (`mcp__Claude_Browser__*`). Use Claude in Chrome only when the task
    needs the user's own logins, and open new tabs there rather than taking over the user's tab.
 5. **Never use computer-use** (real mouse and keyboard) for debugging.

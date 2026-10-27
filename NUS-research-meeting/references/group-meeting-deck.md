@@ -27,7 +27,8 @@ interpreters above by absolute path.
 - `examples/deck_20261029.py` rebuilds the 29 Oct deck identically: `compare.py` reports no differences.
 - After building, run
   `cfpy C:\Users\ASUS\.claude\skills\NUS-research-meeting\scripts\deckkit\check.py <deck.pptx> --png-dir <dir>`.
-  It writes a JSON of rule findings and one `contact_sheet.jpg` of all slides. Look at the contact sheet and at the
+  It writes a JSON of rule findings and one `contact_sheet.jpg` of all slides. For the rendered pages,
+  `vcheck <png dir> --rules slide --sheet` adds OCR-based overlap and clipping checks and skips unchanged pages. Look at the contact sheet and at the
   flagged slides only, not at every page.
 - On the 1029 deck the checker reports 17 findings, all real:
   - table body text at 15–17 pt against 12–14;

@@ -36,6 +36,8 @@ absolute path.
 
 ## Rule 1: render it and look at every page
 
+Run `vcheck` first (skill `visual-check`): it skips unchanged images, flags overlaps, clipping, small and struck text locally, and gives one small preview plus crops, so the look costs a fraction of a full read. For decks and PDFs use `vcheck <png dir> --rules slide --sheet`.
+
 Every tool here reports success on output that is visibly broken. A deliverable
 is not done until its pages have been rendered to PNG and read with the Read
 tool. Programmatic overflow checks do not replace this. Page-number wrapping,

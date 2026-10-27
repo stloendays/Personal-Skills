@@ -161,7 +161,7 @@ Read before you start:
    or `--maximized` to a dev run. Set `DUSK_SHOW_WINDOW=1` only when the user wants to watch. General rules:
    the `quiet-debugging` skill.
 
-   **Open and look at every screenshot yourself.** Most bugs in this project were only visible in pictures: mirrored
+   **Open and look at every screenshot yourself.** Run `vcheck` first (skill `visual-check`): it skips unchanged images, flags overlaps, clipping, small and struck text locally, and gives one small preview plus crops, so the look costs a fraction of a full read. Use `vcheck <shots dir> --rules screenshot --sheet`. Most bugs in this project were only visible in pictures: mirrored
    text, invisible particles, stretched textures, a camera inside a tree.
 5. Run the benchmark when rendering changed, then put the table in the milestone doc:
 

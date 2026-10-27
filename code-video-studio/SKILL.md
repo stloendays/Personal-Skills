@@ -94,7 +94,9 @@ tvpy studio.py all --ep <folder>                        # the style's pipeline i
   - cover = first frame;
   - one contact sheet per section;
   - a CRF-23 share copy over 30 MB.
-- **Look at the section sheets the check writes, and only at the flagged items.**
+- **Look at the section sheets the check writes, and only at the flagged items.** Run `vcheck <sheets dir>
+  --rules frame --sheet` first (skill `visual-check`); it reads the on-screen text by OCR and skips unchanged
+  sheets.
 
 **Parity.** On 2026-10-27, `studio` matched the episode scripts:
 - lowgpa and dusklake_v2 sheets are pixel-identical;

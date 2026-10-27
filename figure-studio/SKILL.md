@@ -74,7 +74,7 @@ item there (whitespace, separable panels, out-of-range points, the 2026-10-23 ma
 3D icons, asset sourcing and review, no text backgrounds, one frame and outline style, bold legends) was asked
 for or rejected by the user on a real figure.
 
-1. **Look at the PNG before reporting done.** `Read` the output image. Every
+1. **Look at the PNG before reporting done.** Run `vcheck` first (skill `visual-check`): it skips unchanged images, flags overlaps, clipping, small and struck text locally, and gives one small preview plus crops, so the look costs a fraction of a full read. Then read its `preview.jpg`. Every
    tool here returns success on operations that produce a broken figure —
    Origin especially, but matplotlib too (overlapping labels, clipped axes,
    white-on-white). `ok` is not evidence. This is the one rule that has caught
