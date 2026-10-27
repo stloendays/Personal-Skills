@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# TonyVideo venv Python with UTF-8 I/O (music.py, mix.py, voice tools). Usage: tvpy script.py [args]
+export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+exec "/d/Research/TonyVideo/.venv/Scripts/python.exe" "$@"

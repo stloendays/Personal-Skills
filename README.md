@@ -8,6 +8,10 @@ Last synchronized: 2026-10-26
 
 "入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意。" Validate once at the entry point; no repeated null checks or try/catch abuse; no helper functions for one-off logic; ask before adding low-probability defensive code. The full section is in every code-writing skill: `cpp-tool-engineering`, `personal-world-builder`, `research-upgrade-loop`, `figure-studio`, `code-video-studio`, `monitor-script-rules`, and (for partner task files) `team-dispatch`.
 
+## Token-saving toolbox (2026-10-27)
+
+Scripts and hooks that replace recurring manual routines (image checks, VASP status and monitors, group-meeting decks, video pipeline, sync digests, interpreter shortcuts): see [`toolbox/README.md`](toolbox/README.md).
+
 ## Current personal skills
 
 | Skill | Purpose | Home | Status |
@@ -36,6 +40,7 @@ us-fetch` tool: OpenAlex search, DOI batches, manifest with DOI/title checks, ma
 | `research-upgrade-loop` | Carrying a chosen move to a revised manuscript end to end without step-by-step approval: delayed start, plan and protocol before confirmatory runs, development/confirmatory split, tests with known answer and reproduction checks, server runs under a generated and replayed monitor with headless finalization, independent recomputation, manuscript revision with audits, GitHub/Notion sync, verified cleanup; pitfalls table (certificate cache keys, re-parsed parameters, side information, GBK, CRLF staging, libpython, flaky SSH). | Claude Code | Active |
 | `notion-sync` | Private Notion knowledge bases through the Notion connector: project root pages, next numbered status page, root status callout, PDF attachments within the 5 MiB free-workspace limit. | Claude Code | Active |
 | `team-dispatch` | Divide work between the main session and Codex CLI, agy and headless Claude: task files, review duty, quota fallback, partner pitfalls (Codex upgrade, worktree commits, scheduled runs). | Claude Code | Active |
+| `visual-check` | `vcheck`: local OCR and pixel triage of produced images (overlap, clipping, small or struck text, contrast), unchanged-image skip, one small preview plus flagged crops; cuts image tokens ~80 %. | Claude Code | Active |
 | `figure-tweak` | Make matplotlib paper figures hand-editable in the FigureTweak (论文调图) browser editor and debug it; stale manuscript builds after edits; the user's tweaks are their own commits. | Claude Code | Active |
 | `junbo-reporting` | Reporting to the user and writing what he forwards to his advisor: Chinese, short, no AI feel, no internal shorthand, revise from his latest version, internal advisor reports state protocol outcomes, advisor decisions handed back as questions, keeping other sessions informed. | Claude Code | Active |
 | `code-video-studio` | The user's code-rendered videos and animations (做动画) in `tony-video-studio` (`D:\Research\TonyVideo`): Canvas `film.html` frame contract, headless-Chrome → ffmpeg render, IndexTTS-2/CosyVoice3 voices with Whisper take picking, numpy score, -14 LUFS mix, house rules (cover = first second, no 句号 on screen, sourced numbers), delivery checks, and a style registry: paper-zine 科普, dark-minimal research, whiteboard walkthrough, manga commentary, Apple-style trailer. | Claude Code | Active |

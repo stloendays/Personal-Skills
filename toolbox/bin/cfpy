@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# CatalystForge venv Python with UTF-8 I/O (python-pptx, pandas, matplotlib, pdf tools). Usage: cfpy script.py [args]
+export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+exec "/d/Research/CatalystForge/.venv/Scripts/python.exe" "$@"

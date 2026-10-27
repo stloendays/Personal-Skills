@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# PUR bridge env Python with UTF-8 I/O. Usage: purpy script.py [args]
+export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+exec "/d/Tools/pur_bridge_env/Scripts/python.exe" "$@"

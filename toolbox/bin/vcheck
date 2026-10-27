@@ -1,0 +1,4 @@
+#!/bin/sh
+# vcheck: local image triage (skill visual-check)
+export PYTHONIOENCODING=utf-8
+exec "/d/Research/TonyVideo/.venv/Scripts/python.exe" "C:/Users/ASUS/.claude/skills/visual-check/scripts/vcheck.py" "$@"

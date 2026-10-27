@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# OVITO render venv Python (ovito 3.16 + numpy, no matplotlib) with UTF-8 I/O. Usage: ovpy script.py [args]
+export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+exec "/d/Tools/render-venv/Scripts/python.exe" "$@"
