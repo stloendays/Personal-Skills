@@ -331,6 +331,13 @@ Avoid decorative report styling, generic AI prose, and overuse of colon-heavy he
   Process (KAAP). Do not shorten a cited paper's Supporting Information to SI when SI could be read as the
   manuscript's own Supplementary Information. Use the short form in compound
   modifiers as well (`STY leader`, not `space-time-yield leader`). Define an abbreviation only if it is used again.
+- **Units: spell out once, then the short form that the figures use (user, 2026-10-27).** A spelled-out unit after
+  every number (`US dollars per tonne` 14 times in one main text) makes the prose monotonous. Write it in full at its
+  first use with the short form in parentheses, then use only the short form in the rest of the main text, Methods
+  and captions: `11.52 USD per tonne of NH₃ (USD t⁻¹)`, then `5.12 USD t⁻¹`, `404 USD kg⁻¹`, `943 EUR t⁻¹`,
+  `USD MWh⁻¹`. Take the short form from the figure axes so text and figures match, and apply the same rule in the SI.
+  When an audit script matches printed phrases, map the short forms onto its templates in one place rather than
+  rewriting every template.
 - **Few semicolons.** Use a semicolon occasionally, not as the default joint between clauses. Prefer two sentences or
   a conjunction; never chain three clauses with semicolons.
 - **Do not repeat a qualifier the reader already has.** Once the text has established that the comparisons come from
