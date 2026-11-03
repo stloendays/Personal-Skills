@@ -55,13 +55,16 @@ Read before you start:
 | Gate worlds | `MiniWorld` subclasses `World02/03/04.gd`, data in `data/worlds/cloudsea.json`, `dunes.json`, `atlantis.json` |
 | Quests and the totem | `data/quests/quests.json`, dialogue box, quest tracker, journal (J: quests, field guide, collections, play — fish and treasure clues, lore, achievements) |
 | Night sky | `StarField`, `data/sky/constellations.json` (look 1.5 s on a clear night to learn one) |
-| New-game rules | `GameRules` autoload (5 modes, options, presets), `SaveManager` → `user://saves/world.json` (schema v5) |
+| New-game rules and play modes | `GameRules` autoload (`play` = story / casual, 5 play styles, options, presets; `is_story()` gates story content), `SaveManager` → one slot per mode `user://saves/story.json`, `casual.json` (schema v5; paths derive from `SaveManager.dir`). Co-op is casual only |
+| UI style | `UiStyle` (palette, the one theme, panels, pills, keycaps, checkbox icons; covering panels hide compass / minimap / tracker). Lobby: two mode cards, multiplayer row, update status strip |
 | Play systems | `data/play/fish.json`, `treasure.json`, `challenges.json`, `achievements.json`; cooking at the cabin stove |
 | Photo list | F12, `data/photo/subjects.json` |
 | Story (world-view threads) | `data/story/letters.json`, `PaddlerStory` (letters placed from `world_layout.json → letters`), `LetterSpot`, `LetterPanel` (letters and the star chart), `CottageDoor` (ring lock) |
 | Translations | Source rows in `locale/en.tsv`; the game loads `locale/en.po`, rebuilt with `bash devtools/make_po.sh` |
-| Co-op | Player-hosted rooms, protocol 3, guests follow the host's rules and cannot travel between worlds |
+| Co-op | Player-hosted rooms, protocol 4: timestamped poses interpolated 0.1 s behind (`RemotePlayer.sample`), idle poses at 2 Hz, guests follow the host's rules and follow the host through gates (`WorldTravel.follow`); friend markers via `RemotePlayers.friends()`; test with `tests/NetTest.tscn` |
 | Release and self-update | `Updater`, `export_presets.cfg`, `dist/DuskLake.exe` + `.sha256` on GitHub Releases |
+| Story cutscenes | `Cutscene` (letterbox, anchored shots, zh/en captions, cues, music theme), `data/story/cutscenes.json`, `StoryDirector` (new constellations, night of embers, finale), `EmberField` |
+| Sound (M3) | `AudioDirector` autoload `Sound` (buses, ambience layers, indoor/underwater mix, footsteps by surface, interaction sounds), `SoundBank` + `data/audio/sounds.json`, `SoundEmitter`, `MusicDirector` + `data/audio/music.json`; every sound is synthesised by `devtools/audio/synth.mjs` into `assets/audio/` |
 
 ## Architecture rules that keep the world consistent
 
@@ -99,21 +102,13 @@ Read before you start:
   row in `assets/licenses.csv`; test QA-10 enforces this. Use CC0 sources only (Kenney, Poly Haven).
 - **Text in the world is always on a sign.** Use `SignBoard.create(id, "stand" | "lectern" | "wall", width, scale)`
   with Chinese and English in `signs.json`. Since v0.5 every sign is a scroll that unrolls when the player walks up.
+  Since 2026-10-27 a scroll shows only the UI language (auto follows the system) and rewrites itself when the language changes.
   Never place a bare `Label3D` in the air. A test fails on any `Label3D` without a `SignBoard` ancestor. Write the
   text by the rules in [references/worldview.md](references/worldview.md).
 - **Blocky style.** People and animals share `BlockyMesh`. The style is Minecraft-like but the designs are original.
   - Pixel boxes with vertex colour plus a 16 × 16 noise texture.
   - Appearance slots: face, hair, hat, top, bottom, shoes, back.
   - Attachment points for future items.
-
-## Coding rules (user, 2026-10-26; applies to all code)
-
-"入口只校验一次，拒绝重复判空和滥用 try/catch；单次逻辑不乱抽函数，低概率防御先征求同意。"
-
-- **Validate once, at the entry point.** Check inputs where they enter (CLI arguments, file or config load, API/IPC boundary, public function). Code past that point trusts the validated values: no re-checking the same value for null, empty or range in callees.
-- **No try/catch abuse.** Catch only where the code can actually handle or translate the error (top-level reporting, a real retry or fallback, a boundary that must not throw). Do not wrap blocks just to log-and-rethrow, swallow errors, or "be safe".
-- **Do not extract one-off logic.** Logic used in one place stays inline. Extract a function only when it is reused, or when it names a genuinely separate concept the caller needs.
-- **Ask before low-probability defense.** Guards for cases the entry validation already rules out (impossible states, rare race or IO edge cases, extra fallbacks) are proposed to the user with the concrete scenario, not added silently. Likely failure modes the task actually depends on are still handled.
 
 ## Workflow for every change
 
@@ -192,16 +187,23 @@ Read before you start:
 1. Merge the PRs in the order the user gives, then pull `main` in the release worktree.
 2. Bump the version in `project.godot` (`config/version="X.Y.Z"`) and `export_presets.cfg`
    (`application/file_version` and `product_version`, `X.Y.Z.0`). Co-op only connects equal versions, so say so in
-   the release notes when the protocol changed.
-3. Export `dist/DuskLake.exe`, write `dist/DuskLake.exe.sha256`, then
-   `gh release create vX.Y.Z dist/DuskLake.exe dist/DuskLake.exe.sha256` with Chinese notes.
-4. Verify the self-update end to end from the previous release's exe in a Chinese-named folder with a space
-   (see pitfalls → release): the hash must match the asset, no leftover files, and the next start says it is up to date.
+   the release notes when the protocol changed. Add the previous release's exe size and SHA-256 to
+   `data/releases.json` so the new version can recognise and recycle it (`OldVersions`).
+3. Export with `--headless --export-release "Windows Desktop" dist/DuskLake.exe`, write `dist/DuskLake.exe.sha256`,
+   then `gh release create vX.Y.Z dist/DuskLake.exe dist/DuskLake.exe.sha256 --target <main sha>` with Chinese notes.
+4. Verify end to end in a Chinese-named folder with a space, with `APPDATA` pointed at a scratch folder so the
+   user's real saves, settings and install records are untouched (see pitfalls → release):
+   - smoke: run the new exe with `-- --cleanup-dirs <test folder>` next to a copy of the previous exe; the old exe
+     and its `.sha256` must land in the Recycle Bin;
+   - self-update: the previous release's exe with `--headless -- --skip-menu --update-now --no-relaunch`; the hash
+     must match the asset, no leftover files, and the next start says it is up to date.
 5. Update the `PROJECT_STATE.md` release line and the Notion project page.
 
 ## Adding things — checklists
 
 **A building with an interior**
+- Static boxes are merged by `StaticBatch` one frame after the world is built (draw calls cost more than triangles
+  here); keep any part a script moves, hides or re-materials in a script variable so the batcher skips it.
 - Add to `world_layout.json`:
   - a pad (flat ground);
   - the building section (center, floor height, yaw);

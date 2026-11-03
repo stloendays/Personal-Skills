@@ -206,3 +206,78 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | Problem | Cause | Avoid it |
 |---|---|---|
 | "The creek bridge still flickers 4–5 % while walking" was reported as an open bug for two days | The probe's blink rule (luminance jumps and jumps back) also fires on near grass, railings and fast creek foam that move 10+ px per frame when the camera slides 3 cm; hiding the bridge left the number unchanged, hiding ground cover cut it to 1.6 %, a 1 cm step cut it to 0.2–0.4 % | Before fixing a probe number, split it: `hide=cover,water,bridges,forest,fauna,shadows` and `step=0.01`; only what survives a slow step and does not drop when you hide motion-heavy layers is real flicker (`docs/FLICKER_BRIDGE.md`) |
+
+## Story cutscenes and the night of embers (2026-10-26)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Story cutscenes would take over the camera halfway through unrelated tests (lighting the Cloudsea beacons in the travel test) | A cutscene starts the moment a world's light flag is first written | `TestRunner` turns `story_cutscenes` off after every `GameSettings.reset_defaults()` and only turns it on inside `_test_story_chapter` and `_play_world_story` |
+| `var x := a and WorldState.flags.get(k, false)` hung the runner (parse error) | `and` with a Variant operand has no static type; so does `dict.get(...) == "x"` | Type the variable (`var x: bool = ...`) |
+| A check right after the finale said the next constellation never appeared | `StoryDirector` waits `GAP` (6 s) after a cutscene before looking for the next story beat | Tests wait `StoryDirector.GAP + 1.5` s; read `_gap`, `pending_star()` and `_can_play()` in the failure detail |
+| A skipped cutscene could lose its result (the star never revealed) | The reveal was a cue at the start of shot 2 | Every result is also applied in `_after()` when it has not happened yet; cues only make it look nice |
+| The sky pan in the finale showed no constellations | Base constellations only get lines once discovered, and the pan swept empty sky | Aim sky shots at clusters (north sky at el 55–70°), and `StarField.highlight_all` lights every line for that shot only |
+| The Atlantis door shot was a wall of orange light | The lit spire's beam stands between the spawn and the temple door | Put door cameras to the side of the spire (x ≈ 1–2 m, z just in front of the door) and check every new cutscene with `devtools/StoryShots.tscn -- <prefix,...>` |
+| `StoryShots` crashed on quit (signal 11) | `Main` was removed from the tree for the world shots and never freed | Add `Main` back before `quit()`, as `CaptureShots` does |
+| `BootShots` overwrote the committed `v04_boot_*` screenshots | Fixed output names | Copy what you need to new names, then `git checkout` the old files |
+
+## Sound (M3, 2026-10-27)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The sound logic cost 1.7 ms per frame | The creek source searched the densified channel polyline (hundreds of segments) every frame and called `height_at` on every improvement | Search the layout's raw creek points, compute the height once, update followers at 10 Hz; `_test_audio` asserts the per-frame cost (82 µs now) |
+| An audio test failed because a bird chirped right after the thunder | The test compared `Sound.last_sound` | Count plays per id (`Sound.counts`) and compare differences |
+| Footsteps, lake and fire were nearly silent on laptop speakers | Synthesised thumps and brown noise put 85–90 % of the energy below 400 Hz | Check the band-energy split (below 400 Hz / 400 Hz–3 kHz / above 3 kHz) after every synth change; keep crunch / splash / crackle layers in the mid band |
+| The translation check failed after editing a UI label mid-run | `en.po` is loaded at start; the scan reads scripts from disk | Do not edit labels while a test run is going; after editing `en.tsv`, run `make_po.sh` and `--import` before rerunning |
+| A benchmark looked 35 % slower with sound | The laptop heats up and other programs run; the second and third runs are always slower | Compare A-B-A back to back and look at GPU ms; a deterministic per-frame cost check is better evidence than FPS |
+| Synthesised sounds cannot be listened to by the agent | — | Verify peak, DC, loop seam and band energy numerically, and ask the user which sounds to change; tweak `devtools/audio/synth.mjs` and regenerate |
+
+## UI pass and story / casual modes (2026-10-27)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The English lobby pushed the bottom row (settings, language, quit) off the 900 px screen | English descriptions wrap to more lines than Chinese; the project has no stretch mode, so UI is pixel-sized and a smaller window has even less room | Shoot every reworked screen in English too (`"lang": "en"` capture option); give tall columns a `ScrollContainer` fallback and wider cards |
+| Compass, minimap and quest tracker were drawn over the journal, world map and lobby | They live on their own CanvasLayers and never knew a panel was open | Covering panels join `UiStyle.COVER_GROUP` with `is_open()`; HUD chrome joins `CHROME_GROUP` and hides itself; the pause menu pauses the tree (their `_process` stops), so it calls `UiStyle.sync_cover()` when it opens or closes |
+| Unchecked checkboxes were invisible on the dark panels | The engine's default icons are dark grey | `UiStyle` paints checkbox / switch icons pixel by pixel and sets them in the theme |
+| Text built in code (card progress, update status) stayed in the old language after switching | Only Labels with plain `tr()`-able text auto-translate | Rebuild such text on `NOTIFICATION_TRANSLATION_CHANGED` |
+| A format string such as `"Dusk Lake %s  ·  %s"` failed the translation check | Any quoted string with a non-ASCII character must have an English row, and an identical row still counts as missing | Build it from pieces (`"Dusk Lake " + ver + "  ·  " + text`) or add the separator to the skip list |
+| The quests rule test failed after adding modes | Story mode forces quests on and casual forces them off in `sanitize()`, so toggling `quests` directly does nothing | Toggle the `play` rule; quests follow the mode |
+| A cottage test failed only in a partial run | `DUSK_TEST_ONLY` runs tests in the listed order; listing `_test_story_chapter` first placed the farewell letter | List tests in suite order, or treat order-only failures as such and confirm in the full run |
+| Tests must not touch the user's real saves | The desktop shortcut runs this project from source, so tests and the game share `user://` | `SaveManager.dir` derives every save path; tests point it at `user://test_<name>/saves` and wipe it afterwards |
+
+## CPU and memory diet (2026-10-27)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The game felt laggy although scripts were cheap | CPU time went to render submission: 6000–7000 draw calls per frame, because every small box mesh is drawn once in the main pass and once per sun shadow cascade | Count draw calls per subtree first (`DUSK_PROFILE=隐藏:路径` in `devtools/Profile`); new buildings built from many boxes get merged by `StaticBatch` automatically, so keep runtime-changed parts in script variables (that is how the batcher knows to skip them) |
+| A merged mesh would break code that looks a node up by name | `StaticBatch` frees the originals | Store runtime-touched nodes in script variables, or put them in a group, or add the subtree to the skip list in `Main._merge_static`; `_test_draw_call_diet` fails on any script variable pointing at a freed node |
+| Periodic 30–130 ms hitches near new animals | Every `QuestLog.changed` rebuilt all journal pages even while the journal was closed | Panels that listen to frequent signals rebuild only while open; find such hitches with the subtree timing marks in `devtools/MemProbe` (`slowest` in each HITCH line) |
+| First snow froze the game for 200 ms (seconds on D3D12) | Attaching the snow overlay `next_pass` compiles a pipeline per material on the spot | Warm it at load (`ArtMaterials.warm_snow_overlay()`); any material change that appears later in play needs the same treatment |
+| Benchmark numbers swung ±50 % between runs and the second half of a full run looked slower | The laptop throttles after a few minutes and background programs (Explorer, WeChat, other agent sessions) steal CPU | Compare old and new with short `DUSK_BENCH_ONLY` runs, interleaved A-B-A-B; check `Win32_Processor.LoadPercentage` before trusting FPS; draw calls are deterministic, FPS is not |
+| Hitch frames where scripts, physics, render CPU and GPU were all inflated | CPU contention from other processes, not game code | Read the per-phase numbers in the HITCH line before chasing code |
+| Process memory looks like 2.2 GB | Most of it is the Vulkan driver side; the game's own static memory is about 340 MB | The D3D12 renderer option cuts the working set to about 1.0 GB with the same picture; it compiles new shaders more slowly and reports more VRAM, so it is an option, not the default |
+| `--render-thread separate` gave about 20 % more CPU headroom | — | It logged texture-update and shutdown errors in Godot 4.7; left off |
+
+## v0.6.0 release: maps and old-version cleanup (2026-10-27)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Testing the exported exe would touch the user's real saves, settings and install records | The exe uses `%APPDATA%\DuskLake` | Set `APPDATA` to a scratch folder for every exe test run; pass `-- --cleanup-dirs <folder>` so the old-version cleanup only looks there and records nothing |
+| The exported exe's `godot.log` was empty after a test | The log is flushed on a clean exit; `Stop-Process -Force` and a parked window that ignores `CloseMainWindow` lose it | Run `--headless --quit-after 2400` and wait for the exit |
+| Killing the exe while it loads makes the next start fall back to the compatibility renderer | `StartupGuard` reads the leftover `starting` state as a crash | Delete `startup_guard.json` in the scratch `APPDATA` before the next run |
+| The exe has no product name or version in its file properties | `application/modify_resources=false` in `export_presets.cfg` | Identify old builds by size + SHA-256 (`data/releases.json`), never by file name or version info |
+| A brand-new worktree's first `--import` segfaulted | Godot crash during the first full import | Run the import again; the second run succeeds |
+| The map looked blurry and plain | A 256 px bake stretched to 700 px, flat colours | `MapArt`: 512 px bake in parallel bands on the worker pool (build the terrain and vegetation caches on the main thread first), hillshade, contours, canopy dots, outlined vector layers |
+
+## Co-op travel, interpolation and CPU use (2026-11-03)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| The game used 1.6–2 cores at a 60 FPS cap although the main thread rendered in about 4 ms | Godot's worker thread pool spawns one thread per logical core (32 here) and spreads culling and physics jobs over all of them every frame; waking and scheduling them cost more than the work | `threading/worker_pool/max_threads=4` in `project.godot`: 0.6–0.9 cores at 60 FPS and equal or higher uncapped FPS. Measure process CPU, not just frame time |
+| Frame-time monitors could not explain CPU use | `TIME_PROCESS` / `TIME_PHYSICS_PROCESS` cover the main thread only; worker, driver and audio threads are invisible to them | `devtools/cpu_usage.ps1` + `CpuSpots.tscn`: read the game process's kernel + user time through WMI (`Get-Process` cannot read another process's CPU time here) and measure the `Godot_*.exe` child, not the `_console.exe` wrapper |
+| CPU use jumped tenfold after adding occluders | A floating canoe hull became an occluder; any moving `OccluderInstance3D` makes the engine rebuild the occlusion structure every frame | Generate occluders only for units that never move (`StaticBatch.merge_all(..., occluder_units)`: cabin, pool house, stone cottage, cave) |
+| Occluders inside the cabin barely reduced primitives | Forest, ground cover and terrain chunks are 128 m multimeshes whose AABBs enclose the building, so they can never be occluded | Occluders pay off for per-object instances (furniture, other buildings, small props); big chunked layers need distance or zone rules instead |
+| Remote players moved in jerks | Each pose packet was chased with an exponential lerp, so uneven packet arrival showed directly | Timestamp poses, buffer them, play 0.1 s behind and interpolate; clock offset = smallest observed (receive − send), drifting up slowly; extrapolate by velocity for at most 0.25 s |
+| A guest's own weather ran again after travelling | Travel frees the world, so the paused `ClimateSystem` is replaced by a new running one | Re-pause on `WorldTravel.travel_finished` and ask the host for a resync |
+| `--host` / `--join` command-line arguments fired again after a world change | Every world now builds its own `LobbyMenu`, and `_ready` read the arguments | Handle launch arguments only when `WorldTravel.arriving_from == ""` |
+| A test closed the room while the guest's travel was still fading in; the guest went to the new world and straight back | `WorldTravel.follow` queues a second trip while busy | Wait for the guest's arrival (`not WorldTravel.busy`) before the next step |
+| Capture shots had no minimap | The user had turned the minimap off with M on 2026-10-27; captures read the real `user://settings.json` | `CaptureShots` forces `minimap_enabled` on without saving |
