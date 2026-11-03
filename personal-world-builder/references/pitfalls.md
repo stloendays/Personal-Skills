@@ -281,3 +281,18 @@ Each entry is a problem that actually happened in this project, its cause, and h
 | `--host` / `--join` command-line arguments fired again after a world change | Every world now builds its own `LobbyMenu`, and `_ready` read the arguments | Handle launch arguments only when `WorldTravel.arriving_from == ""` |
 | A test closed the room while the guest's travel was still fading in; the guest went to the new world and straight back | `WorldTravel.follow` queues a second trip while busy | Wait for the guest's arrival (`not WorldTravel.busy`) before the next step |
 | Capture shots had no minimap | The user had turned the minimap off with M on 2026-10-27; captures read the real `user://settings.json` | `CaptureShots` forces `minimap_enabled` on without saving |
+
+## Aircraft and night brightness (2026-11-03)
+
+| Problem | Cause | Avoid it |
+|---|---|---|
+| Adding a new ride type to the `vehicles` group would crash saves | `SaveManager` and the maps cast every `vehicles` member to `Canoe` without a null check | Put other rides in their own group (`aircraft`) and add explicit loops |
+| A craft that spawned under a branch never moved | `cast_motion` that starts overlapping returns [0, 0] | When the sweep reports [0, 0], allow upward motion only; exclude the terrain body (group `terrain_body`) and the craft's own body from the sweep |
+| The rider trailed the craft by one physics step | The player node processes before the craft | Give anything the player rides a lower `process_physics_priority` |
+| After leaving the balloon the player walked through walls | The balloon ride uses pose "stand", and `_leave_ride` restored collision only when the pose was not "stand" | Restore collision whenever a craft was left |
+| The third-person camera sat inside the helicopter's tail | The spring arm hit the craft's own body, and the default 3.2 m boom is shorter than a 4 m tail | `camera_boom.add_excluded_object(body_rid)` on boarding, plus a per-craft minimum boom (`Aircraft.camera_distance()`) |
+| The rotor looked frozen or turning backwards | 28 rad/s at 60 fps strobes | Fade in a translucent disc above a spin threshold and hide the blades |
+| The glider in the test glided across the whole map and hung on a tree on the boundary slope, with nowhere to step off | 8 : 1 glide from a 39 m summit reaches the far edge | `can_reset()` sends the glider home when there is no exit spot or it is in deep water |
+| The glider's wing went through a "torii" on the summit | Scroll-sign stands look like gates in pictures; the summit sign is at (98, -104) | Check `world_layout.json → signs`, the bench, cairn and flag before parking anything wide (the glider is 7 m across) |
+| Raising only the moon barely lit the ground at night | Night ambient comes from the dark sky (`AMBIENT_SOURCE_SKY`) | Raise ambient energy, moon energy, exposure and the night sky colour together |
+| A Perl one-liner that inserted "→" double-encoded a whole UTF-8 file (the skill's own SKILL.md) | `perl -0pi` reads bytes; a `\x{...}` wide character upgrades the string and re-encodes every byte on output | Insert non-ASCII text with the Edit tool, or `perl -CSD -Mutf8`; keep a copy before any in-place rewrite |
