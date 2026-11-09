@@ -82,6 +82,9 @@ the project's AGENTS.md forbids concealing a known contradictory outcome in its 
   Claude's own revision; merge audit tools only (user 2026-10-12).
 - **Code and data for publication go to a new clean repository**, without AI co-author commits or handoff
   documents; the working repository stays as it is (user 2026-10-08).
+- **LaTeX in Overleaf** (advisor 2026-11-09): references only in `references.bib` (`\bibliography{references}`,
+  the SI shares it); prose one sentence per line; author details the advisor typed stay as typed; refresh before
+  editing and never overwrite or conflict with the advisor's edits. Procedure: `references/overleaf-latex.md`.
 - **Gold standard**: the user checks sampled values against the originals; Claude prepares the sample and the
   locations (advisor 2026-10-08). The user accepted the AI-assisted review of 2026-10-12 as the working basis, not
   as a signed independent audit.

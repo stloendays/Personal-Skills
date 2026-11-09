@@ -482,3 +482,9 @@ before compressing). Read it before revising a manuscript or an advisor-facing d
 - `references/agent-benchmark-reporting.md`: denominator discipline, baselines, attribution, and cross-model reporting.
 - `references/user-and-advisor-rules.md`: the user's and the advisor's standing manuscript rules, with dates and the current resolution of conflicting ones.
 - `scripts/audit_manuscript.py`: deterministic pre-export audit for common manuscript blockers.
+- **Overleaf / LaTeX sub-module** — `references/overleaf-latex.md` with `scripts/overleaf/`: read it before touching
+  an Overleaf project or the Springer Nature (sn-jnl) template. Advisor conventions (references only in
+  `references.bib`, one sentence per line), editing a shared project without overwriting the advisor (refresh and
+  hash first, OT change lists in small batches, Chrome not the hidden pane), compiling SI.tex as a second root,
+  template pitfalls. Scripts: `make_changes.py` (minimal change list), `apply_changes.js` (batched apply with hash
+  checks), `tex_sentence_lines.py` (one sentence per line, text-preserving).
