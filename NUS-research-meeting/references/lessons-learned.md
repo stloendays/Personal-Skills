@@ -14,6 +14,36 @@ For each new or revised lesson record:
 
 Do not add an unchanged queue snapshot, an untested guess, or a single unexplained symptom.
 
+## Dynamic-SMSI lessons (2026-09 onward)
+
+The lessons of the Dynamic-SMSI personal topic (stages 2-7) are kept as dated tables in
+[dynsmsi-vasp-playbook.md](dynsmsi-vasp-playbook.md), with the procedures in [dynsmsi-howto.md](dynsmsi-howto.md).
+The three most transferable ones, in this file's format:
+
+1. **An NEB final state must be the initial state's neighbouring elementary product on the same parent.**
+   - **Date and scope:** 2026-11-06 to 11-10, stage-7 NEB D (Ce2O3/CeO2) and the planned NEB B (Ce4O6/Rh).
+   - **Evidence:** D9 -> D7: VTST `dist.pl` 5.52 A, C lateral 2.35 A (CH3 crossed Ce13 to the other O), D7 on the old
+     D1 cluster; the IDPP band collapsed (image 04 H-H 1.09 A, +6.51 eV after 80 steps), and a hand-built keyframe band
+     forced the same two events. B5b -> B12: 7.92 A H-matched, C lateral 3.96 A. Rebuilt FS with only the transferred
+     H moved: D9 -> D11 1.87 A, B5b -> B13 2.24 A.
+   - **Operational rule:** run `dist.pl` (raw, H-matched, consecutive images) and the per-atom split before every NEB;
+     C lateral >= ~2 A or moving slab atoms = rebuild the FS; never hand-build images (user 2026-11-10).
+   - **Transferability:** transferable.
+2. **An oxide layer on a mismatched metal can slide rigidly late in a relaxation.**
+   - **Date and scope:** 2026-11-08/09, Ce4O6 layer on Rh(111) p(3x3).
+   - **Evidence:** B5b: 120 quiet ionic steps, then the layer slid 0.48 A in 45 steps (0.63 A final, per-atom spread
+     0.08 A, Rh top 0.01 A) and ended 0.262 eV below B2; the force criterion had accepted B0-B4 on the old registry.
+   - **Operational rule:** after each relaxation compare the layer centroid with the metal top layer; if it slid,
+     rebuild the parent and every endpoint of the model on the new registry.
+   - **Transferability:** transferable to supported films.
+3. **A scheduler can requeue an old job into a directory that already has its resume job.**
+   - **Date and scope:** 2026-11-10, Vanda after the 11-09 outage.
+   - **Evidence:** NEB C 1525494 (Rerunable, run_count 2) restarted from the old POSCARs while resume job 1535024 ran
+     in the same directory.
+   - **Operational rule:** one live job per working directory; keep the non-requeued, tracked, newest job and qdel the
+     rest; check the directory before every qsub.
+   - **Transferability:** PBS-general.
+
 ## 2026-08-11: clean CeO2(111) p(4x4)
 
 1. **Converge electrons before moving ions.** Unconverged OUTCAR energies and forces are diagnostic snapshots. Use `NSW=0` until the active geometry reaches EDIFF, then enable ionic motion. Transferable.

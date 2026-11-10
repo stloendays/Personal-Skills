@@ -1,15 +1,38 @@
 ---
 name: nus-research-meeting
-description: "Plan, run, diagnose, validate, archive, and report the user's NUS Rh-CeO2 / Dynamic-SMSI VASP work on Vanda/PBS, including the group-meeting (组会) decks and structure figures. Use for this project's CeO2 bulk or (111) slab, Rh/Rh3-CeO2 structures, CeOx layers or clusters on Rh(111), vacancies, H/CH4 adsorption, Bader/DOS work, PBS submissions, convergence failures, energy-reference definitions, personal-allocation accounting, result handoff, updates to lessons learned, and group-meeting PPT, speaker notes, parameter slides, and OVITO structure figures. Trigger on the Rh-CeO2 / ComputeChem workspace, Vanda jobs, VASP inputs/outputs, 组会 / group meeting / 汇报 decks, or requests to continue reproducing the first paper."
+description: "Plan, run, diagnose, validate, monitor, archive and report (group-meeting decks, structure figures) the user's VASP work on NUS Vanda/PBS: the Rh-CeO2 SMSI paper reproduction (CeO2 bulk/(111) slab, Rh/Rh3-CeO2, H adsorption, Bader/DOS) and the Dynamic-SMSI personal topic (CeOx layers and clusters on Rh(111) and CeO2(111), CH4 adsorption, first C-H cleavage end states, ordinary NEB and CI-NEB, dist.pl endpoint checks, the stage-7 monitor and headless takeover, resumes, queue/allocation problems). Trigger on the ComputeChem workspace, Vanda jobs, VASP inputs/outputs, NEB, or requests to continue either line."
 ---
 
-# NUS research meeting: Rh-CeO2 VASP work and group-meeting reports
+# NUS research meeting: Rh-CeO2 / Dynamic-SMSI VASP work and group-meeting reports
 
-Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction choices, live calculations, diagnostic snapshots, and validated results. Optimize for scientific validity and bounded personal-allocation use, not merely successful job completion.
+Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction choices, live calculations, diagnostic snapshots, and validated results. Optimize for scientific validity and bounded allocation use, not merely successful job completion.
+
+## Which line are you in?
+
+| Line | Local root | Read first |
+|---|---|---|
+| **Dynamic-SMSI personal topic (current work, stages 2-7)** | `D:\OneDrive - National University of Singapore\ComputeChem` (stage folders `DynSMSI_stage*`) | `ComputeChem\AGENTS.md`, then [references/dynsmsi-howto.md](references/dynsmsi-howto.md) (step-by-step procedures with commands), then [references/dynsmsi-vasp-playbook.md](references/dynsmsi-vasp-playbook.md) (all binding rules and every failure already paid for) |
+| Rh-CeO2 paper reproduction (Aug-Sep 2026) | `C:\Users\ASUS\WPSDrive\1410193611\WPS云盘\Rh-CeO2-SMSI-Junbo Tong performed` | the "Start every task" list below |
+
+For Dynamic-SMSI the howto and playbook override the older generic text below wherever they differ (for example:
+ENCUT 450, ISPIN 2 everywhere, 72 h walltime, project `CFP04-CF-046`, no stage A since 2026-11-09, energy = E0 of the
+converged relaxation for the p(3x3)/p(2x2) set, unlimited in-protocol resumes). The ten rules an agent breaks most
+often in this line:
+
+1. Report to the user in Chinese, result first, no risk tail.
+2. Before any qsub refresh the allocation silently: `ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'`; never read or print that script.
+3. Read the newest output segment (`OUTCAR_<stage>*`, newest CONTCAR), never an older one.
+4. Resume stopped relaxations and NEBs yourself with the same physics; stop and ask only for physics changes, new calculations, CI-NEB, or deletions.
+5. Intermediate magnetic states do not matter; at acceptance the final Ce3+ count must match the parent.
+6. **Before any NEB run VTST `dist.pl` on the endpoints** (raw, H-matched, image spacing) and look at which atoms move: a CH3 that moves about 2 A or more sideways means the FS is not the IS's neighbouring elementary product - rebuild the FS.
+7. **Never hand-build NEB images or keyframes**; interpolate with IDPP (`build_neb.py`).
+8. IS, FS and parent must sit on the same parent geometry/registry; check an oxide layer on Rh for a rigid slide after every relaxation.
+9. One live job per directory; 6 running jobs per user on batch_cpu; a job you stop on purpose goes into the monitor's `RETIRED`.
+10. Record every action: `SUBMISSION_stage7.txt` on Vanda and `monitor\monitor_actions.md` locally.
 
 ## Start every task
 
-1. Locate the active project root. For the known Windows checkout and Vanda paths, read [references/project-contract.md](references/project-contract.md).
+1. Locate the active project root. For the known Windows checkout and Vanda paths, read [references/project-contract.md](references/project-contract.md). For Dynamic-SMSI, follow [references/dynsmsi-howto.md](references/dynsmsi-howto.md) section 2 instead of steps 2-7 here.
 2. Read the nearest `AGENTS.md`, then the current project status and policy files if present: `reproduction/README.md`, `reproduction/RUN_POLICY.md`, the active stage's `FINAL_RESULT.md`, `RUN_STATUS.md`, and `INPUT_VALIDATION.md`.
 3. Identify the exact scientific object and requested outcome: explanation, diagnosis, input preparation, submission, monitoring, validation, or paper comparison.
 4. Recheck drift-prone state live before acting: queue, allocation authorization, executable, modules, restart files, active INCAR/POSCAR/KPOINTS, and available walltime.
@@ -17,14 +40,14 @@ Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction 
 6. Read [references/lessons-learned.md](references/lessons-learned.md) before changing optimization, restart, monitoring, or resource strategy.
 7. For the Rh/Rh3 stage, read [references/rh3-next-stage.md](references/rh3-next-stage.md) before creating structures or defining energies.
 8. For any group-meeting deck, speaker notes, parameter slide, literature screenshot, structure figure, Dropbox upload, or deliverable package, read [references/group-meeting-deck.md](references/group-meeting-deck.md) first. Its rules are the user's acceptance criteria.
-9. For any Dynamic-SMSI calculation (stages 2-7: CeOx layers/clusters on Rh(111) or CeO2(111), CH4 end states, ordinary NEB / CI-NEB, monitors), read [references/vasp-workflow-playbook.md](references/vasp-workflow-playbook.md) first: the supervisor's and the user's binding rules, the stage chain and acceptance gates, and the dated table of every failure met so far with its rule.
+9. For any Dynamic-SMSI calculation (stages 2-7: CeOx layers/clusters on Rh(111) or CeO2(111), CH4 end states, ordinary NEB / CI-NEB, monitors), follow [references/dynsmsi-howto.md](references/dynsmsi-howto.md) and read [references/vasp-workflow-playbook.md](references/vasp-workflow-playbook.md) (identical to dynsmsi-vasp-playbook.md): the supervisor's and the user's binding rules, the stage chain and acceptance gates, and the dated table of every failure met so far with its rule.
 
 ## Respect authorization and evidence boundaries
 
 - Treat read-only inspection, parsing, and local input preparation as allowed.
 - Before a new material compute stage or material additional personal-allocation spend, confirm explicit authorization in the current conversation or current project policy. Do not infer it from an older unrelated stage.
-- Never remove or add `#PBS -P` silently. Verify the allocation first.
-- Never request, store, print, or script a password. Reuse the user's configured SSH identity/session.
+- Never remove or add `#PBS -P` silently. Verify the allocation first. Codes: Dynamic-SMSI `CFP04-CF-046`, paper reproduction `CFP03-CF-126`.
+- Never request, store, print, or script a password. Reuse the user's configured SSH identity/session (`ssh vanda`). When `hpc project` asks for `amgr login`, refresh with the user's helper (`ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'`, silent, never read the script); ask the user for `ssh -tt vanda amgr login` only if the helper fails (user, 2026-09-24).
 - Keep licensed `POTCAR`, VASP binaries, WAVECAR, and CHGCAR on the authorized server unless the user explicitly requests a lawful transfer. Never place POTCAR in a synced folder, public repository, or paper supplement.
 - Treat professor-specified scientific requirements as acceptance criteria. If a requirement conflicts with available evidence, software behavior, authorization, or numerical validity, explain the conflict and propose the smallest defensible adjustment.
 
@@ -111,7 +134,7 @@ Never promote a soft-stopped or incomplete electronic segment to a converged res
 
 After a completed run or diagnosis produces a genuinely new, verified lesson:
 
-1. Update [references/lessons-learned.md](references/lessons-learned.md) in the same task.
+1. Update [references/lessons-learned.md](references/lessons-learned.md) in the same task (paper-reproduction line). For Dynamic-SMSI add a dated row to [references/dynsmsi-vasp-playbook.md](references/dynsmsi-vasp-playbook.md) and, when a procedure changes, to [references/dynsmsi-howto.md](references/dynsmsi-howto.md). These two files have identical copies in the Claude skill `~/.claude/skills/NUS-research-meeting/references/` (`vasp-workflow-playbook.md`, `dynsmsi-howto.md`): copy the edited file over its twin so both agents read the same rules.
 2. Merge with an existing rule instead of adding a duplicate.
 3. Record the date, scope, evidence, operational rule, and whether the lesson is project-specific or transferable.
 4. Update `project-contract.md`, `evidence-gates.md`, `rh3-next-stage.md`, the validator, or this file when the lesson changes an active rule.

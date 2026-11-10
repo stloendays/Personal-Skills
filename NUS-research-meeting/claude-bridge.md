@@ -28,6 +28,12 @@ project rules supersede stale historical text in older README/status files.
   same project). Codes: Rh-CeO2 paper reproduction `CFP03-CF-126`;
   Dynamic-SMSI personal topic stage 4 onward `CFP04-CF-046`. Never copy
   credentials and never silently use a personal allocation.
+- **For any Dynamic-SMSI operation, follow `references/dynsmsi-howto.md`** (step-by-step
+  procedures with exact commands: status, resume, accept, build endpoint, dist.pl
+  NEB check, NEB build/resume/review, cluster problems, records). It and the
+  playbook have identical twins in the Codex skill
+  (`dynsmsi-howto.md`, `dynsmsi-vasp-playbook.md`); after editing one, copy it
+  over the other. Project-wide entry point: `ComputeChem\AGENTS.md`.
 - **Before any Dynamic-SMSI calculation, read `references/vasp-workflow-playbook.md`**:
   the supervisor's rules (cluster = amorphous, layer = crystalline, ISPIN 2,
   ordinary NEB before CI-NEB, follow the weekly plan literally), the user's

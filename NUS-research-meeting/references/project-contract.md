@@ -27,7 +27,7 @@ Read this file for project-specific paths, frozen values, software, and current 
 ## Allocation contract
 
 - Every current Vanda CPU calculation in this project must use group project `CFP03-CF-126`; never fall back to `personal-junbotong`.
-- Before every submission or continuation, the user must personally complete `amgr login`; then run live `hpc project` and require `CFP03-CF-126`, user `junbotong`, and a positive CPU balance.
+- Before every submission or continuation, refresh the amgr session with the user's helper `ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'` (silent; never read or print the script; superseded the "user must personally complete `amgr login`" rule on 2026-09-24), then require `CFP03-CF-126`, user `junbotong`, and a positive CPU balance. Ask the user for `ssh -tt vanda amgr login` only if the helper fails.
 - Require the exact directive `#PBS -P CFP03-CF-126` in the inspected submission script and verify the post-submit PBS metadata/accounting project. Obtain explicit authorization for the particular calculation even after the allocation gate passes.
 - CN-079 twice failed before user-script execution; CN-128 was used as a temporary recovery constraint. Do not permanently pin a host without rechecking cluster health.
 
@@ -56,6 +56,23 @@ Read this file for project-specific paths, frozen values, software, and current 
 - The run passed the relaxation contract with final maximum/RMS free-atom force `0.042263136 / 0.020206478 eV/Angstrom`, seven complete force blocks, final EDIFF, intact fixed atoms, and timing footer. It used `LREAL=Auto`; treat the geometry as `VALID_RELAXED_GEOMETRY`, not its energy as `VALID_FINAL_ENERGY`.
 - The registered bare-Rh3 starting candidate for this branch is `c05_mp20194_run003_three_o_registered`, with Rh145/Rh146/Rh147 independently nearest to O71/O61/O126. It contains no H and has no Rh3 DFT result yet.
 - This branch is not coordinate-, restart-, or energy-compatible with the frozen paper-`a=5.456 Angstrom` branch. Name the branch in every run and never mix reference energies or restart files.
+
+## Dynamic-SMSI personal topic (added 2026-11-10)
+
+- Local root: `D:\OneDrive - National University of Singapore\ComputeChem`, one dated folder per stage
+  (`DynSMSI_stage2_interfaces_20260910` ... `DynSMSI_stage7_first_CH_cleavage_20261015`); shared rules in
+  `ComputeChem\AGENTS.md`.
+- Vanda: `/scratch/junbotong/Dynamic_SMSI_stage*_*/`; current stage
+  `/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/` (`inputs_3x3/`, `neb_3x3/`, `monitor/`,
+  `SUBMISSION_stage7.txt`).
+- Allocation `CFP04-CF-046` (stage 4 onward), `#PBS -l walltime=72:00:00`, watchdog 250200 s.
+- Physics contract (all new jobs): PBE+U Ce 4f Ueff 5 eV, ENCUT 450, ISPIN 2, no MAGMOM except Ce-containing NEB
+  bands (Ce 1, others 0), ISMEAR 1 / SIGMA 0.10, EDIFFG -0.02 (endpoints) / -0.05 (NEB), bottom atom at z = 0 with
+  >= 15 A vacuum, references rerun with the same settings.
+- Supervisor plan for stage 7 (2026-10-15, sizes changed 2026-10-29): first C-H cleavage of CH4 on four models;
+  ordinary NEB first, CI-NEB only on reviewed paths, then a frequency check.
+- Procedures: [dynsmsi-howto.md](dynsmsi-howto.md); rules and incident history:
+  [dynsmsi-vasp-playbook.md](dynsmsi-vasp-playbook.md).
 
 ## Current scientific boundary
 

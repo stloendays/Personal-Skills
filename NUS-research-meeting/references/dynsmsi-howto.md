@@ -1,0 +1,324 @@
+# Dynamic-SMSI on Vanda: step-by-step procedures for an agent
+
+Written 2026-11-10 for Codex and any agent that continues this project. It turns the rules in the playbook
+(`vasp-workflow-playbook.md` here, `dynsmsi-vasp-playbook.md` in the Codex skill) into procedures with exact commands.
+Follow the steps in order. When a step says **STOP and ask the user**, do not guess: write what you found and the
+decision that is needed, in Chinese, and wait.
+
+Language and tone for every message to the user: Chinese, result first, short, no risk/caveat tail
+(the user: "之后都用中文汇报"). Technical words (NEB, CI-NEB, INCAR, PBS) stay in English.
+
+---
+
+## 0. The five rules that cost the most when broken
+
+1. **Same parent, same step.** An NEB final state (FS) must be the direct product of its initial state (IS) on the
+   same parent slab/cluster: only the transferred H moves far. Check with `dist.pl` (procedure E). Two NEB D bands
+   and one planned NEB B failed this (2026-11-06 to 11-10).
+2. **No hand-made NEB paths.** Never place intermediate images or keyframes by hand ("不要用手动插值的方式做").
+   Fix the endpoints, interpolate with IDPP via `build_neb.py`.
+3. **The newest output is the truth.** Read the newest `OUTCAR_<stage>*` segment and the newest CONTCAR; old
+   segments gave a false "not converged" before (10-21).
+4. **Never mix conventions in one comparison:** same cell, same parent, same k mesh, same smearing, same ENCUT (450).
+5. **One live job per directory.** Before any `qsub`, check that the directory has no queued or running job
+   (11-10: PBS requeued an old NEB into the directory of its resume job).
+
+---
+
+## 1. Where everything is
+
+| What | Path |
+|---|---|
+| Local project root | `D:\OneDrive - National University of Singapore\ComputeChem` (shared rules: `AGENTS.md` there) |
+| Current stage (local) | `...\ComputeChem\DynSMSI_stage7_first_CH_cleavage_20261015\` |
+| Current stage (Vanda) | `/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/` |
+| Endpoint directories (Vanda) | `<stage>/inputs_3x3/<system>/` (A, B, C on Rh(111) p(3x3); D on CeO2(111) p(2x2)) |
+| NEB directories (Vanda) | `<stage>/neb_3x3/<M>_neb/` (00 = IS, 01-06 images, 07 = FS); failed bands are kept as `<M>_neb_run*` |
+| Plan and history | local `next_steps\PLAN_20261029_advisor_3x3.md` (sections 10-12 are the latest decisions) |
+| Every qsub and manual action | Vanda `<stage>/SUBMISSION_stage7.txt`; local `monitor\monitor_actions.md` |
+| Monitor | local `monitor\monitor_stage7.py` (authoritative copy; uploaded each run), state on Vanda `<stage>/monitor/state.json`, last report local `monitor\status_latest.md` |
+| Endpoint CONTCARs used for analysis | local `results\raw_3x3\<system>\CONTCAR` |
+| Builders | `build_3x3.py`, `build_D_3x3_endpoints.py`, `build_D11_D12_onD10_20261110.py`, `build_B13_fromB5b_20261110.py`, `build_neb.py` |
+| VASP binary | `/nfs/home/svu/junbotong/software/vasp/NUS_HPC_VASP/vasp_632_vtst_solpp_beef_std` |
+| VTST scripts (on PATH) | `~/opt/vtstscripts/` (`dist.pl`, `diffcon.pl`, `nebef.pl`, `nebresults.pl`, `nebbarrier.pl`) |
+| Local Python | `cfpy` (CatalystForge venv: ase, numpy, matplotlib); OVITO renders `ovpy`. On Vanda only `python3` without ase |
+| Project code | `CFP04-CF-046` (Dynamic-SMSI); `CFP03-CF-126` is the older paper reproduction |
+| Notes for the user | Notion page "计算化学｜VASP、Rh–CeO₂、表面吸附与 SMSI"; GitHub `stloendays/Computational-Chemistry` (small files only) |
+
+Model letters in stage 7 (since 2026-10-29): A = Rh(111); B = Ce4O6 layer/Rh(111); C = Ce2O3 cluster/Rh(111);
+D = Ce2O3 cluster/CeO2(111). Current pairs (2026-11-10): NEB A = A1 -> A2; NEB B = B5b -> B13; NEB C = C10 -> C9;
+NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
+
+---
+
+## 2. Start of every task (always)
+
+1. Read `ComputeChem\AGENTS.md`, then the newest section of `next_steps\PLAN_20261029_advisor_3x3.md`, then
+   `monitor\status_latest.md` and the tail of `monitor\monitor_actions.md`.
+2. Check the connection (read-only):
+   ```bash
+   ssh -o BatchMode=yes -o ConnectTimeout=15 vanda 'whoami; hostname'
+   ```
+   - The login banner may say "URGENT MAINTENANCE NOTICE". If the command still prints `junbotong`, continue.
+   - "Permission denied (publickey...)": retry once. If it fails again, Vanda is down or in maintenance. Do not touch
+     keys, do not ask for passwords; tell the user and stop.
+3. Live job list:
+   ```bash
+   ssh vanda 'qstat -u junbotong'
+   ```
+   For a queued job, `qstat -f <id> | grep comment` says why it waits ("running job limit" = the 6-job cap).
+4. Before any `qsub` (never needed for reading):
+   ```bash
+   ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'
+   ```
+   Never `cat` that script and never print its output. Require `CFP04-CF-046` in the table with a positive balance.
+
+---
+
+## 3. Procedure A: progress report
+
+1. Run the monitor once by hand (it accepts finished jobs and resumes stopped ones within protocol):
+   ```bash
+   ssh vanda 'cd /scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/monitor && python3 monitor_stage7.py'
+   ```
+   Upload the local `monitor_stage7.py` first if it was edited (`scp` it into that `monitor/` directory).
+2. Per running relaxation: ionic steps and last energy
+   `grep F= <dir>/OSZICAR | tail -2`; SCF steps in the current ionic step
+   `awk '/F=/{n=0;next}/^(DAV|RMM)/{n++}END{print n}' <dir>/OSZICAR`.
+3. Per NEB: `cd <stage>/neb_3x3/<M>_neb && nebef.pl` prints image, max force, energy, energy relative to 00.
+   Converged when every image's max force <= 0.05 eV/A (EDIFFG -0.05).
+4. Report in Chinese as two tables (finished / not finished) plus "what blocks the critical path". Never call a
+   running NEB "done"; the highest image of an ordinary NEB is an "普通 NEB 估计", not a barrier.
+
+---
+
+## 4. Procedure B: a relaxation stopped - diagnose and resume
+
+Read in this order: the job's `.o<jobid>` (lines `stage=... rc=`), `vasp_stageB_relax*.out` tail, newest OUTCAR tail.
+
+| What you see | Meaning | Action (do it yourself) |
+|---|---|---|
+| `watchdog_stop` or walltime, ionic steps written | normal 72 h stop | Resume from CONTCAR (steps below) |
+| `RELAX NOT converged` (exit 4) | NSW reached | Resume from CONTCAR |
+| `SCF NOT converged` (exit 3) or NELM hit | SCF struggle | Resume; if it repeats, raise NELM or switch ALGO (Normal <-> All, keep ALGO Normal when reading a WAVECAR) |
+| "No space left on device", "ZBRENT: fatal", "BAD TERMINATION", segfault, PBS Exit < 0 | interrupt | Resume from CONTCAR (ZBRENT twice in a row: switch to FIRE, `IBRION 3, POTIM 0, IOPT 7`) |
+| EDDDAV/ZHEGV, "not hermitian", BRMIX | SCF breakdown | Resume from CONTCAR without reading the WAVECAR (ISTART 0, ICHARG 2) or change ALGO |
+| "Error reading item", exit 2 | input error | Fix the input (often a per-species list such as LDAUL) - this is a build bug, record it |
+| No new ionic step since the last resume | stuck | **STOP and ask the user** with the evidence |
+| CH4 desorbed, dissociated by itself, H2 formed, CH3 left its site, layer slid | a physical result | Do not resume. **Report to the user** with distances |
+
+Resume steps (keep every old file; numbers N continue from `state.json` "auto_n"):
+```bash
+cd <dir>
+for f in POSCAR CONTCAR; do cp -p $f ${f}_before_rN; done
+cp CONTCAR POSCAR
+sed -e 's/^ISTART.*/ISTART = 1/' -e 's/^ICHARG.*/ICHARG = 1/' INCAR_stageB_relax > INCAR_stageB_relax_rN   # ICHARG 0 if no CHGCAR
+# job_resume_rN.pbs = job.pbs with run_stage stageB_relax_rN and '#PBS -N s7rN_<first 10 chars of name>'
+qsub job_resume_rN.pbs
+```
+Then write the new job id and `auto_n` into `state.json`, and append one line to `SUBMISSION_stage7.txt`
+(`<ISO time> [codex] <system> <jobid>: <why>`). Same ENCUT, U, ISPIN, k points, smearing, EDIFFG, fixed atoms, 72 h.
+Intermediate magnetic moments are ignored (supervisor 11-06); do not stop a job for them.
+
+---
+
+## 5. Procedure C: accept an endpoint
+
+The monitor does this automatically; check by hand when the user asks or the monitor flags something.
+All of these must hold:
+1. "reached required accuracy" in the newest `OUTCAR_stageB_relax*`.
+2. Max force on free atoms <= 0.02 eV/A (fixed atoms excluded).
+3. Fixed atoms did not move against `POSCAR_start` / the first POSCAR.
+4. Each Ce moment is ~0 (Ce4+) or ~1 (Ce3+), none between 0.3 and 0.8; |m(Rh)| <= 0.3; the final Ce3+ count equals
+   the parent's (B: 4, C: 2, D: 2 for CH4* states).
+5. Adsorbate intact (4 C-H for CH4*; 3 C-H plus the separated H for dissociated states; no H-H < 0.9 A).
+6. **Oxide layer on Rh (model B): no rigid slide.** Compute it locally with `cfpy`:
+   ```python
+   import numpy as np
+   from ase.io import read
+   from ase.geometry import find_mic
+   a, b = read('POSCAR_start'), read('CONTCAR')          # start and end of the same relaxation
+   s = a.get_chemical_symbols(); rh = [i for i, x in enumerate(s) if x == 'Rh']
+   top = [i for i in rh if a.positions[i, 2] > a.positions[rh, 2].max() - 0.5]
+   lay = [i for i, x in enumerate(s) if x in ('Ce', 'O')]
+   vl = find_mic(b.positions[lay] - a.positions[lay], a.cell)[0][:, :2].mean(0)
+   vr = find_mic(b.positions[top] - a.positions[top], a.cell)[0][:, :2].mean(0)
+   print('layer slide %.2f A' % np.linalg.norm(vl - vr))
+   ```
+   More than about 0.2 A: **STOP and report** - the parent and every endpoint of that model must be rebuilt on the
+   new registry (as B11/B13 after B5b slid 0.63 A).
+7. Energy = E0 (sigma->0) of the last ionic step of the converged relaxation. E_ads = E(CH4*) - E(parent) - E(CH4,g);
+   dE = E(FS) - E(lowest CH4* of the same model).
+
+---
+
+## 6. Procedure D: build a new endpoint
+
+1. Start from the accepted CONTCAR of the closest state on **the current parent** (`results\raw_3x3\<name>\CONTCAR`,
+   or download it). Never start from a structure on an old parent or old registry.
+2. Change as few atoms as possible. For a first C-H cleavage FS next to a CH4* state: move only the H whose C-H
+   points at the acceptor O, onto that O at 0.98 A along the O -> old H direction; leave the CH3 where it is and let
+   the relaxation decide (examples: `build_D11_D12_onD10_20261110.py`, `build_B13_fromB5b_20261110.py`).
+3. Keep atom order, selective dynamics (same fixed atoms) and the cell; bottom atom at z = 0.
+4. Inputs on Vanda: copy KPOINTS, POTCAR, POTCAR.spec from the source system; INCAR_stageB_relax from a system of the
+   same model with only the SYSTEM line changed; **rebuild LDAUL/LDAUU/LDAUJ (and MAGMOM if present) from the POSCAR
+   species line**; job.pbs = `inputs_3x3/B11_ref_fromB5b/job.pbs` with a new `#PBS -N s73_<short>` name.
+5. Electronic start: copy WAVECAR (+ CHGCAR) of the source system; ICHARG 1 with CHGCAR, ICHARG 0 with WAVECAR only;
+   ALGO Normal.
+6. Check: `dist.pl <source>/CONTCAR <new>/POSCAR` on Vanda; for a C-H cleavage FS it should be about the H move
+   (B13: 2.24 A, D11: 1.87 A).
+7. Starting a new calculation is a user decision: **ask first** unless the user already said to build it.
+   After `qsub`: SUBMISSION line, add the system to `SYSTEMS3` in `monitor_stage7.py` with its job id and kind
+   (`ref`, `ch4`, `dis`, `sup`), and to `NEB_NEXT` if it is an NEB endpoint.
+
+---
+
+## 7. Procedure E: build an ordinary NEB (only after both endpoints are accepted)
+
+### E1. Endpoint check with dist.pl (mandatory, user 2026-11-10)
+
+On Vanda, in `<stage>/inputs_3x3`:
+```bash
+dist.pl <IS>/CONTCAR <FS>/CONTCAR            # raw distance
+```
+Then build locally (E2) and check the matched pair and the images on Vanda after upload (E3):
+```bash
+cd <stage>/neb_3x3/<M>_neb
+dist.pl 00/POSCAR 07/POSCAR                  # after H matching - this is the number that counts
+for k in 0 1 2 3 4 5 6; do dist.pl 0$k/POSCAR 0$((k+1))/POSCAR; done   # should be nearly equal steps
+```
+Then which atoms carry the distance (local, `cfpy`):
+```python
+import numpy as np
+from ase.io import read
+from ase.geometry import find_mic
+I, F = read('00/POSCAR'), read('07/POSCAR'); s = I.get_chemical_symbols(); C = s.index('C')
+d = find_mic(F.positions - I.positions, I.cell)[0]
+print('C lateral %.2f  vertical %+.2f' % (np.linalg.norm(d[C, :2]), d[C, 2]))
+for i in np.argsort(-np.linalg.norm(d, axis=1))[:8]: print(i, s[i], '%.2f' % np.linalg.norm(d[i]))
+```
+Decision:
+| Result | Meaning | Action |
+|---|---|---|
+| Only the transferred H moves > 1 A, or C moves mainly down (lateral < ~1 A) | one elementary step | build the NEB |
+| C lateral >= ~2 A (CH3 goes to another site) | FS contains a CH3 migration: two steps | **do not build**; rebuild the FS next to the IS (procedure D) and tell the user |
+| Slab/layer atoms move more than a few tenths of an A | IS and FS on different parents/registries | **do not build**; re-relax the FS on the IS's parent |
+| Raw distance much larger than matched distance | only H atom order | fine, `build_neb.py` matches H |
+
+Reference numbers: A1 -> A2 4.49 A (C lateral 0.58, vertical -1.73) OK; C10 -> C9 5.79 A (0.50 / -2.38) OK;
+D9 -> D7 5.52 A (2.35 lateral) rejected; B5b -> B12 7.92 A (3.96 lateral) rejected; D9 -> D11 1.87 A OK;
+B5b -> B13 2.24 A OK. The total alone does not decide - look at the C motion.
+
+### E2. Build locally
+
+Put both accepted CONTCARs under `results\raw_3x3\<name>\CONTCAR` and a local copy of the IS input folder
+(INCAR_stageB_relax, KPOINTS) under some `<inputs dir>\<IS>\`. Then:
+```powershell
+cfpy build_neb.py --pair <M> <IS> <FS> --raw results\raw_3x3 --out next_steps\neb_3x3 --inputs <inputs dir>
+```
+It matches the H atoms (the C-H that points at the acceptor breaks), unwraps, interpolates 6 images by IDPP, writes
+INCAR (relaxation INCAR + IMAGES 6, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3, POTIM 0, IOPT 7, EDIFFG -0.05,
+NSW 500, ISTART 0, ICHARG 2, LCHARG .FALSE., KPAR 2, NCORE 6), KPOINTS, ENDPOINTS, job_neb.pbs (2 nodes, 72 h), and
+prints the largest moves and the shortest atom pair in the images. Shortest pair < 0.9 A: **stop**, the endpoints are
+wrong.
+
+### E3. Stage on Vanda and submit
+
+```bash
+S=/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015
+test -e $S/neb_3x3/<M>_neb && echo "exists - archive it first, never overwrite"
+# upload next_steps/neb_3x3/<M>_neb and neb_profile.py (scp -r), then on Vanda:
+cd $S/neb_3x3/<M>_neb
+cp ../../inputs_3x3/<IS>/POTCAR .
+cp "$(ls -t ../../inputs_3x3/<IS>/OUTCAR_stageB_relax* | head -1)" 00/OUTCAR
+cp "$(ls -t ../../inputs_3x3/<FS>/OUTCAR_stageB_relax* | head -1)" 07/OUTCAR
+# Ce-containing band: MAGMOM 1 on every Ce, 0 elsewhere, in POSCAR species order
+sp=($(sed -n 6p 00/POSCAR)); nn=($(sed -n 7p 00/POSCAR)); mg=''
+for i in "${!sp[@]}"; do v=0; [ "${sp[$i]}" = Ce ] && v=1; mg="$mg ${nn[$i]}*$v"; done
+sed -i '/^MAGMOM/d' INCAR; echo "MAGMOM =$mg" >> INCAR
+touch STAGEA_DONE                      # stage A is not run (user 11-09)
+qstat -u junbotong                     # rule 5: nothing else may run in this directory
+qsub job_neb.pbs
+```
+Record the dist.pl numbers and the job id in SUBMISSION, and add the path to `NEB3` in `monitor_stage7.py`.
+Images start from scratch: never copy endpoint WAVECARs into the images (10-26: far images exploded).
+
+---
+
+## 8. Procedure F: NEB stopped unconverged
+
+The monitor's `neb_resume` does this; by hand:
+```bash
+cd <stage>/neb_3x3/<M>_neb
+for k in 01 02 03 04 05 06; do (cd $k && for f in POSCAR CONTCAR OUTCAR OSZICAR; do [ -e $f ] && cp -p $f ${f}_before_rN; done; cp CONTCAR POSCAR); done
+[ -e vasp_neb.out ] && cp -p vasp_neb.out vasp_neb.out_before_rN; touch STAGEA_DONE
+qsub job_neb.pbs
+```
+Same INCAR. Before resuming, look at the profile (`nebef.pl`): an image far above its neighbours (several eV) or an
+H-H distance < 1.2 A in an image means the band itself is wrong - **stop and report**, go back to E1, never patch the
+band by hand.
+
+---
+
+## 9. Procedure G: NEB converged - review, then ask
+
+1. `nebef.pl` and `nebresults.pl` in the NEB directory; energy profile relative to 00.
+2. Path continuity: consecutive-image `dist.pl` roughly equal; no atom jumps.
+3. Final Ce3+ count of every image (OUTCAR magnetization block) and the largest C/H moment.
+4. Report to the user: highest image (普通 NEB 估计), dE, anything odd. **CI-NEB is the user's/supervisor's decision**
+   (supervisor 10-15 plan): never start it yourself. When approved: resume from the image CONTCARs with
+   `LCLIMB = .TRUE.`, then a frequency check of the climbing image (exactly one imaginary mode along the C-H stretch).
+
+---
+
+## 10. Procedure H: cluster problems
+
+| Situation | Action |
+|---|---|
+| Job held ("H", "too many failed attempts", Exit -10, no output) | `qrls <id>`; if that fails, `qdel` and resubmit unchanged |
+| Queued with "running job limit" | 6 running jobs per user. List which running jobs are not on the critical path and **ask the user** before stopping any. After stopping, check that PBS started the intended job (it starts by submission order; a job that ran ~1 min can be qdel'ed and resubmitted to the back) |
+| Two jobs in one directory | keep the non-requeued (`run_count` 1), state-tracked, newest job; `qdel` the other (the monitor's `dup_jobs` does this) |
+| A job you stopped on purpose | add it to `RETIRED` in `monitor_stage7.py`, otherwise the monitor resumes it |
+| "No space left on device" | check `df -h /scratch` (cluster-wide) and `hpc space` (own quota). Cluster-wide full: wait, then resume |
+| home over 40 G | kills every running job: move large files from home to /scratch at once |
+| Maintenance banner and "Permission denied" | Vanda is down; retry later or leave a local watcher that retries every 10 min |
+| Running job's walltime | can only be shortened, never extended - never `qalter` it |
+
+---
+
+## 11. Records (every action)
+
+1. One line in Vanda `SUBMISSION_stage7.txt`: `<ISO time> [codex] <system> <jobid>: <what and why>`.
+2. A short dated section in local `monitor\monitor_actions.md`.
+3. A decision or result that changes the plan: a dated section at the end of `next_steps\PLAN_20261029_advisor_3x3.md`.
+4. Milestones (a model's endpoints done, an NEB converged, a rule changed): the Notion page and GitHub, only small
+   files (no POTCAR, WAVECAR, CHGCAR, OUTCAR).
+5. A new verified lesson: add a dated row to the playbook (both copies) and, if it changes a procedure, to this file.
+
+---
+
+## 12. Do yourself vs ask
+
+- **Do yourself:** status checks, monitor runs, resumes and resubmits with the same physics, `qrls`/`qdel` of held or
+  duplicate jobs, ALGO/NELM/mixing changes to get SCF through, records.
+- **Ask the user first:** a new calculation (new endpoint, new NEB), stopping a job that is not a duplicate, any
+  change of physics (ENCUT, U, ISPIN, MAGMOM rule, k points, smearing, cell, fixed atoms), CI-NEB, deleting data,
+  uploading to Dropbox.
+- **Never:** hand-built NEB images, mixing parents/registries/cells in one energy, extending walltime, reading or
+  printing `hpc_login.sh`, credentials of any kind.
+
+---
+
+## 13. Two worked examples to recognise the pattern
+
+**NEB D (2026-11-06 to 11-10).** IS D9: CH4 above Ce13, breaking C-H points at O38 (2.85 A). FS D7: H on O38, but
+the CH3 on O40 across Ce13. dist.pl 5.52 A, C lateral 2.35 A, and D7 sat on the old D1 cluster (Ce13-O39 2.11 vs
+2.03 A in D10). IDPP band: image 04 H-H 1.09 A, +6.51 eV after 80 steps. A hand-built band forced the same two steps
+and was stopped. Fix: D11 = D9 with only H45 moved onto O38 (dist.pl 1.87 A), NEB D = D9 -> D11; D12 = D7's
+CH3O* + OH* rebuilt on D10.
+
+**Model B layer slide (2026-11-08/09).** B5b (CH4* on the B2 slab) relaxed 120 quiet steps, then between steps 121
+and 166 the whole Ce4O6 layer slid 0.48 A (0.63 A at the end) and the energy fell 0.26 eV below B2; the interface O42
+moved onto an Rh top site. B0-B4 were therefore on a shallow local minimum. Fix: B11 = B5b without CH4 as the new
+parent, B13 = B5b with only H50 moved onto O45 as the FS (dist.pl 2.24 A); B12 (B4 shifted onto the new registry)
+kept only as the CH3O* + OH* state because B5b -> B12 moves the CH3 3.96 A sideways.
