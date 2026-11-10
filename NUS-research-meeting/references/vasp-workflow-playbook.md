@@ -139,6 +139,8 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
 | With MAGMOM Ce 1 but ALGO Normal / NELM 300 the Ce images still did not converge: B01-04 hit NELM, moments drifted 4 -> 2.7-3.8; C 0.6-1.6 instead of 2 (8 h lost) | **Ce-containing NEB = two steps in one job** (`neb_two_step_20261027.sh`, user 2026-10-27): stage A on all images with the endpoint's `INCAR_stageA_spinSP` + IMAGES 6 + the NEB layout (KPAR 2 / NCORE 6) + MAGMOM, IBRION -1 / NSW 0, one ISTART 1 resume round if NELM is hit; `STAGEA_DONE` marker; then the NEB with ISTART 1 / ICHARG 0 reading each image's own WAVECAR (same geometry and layout, so it reads cleanly). IMAGES with IBRION -1 runs the six single points in parallel |
 | A 2-node NEB was put on system hold ("too many failed attempts", Exit -10, run_count 21, no output) | Node-side failure: users cannot `qrls -h s`; qdel and resubmit unchanged (the monitor now does this when VASP never started) |
 | The stage monitor did not know NEB jobs | `monitor_stage7.py` NEB section: state, profile, LSTOP auto-resume (image CONTCAR -> POSCAR, backups `_rN`, <= 4), mark converged bands "待路径审查"; never starts CI-NEB |
+| 11-06/11-09 NEB D (D9 -> D7) failed twice: the IDPP band collapsed (image 04 H-H 1.09 A, +6.51 eV after 80 steps), then a hand-built two-keyframe band forced the same path. Cause: the FS was not the IS's neighbouring elementary product - the CH3 crossed Ce13 to the other O (C lateral 2.35 A, dist.pl IS-FS 5.52 A) - and D7 sat on another cluster geometry (old D1 parent) | **Endpoint check with `dist.pl` before every NEB (user 2026-11-10, see the NEB build checklist below). Never hand-build keyframes or interpolate by hand (user 2026-11-10: "不要用手动插值的方式做")**: fix the FS instead (D11 = D9 with only the transferred H moved, dist.pl 1.87 A) and interpolate with `build_neb.py` (IDPP) |
+| 11-10 dist.pl on the planned NEB B (B5b -> B12): 8.53 A raw, 7.92 A after H matching, C lateral 3.96 A - the same CH3-migration pattern as D9 -> D7 | Flag such a pair before building; do not submit it as a first C-H cleavage band |
 
 ### Connectivity and cluster
 
@@ -165,6 +167,25 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
 - **NEB build** (`build_neb.py`): match the FS H atoms onto the IS H by minimum summed displacement, unwrap in-plane,
   6 IDPP images, endpoint OUTCARs (newest relaxation segment, same ISMEAR 1) in 00/ and 07/. Report the largest atom
   moves (B: the transferred H travels 4.3 A) and the shortest pair in the images (< 0.9 A = overlap).
+- **NEB endpoint check with VTST `dist.pl` (user 2026-11-10, mandatory for every NEB).** `dist.pl` is on PATH on
+  Vanda (`~/opt/vtstscripts/dist.pl`); it prints the total mass-unweighted distance sqrt(sum |dr_i|^2) between two
+  POSCAR/CONTCAR files, minimum image per atom, atom i against atom i. Run it on Vanda and put the numbers in the
+  build report and in `SUBMISSION_*.txt`:
+  1. `dist.pl <IS>/CONTCAR <FS>/CONTCAR` on the raw endpoints, then `dist.pl 00/POSCAR 07/POSCAR` after the H
+     matching. Atom order matters: A1 -> A2 is 6.08 A raw and 4.49 A matched, so judge the matched value.
+  2. Image spacing: `for k in 0 1 2 3 4 5 6; do dist.pl 0$k/POSCAR 0$((k+1))/POSCAR; done`. IDPP gives equal steps
+     (NEB D run 1: 0.79 A each); a jump between two neighbours means an atom swap or a wrap.
+  3. Which atoms carry the distance (ase per-atom minimum-image displacement, or `diffcon.pl`). For a first C-H
+     cleavage only the transferred H travels far and the C mainly drops onto the site below it: A1 -> A2 C lateral
+     0.58 A / vertical -1.73 A, C10 -> C9 lateral 0.50 / -2.38 A, D9 -> D11 only H45 moves (1.87 A).
+     **C lateral motion of about 2 A or more means the FS also contains a CH3 migration** (D9 -> D7 2.35 A,
+     B5b -> B12 3.96 A): two events, not one elementary step. Rebuild the FS next to the IS (move only the
+     transferred H onto its acceptor, keep the CH3 above its own site, relax) instead of forcing the band.
+  4. Slab/layer atoms must stay put (same parent, same registry or cluster geometry). A slab contribution of more than
+     a few tenths of an angstrom (D7: 2.33 A summed, max 0.50; B12: layer 0.98 A) means the endpoints sit on
+     different parents: re-relax the FS on the IS's parent first.
+  Only a pair that passes 1-4 goes to `build_neb.py`; when the IDPP band misbehaves, go back to this check, never to
+  hand-made keyframes.
 - **NEB INCAR:** the model's own relaxation INCAR plus IMAGES 6, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3,
   POTIM 0, IOPT 7, EDIFFG -0.05, NSW 500, LCHARG .FALSE.; VTST binary
   `vasp_632_vtst_solpp_beef_std`; VTST perl scripts on PATH (`nebef.pl`, `nebresults.pl`; no gnuplot).

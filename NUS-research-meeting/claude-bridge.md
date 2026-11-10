@@ -36,6 +36,13 @@ project rules supersede stale historical text in older README/status files.
   with the same settings, CFP04-CF-046), the standard A/B/C stage chain and
   acceptance gates, and the dated table of every SCF, geometry, script,
   monitor, NEB and connectivity failure with the rule it produced.
+- **Every NEB starts with a VTST `dist.pl` endpoint check on Vanda** (user
+  2026-11-10): raw and H-matched IS-FS distance, image spacing, and which atoms
+  carry it (playbook "NEB endpoint check"). For a first C-H cleavage only the
+  transferred H may travel far; a CH3 that moves about 2 A or more sideways
+  (D9 -> D7, B5b -> B12) means the FS is not the neighbouring elementary
+  product - rebuild the FS, interpolate with IDPP (`build_neb.py`), and never
+  hand-build keyframes or interpolate by hand.
 - Read-only diagnosis is allowed. Submission/continuation needs the user's
   authority for the particular calculation and all live gates.
 - New project PBS scripts use 72 hours walltime with the watchdog at 250200 s
