@@ -1,5 +1,11 @@
 # Token-saving toolbox (2026-10-27)
 
+## Desktop tools added 2026-11-15
+
+- [`cdesktop-launcher/`](cdesktop-launcher/README.md): cdesktop + API-YES one-click entry, duplicate-launch prevention, health checks, Claude update helper, context wrapper and backup-preserving installer. ZIP on Baidu and GitHub release `tools-2026.11.15`.
+- [`baidu-token-manager/`](baidu-token-manager/README.md): personal authorization and token import, plus own-app device authorization and scheduled automatic refresh. All five source files are included; runtime secrets remain local.
+- [`../nus-fetch/`](../nus-fetch/README.md): the existing skill now includes the complete current downloader source under `tool/`. The earlier NUS Library GUI/MCP is already in `mcp/nus-library-mcp`.
+
 **Origin.** A 60-day audit of Claude Code transcripts (166 sessions) found two main token sinks:
 - reading images: 4,758 reads, about 6 M tokens; one figure was read 20 times unchanged;
 - rewriting the same scripts for every stage or episode: about 18 k lines of near-duplicate monitors, deck builders

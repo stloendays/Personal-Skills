@@ -1,0 +1,4 @@
+requests==2.34.2
+playwright==1.63.0
+pypdf==6.19.0
+keyring==25.7.0

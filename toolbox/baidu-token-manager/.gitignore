@@ -1,0 +1,5 @@
+secrets.json
+personal_token.json
+status.json
+active_mode.txt
+*.log

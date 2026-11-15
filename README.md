@@ -2,7 +2,17 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-Last synchronized: 2026-10-26
+Latest tool archive: 2026-11-15 — [`tools-2026.11.15`](https://github.com/stloendays/Personal-Skills/releases/tag/tools-2026.11.15).
+
+## Desktop tools (2026-11-15)
+
+| Tool | Source and instructions | Distribution |
+|---|---|---|
+| cdesktop + API-YES startup launcher | [`toolbox/cdesktop-launcher`](toolbox/cdesktop-launcher/README.md): desktop entry, startup/update checks, context wrapper and installer | GitHub release attachment and Baidu `/Personal-Skills/releases/tools-2026.11.15/cdesktop-launcher-2026.11.15.zip` |
+| NUS paper downloader | [`nus-fetch/tool`](nus-fetch/README.md): complete current Python downloader source, menu, pinned dependencies and regression tests | Git source; the existing [`mcp/nus-library-mcp`](mcp/nus-library-mcp/README.md) GUI/MCP remains available |
+| Baidu token manager | [`toolbox/baidu-token-manager`](toolbox/baidu-token-manager/README.md): personal web authorization/import and own-app automatic refresh | Five Windows source files; local credentials and tokens excluded |
+
+Release verification and contents: [`toolbox/releases/tools-2026.11.15.md`](toolbox/releases/tools-2026.11.15.md).
 
 ## Global coding rules (2026-10-26)
 
