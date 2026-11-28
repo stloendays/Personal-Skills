@@ -26,6 +26,7 @@ Scripts and hooks that replace recurring manual routines (image checks, VASP sta
 
 | Skill | Purpose | Home | Status |
 |---|---|---|---|
+| [`quiet-mail-forms`](quiet-mail-forms/SKILL.md) | Background Outlook cache search and compact web-form completion without taking the mouse or keyboard. | Codex | Active |
 | `dropbox-artifact-roundtrip` | Evidence-gated Dropbox cloud binary editing (PPTX/DOCX/PDF): newest-file resolution, raw-byte handoff, figure citations, validation, safe upload, and incident-based troubleshooting without assuming a local PC. | ChatGPT / Codex | Active |
 | `junbo-author-profile` | Junbo Tong's publication name, affiliation (National University of Singapore) and ORCID iD 0009-0006-5158-3471, with ready formats for manuscript author blocks, LaTeX, `CITATION.cff`, Zenodo and BibTeX; email kept out of public repositories. | Claude Code / Codex | Active |
 | `junbo-cv-tailor` | Role-specific CV/resume generation and audit using Junbo's evidence database and mandatory formatting/content rules. | ChatGPT | Active |
