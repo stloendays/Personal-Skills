@@ -2,96 +2,95 @@
 
 Run every gate before calling a CV final. If any gate fails, revise before delivery.
 
-## 1. Evidence gate
+## Evidence gate
+- Trace every date, metric, method, instrument, software package, publication status, and result to current evidence.
+- Keep code-backed, document-backed, user-confirmed, and user-confirmed-project distinct internally.
+- Do not promote literature benchmarks, targets, intended methods, or planned workstreams into achieved results.
+- When cache and GitHub conflict, the current canonical GitHub record wins.
 
-- Can every date, metric, method, instrument, software package, publication status, and result be traced to current evidence?
-- Are `code-backed`, `document-backed`, `user-confirmed`, and `user-confirmed-project` kept distinct internally?
-- Did any literature benchmark, target, intended method, or planned workstream get promoted into an achieved result? If yes, remove or qualify it.
-- If a cached reference conflicts with current GitHub evidence, did the current canonical record win?
+## JD gate
+- Every visible project/experience must prove at least one important hiring signal for this specific role.
+- Put the strongest role-relevant signals in the upper half of the page.
+- Rewrite repeated projects for the target role; do not copy one unchanged bullet set across materially different industries.
 
-## 2. JD gate
-
-For each visible project/experience, answer: why is this here for this specific role?
-
-- Does each entry prove at least one important hiring signal?
-- Are the strongest role-relevant signals visible in the upper half of the page?
-- Has the same project been rewritten around this role rather than copied unchanged from a materially different industry CV?
-
-## 3. Overlap gate
-
+## Overlap gate
 - Consult the project relationship graph.
-- Are parent/submodule entries double-counted?
-- Are two `overlaps_with` projects consuming space to prove the same capability?
-- Does every retained project add a distinct hiring signal?
-- Are `supports`/`methodologically_complements` pairings being used to broaden evidence rather than duplicate it?
+- Do not double-count parent/submodule entries.
+- Avoid giving two overlaps_with projects full-size space to prove the same capability.
+- Keep only entries that add a distinct hiring signal.
+- Use supports and methodologically_complements pairings when they broaden evidence rather than duplicate it.
 
-## 4. Acronym gate
-
-Scan the entire document in visible reading order and apply audience-aware acronym control.
-
-- Are widely recognized, unambiguous field-standard abbreviations kept concise where expansion adds no value (for example, `RMSE` or `XRD` in an appropriate technical context)?
-- Are uncommon, ambiguous, internal, role-specific, or cross-domain acronyms expanded once at first visible use?
-- Is every later occurrence of an expanded acronym reduced to the acronym only?
-- Is any acronym expanded twice in different sections? Remove the duplicate expansion.
-- Would a likely recruiter misread or fail to decode any abbreviation that matters to understanding the work? Expand only those terms.
-
-## 5. Education gate
-
+## Acronym gate
+- Scan the full document in visible reading order.
+- Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them.
+- Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as Full Term (ABC); use the acronym thereafter.
+- When audience familiarity is uncertain, expand once. Remove duplicate expansions and apply the same decision consistently across the document.
+## Education gate
 - NUS is current/active, not incoming.
-- UNNC shows `Overall Average: 64/100` unless explicitly omitted.
+- UNNC shows no average/GPA line (release-blocking if present).
 - No invented or legacy 4.0 GPA is shown.
-- Exactly one role-appropriate undergraduate major label is used.
-- `Language: English (IELTS 7.0), Mandarin (Professional)` appears as its own line in a general English CV.
+- Use exactly one role-appropriate undergraduate major label.
+- Language: English (IELTS 7.0), Mandarin (Native) appears as its own line in a general English CV.
 - Coursework uses only verified formal titles and normally stays within 3-6 modules.
+- Omit internal module codes (e.g. `CHEE3030`, `CHEE3031`); display course titles only unless explicitly requested.
 
-## 6. Typography and layout gate
+## Header and contact gate
+- Do not display a personal location field (city/country) anywhere on an employment/internship CV unless the user explicitly requests it or a mandatory employer template requires it.
+- If email and LinkedIn are shown, both are real clickable hyperlinks: email uses `mailto:<email>` and LinkedIn uses the full HTTPS profile URL.
+- Verify the visible link text remains readable and ATS-extractable.
 
+## Typography and layout gate
 - Exactly one A4 page unless a longer academic CV was requested.
 - All visible body/informational text is at least 10 pt.
 - Entry title / organization / date rows are at least 11 pt.
-- Contact/location/availability text is at least 10 pt.
+- Contact/availability text is at least 10 pt.
 - Dates are consistently right-aligned.
 - Descriptive body paragraphs and experience/research/project/internship bullets are truly justified.
 - Headings, title/date rows, contact lines, compact Technical Skills lines, and short labels are not force-justified.
 - Only major section headings have full-width rules.
 - No individual entry or bullet has its own separator rule.
 - No clipping, overlap, abnormal word spacing, or large unused lower-third whitespace.
-- Overflow was solved by content prioritization and spacing, not by shrinking below the font floor.
+- No orphan wraps: `scripts/check_orphans.py <cv.pdf>` reports `orphans: 0`; fix by merging, cutting or splitting, never by shrinking fonts (release-blocking).
+- Overflow is solved by prioritization and spacing, not by shrinking below the font floor.
 
-## 7. HR 10-second gate
-
-At thumbnail/quick-scan level, can a recruiter identify:
-
+## HR 10-second gate
+A recruiter should identify within a quick scan:
 1. Junbo Tong.
-2. The role-specific positioning.
+2. Role-specific positioning.
 3. Education/current status.
 4. Three to five strongest relevant signals.
-5. At least several quantified outcomes.
+5. Several quantified outcomes.
 
-If the page looks like a keyword inventory or requires technical decoding to understand what was actually done, rewrite it.
+If the page looks like a keyword inventory or requires technical decoding to understand the work, rewrite it.
 
-## 8. Technical Skills gate
+## Role-title gate
+- The UNNC Research Assistant role remains under `INTERNSHIPS` but its visible title is exactly `Research Assistant`, not `Research Assistant Internship`.
+- Other internship titles follow the standard internship naming rule.
 
+## Technical Skills gate
 - Each line contains peer-level concepts.
-- No parent/child flattening such as `Python | pandas`, `DFT | VASP`, or `CFD | ANSYS Fluent`.
+- No parent/child flattening such as Python | pandas, DFT | VASP, or CFD | ANSYS Fluent.
 - No duplicate skill across categories without independent JD value.
-- No TypeScript, Git, Bash/Shell, or GitHub repository URL.
+- No TypeScript, Git, or Bash/Shell; no GitHub URL in the header (project-entry links allowed).
+- No Microsoft Excel skill or CV selling-point mention unless the user explicitly requests a role-specific exception.
+- NUS end date is `Jun 2027` or `Dec 2027` (matches the README's stated target logic); `Oct 2027` / `Jun 2028` are release-blocking.
 
-## 9. Publication and award gate
+## Exclusion gate
+- The Tony Edge LLM Gateway project does not appear anywhere on the CV (release-blocking).
 
+## Publication and award gate
 - Every publication has a real or faithful shortened title.
 - Every award/competition includes the competition name and Junbo's own project/topic/title.
 - Submission/participation records are not mislabeled as awards.
 - Publication status matches the current canonical record.
 
-## 10. Artifact gate
-
+## Artifact gate
 For DOCX/PDF final outputs:
-
 - Render and visually inspect the full page.
 - Verify ATS/text extraction reading order.
 - Verify no clipping/overlap and that justified text survives export.
 - Inspect run-level font sizes; no informational text below 10 pt.
 - Confirm the editable source and final PDF match materially.
+- Verify that email and LinkedIn hyperlinks exist and point to the correct mailto/HTTPS targets.
 
 A document that merely fits on one page is not final until all gates pass.
