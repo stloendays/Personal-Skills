@@ -15,7 +15,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
 
 ## 2. Retrieve canonical evidence and resolve conflicts
 
-Prefer the connected GitHub repository `stloendays/Database` as the source of truth. For a final CV, read the current versions of:
+Prefer the connected GitHub repository `stloendays/Database` as the source of truth. Read `DATABASE_ARCHITECTURE.md` for the repository authority hierarchy. For a final CV, read the current versions of:
 
 - `50_CV数据库/README.md`
 - `50_CV数据库/PERSONAL_PROFILE.md`
@@ -39,7 +39,7 @@ Apply this precedence when records conflict:
 5. Skill reference caches.
 6. Historical CVs, old standalone standards, and archived artifacts.
 
-Use content recency and explicit `updated`/superseded notes to resolve legacy conflicts. Do not revive an older value merely because it appears in a standalone file. In particular, current undergraduate display is `Overall Average: 64/100`; do not use the legacy `GPA: 3.5/4.0` rule unless a newer explicit user correction supersedes the current profile.
+Use content recency and explicit `updated`/superseded notes to resolve legacy conflicts. Do not revive an older value merely because it appears in a standalone file. In particular, the current global rule is to omit the undergraduate average and GPA from CVs. Both `64/100` and the legacy `3.5/4.0` value are excluded from CV education display.
 
 ## 3. Classify evidence before using it
 
@@ -56,7 +56,7 @@ Never convert literature benchmarks, project targets, planned workstreams, or in
 
 Rank candidate evidence by direct JD relevance, evidence strength, uniqueness, quantified outcome, and recency.
 
-Consult the project relationship graph before selecting entries. Treat `contains/submodule_of`, `supports`, `parallel_to`, `methodologically_complements`, `overlaps_with`, `publication_of/output_of`, and `umbrella_cluster` as retrieval/de-duplication signals. Do not present database-structured relationships as historical facts unless separately supported.
+Consult the project relationship graph before selecting entries. Treat `contains/submodule_of`, `supports`, `parallel_to`, `methodologically_complements`, `overlaps_with`, `publication_of/output_of`, and `umbrella_cluster` as retrieval/de-duplication signals. Treat `potentially-overlaps` as an unverified review flag and `relationship-unresolved` as a review state, not a confirmed relationship. Do not present database-structured relationships as historical facts unless separately supported.
 
 Prefer complementary evidence that closes different JD gaps. Do not fill one page with multiple entries proving the same hiring signal. Parent projects and their submodules count as one project family for overlap control.
 
@@ -99,9 +99,9 @@ Maintain a lightweight acronym registry across the visible CV, but do **not** fo
 
 - NUS M.Sc. by Research in Chemistry is current/active from Aug 2026; do not describe it as incoming.
 - Keep Education in the upper part of the page.
-- For UNNC, default to `Overall Average: 64/100`; never invent or convert a 4.0 GPA.
+- For UNNC, omit the undergraduate average and GPA from CVs; do not display `64/100` or `3.5/4.0`.
 - Use one user-confirmed undergraduate major display variant according to the target role: `Chemical Engineering` or `Chemical and Environment Engineering`. Do not show both in one Education entry.
-- General English CVs must show `Language: English (IELTS 7.0), Mandarin (Professional)` as a dedicated standalone line in Education, not merged into another metadata sentence.
+- General English CVs must show `Language: English (IELTS 7.0), Mandarin (Native)` as a dedicated standalone line in Education, not merged into another metadata sentence.
 - Use only verified formal module titles from the Master Coursework Inventory. Normally show 3-6 modules maximum on a one-page CV.
 
 ## 9. Apply publication/competition rules
