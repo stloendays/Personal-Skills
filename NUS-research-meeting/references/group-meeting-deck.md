@@ -73,6 +73,56 @@ interpreters above by absolute path.
   - Avoid em dashes and semicolons. Split the sentence instead.
 - **Legend pieces** are grouped into one object (2026-09-02).
 
+## Layout exemplars: match these slides (user, 2026-12-03)
+
+The user rejected Codex's 3 December redraws as ugly and asked that the earlier slides serve as the model:
+"很丑，颜色很差……区分都不明显，图案也很花哨"; "看看 claude 以前做的组会的图，比你好看很多"; "标题要加粗";
+"时间啥的也不要加啊". Before drawing any group-meeting figure or slide, open these PNGs, then copy their layout and
+the plotting code that made them (`DynSMSI_stage7_first_CH_cleavage_20261015\组会_20261123_written\build_written_20261123.py`:
+`fig_png`, `s_A_profile`, `s_B_profile` and the four-path overview).
+
+| Exemplar (folder `exemplars/`) | Slide kind | What to copy |
+|---|---|---|
+| `good_20261123_slide09.png` | one NEB energy profile + key-value panel | Solid model-coloured line with filled markers. The ordinary NEB is a thin grey dashed reference. Only the barrier is in red bold. The right panel has navy bold headings over plain key values. |
+| `good_20261123_slide16.png` | energy + distances, two panels | The same Image axis on both panels. One colour and one marker per distance. A navy-bold lead phrase in the key-fact line, then plain text, with the single key number in red bold. One concluding sentence at the bottom. |
+| `good_20261123_slide22.png` | a running band against a converged reference | Status goes in the title ("ordinary NEB (running)") and in the key-fact line ("Step 53, not converged: Fmax 0.84 eV/Å"). The reference band is drawn faded. |
+| `good_20261123_slide31.png` | all models on one plot | Model colours A/B/C/D. The legend sits outside on the right and uses full chemical names. Converged bands are solid with filled markers, and a running band is dashed with open markers. |
+| `good_20261123_slide10.png` | band images in a row | Bold header above each image. The energy is bold beside the structure, with three or four named distances below it. |
+| `rejected_20261203_slide22.png`, `rejected_20261203_slide31.png` | **do not copy** | See the list of faults below. |
+
+**Figure style** (all from `fig_png` in the 23 Nov builder):
+- Arial 16, ticks pointing in, frameless legend, axes line 1.0, zero line `#888888` at 0.8.
+- Converged or main data: solid line `lw 2.2`, filled markers `ms 9` with a thin black edge (`mec k`, `mew 0.6`).
+- Running band: dashed line, open markers (`mfc white`) in the model colour.
+- Reference band: thin, faded (`alpha ≈ 0.55`) or grey dashed.
+- Model colours: A `#1F4E9A`, B `#C0392B`, C `#1E8449`, D `#7D3C98`.
+- Distances: C–H charcoal `#2C2C2C`, H–O purple `#7D3C98`, C–Ce ochre `#B7950B`, C–O or C–Rh in the model colour.
+- Each series gets its own marker shape.
+- x axis is "Image" with ticks IS, 1 … FS. y axis is "E − E(IS) (eV)". The right panel shows a physical observable, normally distances.
+- Annotate only the values the slide talks about. The one key value is red bold `#E00000`; the others are ink or the series colour, at 14–15 pt.
+- Two routes of the same model are told apart by two strong, clearly different colours and different marker shapes. Line dashes alone do not do it.
+- Check the result at projection size and in grayscale.
+
+**Slide text:**
+- Title 32 pt bold navy `#003576`, with the full system name ("Model C, Ce₂O₃ cluster/Rh(111): …").
+- Panel and image headers bold.
+- Key-fact line 17 pt: navy bold lead phrase, plain body, the key number red bold.
+- Concluding sentence 20 pt, plain.
+
+**Faults in the rejected 3 December pair. Never repeat them:**
+- Snapshot time on the slide ("3 Dec, 11:28 SGT"). No dates, clock times or time zones on result slides. The ionic
+  step number may stay when it identifies the band ("Step 176, not converged").
+- A caveat sentence as the conclusion ("Peak energies are provisional…"). State the status as a fact in the title or
+  key-fact line, as slide 22 of 23 Nov does.
+- Dotted grey against dashed green, both with open circles: low contrast and busy. Use solid lines with filled markers
+  for the main data.
+- Unfamiliar axes for a meeting audience ("Path length from initial state (Å)", "Ionic steps relative to snapshot",
+  "Fractional image index"). Use Image IS … FS. When two bands have different image counts, draw them on separate
+  panels or on a normalized axis that keeps the IS and FS labels.
+- A force-history panel where the audience expects geometry. Plot distances unless the user asks for convergence.
+- An all-bold key-fact line with "|" separators. Keep the structure of the lead phrase, plain text, and one red number.
+- Shorthand in the legend ("Layer/Rh", "Radical · endpoints", "step 176"). Use the chemical names.
+
 ## Speaker notes (备注 / 批注)
 
 Write the speaker notes by default, without being asked (2026-09-08).
