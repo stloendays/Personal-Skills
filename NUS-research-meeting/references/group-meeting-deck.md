@@ -108,6 +108,25 @@ the plotting code that made them (`DynSMSI_stage7_first_CH_cleavage_20261015\组
   `#2C2C2C` with squares. The two differ in grayscale too.
 - Check the result at projection size and in grayscale.
 
+**Palettes: pick one of these four, never improvise** (user, 2026-12-03: "配色什么的也要给几组推荐，目前我不喜欢他的").
+All four are rendered on the same Stage 7 data in `exemplars/palettes_sheet.png`, with a grayscale copy in
+`palettes_sheet_gray.png`. Each sheet has three panels: the four models, the two C routes, and the distances. The
+script that drew them is `scripts/palette_preview.py`, and its `PALETTES` dict holds the exact values. Use one
+palette for the whole deck.
+
+| # | Name | A | B | C (route 1) | C route 2 | D | C–H | H–O | C–Ce | When |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | House navy (default) | `#1F4E9A` | `#C0392B` | `#1E8449` | `#2C2C2C` | `#7D3C98` | `#2C2C2C` | `#7D3C98` | `#B7950B` | Every group-meeting deck unless the user asks otherwise. It matches the navy titles and all decks since September. |
+| 2 | Okabe–Ito | `#0072B2` | `#D55E00` | `#009E73` | `#1A1A1A` | `#CC79A7` | `#1A1A1A` | `#CC79A7` | `#E69F00` | Colour-blind-safe. Use it for figures that leave the group: posters, the paper, other audiences. |
+| 3 | Journal muted | `#3C5488` | `#DC4B3E` | `#00897B` | `#3A3A3A` | `#8E5A9B` | `#3A3A3A` | `#8E5A9B` | `#C9A227` | Softer and closer to Nature-family figures. Use it for SI or manuscript drafts. |
+| 4 | Deep earth | `#22577A` | `#B23A48` | `#2D6A4F` | `#D17A22` | `#6A4C93` | `#1A1A1A` | `#6A4C93` | `#D17A22` | Warmest and highest-contrast. Use it when two routes of one model must stand apart most strongly: the orange second route differs by hue as well as by marker shape. |
+
+- C–Rh and C–O distance lines take the A colour or the B colour of the same palette.
+- Red `#E00000` stays reserved for the single highlighted value in every palette.
+- Grey `#888888` is only for the zero line and a faded reference band, never for a data series that matters.
+- Do not mix palettes inside one deck. Do not add colours outside the chosen row. A new system takes the next unused
+  colour from palette 2.
+
 **Slide text:**
 - Title 32 pt bold navy `#003576`, with the full system name ("Model C, Ce₂O₃ cluster/Rh(111): …").
 - Panel and image headers bold.
