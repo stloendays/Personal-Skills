@@ -1,1 +1,6 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+interface:
+  display_name: "Dropbox Artifact Roundtrip"
+  short_description: "Pull the newest deck from the group Dropbox, edit a dated copy, upload it without the mouse and match the cloud hash"
+  default_prompt: "Pull the newest version of my group-meeting deck from Dropbox, apply the changes to a dated copy, upload it to the Slides folder and verify the cloud copy matches."
+policy:
+  allow_implicit_invocation: true

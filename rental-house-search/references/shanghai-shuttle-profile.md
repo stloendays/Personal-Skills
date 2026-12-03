@@ -10,7 +10,7 @@ Last recorded: 2026-12-03 (Asia/Shanghai). Source: the user's private Notion [ç§
 - Prefer landlord-direct / legitimate tenant transfer / no agency fee charged to tenant. Paid agents remain possible; disclose total fees.
 - Prefer 10â€“15 min or shorter walking commute to a usable shuttle stop and convenient metro access.
 - Check lease length, short lease availability, residential vs commercial utilities, deposit, payment schedule, promotions, and charges.
-- Search ALL seven routes, not just D line or the 08:10 and 08:20 D-line stops.
+- Search ALL seven routes, not just D line or the 08:10 and 08:25 D-line stops.
 - Do not assume a specific lease length or move-in date unless provided. Confirm with landlord/operator before signing.
 
 ## Shuttle schedule snapshot
