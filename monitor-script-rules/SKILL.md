@@ -89,6 +89,8 @@ and a generic list of categories to look for in any project.
   never acted on (a control-plane failure is not a compute failure); after 3 consecutive connection failures say so
   explicitly (maintenance?).
 - Report: conclusion first, one table, actions, needs-attention, notes, next check time. No risk tails.
+- Junbo's standing instruction is “你之后的监控任务也要报告趋势” (2026-12-03). In each scheduled progress report, including healthy runs, say how much work finished since the last verified check and how the metric that decides success is changing. Give the comparison interval, values and units. Use several observations to distinguish improvement, a rebound, oscillation or a plateau. State which item currently limits progress when the evidence identifies one.
+- Put the trend in the requested delivery channel at the agreed cadence. Save comparable samples in the existing monitoring log. With a first sample, a queued job or a restart, identify the baseline or the latest verified activity and compare only like-for-like measurements. A routine trend report does not trigger the takeover agent.
 - When everything is finished, the script writes the final result table, marks DONE, and disables its own task.
 
 ## 5. Monitor hub (user, 2026-09-28): every monitor is shown in 监控总台

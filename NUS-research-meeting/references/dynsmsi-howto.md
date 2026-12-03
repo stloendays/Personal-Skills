@@ -94,6 +94,8 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
    While files are being written, align each image's OSZICAR E0 with the VTST OUTCAR `FORCES: max atom, RMS` record
    at the latest complete ionic step common to the whole band. Keep the energy-peak image and the maximum-force image
    distinct in the report. Use the force threshold from INCAR (0.05 eV/A for the current C bands).
+   Junbo's instruction for each scheduled check is “你之后的监控任务也要报告趋势” (2026-12-03). Send one short Chinese trend per band to the current conversation every five hours, including while jobs progress normally. Compare with the previous check in the conversation or the same PBS run in `monitor/monitor.log`. State how many common ionic steps finished and identify the image with the largest force.
+   For each comparable step, take the maximum across all intermediate images of the first number after `FORCES: max atom, RMS`. Report the direction across two adjacent, equally sized groups of up to five complete steps using their medians, and give the recent values if they show a rebound or oscillation. Compare with the force target from the active INCAR. For a new run, give the saved old step and new segment step separately. With too few complete steps, report the available observations, current SCF activity or PBS queue state and retain the last verified baseline.
 4. Report in Chinese as two tables (finished / not finished) plus "what blocks the critical path". Never call a
    running NEB "done"; the highest image of an ordinary NEB is an "普通 NEB 估计", not a barrier.
 
