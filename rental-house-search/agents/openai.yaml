@@ -1,0 +1,6 @@
+interface:
+  display_name: "Rental House Search"
+  short_description: "Find fresh whole-unit rentals with verified links, fees and commute"
+  default_prompt: "Find current whole-unit rentals within my budget, prioritizing zero agency fees and shuttle access. Exclude stale and unverifiable listings."
+policy:
+  allow_implicit_invocation: true
