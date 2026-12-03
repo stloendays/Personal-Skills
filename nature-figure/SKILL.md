@@ -19,6 +19,8 @@ Follow these steps every time the skill is invoked.
 
 ### 0. Check for graphical-abstract and AI-schematic routes
 
+For a manuscript figure set, connect sourced research objects to the observations they explain. The [figure-studio composition guide](../figure-studio/references/composition.md#objects-and-measurements-in-a-figure-set) includes worked Nature-family examples of molecular structures, specimens and measured profiles. Set the drawing width, typeface, final text size and line weight from the target journal's current instructions, then check the figures and legends inside the actual manuscript proof.
+
 For every graphical-abstract planning, generation, revision, or audit task that
 uses AI, read
 [references/ai-graphical-abstract-workflow.md](references/ai-graphical-abstract-workflow.md)
