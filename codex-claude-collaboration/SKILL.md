@@ -32,6 +32,12 @@ For a follow-up, call the same adapter with `-Resume $reply.session_id` and the 
   -To codex -Access read -Dir $projectPath -TaskFile $questionFile -Name 'joint-review'
 ```
 
+**Claude steers a running Codex App conversation.** Queue a message into that thread; Codex receives it when its current turn ends. The thread UUID is the tail of the session file name `C:/Users/ASUS/.codex/sessions/<date>/rollout-<time>-<UUID>.jsonl`; an exact thread name also works. Put long guidance in `D:/Research/Codex-Guidance/guidance/` and send its path plus the key points.
+
+```powershell
+codex queue --thread $threadId --message $text
+```
+
 When the reviewer cannot read the source directly, pass the smallest useful excerpt and its file path and line range. Have the reviewer identify whether it checked the source directly or reviewed the provided excerpt. If the reviewer returns a recommendation based on excerpts, verify the original artifacts in the implementation session. Keep the same access scope on retries.
 
 ## Record verified decisions
