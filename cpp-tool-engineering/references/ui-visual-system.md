@@ -41,8 +41,8 @@ surface          white
 surface-muted    light gray
 border           light neutral gray
 text-primary     near-black
-text-secondary   medium gray
-text-disabled    lighter gray
+text-secondary   dark gray (no light-grey text; user rule)
+text-disabled    medium gray
 focus            dark neutral outline
 ```
 
@@ -104,7 +104,7 @@ Buttons:
 
 Tables/lists:
 
-- prefer flat rows with subtle separators;
+- visible grid lines; no grey zebra rows; never colour a whole column (user rule);
 - keep columns aligned and sortable where useful;
 - use monospaced text only for IDs, paths, logs, code, hashes, or numeric alignment when it helps;
 - highlight selected row with neutral contrast before using accent color.

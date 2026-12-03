@@ -1,25 +1,18 @@
 ---
 name: cpp-tool-engineering
-description: Engineer and evolve production C++ tools and Windows/Qt desktop applications with safe architecture, stable callable interfaces, compatibility, concurrent development, product lifecycle, monitoring/agent orchestration, auto-update, packaging, and release automation. Use for C++/CMake/Qt CLI or GUI work; refactors and migrations; multi-agent or stacked-PR development; shared-file conflict prevention; Windows productization; monitoring/control UIs; CLI/IPC/API/plugin/agent integration; CTest/CI; semantic versioning; self-update; packaging; release automation; or compatibility audits.
+description: Build and evolve C++/CMake/Qt command-line tools and Windows desktop applications that several agents and branches work on at once — stable contracts (CLI flags, schemas, public headers, settings, updater manifests), a GUI/CLI/IPC/agent-callable service layer, stale-write protection on shared files, stacked PRs, Windows productization (tray, single instance, settings, logs, installer), monitoring/control UIs, CTest/CI, auto-update and release. Holds the plan and the hard-won Windows lessons for porting the 监控总台 (monitor hub) from Python to C++/Qt. Use for C++, CMake, Qt, 桌面程序, 桌面应用, 托盘, 自动更新, 打包发布, 安装包, 监控总台改写 C++, PORTING_TO_CPP, 多分支/多智能体并行开发, stacked PR.
 ---
 
-# C++ Tool Engineering
+# C++ tool engineering
 
-Treat this skill as the engineering control plane for a C++ product that must keep evolving while users, branches, and agents remain active.
+Written by Codex on 2026-09-29 and expanded 2026-10-01; most of the body is general C++ product engineering kept in
+`references/`. This file holds what is specific to this machine and the user.
 
-## Non-negotiable rules
-
-- Discover the live repository state before editing.
-- Treat CLI flags, serialized schemas, stable IDs, public headers, agent events, updater manifests, persisted settings, install layout, and external APIs as contracts.
-- Prefer additive compatibility over silent replacement.
-- Keep core logic independent from UI, platform details, project-specific parsers, and updater mechanics.
-- Expose meaningful product capabilities through stable callable application-service interfaces before binding them to GUI actions; reuse the same semantics across GUI, CLI, IPC, agents, plugins, and external adapters when applicable.
-- For new user-facing Qt/Windows UI without a stronger existing brand, default to a minimalist black-white-gray visual system with low visual noise and hierarchy driven by spacing, typography, alignment, and neutral contrast.
-- Isolate concurrent work by branch/worktree/PR. Use stacked branches for true dependencies.
-- Re-read shared files from the current integration head immediately before changing them.
-- Never repair a merge by restoring an older full-file snapshot over newer unrelated work.
-- Test compatibility and integration, not only compilation.
-- Publish stable releases only from code already integrated into the canonical release branch.
+**The live target.** As of 2026-12-03 there is no C++ repository on this machine. The planned one is the C++/Qt
+rewrite of the 监控总台, specified in `D:\Research\Monitor\docs\PORTING_TO_CPP.md` (stack, Python → C++ class map,
+build order, behaviour that must not change). Its Windows pitfalls are in `D:\Research\Monitor\docs\LESSONS_LEARNED.md`;
+read both before writing any code for it. `github.com/stloendays/Monitor` is public: never commit the real registry
+(`hub\monitor_hub_projects.json`), project names, HPC account names or research data.
 
 ## Coding rules (user, 2026-10-26; applies to all code)
 
@@ -30,158 +23,116 @@ Treat this skill as the engineering control plane for a C++ product that must ke
 - **Do not extract one-off logic.** Logic used in one place stays inline. Extract a function only when it is reused, or when it names a genuinely separate concept the caller needs.
 - **Ask before low-probability defense.** Guards for cases the entry validation already rules out (impossible states, rare race or IO edge cases, extra fallbacks) are proposed to the user with the concrete scenario, not added silently. Likely failure modes the task actually depends on are still handled.
 
-## Workflow
+No self-initiated hash/SHA checks or smoke tests (user, 2026-09-05: "禁止自行加入哈希/SHA、smoke test、防御性编程").
+Run the tests the project defines. An updater's package-signature or checksum verification is product behaviour, not
+an added check.
 
-### 1. Classify the work
+## Hard rules
 
-Identify active workstreams before touching code:
+1. Contracts: CLI flags and machine-readable output, serialized schemas and events, stable IDs, public headers, the
+   normalized core-to-UI model, persisted settings, install layout, updater manifest and asset names. Change them
+   only additively, through a deprecation path, or as an explicit versioned break with migration. Never silently
+   rename, reinterpret or delete a field, flag, event or persisted value.
+2. Core logic does not depend on the UI, platform APIs, project-specific parsers or the updater. Every user-facing
+   capability is an application-service call first; GUI, CLI, IPC, agent and plugin adapters call that service.
+3. Long-running work and all IO stay off the Qt UI thread.
+4. Re-read a shared file from the current integration head immediately before changing it. Never fix a merge by
+   restoring an older whole-file snapshot over newer unrelated work.
+5. Stable releases come only from code already on the canonical release branch. A self-updater never overwrites a
+   directory that contains `.git`.
 
-- core/domain library;
-- CLI/API;
-- Qt/desktop UI;
-- desktop lifecycle/productization;
-- platform adapters;
-- monitoring/state normalization;
-- agent orchestration/integration;
-- updater/package/release;
-- CI/testing;
-- migration/refactor;
-- concurrent branch integration.
+## Windows lessons that apply to any tool here
 
-Load only the references required for those workstreams.
+| Symptom | Cause | Fix |
+|---|---|---|
+| A console window flashes on every scheduled run | Windows 11 hands `powershell.exe -WindowStyle Hidden` to Windows Terminal before hiding it (2 visible windows measured) | launch scheduled tasks as `conhost.exe --headless powershell.exe …`; child processes via `CreateProcessW` with `CREATE_NO_WINDOW` and `STARTUPINFOW.wShowWindow = SW_HIDE` |
+| UI refresh took 3.7 s and risked flashing windows | a pwsh child process every refresh to list processes and tasks | in-process WMI (`Win32_Process`) and Task Scheduler COM (`ITaskService`): 0.55 s; no child processes during refresh |
+| `R²` became `R虏` in logs | pwsh decoded a native program's UTF-8 output as GBK | keep pipes as UTF-8 bytes internally, convert to UTF-16 only at Win32 calls; accept a UTF-8 BOM on read |
+| A venv started from outside Claude Desktop exits 103 "No Python at …" | MSIX redirects `%APPDATA%`; `pyvenv.cfg` `home` points at a virtual path | run the physical base interpreter with `__PYVENV_LAUNCHER__=<venv>\Scripts\python.exe` |
+| Background process killed when a cdesktop turn ends | cdesktop kills the whole job object | start long work with `C:\Users\ASUS\.claude\tools\cdesktop-detach.ps1` (WMI `Win32_Process.Create`) |
+| Screenshot of a covered window is wrong | `CopyFromScreen` captures the screen | `PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT)` |
 
-### 2. Establish the live integration base
+Debug runs of any windowed build follow `quiet-debugging`: no fullscreen, no focus, window parked off-screen.
 
-For an existing repository:
+## UI style (user rules override `references/ui-visual-system.md`)
 
-1. Read repository governance (`AGENTS.md`, `CONTRIBUTING.md`, `CLAUDE.md`, architecture docs).
-2. Inspect current branch, HEAD, dirty state, upstream, canonical branch and version source.
-3. Inspect open PR/branch topology and CI when GitHub access exists.
-4. Find the newest branch that actually contains the dependencies required by the requested work.
-5. Record the chosen base branch and base SHA.
-6. Identify other active branches touching the same contracts or shared files.
+The reference's black-white-grey system is the default, with these user rules on top (GLOBAL_MEMORY formatting rules;
+`PORTING_TO_CPP.md` §4):
 
-Run `scripts/repo_preflight.py` for a local clone. Read `references/collaboration.md` whenever concurrent branches or agents are involved.
+- White background, dark text `#1a1a1a`. **No light-grey text**, including secondary and metadata text.
+- Tables have visible grid lines; no grey zebra rows; never colour a whole column.
+- Status colour only on the item being flagged: needs action / error red `#b00020`, in progress blue `#0d47a1`, normal
+  and done green `#1b5e20`, paused and queued brown `#7a4a00`.
+- Hub sizes: body 11 pt, table header 11 pt bold, title 18 pt, project status 14 pt bold. Status labels stay the
+  existing Chinese `HEALTH` names.
+- Every management action asks for confirmation, in Chinese, stating the consequence.
 
-If the repository state is dirty or another agent is actively editing the same shared surface, preserve that work and isolate the new change rather than resetting it.
+## Procedure
 
-### 3. Map contracts and ownership
+1. **Classify** the workstreams (core, CLI/API, Qt UI, desktop lifecycle, platform adapters, monitoring, agent
+   integration, updater/release, CI, refactor, parallel branches) and load only the matching references.
+2. **Fix the base.** Read `AGENTS.md` / `CLAUDE.md` / `CONTRIBUTING.md`; record branch, HEAD, dirty state, upstream,
+   open PRs touching the same files, and the newest branch that has the dependencies you need. Local clone:
+   `cfpy scripts/repo_preflight.py --human <repo>`. Concurrent work: read `references/collaboration.md`.
+3. **Map contracts** the change touches and classify each (unchanged / additive / deprecated / versioned break). For
+   parallel branches or agents fill `assets/INTEGRATION_PLAN.md.template`: one owner and branch per workstream,
+   dependencies and shared files declared before editing.
+4. **Layer** (unless the repo has a stronger pattern):
 
-Before implementation, list every contract the change may affect. Classify each as unchanged semantics, additive optional extension, deprecated compatibility path, or explicit versioned breaking change with migration.
+   ```text
+   Qt UI / CLI / agent / plugin / external API
+                       |
+             application services
+                       |
+           normalized model + core
+                /             \
+         adapters/platform   agent gateway
+   (updater/release is a separate subsystem)
+   ```
 
-Do not silently rename, reinterpret, or delete existing fields, flags, events, files, install markers, or persisted values.
+   Details: `references/cpp-architecture.md`, `references/interface-contracts.md`.
+5. **Local before shared.** Add the component, adapter, view or updater helper with its tests first; root CMake,
+   `main.cpp`, the main window, schemas, CI workflows, version files and governance last and minimally.
+6. **Guard shared files.** Re-read from target HEAD, compare with the planning version, keep unrelated targets,
+   flags, tests, actions and workflows, inspect the diff for rollbacks:
+   `cfpy scripts/shared_file_guard.py --repo <repo> --base <base> --head <head>` (tier 0 contract / tier 1 shared /
+   tier 2 private).
+7. **Product-specific references:**
+   - desktop/Qt shipping: `desktop-productization.md`, `windows-product-capabilities.md`, `ui-visual-system.md`,
+     `assets/DESKTOP_SHIPPING_CHECKLIST.md.template`;
+   - monitoring/control UI: `ui-monitoring.md` (drill-down Overview → Project → Task → Issue → Agent run → Raw
+     evidence; progress, active issue, recovery action and required decision visible without opening logs);
+   - agents: `agent-integration.md`. An agent action finishing does not mean the issue is resolved; verify recovery
+     independently;
+   - updates/releases: `updates-releases.md` (one version source, channels, signed or checksummed packages,
+     rollback, replace the binary only after the process exits).
+8. **Test by layer** per `references/testing-ci.md`. For the hub port: `monitor_hub_cli --dump` must match
+   `python hub/monitor_hub.py --dump` field for field except timestamps, on demo data from `tests/demo/make_demo.py`
+   with `MONITOR_HUB_REGISTRY`, `MONITOR_HUB_DATA` and `MONITOR_HUB_NO_DISCOVERY=1` set; `tests/capture_pages.ps1`
+   must count 0 new visible console windows.
+9. **Before PR/merge:** refresh the parent topology, reconcile with the current parent SHA, rerun affected tests,
+   inspect the final diff, fill `assets/PULL_REQUEST_TEMPLATE.md.template`. Merge stacked PRs in dependency order.
+10. **Release:** dependency-order integration → canonical branch → version bump → tag → CI build/test/package →
+    assets → stable release. Before tagging:
+    `cfpy scripts/release_preflight.py --repo <repo> --canonical main --tag vX.Y.Z`.
 
-For parallel work, create an integration plan using `assets/INTEGRATION_PLAN.md.template`. Give each workstream one owner/branch and declare dependencies and shared files before editing.
+## Done means
 
-### 4. Choose architecture boundaries
-
-Default to this dependency direction unless the repository has a stronger established pattern:
-
-```text
-Qt UI / CLI / Agent / Plugin / External API
-                    |
-          application services
-                    |
-        normalized model + core
-             /             \
-      adapters/platform   agent gateway
-
-updater/release lifecycle remains a separate subsystem
-```
-
-Keep UI presentation out of core logic. Keep raw project/log parsing in adapters. Keep platform APIs behind narrow interfaces. Keep long-running work off the Qt UI thread.
-
-Read `references/cpp-architecture.md` for CMake layout, ownership, threading, public APIs, serialization and platform boundaries. Read `references/interface-contracts.md` whenever features must be callable outside a single UI code path.
-
-### 5. Implement local components before shared integration
-
-Prefer component-local additions first: implementation/header pair before entrypoint wiring; adapter before normalized-schema changes; Qt model/view before top-level-window changes; tests/fixtures beside new behavior; updater helper before modifying startup/quit flow.
-
-Treat root CMake, application entrypoints, primary window/controller, schemas/protocol docs, CI workflows, version/release files, and root governance as high-conflict shared surfaces. Patch them last and minimally.
-
-### 6. Protect shared files against stale writes
-
-Immediately before changing a shared file:
-
-1. re-read it from current target branch HEAD;
-2. compare with the version used during planning;
-3. preserve unrelated targets, flags, tests, UI actions and workflows;
-4. reconcile concurrent deltas explicitly;
-5. inspect the resulting diff for rollback of unrelated work.
-
-Run `scripts/shared_file_guard.py --base <base> --head <head>` on local clones.
-
-### 7. Apply product-specific rules conditionally
-
-**Desktop/Qt shipping:** read `references/desktop-productization.md`, `references/windows-product-capabilities.md`, and `references/ui-visual-system.md`. First classify capabilities as required, recommended, optional, or not applicable. Cover applicable lifecycle, Windows integration, persistence, recovery, diagnostics, security, runtime, shell UX, extensibility, accessibility, and release concerns. Use `assets/DESKTOP_SHIPPING_CHECKLIST.md.template`.
-
-**Monitoring/control UI:** read `references/ui-monitoring.md` and `references/ui-visual-system.md`. Use the default drill-down `Overview -> Project -> Task -> Issue -> Agent run -> Raw evidence`. Keep progress, active issue, current recovery action, and required decisions visible without forcing users into logs.
-
-**Callable interfaces / automation:** read `references/interface-contracts.md`. Make the application-service layer the semantic source of truth; CLI, IPC, API, agent, and plugin adapters should invoke it instead of duplicating business logic.
-
-**Agent integration:** read `references/agent-integration.md`. Separate main agent, monitor/orchestrator, child agent, and deterministic automation. Use explicit commands/events and durable completion/escalation notifications. Do not equate `agent action finished` with `issue resolved`; verify recovery independently.
-
-**Auto-update/release:** read `references/updates-releases.md`. Use one authoritative version source, release channels, staged verification, cryptographic hashes, rollback, live-binary replacement only after process exit, and development-checkout protection. Never self-overwrite a directory containing `.git`.
-
-### 8. Validate by layer
-
-Read `references/testing-ci.md` and cover applicable unit, contract, integration, and packaged-release smoke tests. Keep representative legacy fixtures when backward compatibility matters.
-
-For a release candidate, run `scripts/release_preflight.py` against the canonical branch and intended tag/version before publishing.
-
-### 9. Reconcile before PR/merge
-
-Refresh parent branch/PR topology, compare current parent SHA with planning base, reconcile overlaps and contract changes, rerun affected tests, inspect the final diff for accidental rollback, and record base SHA/dependencies/contract impact/shared files/validation in the PR.
-
-Use `assets/PULL_REQUEST_TEMPLATE.md.template`. Never merge stacked PRs out of dependency order.
-
-### 10. Release only after integration
-
-```text
-feature branches/PRs
--> dependency-order integration
--> canonical release branch
--> authoritative version update
--> tag
--> CI build/test/package
--> release assets/checksums/signing when available
--> stable release
-```
-
-Feature branches may test packaging but must not publish the stable release.
-
-## Completion report
-
-For substantial repository work, report:
-
-```text
-Integration base: <branch>@<sha>
-Dependencies/parallel work: <PRs/branches considered>
-Contracts: <preserved/extended/versioned>
-Shared files: <touched and reconciled>
-Validation: <tests/CI/package checks and results>
-Release/update impact: <none or details>
-Remaining risk: <dependency, migration, platform, or none known>
-```
-
-Do not claim compatibility merely because the project compiled.
+The report to the user, in Chinese and result first, states: integration base (`branch@sha`), branches/PRs
+considered, contracts preserved/extended/versioned, shared files touched and reconciled, tests run with their
+results, release/update impact. Compiling is not evidence of compatibility.
 
 ## Resource map
 
-- `references/cpp-architecture.md` — C++ layering, CMake, ownership, threading, public APIs, serialization and platform adapters.
-- `references/interface-contracts.md` — interface-first application services, CLI/IPC/API/plugin/agent adapters, structured commands/events, authority, versioning, compatibility, and integration tests.
-- `references/collaboration.md` — branch ownership, worktrees, stacked PRs, shared-file protocol and integration order.
-- `references/desktop-productization.md` — core desktop lifecycle and Windows shipping fundamentals.
-- `references/windows-product-capabilities.md` — complete Windows product capability catalog and maturity tiers.
-- `references/ui-visual-system.md` — minimalist black-white-gray UI system and acceptance rules.
-- `references/ui-monitoring.md` — monitoring/control-console information architecture and attention model.
-- `references/agent-integration.md` — main/monitor/child-agent roles, commands/events, authority, recovery verification and completion handoff.
-- `references/updates-releases.md` — versioning, update channels, verified packages, rollback and release rules.
-- `references/testing-ci.md` — compatibility matrix, CTest/CI, UI/agent/updater/desktop release tests.
-- `scripts/repo_preflight.py` — inspect a local repository before selecting the integration base.
-- `scripts/shared_file_guard.py` — classify changed files into contract/shared/private tiers.
-- `scripts/release_preflight.py` — verify version/tag/canonical-branch release invariants.
-- `assets/INTEGRATION_PLAN.md.template` — plan parallel branches/agents and merge order.
-- `assets/AGENTS.md.template` — repository governance starter.
-- `assets/PULL_REQUEST_TEMPLATE.md.template` — compatibility/integration PR checklist.
-- `assets/DESKTOP_SHIPPING_CHECKLIST.md.template` — desktop release acceptance checklist.
+- `references/cpp-architecture.md` — layering, CMake, ownership, threading, public APIs, serialization, platform adapters.
+- `references/interface-contracts.md` — service layer, CLI/IPC/API/plugin/agent adapters, commands/events, versioning.
+- `references/collaboration.md` — branch ownership, worktrees, stacked PRs, shared-file protocol, integration order.
+- `references/desktop-productization.md` — desktop lifecycle and Windows shipping basics.
+- `references/windows-product-capabilities.md` — Windows capability catalogue and maturity tiers.
+- `references/ui-visual-system.md` — monochrome UI system (user rules above take precedence).
+- `references/ui-monitoring.md` — monitoring/control console information architecture.
+- `references/agent-integration.md` — main/monitor/child-agent roles, authority levels L1–L3, completion handoff.
+- `references/updates-releases.md` — versioning, channels, verified packages, rollback.
+- `references/testing-ci.md` — compatibility matrix, CTest/CI, UI/agent/updater tests.
+- `scripts/repo_preflight.py`, `scripts/shared_file_guard.py`, `scripts/release_preflight.py` — see steps 2, 6, 10.
+- `assets/*.template` — integration plan, `AGENTS.md` starter, PR template, desktop shipping checklist.

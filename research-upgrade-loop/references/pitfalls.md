@@ -32,7 +32,7 @@ Grouped by where they bite. Dates are 2026.
 | `print` of emoji crashes | GBK stdout | same, or write to a UTF-8 file |
 | Python cannot open `/c/Users/...` paths | Git-Bash path passed to Windows Python | pass `C:\...` paths to Python |
 | `cd x && VAR=... && ...` left VAR empty | short-circuit after a failing `ls` | assign variables on their own line |
-| `python` not found | the Store alias, no system Python | use the project interpreter (`D:\Research\CatalystForge\.venv\Scripts\python.exe`) |
+| `python` not found | the Store alias, no system Python | use `cfpy` (the CatalystForge `.venv`, UTF-8 I/O set) or the project's declared interpreter |
 | Background run lost at turn end | cdesktop job object (only when `CDESKTOP_SESSION_ID` is set) | `cdesktop-detach.ps1`, or the monitor |
 | git prints "bad parents in commit … / geometric repack failed" | a dangling corrupt object in the shared object store | harmless to commits and pushes; check `git ls-remote`; clean up separately |
 

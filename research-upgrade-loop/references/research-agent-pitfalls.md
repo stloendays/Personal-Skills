@@ -1,37 +1,88 @@
-# Research-agent pitfalls
+# Research-agent pitfalls (Catalyst Modeling Harness, A23–A27.1)
 
-Lessons from the Catalyst Modeling Harness (A23–A27.1). Apply the checks relevant to the workflow and its scientific claims.
+Lessons from the paid LLM-agent rounds of the Catalyst Modeling Harness (`D:\论文-AI4S`, repository
+`stloendays/Catalyst-Essay`; round notes `A23_ACCOUNTING.md` … `A27_DECISIONS.md` in
+`D:\论文-AI4S\wt-a274\agent\new_reactions\auto_agent\docs\`). Recorded by Codex, 2026-12-01. They apply to any loop in
+which an agent builds a scientific model, a checker scores it, and a paid run is the confirmatory step. For current
+status use the run ledger; for scientific claims use the version-matched analysis.
 
-## Before a paid or confirmatory run
+## Incidents
 
-- **A finished process can still miss the scientific target.** Record process exit, current engineering checks, analysis and report completeness, and external scores separately. In the historical nine-run round, all nine passed the final plant-model check while one reaction met only three of nine plant targets. Preserve every scheduled run in the denominator, with timed-out, partial, and invalid runs labelled.
-- **Protect the evaluation boundary.** Keep target artifacts, identifiers, and scorer outputs out of the build workspace, shared caches, and model context. Freeze the version, cohort, thresholds, and failure rule before confirmatory runs. Adjudicate an audit hit using actual tool, DOI/URL, download, citation, or extraction evidence. Record blocked attempts and ambiguous textual hits separately. Preserve the raw audit alongside the adjudication. Exercise both a false-positive and a real-exposure fixture.
-- **Give a fix its own evidence.** Reproduce defects using synthetic fixtures and development cases. Label retrospective replays as diagnostics and keep the original scores with their original version. Confirm any new claim on an appropriately independent cohort. Keep fixed tolerances and log protocol deviations.
+| Symptom | Cause | Fix |
+|---|---|---|
+| All nine runs of a round passed the final plant-model check; one reaction met only 3 of 9 plant targets | process exit and engineering checks were read as scientific success | record process exit, engineering checks, analysis/report completeness and external scores as separate columns; every scheduled run stays in the denominator, timed-out, partial and invalid runs labelled |
+| A23.1 leak audit flagged a run | a generic heading matched the textual rule | adjudicate each hit on actual tool, DOI/URL, download, citation or extraction evidence; record blocked attempts and ambiguous textual hits separately; keep the raw audit next to the adjudication; test the auditor on one false-positive and one real-exposure fixture |
+| One equal-residence-time PDH comparison covered three different catalyst charges | fixed feed flow; residence time alone hid the charge | compare catalyst mass per feed rate, gas volume basis, feed fraction, total pressure and time on stream where reported |
+| A second PDH paper gave propane partial pressure in the figure and total pressure in the Methods | figure and Methods used different bases | read the Methods and caption together before pairing; when a source-backed correction changes an input, recompute equilibrium, price and group membership; keep unmatched records for the questions they can answer |
+| Capital cost 54–59% below the external study in all three historical rounds | equipment ledger and external boundary differed; one gas–liquid vessel was missing | match capacity, operating hours, currency and cost year, installed scope, utilities and equipment sizes; list uncovered units; quantify each defect with a one-change replay before attributing the residual (the vessel explained about 1.5%) |
+| The independent IDAES check left a 253.15 K cooler not covered while reactor and compressor checks were valid | the cold unit lay outside the property package's range | record solver coverage per unit; keep each unit's result and physical basis; never let one out-of-range unit hide the others |
+| PDH heat check reported zero assigned heat | the flowsheet had a primary reactor and a hydrogenation guard; nothing named the primary one | show the candidate units and the exact source and sink fields; replay the archived model with that field removed and restored |
+| A check crashed on a scalar | a pressure validator expected dictionary fields on each numeric separator outlet | replay the archived output with ordinary numeric types; verify both a valid and a physically invalid case through model checking and design optimization |
 
-## Before trusting a number
+## Checks by stage
 
-- **Bind scientific inputs to their conditions and units.** Match the downloaded paper to its bibliographic identity and retain a page, figure, or table locator for each quantitative input. Store temperature, pressure, composition, and the basis of conversion, selectivity, and loading. Record a transfer model with an applicable range or carry a bounded scenario. For costing, use explicit units such as wt% and distinguish measured, missing, and assumed values. Check all candidate materials against the same price table and test an exact 1 wt% case, a sub-1 wt% case, and missing prices or loadings.
-- **Recompute coupled balances from physical quantities.** For a reaction network, use each pathway's extent to reconcile material and net reaction heat. Tie purchased utilities and internal fuel to their sources and sinks, including split streams and lower heating values. Follow each low-pressure feed along its actual path, and check the physical heat and shaft-work requirements. Assign each thermal duty to its equipment owner. A combined cooler and knockout can contain both an exchanger and a vessel.
-- **Diagnose external capital gaps by component.** Match capacity, operating hours, currency and cost year, installed scope, utilities, and equipment sizes. Compare the equipment ledger with the external study's boundary and expose uncovered units. A real missing vessel in the historical case explained about 1.5% of the capital gap. Use that kind of one-change replay to quantify the defect before attributing the residual. Record independent-solver coverage per unit and compare at matching flow and heat bases.
-- **Check actual common conditions.** A request can be refused or silently clipped. Find a feasible comparison point, then check each run's realized variables and relevant boundary conditions. Give the participating numerator and intended denominator, and use the common candidate intersection for matched rankings. Withhold an all-run spread when any required run is incomparable. Report descriptor-endpoint optima as bound-limited and record the actual rate source and solver coverage.
+### Before a paid or confirmatory run
 
-- **Check the comparison against the original methods and caption.** In the PDH run, the same gas residence time covered three different catalyst charges at fixed feed flow. A second paper reported propane partial pressure in its figure and total pressure in its methods. Compare catalyst mass per feed rate, gas volume basis, feed fraction, total pressure and time on stream where reported. When a source-backed correction changes an input, recompute equilibrium, price and group membership. Keep unmatched records available for the questions they can answer.
-- **Convert a ranking change into a measurement.** For a representative matched switch, reproduce both costs at their realised plant settings, replace one measured property, and solve for equal cost inside its measured range if the ordering crosses. Check the cost residual. Report the paired experiment, target operating conditions and units. The result is a model prediction that an experiment can distinguish.
+- Keep target artifacts, identifiers and scorer outputs out of the build workspace, shared caches and model context.
+  Fix version, cohort, thresholds and failure rule before confirmatory runs.
+- The paid launch entry point itself enforces the prerequisites: the agreed development reactions, the same harness
+  digest, a finished ledger and a passed model check. Test the real launch path with a passed check and with a
+  turn-limit ledger. An early blind start is kept as a protocol deviation outside the formal slots.
+- A fix gets its own evidence: reproduce the defect on synthetic fixtures and development cases, label retrospective
+  replays as diagnostics, keep original scores with their original version, confirm a new claim on an independent
+  cohort, keep tolerances fixed and log deviations.
 
-## Before scaling automation
+### Before trusting a number
 
-- **Keep each independent solver result and its physical basis.** A cold unit outside the property range can coexist with a valid reactor and compressor check. Record per-unit coverage. For an extensive, fixed-extent calculation, solve on a well-conditioned feed basis and scale back to the original throughput. Compare heat and species flows and verify proportionality at two throughputs. Include the source conditions in checkpoint keys and exclude figure-rendering metadata so producing a chart does not invalidate the analysis.
+- Bind every quantitative input to its source: bibliographic identity of the downloaded paper, a page/figure/table
+  locator, temperature, pressure, composition, and the basis of conversion, selectivity and loading. Carry a transfer
+  model with its applicable range, or a bounded scenario.
+- Costing: explicit units (wt%); measured, missing and assumed values distinguished; all candidates priced from one
+  table. Test an exact 1 wt% case, a sub-1 wt% case, and missing prices or loadings.
+- Recompute coupled balances from physical quantities: reconcile material and net reaction heat from each pathway's
+  extent; tie purchased utilities and internal fuel to their sources and sinks, including split streams and lower
+  heating values; follow each low-pressure feed along its real path and check heat and shaft work; assign each thermal
+  duty to its equipment owner (a combined cooler and knockout is an exchanger plus a vessel).
+- A solver can refuse or silently clip a requested operating point. Find a feasible common point, then check each
+  run's realized variables and boundary conditions; give the numerator and the intended denominator; rank on the
+  common candidate intersection; withhold an all-run spread when any required run is incomparable.
+- Test the solution a check rewards. For a selectivity change, follow feed consumption, separation duty and their cost
+  accounts, and check whether an added coefficient buys a passing trend while one cost share comes to dominate. Vary
+  the coefficient alone and inspect its physical and source basis.
+- Descriptor-endpoint optima are reported as bound-limited, with the actual rate source and solver coverage.
+- Turn a ranking change into a measurement: for a representative matched switch, reproduce both costs at their
+  realized plant settings, swap in one measured property, and if the ordering crosses, solve for equal cost inside its
+  measured range; check the cost residual; state the paired experiment, operating conditions and units. It is a model
+  prediction an experiment can distinguish (A27 PDH example: `A27_DECISIONS.md`).
 
-- **Resume from verified artifacts.** Key checkpoints on scientific inputs, including nested dependencies, data, prices, and task conditions. After failures, resume from the first missing or stale step. Keep deterministic gates responsible for accepting their artifacts. Preserve valid outputs from independent stages when one metric fails, and expose the incomplete status at close-out.
-- **Spend model context on the next decision.** Prefer a short, causal diagnostic and a pointer to the complete artifact. Page file reads, send changed observations, and fold old tool output. Route follow-up searches to open evidence or review issues. Record model calls, input and cached tokens, output tokens, billed or list-price cost, and scientific completion under matched tasks, model settings, and budgets. Trace-character replay is a context proxy. Live cost and success comparisons require new runs.
+### Before scaling automation
 
-- **Enforce prospective development at the paid launch entry point.** Require the agreed development reactions, the same harness digest, a finished ledger and a passed model check. Test the real launch path with a passed check and a turn-limit ledger. Preserve an early blind start as a protocol deviation outside the formal slots.
-- **Explain the first ambiguous input.** A PDH flowsheet had both a primary reactor and a hydrogenation guard. The heat check reported zero assigned heat until the model named the primary reactor. Show the candidate units and the exact source and sink fields. Replay the archived model with one field removed and restored. Track repeated checks, the first model pass and the first independent review separately. When a check crashes on a scalar, replay the archived output with ordinary numeric types and verify both the valid and physically invalid cases through model checking and design optimization. A pressure validator once expected dictionary fields on each numeric separator outlet.
+- Extensive fixed-extent calculations: solve on a well-conditioned feed basis (per kmol), scale back to throughput,
+  compare heat and species flows, and check proportionality at two throughputs.
+- Checkpoint keys include scientific inputs and nested dependencies (data, prices, task and source conditions) and
+  exclude figure-rendering metadata, so drawing a chart does not invalidate the analysis.
+- After a failure, resume from the first missing or stale step. Deterministic gates accept their own artifacts. When
+  one metric fails, keep the valid outputs of independent stages and show the incomplete status at close-out.
+- Model context goes to the next decision: a short causal diagnostic plus a pointer to the full artifact; paged file
+  reads; only changed observations; old tool output folded; follow-up searches routed to open evidence or review
+  issues.
+- Cost comparisons: record model calls, input, cached and output tokens, billed or list-price cost and scientific
+  completion under matched tasks, model settings and budgets. Trace-character replay is only a context proxy; live
+  cost and success comparisons need new runs. For token savings, pick the repeated operation from the stage ledger and
+  check the agent can still retrieve the evidence after compaction.
+- Track repeated checks, the first model pass and the first independent review as separate counts.
 
-## Diagnosing an unfinished research run
+### Diagnosing an unfinished run
 
-- **Reconstruct the last decision before a paid retry.** Record the last successful scientific check, the recommendation the agent actually received, the tools available in that stage, and the consequence of following it. Compare with a completed run. Replay the sequence with the same remaining turns and dollars, including any stage reset. A network interruption can coexist with a reproducible workflow defect.
-- **Test the solution a check rewards.** For a selectivity change, follow feed consumption, separation duty and their cost accounts. Check whether an added coefficient buys a passing trend while making one cost share dominate. Vary the coefficient separately and inspect its physical and source basis. For a specified site boundary, quantify sensitivity over its plausible range and whether the catalyst choice changes. Pursue the uncertainty that could change the decision.
-- **Write a discriminating question before retrieving evidence.** For a novelty claim, name the capability a prior paper would have to demonstrate, then verify it in the methods or experiments with a page or section. For a numerical method, fix the reaction set and operating basis, use a published or independently computed reference, and keep an out-of-range result visible. For token savings, use the stage ledger to select the repeated operation and check that the agent can still retrieve the evidence after compaction.
+- Before a paid retry, reconstruct the last successful scientific check, the recommendation the agent actually
+  received, the tools available at that stage and what following it would do. Compare with a completed run, and replay
+  with the same remaining turns and dollars, including any stage reset. A network interruption can coexist with a
+  reproducible workflow defect.
 
-Case evidence is recorded in the nine-run review, the A24–A26 engineering and runtime notes, and `agent/new_reactions/auto_agent/docs/A27_DECISIONS.md`. Use the run ledger for current status and the version-matched analysis for scientific claims.
+### Before retrieving evidence
+
+- Write the discriminating question first. Novelty: name the capability a prior paper would have to demonstrate,
+  then verify it in that paper's methods or experiments with a page or section. Numerical method: fix the reaction set
+  and operating basis, use a published or independently computed reference, and keep out-of-range results visible.
+- For a specified site boundary, quantify sensitivity over its plausible range and whether the catalyst choice
+  changes. Pursue the uncertainty that could change the decision.
