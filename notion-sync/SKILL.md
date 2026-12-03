@@ -23,13 +23,12 @@ Find a root from any known sub-page: `notion-fetch` on it returns `<ancestor-pat
 
 ## Collect the content with the script first
 
-Build the sync digest with `scripts/sync_digest.py` from this skill package. In PowerShell, point `$skillRoot` to the installed skill directory and `$projectRoot` to the project checkout:
+Do not assemble a sync by reading `PROJECT_STATE.md`, `git log` and `gh pr list` by hand. Run (Git Bash or
+PowerShell; `cfpy` is the CatalystForge venv shortcut in `C:\Users\ASUS\.local\bin`):
 
-```powershell
-& 'D:/Research/CatalystForge/.venv/Scripts/python.exe' (Join-Path $skillRoot 'scripts/sync_digest.py') $projectRoot
+```bash
+cfpy D:/Research/Personal-Skills/notion-sync/scripts/sync_digest.py "<project root>" [--since YYYY-MM-DD] [--doc <pdf/docx> ...] [--mark]
 ```
-
-Optional arguments are `--since YYYY-MM-DD`, `--doc <pdf/docx> ...` and `--mark`.
 
 The script prints Markdown covering:
 - the newest worktree's branch and HEAD;
@@ -67,6 +66,7 @@ Docs Gist updates and daily summaries.
 
 **The free workspace takes at most 5 MiB per file**, and the error arrives only after the POST
 ("File size of 10.548 MiB exceeds the limit of 5 MiB", 2026-10-26). For a manuscript, shrink a copy with
-`scripts/shrink_docx.py` from the shared `windows-office-toolchain` skill, and export its PDF with that skill's `scripts/render_docx.ps1`
+`D:\Research\Personal-Skills\windows-office-toolchain\scripts\shrink_docx.py`, export its PDF with
+`D:\Research\Personal-Skills\windows-office-toolchain\scripts\render_docx.ps1`
 (4.7 MB for a 47-page manuscript with 16 figures), and say on the page that the attachment is the compressed copy.
 Each upload id serves one POST; a failed POST needs a new `create-file-upload`.

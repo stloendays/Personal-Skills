@@ -72,7 +72,7 @@ Register it in the 监控总台 if it needs watching.
 
 **Records.**
 - Every run is logged to `C:\Users\ASUS\.claude\team-dispatch\ledger.jsonl`.
-- Each run's files are in `runs\<stamp>_<partner>_<name>\` (`task.md`, `output.log`, `result.md`).  The local archive workflow is in `D:/Research/Codex-Guidance/STANDING_RULES.md`. If the task includes archive publication, use that repository's scoped collector and review the staged files before publishing.
+- Each run's files are in `runs\<stamp>_<partner>_<name>\` (`task.md`, `output.log`, `result.md`). The local archive workflow is in `D:/Research/Codex-Guidance/STANDING_RULES.md`. If the task includes archive publication, use that repository's scoped collector and review the staged files before publishing.
 
 ## Where work runs and what task files say (user)
 

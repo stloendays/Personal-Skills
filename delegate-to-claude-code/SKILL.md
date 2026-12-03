@@ -1,6 +1,6 @@
 ---
 name: delegate-to-claude-code
-description: Hand a task to the local Claude Code CLI in headless mode, wait for it, and get the result back on stdout or in a file. Use from Codex or Claude to request work from the installed Claude Code CLI. Use team-dispatch for the reverse direction. Shares C:\Users\ASUS\.claude (CLAUDE.md, skills, memory).
+description: Hand a task to the local Claude Code CLI in headless mode, wait for it, and get the result back on stdout or in a file. Use from Codex, from sessions without a shell agent (Claude Desktop, Fable) and, since 2026-10-06, from Claude Code itself to offload long or parallel self-contained jobs (extraction batches, reruns, builds, tests) under the delegation rule in the global CLAUDE.md. Use team-dispatch to hand work the other way (to Codex or agy). Shares C:\Users\ASUS\.claude (CLAUDE.md, skills, memory).
 ---
 
 # Delegate to Claude Code

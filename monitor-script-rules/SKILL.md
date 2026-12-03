@@ -27,9 +27,9 @@ the project's own history rather than from guesses.
    appended to the project's submission record, and machine-readable sections for the caller
    (`===REPORT=== / ===ACTIONS=== / ===ATTN=== / ===TOAST=== / ===FLAGS===`).
 3. **Agent takeover** — when the report has ATTENTION items, the local wrapper starts the project's configured
-   headless agent in the background. INFO items are shown without starting an agent. The reference implementation
-   below uses Claude Code for Dynamic-SMSI. The host where this skill is installed is independent of the project's
-   choice of runner.
+   headless agent in the background (section 2; on this machine Claude Code, `claude.exe -p
+   --dangerously-skip-permissions`, as in the Dynamic-SMSI reference implementation). INFO items are shown but never
+   start an agent. The runner is the project's choice, not the host's that writes the script.
 
 ## Coding rules (user, 2026-10-26; applies to all code)
 

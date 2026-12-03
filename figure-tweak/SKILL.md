@@ -10,7 +10,10 @@ drag and drop; BioRender-like) while the figure script stays the single source. 
 `<stem>.tweaks.json` next to the figure and re-applied on every render, so rerunning the script never loses them.
 
 Program: `Figure-Best.exe` (2.0 renamed it from FigureTweak; on this machine `D:\Tools\Figure-Best\Figure-Best.exe`, a folder
-build from the releases' `Figure-Best-windows.zip`), or `pythonw figuretweak/figure_hub.py` from a checkout. It opens a start page listing every paper on the machine whose figures are editable, with thumbnails.
+build from the releases' `Figure-Best-windows.zip`; desktop shortcut `Figure-Best.lnk`), or `pythonw figuretweak/figure_hub.py` from a checkout.
+Source and releases: `D:\Research\FigureTweak` (public `github.com/stloendays/FigureTweak`), the canonical copy of
+`figure_hub.*`, `onboard.py` and `tweak.py`. Port 8766; a second launch reuses the running server. It opens a start
+page listing every paper on the machine whose figures are editable, with thumbnails.
 
 ## How a figure becomes editable
 
@@ -310,10 +313,22 @@ get their own sections.
 | Huge, letter-spaced text after an edit (editor before 1.0) | Mathtext (`$\tau$`) is one `<tspan>` per glyph; fixed in 1.0 |
 | Edits vanished after a rerun | The text string changed in the script; re-key the entry in `<stem>.tweaks.json` |
 | Background colour from the editor not kept | `savefig(facecolor="white")` literal; use `self.fig.get_facecolor()` |
+| Word/PDF still shows the old figure | The editor re-renders the figure files only; documents that embed them are not rebuilt. Compare the build time with the newest `*.tweaks.json` and figure file, then rebuild the manuscript (2026-10-24: a 15:03 PDF missed edits saved 15:13–15:30) |
+| Real figure off although the editor showed it aligned | The preview drew text differently from matplotlib (v5 dropped `text-anchor` and weight; fixed 2026-10-24), so the user's drags compensated for a wrong preview. Fix the preview, then subtract the compensation from those entries (by measured text width) and keep every other edit |
+| Selection box of a chart far larger than the chart | An artist inside it draws a long path that is clipped (a copied full-length curve in a zoom inset): SVG `getBBox` ignores clipping. Draw only the visible stretch (figure-studio `advanced.zoom_inset` does) |
+| Lines joining two charts do not follow a dragged chart | They were fixed at script time. Draw them at draw time from the current positions (figure-studio `advanced._ZoomLeaders`), so the re-render after "保存并重新出图" re-attaches them |
 | Re-render fails in the editor | The render log (出图日志) shows the script's last lines; the command is in `<stem>.tweak_keys.json` → `meta` |
 | Status says 另一个窗口已打开 … and nothing saved (1.7) | One editor server holds one current figure; another tab or the start page opened a different one. Refresh the page; the unsaved edits of the old tab are lost, so redo them there |
 | Editor exits with "port … is in use" (1.7) | Another copy is already running on that port; use it, or close it. Before 1.7 Windows let two copies share the port and requests went to either at random |
 | Render stopped after 900 s, or a script that used to open a window | The editor renders with `MPLBACKEND=Agg` and a time limit; a `plt.show()` no longer blocks. A script that genuinely takes longer must be split or cached |
 | 全部还原 by mistake | The previous edits are in `<stem>.tweaks.json.bak`; rename it back and re-render |
+
+**House defaults in `tweak.apply`** (`_house_defaults`, 2026-10-26): before a figure is keyed, legend text is set
+bold and white stroke halos and edgeless white boxes behind text are removed. The editor therefore records bold as a
+legend's base weight; a weight or box set in `tweaks.json` still wins. The canonical `tweak.py` is
+`D:\Research\FigureTweak\figuretweak\tweak.py`; onboarding (接入新论文) replaces an older project copy.
+
+A figure's user edits (`*.tweaks.json`) are the user's work in progress. Commit them only when the user says so, in
+their own commit, separate from code or text changes, and never revert or "clean up" them.
 
 Verify a change to a figure script by rerendering and comparing the PNG pixel by pixel with the previous one.
