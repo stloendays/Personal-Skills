@@ -1,6 +1,6 @@
 ---
 name: delegate-to-claude-code
-description: Hand a task to the local Claude Code CLI in headless mode, wait for it, and get the result back on stdout or in a file. Used from sessions without a shell agent (Claude Desktop, Fable) and, since 2026-10-06, from Claude Code itself to offload long or parallel self-contained jobs (extraction batches, reruns, builds, tests) under the delegation rule in the global CLAUDE.md. Shares C:\Users\ASUS\.claude (CLAUDE.md, skills, memory).
+description: Hand a task to the local Claude Code CLI in headless mode, wait for it, and get the result back on stdout or in a file. Use from Codex or Claude to request work from the installed Claude Code CLI. Use team-dispatch for the reverse direction. Shares C:\Users\ASUS\.claude (CLAUDE.md, skills, memory).
 ---
 
 # Delegate to Claude Code
@@ -30,6 +30,8 @@ $r = .\ask-claude.ps1 "读一下 PROJECT_STATE.md，总结当前阻塞项" -Dir 
 | `-TimeoutSec` | 3600 | kill the run after this long |
 | `-OutFile` | — | write the result text to this file |
 | `-Json` | off | print the full JSON (session_id, cost, duration) instead of the result text |
+
+For a Codex review initiated from Claude, the corresponding route is `team-dispatch` with `-To codex -Access read`. For joint tasks in either direction use `codex-claude-collaboration`.
 
 ## Running a job later, or unattended
 

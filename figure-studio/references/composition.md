@@ -67,13 +67,17 @@ figures do, and what every page here must do:
 - Then run `layout.audit` and look at the PNG; the audit does not see text on data marks.
 Panel letters lowercase bold 9 pt, top-left, outside the axes.
 
-## Workflows are designed, not boxed
+## Scientific workflow figures
+
+Read [the workflow figure module](workflow-figures.md) for current workflow composition, source evidence, meaningful insets and editable handoff. The track and parameter-strip examples below remain available for compact diagrams.
+
+### Track and parameter-strip layouts
 
 The user rejects box-and-arrow flowcharts outright, and also rejects a mechanically applied
 replacement: "不用这么死板，你想想办法，让这个流程图更好看一些" (2026-09-30). Treat a workflow schematic as a
 designed object: one visual idea that carries the logic, with the parameters as mathematical symbols.
 
-**Default: metro-map track** (`assets/track.py`, reference: QSQ Fig. 1b)
+**Metro-map track** (`assets/track.py`, reference: QSQ Fig. 1b)
 
 ```
  Scientific target   Axis 1 . QSQ (soft green band)       Axis 2 . Compression (soft blue band)  Certified

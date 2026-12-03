@@ -1,4 +1,0 @@
-interface:
-  display_name: "Rh-CeO2 / Dynamic-SMSI VASP"
-  short_description: "严谨运行与验收 Rh-CeO2 复现和 Dynamic-SMSI 的 Vanda/VASP 计算（含 NEB）"
-  default_prompt: "Use $reproduce-rh-ceo2-vasp to check, resume, validate or extend the Dynamic-SMSI / Rh-CeO2 VASP work on Vanda; for Dynamic-SMSI follow references/dynsmsi-howto.md step by step."

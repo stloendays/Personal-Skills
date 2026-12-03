@@ -1,0 +1,381 @@
+{
+  "canonical_root": "repository checkout",
+  "packages": [
+    {
+      "folder": "apple-style-trailer",
+      "install": {
+        "claude": "apple-style-trailer",
+        "agents": "apple-style-trailer"
+      }
+    },
+    {
+      "folder": "cdesktop",
+      "install": {
+        "claude": "cdesktop",
+        "agents": "cdesktop"
+      }
+    },
+    {
+      "folder": "chrome-autolaunch",
+      "install": {
+        "claude": "chrome-autolaunch",
+        "agents": "chrome-autolaunch"
+      }
+    },
+    {
+      "folder": "code-video-studio",
+      "install": {
+        "claude": "code-video-studio",
+        "agents": "code-video-studio"
+      }
+    },
+    {
+      "folder": "codex-claude-collaboration",
+      "install": {
+        "claude": "codex-claude-collaboration",
+        "codex": "codex-claude-collaboration",
+        "agents": "codex-claude-collaboration"
+      }
+    },
+    {
+      "folder": "delegate-to-claude-code",
+      "install": {
+        "claude": "delegate-to-claude-code",
+        "agents": "delegate-to-claude-code"
+      }
+    },
+    {
+      "folder": "figure-studio",
+      "install": {
+        "claude": "figure-studio",
+        "agents": "figure-studio"
+      }
+    },
+    {
+      "folder": "figure-tweak",
+      "install": {
+        "claude": "figure-tweak",
+        "agents": "figure-tweak"
+      }
+    },
+    {
+      "folder": "junbo-author-profile",
+      "install": {
+        "claude": "junbo-author-profile",
+        "agents": "junbo-author-profile"
+      }
+    },
+    {
+      "folder": "junbo-job-apply",
+      "install": {
+        "claude": "junbo-job-apply",
+        "agents": "junbo-job-apply"
+      }
+    },
+    {
+      "folder": "junbo-reporting",
+      "install": {
+        "claude": "junbo-reporting",
+        "agents": "junbo-reporting"
+      }
+    },
+    {
+      "folder": "junbo-scientific-writing",
+      "install": {
+        "claude": "junbo-scientific-writing",
+        "agents": "junbo-scientific-writing"
+      }
+    },
+    {
+      "folder": "monitor-script-rules",
+      "install": {
+        "claude": "monitor-script-rules",
+        "agents": "monitor-script-rules"
+      }
+    },
+    {
+      "folder": "nature-academic-search",
+      "install": {
+        "claude": "nature-academic-search",
+        "agents": "nature-academic-search"
+      }
+    },
+    {
+      "folder": "nature-citation",
+      "install": {
+        "claude": "nature-citation",
+        "agents": "nature-citation"
+      }
+    },
+    {
+      "folder": "nature-data",
+      "install": {
+        "claude": "nature-data",
+        "agents": "nature-data"
+      }
+    },
+    {
+      "folder": "nature-downloader",
+      "install": {
+        "claude": "nature-downloader",
+        "agents": "nature-downloader"
+      }
+    },
+    {
+      "folder": "nature-experiment-log",
+      "install": {
+        "claude": "nature-experiment-log",
+        "agents": "nature-experiment-log"
+      }
+    },
+    {
+      "folder": "nature-figure",
+      "install": {
+        "claude": "nature-figure",
+        "agents": "nature-figure"
+      }
+    },
+    {
+      "folder": "nature-figures",
+      "install": {
+        "claude": "nature-figures",
+        "agents": "nature-figures"
+      }
+    },
+    {
+      "folder": "nature-image2ppt",
+      "install": {
+        "claude": "nature-image2ppt",
+        "agents": "nature-image2ppt"
+      }
+    },
+    {
+      "folder": "nature-literature-pipeline",
+      "install": {
+        "claude": "nature-literature-pipeline",
+        "agents": "nature-literature-pipeline"
+      }
+    },
+    {
+      "folder": "nature-paper-card",
+      "install": {
+        "claude": "nature-paper-card",
+        "agents": "nature-paper-card"
+      }
+    },
+    {
+      "folder": "nature-paper-to-patent",
+      "install": {
+        "claude": "nature-paper-to-patent",
+        "agents": "nature-paper-to-patent"
+      }
+    },
+    {
+      "folder": "nature-paper2ppt",
+      "install": {
+        "claude": "nature-paper2ppt",
+        "agents": "nature-paper2ppt"
+      }
+    },
+    {
+      "folder": "nature-polishing",
+      "install": {
+        "claude": "nature-polishing",
+        "agents": "nature-polishing"
+      }
+    },
+    {
+      "folder": "nature-proposal-writer",
+      "install": {
+        "claude": "nature-proposal-writer",
+        "agents": "nature-proposal-writer"
+      }
+    },
+    {
+      "folder": "nature-reader",
+      "install": {
+        "claude": "nature-reader",
+        "agents": "nature-reader"
+      }
+    },
+    {
+      "folder": "nature-ref-verifier",
+      "install": {
+        "claude": "nature-ref-verifier",
+        "agents": "nature-ref-verifier"
+      }
+    },
+    {
+      "folder": "nature-response",
+      "install": {
+        "claude": "nature-response",
+        "agents": "nature-response"
+      }
+    },
+    {
+      "folder": "nature-reviewer",
+      "install": {
+        "claude": "nature-reviewer",
+        "agents": "nature-reviewer"
+      }
+    },
+    {
+      "folder": "nature-shared",
+      "install": {
+        "claude": "nature-shared",
+        "codex": "nature-shared",
+        "agents": "nature-shared"
+      }
+    },
+    {
+      "folder": "nature-statistics",
+      "install": {
+        "claude": "nature-statistics",
+        "agents": "nature-statistics"
+      }
+    },
+    {
+      "folder": "nature-writing",
+      "install": {
+        "claude": "nature-writing",
+        "agents": "nature-writing",
+        "codex": "nature-writing"
+      }
+    },
+    {
+      "folder": "notion-sync",
+      "install": {
+        "claude": "notion-sync",
+        "agents": "notion-sync"
+      }
+    },
+    {
+      "folder": "nus-fetch",
+      "install": {
+        "claude": "nus-fetch",
+        "agents": "nus-fetch"
+      }
+    },
+    {
+      "folder": "NUS-research-meeting",
+      "install": {
+        "claude": "NUS-research-meeting",
+        "agents": "NUS-research-meeting",
+        "codex": "reproduce-rh-ceo2-vasp"
+      }
+    },
+    {
+      "folder": "pc-cleanup",
+      "install": {
+        "claude": "pc-cleanup",
+        "agents": "pc-cleanup"
+      }
+    },
+    {
+      "folder": "personal-world-builder",
+      "install": {
+        "claude": "personal-world-builder",
+        "agents": "personal-world-builder"
+      }
+    },
+    {
+      "folder": "quiet-debugging",
+      "install": {
+        "claude": "quiet-debugging",
+        "agents": "quiet-debugging"
+      }
+    },
+    {
+      "folder": "quiet-mail-forms",
+      "install": {
+        "agents": "quiet-mail-forms",
+        "claude": "quiet-mail-forms"
+      }
+    },
+    {
+      "folder": "research-brainstorm",
+      "install": {
+        "claude": "research-brainstorm",
+        "agents": "research-brainstorm"
+      }
+    },
+    {
+      "folder": "research-upgrade-loop",
+      "install": {
+        "claude": "research-upgrade-loop",
+        "agents": "research-upgrade-loop"
+      }
+    },
+    {
+      "folder": "reverse-engineer-anything",
+      "install": {
+        "claude": "reverse-engineer-anything",
+        "agents": "reverse-engineer-anything"
+      }
+    },
+    {
+      "folder": "team-dispatch",
+      "install": {
+        "claude": "team-dispatch",
+        "agents": "team-dispatch"
+      }
+    },
+    {
+      "folder": "tencent-docs",
+      "install": {
+        "claude": "tencent-docs",
+        "agents": "tencent-docs"
+      }
+    },
+    {
+      "folder": "vanda-hpc",
+      "install": {
+        "claude": "vanda-hpc",
+        "agents": "vanda-hpc"
+      }
+    },
+    {
+      "folder": "visual-check",
+      "install": {
+        "claude": "visual-check",
+        "agents": "visual-check"
+      }
+    },
+    {
+      "folder": "windows-office-toolchain",
+      "install": {
+        "claude": "windows-office-toolchain",
+        "agents": "windows-office-toolchain"
+      }
+    }
+  ],
+  "codex_added_from_claude": [
+    "nature-academic-search",
+    "nature-citation",
+    "nature-data",
+    "nature-downloader",
+    "nature-experiment-log",
+    "nature-figure",
+    "nature-image2ppt",
+    "nature-literature-pipeline",
+    "nature-paper-card",
+    "nature-paper-to-patent",
+    "nature-paper2ppt",
+    "nature-polishing",
+    "nature-proposal-writer",
+    "nature-reader",
+    "nature-ref-verifier",
+    "nature-response",
+    "nature-reviewer",
+    "nature-statistics"
+  ],
+  "historical_inventory_commit": "110c603ab5d07f7423f4bd4bac79ea3b03989c78",
+  "compatibility_aliases": [
+    {
+      "folder": "reproduce-rh-ceo2-vasp",
+      "install": {
+        "agents": "reproduce-rh-ceo2-vasp"
+      }
+    }
+  ]
+}

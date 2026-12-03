@@ -1,6 +1,6 @@
 ---
 name: monitor-script-rules
-description: Rules for writing any scheduled or periodic monitoring script (HPC/PBS compute jobs, pipelines, anything that runs unattended). A deterministic script performs the mechanical, in-protocol actions; its ATTENTION ("需要处理") items automatically start a headless Claude takeover guarded by a lock, de-duplication and failure fallback; the ATTENTION conditions are derived from the project's historical failures and replayed on archived data before use. Use when asked to write or change a 定时脚本, 监控脚本, routine, cron / Task Scheduler monitor, or to "check the jobs every N hours".
+description: Rules for writing any scheduled or periodic monitoring script (HPC/PBS compute jobs, pipelines, anything that runs unattended). A deterministic script performs the mechanical, in-protocol actions; its ATTENTION ("需要处理") items start the project's configured headless takeover agent guarded by a lock, de-duplication and failure fallback; the ATTENTION conditions are derived from the project's historical failures and replayed on archived data before use. Use when asked to write or change a 定时脚本, 监控脚本, routine, cron / Task Scheduler monitor, or to "check the jobs every N hours".
 ---
 
 # Monitor Script Rules
@@ -26,8 +26,10 @@ the project's own history rather than from guesses.
    Output: a Markdown report (one-sentence conclusion, one table, actions, ATTENTION, INFO, next check), an action log
    appended to the project's submission record, and machine-readable sections for the caller
    (`===REPORT=== / ===ACTIONS=== / ===ATTN=== / ===TOAST=== / ===FLAGS===`).
-3. **Agent takeover** — when the report has ATTENTION items, the local wrapper starts a headless Claude in the
-   background (section 2). INFO items are shown but never start an agent.
+3. **Agent takeover** — when the report has ATTENTION items, the local wrapper starts the project's configured
+   headless agent in the background. INFO items are shown without starting an agent. The reference implementation
+   below uses Claude Code for Dynamic-SMSI. The host where this skill is installed is independent of the project's
+   choice of runner.
 
 ## Coding rules (user, 2026-10-26; applies to all code)
 

@@ -1,6 +1,6 @@
 ---
 name: tencent-docs
-description: Work in the user's Tencent Docs (docs.qq.com) through Claude in Chrome — upload docx/xlsx to 云盘 (shrinking files over 10 MB), check the converted doc's pages and word count, update an existing online doc in place (keep its link), keep the project Schedule sheet, pin items to 快速访问. Use for 腾讯文档, 导入腾讯文档, 上传论文到腾讯文档, 同步腾讯文档, 更新 Gist, Schedule 表, Log Book.
+description: Work in the user's Tencent Docs (docs.qq.com) in a signed-in Chrome browser session — upload docx/xlsx to 云盘 (shrinking files over 10 MB), check the converted doc's pages and word count, update an existing online doc in place (keep its link), keep the project Schedule sheet, pin items to 快速访问. Use for 腾讯文档, 导入腾讯文档, 上传论文到腾讯文档, 同步腾讯文档, 更新 Gist, Schedule 表, Log Book.
 ---
 
 # Tencent Docs
@@ -25,6 +25,10 @@ Chrome: if the tools say "not connected", run the `chrome-autolaunch` skill firs
   (see below) and right-click it → 添加到快速访问. The menu has no 置顶, so 快速访问 is the pin.
 - To update it, edit cells in the online sheet, or rebuild the xlsx and replace the sheet's content.
 
+## Browser entry
+
+Use the available browser connector for the signed-in user profile. The callable `find`, `file_upload`, `javascript_tool` and `tabs_context_mcp` examples are the Claude in Chrome route. On another host use its browser's matching capabilities. If the current host cannot upload through the signed-in session, hand off that browser step through `codex-claude-collaboration` when Claude has the authorized connected profile.
+
 ## Upload a file
 
 1. Open `https://docs.qq.com/desktop/` and click 上传; this creates the hidden `input[type=file]`.
@@ -34,7 +38,7 @@ Chrome: if the tools say "not connected", run the `chrome-autolaunch` skill firs
    `[...document.querySelectorAll('a[href]')].map(a=>[a.innerText.trim(), a.href]).filter(x=>/<file stem>/.test(x[0]))`.
 
 **Over 10 MB** (a manuscript with 600 dpi figures is ~18 MB): upload a copy made with
-`C:\Users\ASUS\.claude\skills\windows-office-toolchain\scripts\shrink_docx.py` (3.3 MB for the 18 MB manuscript,
+`scripts/shrink_docx.py` from the installed `windows-office-toolchain` skill (3.3 MB for the 18 MB manuscript,
 figures still legible). Keep the full-resolution file as the deliverable.
 
 **Upload progress lies.** The panel can sit at "0/1 项文件正在上传 0.00 B/s" while the file is already done.
@@ -76,4 +80,4 @@ There is no "import into this doc" option. Update the doc like this:
   `navigate` to docs.qq.com: the site bounces through a sign-in check. Call `tabs_context_mcp` again, then retry.
 - **`location.reload()` inside `javascript_tool`** aborts the evaluation ("Inspected target navigated"). Reload
   in one call and read the page in the next.
-- **Closing the last tab of the Claude tab group quits Chrome** when that is the only window. Leave it open.
+- **Closing the last tab of the automation tab group quits Chrome** when that is the only window. Leave it open.

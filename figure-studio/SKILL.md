@@ -104,14 +104,7 @@ for or rejected by the user on a real figure.
    reports real intersections. It catches the 20 % overlaps you read past. It
    does **not** check text against data marks, or data marks against each
    other — those you still have to see. An n = 6 strip once showed five dots.
-8. **No box-and-arrow flowcharts, ever — and no rigid templates either.** (user, 2026-09-30:
-   "我非常不喜欢这张box-and-arrow flowchart"; then "不用这么死板…让这个流程图更好看一些".) Rounded boxes
-   joined by arrows, decision boxes and yes/no branches are out for every workflow, pipeline, method
-   or contract schematic. Design the schematic; the default is a **metro-map track**
-   (`assets/track.py`: one line, parameters as stations, soft bands grouping stages, failing verdicts
-   as curved branches carrying their condition). A plain **parameter strip** (`assets/strip.py`)
-   suits a single stage. See `references/composition.md` → "Workflows are designed, not boxed".
-   Reference implementation: QSQ Fig. 1b.
+8. **Design the workflow around the scientific object and its transformation.** Use [the scientific workflow figure module](references/workflow-figures.md) for data-bearing insets, image provenance, black connectors and final checks in Figure-Best. A compact [metro-map track](assets/track.py) suits a sequence or decision path; a [parameter strip](assets/strip.py) suits one stage. The composition follows the evidence and the user's original drawings or feedback.
 9. **A figure must not state more than the data shows.** Captions and in-figure
    text describe what was measured. A mechanism that nothing measures does not
    go in a figure, however plausible.
@@ -178,21 +171,11 @@ never loses them. Every figure built with this skill must work with it:
   `legend`, markers as `scatter`. Give series a `label=` — the editor shows it as the layer name.
 - Keep text strings stable between runs; a text's key is its string, and a changed string orphans its edits
   (the render prints "tweaks: ... match no artist any more").
-- **Commit `<stem>.tweaks.json`** with the figure; it is part of the figure.
+- Keep the figure's tweaks file alongside its source. Follow the user's commit instructions for hand edits.
+- For a new script, use the Figure-Best project's current TWEAK_VERSION and run `python <tweak.py> --check <figure folder> <stem> --rerun` with the project interpreter before handoff. Resolve any reported errors, including outlined text, a cropped SVG, an unseeded rerender or a missing script. See [Figure-Best](../figure-tweak/SKILL.md) for supported layouts and the editable export contract.
 - **Figures not drawn by a script** (Origin, R, a PNG from elsewhere): `figure_tweak.py --overlay <file.svg|png>` (or the editor's “＋ 外部图”) puts an annotation layer on top — text, arrows, brackets, boxes — and writes `<stem>_annotated.svg/png/pdf`; the source is never changed. Prefer redrawing in matplotlib when the data exist.
-- A project copies `assets/tweak.py` next to its `style.py`, and `assets/figure_tweak.py` +
-  `assets/figure_tweak.html` into its `tools/`. Run `python tools/figure_tweak.py --root <figures folder>`;
-  an optional `<root>/figure_labels.json` maps stems to the paper's figure numbers. Two figures with the same stem
-  under one root (QoI: `composite/fig7/Fig7` and `nc/fig7/Fig7`) are told apart by their path below the root, and
-  the labels file may key any figure by that path; its order is the order the editor lists them in.
-- **The user opens it through FigureTweak 论文调图** (desktop shortcut → `D:\Tools\FigureTweak\FigureTweak.exe`;
-  source and releases: `D:\Research\FigureTweak`, public `github.com/stloendays/FigureTweak`, which is the canonical
-  copy of `figure_hub.*` and `onboard.py`; `figure_tweak.*` and `tweak.py` are developed here and copied there).
-  A start page lists every paper with editable figures (git repository = paper, worktree = version) with
-  thumbnails, and opens the editor with a paper switcher. **New paper: 接入新论文** on its figures folder, or drop
-  the folder on the exe — it hooks `Page.save`, adds `tweak.py`, re-renders and compares PNGs pixel by pixel, and
-  writes `figure_labels.json`. Registry and names: `%LOCALAPPDATA%\figure_hub\papers.json`. Details and debugging
-  table: the `figure-tweak` skill. Port 8766; a second launch reuses the server.
+- Use the active Figure-Best source and onboarding for the current runtime. `D:/Research/FigureTweak/figuretweak/` holds the matching editor, figure hub and `tweak.py`. Choose matching components together; the archived `assets/` implementations are for legacy projects. Use the project's existing `style.py` interface and preserve any `<stem>.tweaks.json`. An optional `figure_labels.json` maps paper figure names and orders duplicate stems by their path under the figure root.
+- Open the installed Figure-Best (`D:/Tools/Figure-Best/Figure-Best.exe`) or the repo's documented launcher. Use 接入新论文 for a new figure folder; onboarding re-renders and checks images before rewriting the project setup. See [Figure-Best](../figure-tweak/SKILL.md) for the launch and registry instructions.
 - **Mathtext labels** (`$\tau$`, `$10^{-3}$`) are written to the SVG as one `<tspan>` per glyph; the editor handles
   them since FigureTweak 1.0 (before, a reworded or restored one turned into a 16 px letter-spaced line).
 

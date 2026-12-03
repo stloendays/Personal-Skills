@@ -1,6 +1,6 @@
 ---
 name: team-dispatch
-description: Divide work between the main Claude session and its three partner CLIs — Codex CLI, agy (Antigravity) and headless Claude Code. Defines what to hand to whom, the self-contained task-file format, the review the main session owes every result, and automatic fallback when a partner's quota runs out (try the next partner; when all are out, do it yourself and hand back once they recover). Use when splitting a project's work, offloading mechanical or long jobs, or when the user says 分工, 分配任务, 交给 codex/agy, 让他们一起干活, 收尾分工.
+description: Divide work between a main Codex or Claude session and its three partner CLIs — Codex CLI, agy (Antigravity) and headless Claude Code. Defines what to hand to whom, the self-contained task-file format, the review the main session owes every result, and automatic fallback when a partner's quota runs out (try the next partner; when all are out, do it yourself and hand back once they recover). Use when splitting a project's work, offloading mechanical or long jobs, or when the user says 分工, 分配任务, 交给 codex/agy, 让他们一起干活, 收尾分工.
 ---
 
 # Team dispatch: 分工
@@ -13,10 +13,10 @@ User, 2026-10-08:
 
 | partner | runs as | quota | best at |
 |---|---|---|---|
-| **main session** (you) | this conversation | Anthropic | decisions, protocol freezes, anything the user must decide, manuscript claims, reviewing every result |
-| **codex** | `codex exec` (OpenAI) | separate | code and scripts, mechanical repo fixes, tests, CI workflows, figure scripts, data wrangling |
+| **main session** (you) | this conversation | current host | decisions, protocol freezes, anything the user must decide, manuscript claims, reviewing every result |
+| **codex** | `codex exec` (OpenAI) | shares Codex account quota when called from Codex | code and scripts, mechanical repo fixes, tests, CI workflows, figure scripts, data wrangling |
 | **agy** | `agy -p` (Antigravity; Gemini 3.x, also Claude 4.6 on Google quota) | separate | reading and cross-checking many files, status and handoff documents, table drafting from result files, consistency audits, long-context summaries |
-| **claude** | `ask-claude.ps1` (headless Claude Code) | **same as yours** | jobs that need this machine's Claude skills or memory (figure-studio, vanda-hpc, monitor rules); it saves your context, not the account quota |
+| **claude** | `ask-claude.ps1` (headless Claude Code) | shares Claude account quota when called from Claude | jobs that need this machine's Claude skills or memory (figure-studio, vanda-hpc, monitor rules); it saves your context, not the account quota |
 
 ## Delegate only when it saves tokens
 
@@ -72,7 +72,7 @@ Register it in the 监控总台 if it needs watching.
 
 **Records.**
 - Every run is logged to `C:\Users\ASUS\.claude\team-dispatch\ledger.jsonl`.
-- Each run's files are in `runs\<stamp>_<partner>_<name>\` (`task.md`, `output.log`, `result.md`).
+- Each run's files are in `runs\<stamp>_<partner>_<name>\` (`task.md`, `output.log`, `result.md`).  The local archive workflow is in `D:/Research/Codex-Guidance/STANDING_RULES.md`. If the task includes archive publication, use that repository's scoped collector and review the staged files before publishing.
 
 ## Where work runs and what task files say (user)
 

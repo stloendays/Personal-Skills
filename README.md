@@ -2,7 +2,7 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
-[本机技能盘点](LOCAL_SKILLS.md) · [安装、版本与逐文件清单](SKILLS_INVENTORY.json)
+[Codex 与 Claude 共用技能维护](SHARED_SKILLS.md) · [本机技能目录](LOCAL_SKILLS.md) · [安装和版本清单](SKILLS_INVENTORY.json)
 
 Latest tool archive: 2026-11-15 — [`tools-2026.11.15`](https://github.com/stloendays/Personal-Skills/releases/tag/tools-2026.11.15).
 
@@ -82,4 +82,4 @@ Each skill is stored in its own top-level directory and contains its installable
 - optional `assets/`
 - optional `examples/` (reference implementations)
 
-The [local inventory](LOCAL_SKILLS.md) lists installed sources, personal and project copies, and archived variants. The [machine-readable manifest](SKILLS_INVENTORY.json) pins matching upstream versions and lists platform-provided skills for reinstallation.
+The [shared skill guide](SHARED_SKILLS.md) documents the single-source install and publication workflow. The [current inventory](SKILLS_INVENTORY.json) lists the installed packages, vendor sources and historical variants.

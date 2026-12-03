@@ -49,9 +49,11 @@ standalone copies ship with this skill: `assets/logo.js` (the app-icon logo, `Du
 
 Keep a feature claim only if it is true and measured (the iGPU FPS came from `Benchmark.tscn`).
 
-## Illustrations from ChatGPT (user's Chrome, claude-in-chrome tools)
+## Illustrations from ChatGPT
 
-1. Crop the user's style sample out of any phone screenshot. Copy it into the session scratchpad: `file_upload` only accepts session-readable paths.
+Use the image tool available to the current host. Attach the approved style sample as a reference and preserve the framing and review steps below. For a browser route, use the available connector for the signed-in Chrome profile. The tab and upload names in the worked example are for Claude in Chrome. Use the in-session image generator when it provides the needed reference capability.
+
+1. Crop the user's style sample out of any phone screenshot. For the browser route, make it accessible to the session before using the file upload tool.
 2. Start a **new** chat, upload the sample to the "添加照片" file input, and say it is a STYLE reference whose composition must not be copied. The prompt that worked:
    - flat minimalist illustration from a few large simple shapes;
    - layered silhouettes with soft gradients;

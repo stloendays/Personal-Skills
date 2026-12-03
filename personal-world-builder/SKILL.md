@@ -113,7 +113,7 @@ Read before you start:
 
 ## Workflow for every change
 
-1. Read `PROJECT_STATE.md` and the project `AGENTS.md`, then check what is actually merged (`gh pr list --state all`)
+1. Read the shared `D:/个人世界/PROJECT_STATE.md` and the checkout `AGENTS.md`, then check what is actually merged (`gh pr list --state all`)
    because the state file can lag behind merges. Check for other running sessions and their worktrees
    (`git worktree list`); never edit, stash or commit in another job's worktree. Work on a feature branch in a new
    worktree. If the previous PR is not merged yet, stack the new branch on it and say so in the PR.
@@ -176,8 +176,7 @@ Read before you start:
 
    Do not label work with a spec milestone it does not belong to. For example, extras between M2 and M3 are named
    "M2 扩展" and their screenshots are `m2b_*`.
-7. Commit with English imperative messages and the Co-Authored-By line. Push and open the PR with the
-   `🤖 Generated with Claude Code` footer. **Do not merge until the user says so.**
+7. Commit with English imperative messages and the Co-Authored-By line. Push and open the PR with the footer for the agent that actually performed the work. **Do not merge until the user says so.**
 8. Report to the user in Chinese: what was built, the test count, the FPS, the PR link and 4–6 screenshots
    (SendUserFile).
 9. When the user asks to sync: update the Notion project page (status, timeline, links), the linked 文档 pages

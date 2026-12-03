@@ -50,7 +50,7 @@ Run every gate before calling a CV final. If any gate fails, revise before deliv
 - Only major section headings have full-width rules.
 - No individual entry or bullet has its own separator rule.
 - No clipping, overlap, abnormal word spacing, or large unused lower-third whitespace.
-- No orphan wraps: `scripts/check_orphans.py <cv.pdf>` reports `orphans: 0`; fix by merging, cutting or splitting, never by shrinking fonts (release-blocking).
+- For orphan wraps, run `scripts/check_orphans.py` with a Python environment that has `pdfplumber` and pass the final PDF path. On this Windows machine use `D:/Research/CatalystForge/.venv/Scripts/python.exe`. Confirm `orphans: 0` alongside visual review. Fix wraps by merging, cutting or splitting the text while preserving the font floor.
 - Overflow is solved by prioritization and spacing, not by shrinking below the font floor.
 
 ## HR 10-second gate

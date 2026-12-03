@@ -17,8 +17,7 @@ description: How to report to Junbo Tong and write what he forwards to his advis
 
 
 Collected from the user's corrections in past sessions (2026-08-28 to 2026-10-26). Global rules that already apply
-everywhere (Chinese by default, results first, no risk tails, full file paths) are in the global CLAUDE.md and
-GLOBAL_MEMORY; this skill adds what those do not say.
+everywhere (Chinese by default, results first, no risk tails, full file paths) come from the active host's global instructions (`AGENTS.md` for Codex or `CLAUDE.md` for Claude) and the shared `GLOBAL_MEMORY.md`. This skill adds guidance for reporting and advisor-facing material.
 
 ## Language and tone
 

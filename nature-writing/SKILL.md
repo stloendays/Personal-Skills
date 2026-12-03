@@ -1,6 +1,6 @@
 ---
 name: nature-writing
-description: Draft, restructure, or plan Nature-style manuscript sections and initial-submission materials from author-provided claims, results, figures, notes, or Chinese drafts. Use when the user wants to write or rebuild an abstract, introduction, related-work, method, experiments, discussion, conclusion, title, full manuscript argument, pre-submission cover letter, title page, highlights, author-contribution statement, availability/declaration text, reviewer suggestions, or a complete initial submission package rather than only polish finished prose. Also trigger on general academic-writing and first-submission requests such as writing a paper from scratch, drafting a manuscript/section, structuring a paper, submission package, 投稿材料、首次投稿、投稿前 cover letter、投稿信、标题页、亮点、作者贡献、数据可用性声明、推荐审稿人.
+description: Draft, restructure, or plan Nature-style manuscript sections and initial-submission materials from author-provided claims, results, figures, notes, or Chinese drafts. Use for abstracts, introductions, related work, methods, Results or experiments, discussions, conclusions, titles, full manuscript arguments, and first-submission packages such as cover letters, title pages, highlights, author contributions, availability or declaration text, and reviewer suggestions. Also use to classify Results evidence, decide what belongs in main text, captions, Methods or source data, or Supplementary Information, compress Results to the shortest sufficient evidence chain, prevent revision accretion, and audit paragraph necessity or claim repetition. Trigger on drafting a paper or section, structuring a manuscript, academic writing, first submission, 投稿材料、首次投稿、投稿信、标题页、亮点、作者贡献、数据可用性声明、推荐审稿人.
 ---
 
 # Nature-Style Scientific Writing — Router
@@ -11,6 +11,25 @@ This skill is split into two layers:
 - A **dynamic layer** (this file plus `manifest.yaml`) that detects the request's axes and loads only the fragments needed for the current job.
 
 Do not try to apply the drafting logic from memory or from this router. Always load fragments from disk as described below.
+
+## Project-specific evidence and drafting order
+
+Read the nearest project `AGENTS.md`. In the AI4SCI writing workspace, also read
+`PAPER_AGENT_README.md` and `PROJECT_MEMORY.md`, and update `PAPER_OUTLINE.md`
+before drafting the manuscript.
+
+When the task includes both research work and prose revision, complete the
+computation, verification, number freeze, figures, Source Data, SI tables, and
+checks that determine the text first. Keep a list of pending sentence and
+caption changes until any open user or advisor checks that can change a number
+are resolved. Then revise the prose once from the verified evidence and rerun
+the project's manuscript-number audit. For Catalyst-Essay use
+`tools/audit_live_manuscript_truth.py`. For a standalone writing task with
+supplied evidence, follow the routing protocol below.
+
+Use full-text primary sources for precise support when available. Keep proposals,
+synthetic examples, and validated results distinct, and state a concrete input
+gap when a claim cannot be resolved from the material provided.
 
 ## Routing protocol
 
@@ -30,10 +49,11 @@ For each axis in the manifest, decide the value using the manifest's `detect:` h
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / related-work / method / experiments / discussion / conclusion / title. May be multiple. Ask the user if it is ambiguous and matters for the draft.
 - `language` — en or zh-to-en. Detect from the user's notes themselves.
-- `journal` — nature / nature-family / nat-comms / generic. Default: generic.
-  Use `nature` only for the flagship journal Nature, `nat-comms` for Nature
-  Communications, and `nature-family` for other Nature Portfolio titles or an
-  unspecified Nature-family request.
+- `journal` — nature / nature-family / nat-comms / nat-mach-intell / generic.
+  Default: generic. Use `nature` only for the flagship journal Nature,
+  `nat-comms` for Nature Communications, `nat-mach-intell` for Nature Machine
+  Intelligence (NMI), and `nature-family` for other Nature Portfolio titles or
+  an unspecified Nature-family request.
 
 State the detected axis values in one short line to the user before drafting, so they can correct you cheaply.
 
@@ -56,6 +76,36 @@ Apply the loaded fragments in this priority order:
 
 For `task=manuscript`, run the workflow in `core/workflow.md` end-to-end. Do not skip planning just because the user asked for prose immediately.
 
+When drafting or restructuring Results, or compressing a full manuscript's main
+text, also load `../nature-shared/core/main-text-discipline.md` before building
+the paragraph map. Classify every result by function, allocate it across main
+text, captions, Methods/source data, and SI, then draft the shortest sufficient
+evidence chain. Do not equate a complete analysis record with a complete main
+text.
+
+When the target is flagship Nature, Nature Communications, Nature Machine
+Intelligence, or another Nature Portfolio title, load the matching shared
+Nature-style corpus guidance for the section being drafted:
+
+- Results or Discussion →
+  `../nature-shared/core/nature-results-discussion.md`
+- Introduction or whole-manuscript narrative →
+  `../nature-shared/core/nature-introduction.md`
+- Abstract → `../nature-shared/core/nature-abstract.md`
+
+Use these files for claim escalation, question-chain alignment,
+discovery-centred compression, and synthesis. They were initially distilled
+from published NMI papers and generalized as Nature-style defaults; do not
+present them as official policy, and let the target journal's current rules
+override them.
+
+For any Discussion drafting, restructuring, or section audit, also load
+`../nature-shared/core/discussion-argument-language.md`. Use it to select the
+opening anchor, control the reverse-funnel expansion, distinguish literature
+positioning from citation decoration, calibrate modal strength to evidence,
+and turn limitations and future work into claim-specific reasoning. This is
+general writing guidance rather than an official journal rule.
+
 For `task=submission-package`, follow `static/fragments/task/submission-package.md` and `references/submission-package.md` instead. Build the deliverable matrix and readiness audit; do not force manuscript paragraph architecture onto administrative submission materials.
 
 If essential evidence or boundary is missing, write a placeholder and list it under `Assumptions or missing inputs:` instead of inventing content.
@@ -69,9 +119,28 @@ The files under `references/` are deep references and the example library, not d
 - The user needs a broad-audience `Nature` abstract opening or asks about a `summary paragraph` → `references/nature-summary-paragraph.md`.
 - The user asks "does this paragraph flow?" → `references/paragraph-flow.md`.
 - The user asks for a self-review or rejection-risk audit → `references/paper-review.md`.
+- The user asks what belongs in the main text, captions, or SI; wants a shorter
+  Results section; or is adding reviewer-driven explanation →
+  `../nature-shared/core/main-text-discipline.md`.
 - The user requests a complete first-submission package, templates, or a submission-readiness audit → `references/submission-package.md`.
 - The target is the flagship journal Nature and exact submission or formatting
   requirements matter → `../nature-shared/journal-formats/nature.md`.
+- The target is Nature Machine Intelligence and exact content-type, submission,
+  data/code or production requirements matter →
+  `../nature-shared/journal-formats/nature-machine-intelligence.md`.
+- Any Nature / Nature Portfolio target needs Results claim progression,
+  evidence-bound interpretation, robustness placement, or Discussion synthesis
+  → `../nature-shared/core/nature-results-discussion.md`.
+- Any target needs a Discussion function chain, evidence-calibrated modal
+  language, claim-specific limitations, non-redundant literature positioning,
+  or uncertainty-driven future work →
+  `../nature-shared/core/discussion-argument-language.md`.
+- Any Nature / Nature Portfolio target needs an Introduction funnel, exact gap,
+  literature logic, question-first novelty, study roadmap, or alignment with
+  Results → `../nature-shared/core/nature-introduction.md`.
+- Any Nature / Nature Portfolio target needs abstract evidence-chain,
+  main/supporting-claim, numeric-result, or final-payoff decisions →
+  `../nature-shared/core/nature-abstract.md`.
 - The work involves regulated or specialist research compliance →
   `../nature-shared/core/research-compliance.md`.
 

@@ -1,6 +1,6 @@
 ---
 name: chrome-autolaunch
-description: Start the user's own Google Chrome so the Claude in Chrome extension connects, when a mcp__claude-in-chrome__* call reports "Claude in Chrome is not connected" or Chrome is closed. Standing permission from the user (2026-10-17) to open Chrome without asking.
+description: Start the user’s own Google Chrome so a signed-in Chrome connector can reconnect after the browser closes. Use when that connector reports disconnection and it needs the user’s existing profile.
 ---
 
 # Chrome auto-launch
@@ -10,30 +10,28 @@ hand the step back to the user.
 
 ## When
 
-- A Claude in Chrome tool returns "Claude in Chrome is not connected".
+- A connector for the user’s signed-in Chrome profile reports that Chrome is not connected, such as Claude in Chrome.
 - A task needs the user's real Chrome (Tencent Docs, publisher sites behind the user's sign-in) and Chrome is closed.
 
 ## How
 
-1. Start Chrome (default profile, so the signed-in extension loads):
+1. From this skill's folder, start Chrome with the default profile so its signed-in extension loads:
 
    ```
-   pwsh -File C:\Users\ASUS\.claude\skills\chrome-autolaunch\scripts\open-chrome.ps1 [-Url <url>]
+   pwsh -File .\scripts\open-chrome.ps1 [-Url <url>]
    ```
 
    Output is one JSON line: `started`, `already running`, or `url handed to running Chrome`. `-Status` reports only.
-2. Retry `mcp__claude-in-chrome__tabs_context_mcp {createIfEmpty: true}`. If it is still not connected, wait about
-   10 s and retry, up to three times.
-3. Still not connected after Chrome runs: the extension itself is signed out or disabled. Tell the user in one line;
-   that step (signing in to the extension) is theirs.
+2. Reconnect through the connector actually available in the current session. For Claude in Chrome, call `mcp__claude-in-chrome__tabs_context_mcp` with `createIfEmpty: true`. A Codex session should use its available signed-in Chrome connector; the isolated preview browser has its own session. If the connector is slow, wait about 10 seconds and retry at most three times.
+3. If Chrome is up but the connector requires sign-in or enablement, report the step required in the user's browser. When no signed-in Chrome connector is exposed, stop the Chrome-specific operation.
 
 ## Notes
 
 - The script creates Chrome through WMI (`Win32_Process.Create`), outside the caller's job object, so a Chrome
   started from a cdesktop turn is not killed when the turn ends.
 - It never uses another profile, a remote-debugging port or flags that change the user's browser, and never closes
-  or kills Chrome. Close only the tabs you opened (`tabs_close_mcp`), as the Chrome tools require.
-- Do not close the last tab of the Claude tab group when that window is Chrome's only window: Chrome then quits
+  or kills Chrome. Close only the tabs you opened, using the installed connector's own tab controls.
+- Do not close the last tab of the automation tab group when that window is Chrome's only window: Chrome then quits
   ("The browser is shutting down", 2026-10-17). Leave that one tab open, or run the script again to restart Chrome.
 - Verified 2026-10-17: fresh start from a cdesktop turn → parent WmiPrvSE.exe, the extension connected on the first
   `tabs_context_mcp` call.

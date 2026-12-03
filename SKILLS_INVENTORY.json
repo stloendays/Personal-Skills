@@ -1,2911 +1,541 @@
 {
-  "inventory_date": "2026-12-03",
-  "comparison": "SHA-256 over sorted relative paths and each file SHA-256, normalizing CRLF in UTF-8 text.",
-  "installed_profiles": {
-    "NUS-research-meeting": [
-      "Claude",
-      "Codex",
-      "Shared Agents"
-    ],
-    "apple-style-trailer": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "cdesktop": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "chrome-autolaunch": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "code-video-studio": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "codex-claude-collaboration": [
-      "Claude",
-      "Codex"
-    ],
-    "delegate-to-claude-code": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "figure-studio": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "figure-tweak": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "junbo-author-profile": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "junbo-job-apply": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "junbo-reporting": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "junbo-scientific-writing": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "monitor-script-rules": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "nature-academic-search": [
-      "Claude"
-    ],
-    "nature-citation": [
-      "Claude"
-    ],
-    "nature-data": [
-      "Claude"
-    ],
-    "nature-downloader": [
-      "Claude"
-    ],
-    "nature-experiment-log": [
-      "Claude"
-    ],
-    "nature-figure": [
-      "Claude"
-    ],
-    "nature-figures": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "nature-image2ppt": [
-      "Claude"
-    ],
-    "nature-literature-pipeline": [
-      "Claude"
-    ],
-    "nature-paper-card": [
-      "Claude"
-    ],
-    "nature-paper-to-patent": [
-      "Claude"
-    ],
-    "nature-paper2ppt": [
-      "Claude"
-    ],
-    "nature-polishing": [
-      "Claude"
-    ],
-    "nature-proposal-writer": [
-      "Claude"
-    ],
-    "nature-reader": [
-      "Claude"
-    ],
-    "nature-ref-verifier": [
-      "Claude"
-    ],
-    "nature-response": [
-      "Claude"
-    ],
-    "nature-reviewer": [
-      "Claude"
-    ],
-    "nature-shared": [
-      "Claude",
-      "Codex"
-    ],
-    "nature-statistics": [
-      "Claude"
-    ],
-    "nature-writing": [
-      "Claude",
-      "Codex",
-      "Shared Agents"
-    ],
-    "notion-sync": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "nus-fetch": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "pc-cleanup": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "personal-world-builder": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "quiet-debugging": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "quiet-mail-forms": [
-      "Shared Agents"
-    ],
-    "research-brainstorm": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "research-upgrade-loop": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "reverse-engineer-anything": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "team-dispatch": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "tencent-docs": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "vanda-hpc": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "visual-check": [
-      "Claude",
-      "Shared Agents"
-    ],
-    "windows-office-toolchain": [
-      "Claude",
-      "Shared Agents"
-    ]
-  },
-  "archived_skills": [
+  "date": "2026-12-03",
+  "shared_entries": 49,
+  "packages": [
     {
-      "skill": "apple-style-trailer",
-      "content_sha256": "2d059b5b7d8eac5933bfba2637a8bbab47f1b5f49ca15d45faf3ac17003b3009",
-      "files": 3,
-      "storage": "skill-variants/apple-style-trailer/2d059b5b7d8e",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "apple-style-trailer"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "68bb87cfa2932d76516c34fcadb3915b7d935e4fac07cbdf1b65e1d5f4b94212",
-        "assets/logo.js": "0d03c2a56c58301632c19a94589d6d4b028aaa0a59c27516c9e20205f026c693",
-        "scripts/recv.py": "1943036d3afe252dad7b65e8451eda638d753cd2e872413793ae23e07efc7492"
+      "folder": "apple-style-trailer",
+      "name": "apple-style-trailer",
+      "skill_md_sha256": "b73758e2bf2bd6df4c5e6c5317d390bcea854aaf1dd78e2dfac192bbc9f11fa3",
+      "install": {
+        "claude": "apple-style-trailer",
+        "agents": "apple-style-trailer"
       }
     },
     {
-      "skill": "apple-style-trailer",
-      "content_sha256": "86413f6dd32cca6e8454979261f58c305ffa32d2040fea484f0db43c63bc2df4",
-      "files": 4,
-      "storage": "apple-style-trailer",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "apple-style-trailer"
-        },
-        {
-          "profile": "TonyVideo",
-          "installed_as": "apple-style-trailer"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "apple-style-trailer"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "387fad35eaa43d74aab663c6d9434c2340339d97b89066099448f66da7d09258",
-        "assets/logo.js": "0d03c2a56c58301632c19a94589d6d4b028aaa0a59c27516c9e20205f026c693",
-        "references/apple-web-motion.md": "31d5b0d7170321eee91c4f106a3fc58deb9c14fc2c6a585c65133c0864f29fd0",
-        "scripts/recv.py": "1943036d3afe252dad7b65e8451eda638d753cd2e872413793ae23e07efc7492"
+      "folder": "cdesktop",
+      "name": "cdesktop",
+      "skill_md_sha256": "27f41adf268d939987806ec53e5e291c8d1f8a4cb3730484418abcac3388e447",
+      "install": {
+        "claude": "cdesktop",
+        "agents": "cdesktop"
       }
     },
     {
-      "skill": "cdesktop",
-      "content_sha256": "565bd868b69269c3a43f735668aedeacf084dcb304971596c885b74bca77b476",
-      "files": 1,
-      "storage": "cdesktop",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "cdesktop"
-        },
-        {
-          "profile": "Shared Agents",
-          "installed_as": "cdesktop"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "27f41adf268d939987806ec53e5e291c8d1f8a4cb3730484418abcac3388e447"
+      "folder": "chrome-autolaunch",
+      "name": "chrome-autolaunch",
+      "skill_md_sha256": "7ac6b0d096459537a43c68fa40024e709e17ac870d3f23d96c8b9f1583296d73",
+      "install": {
+        "claude": "chrome-autolaunch",
+        "agents": "chrome-autolaunch"
       }
     },
     {
-      "skill": "chrome-autolaunch",
-      "content_sha256": "94c1dc94363cded46dd752964bd8050c386cff7fb6387a076a062a2d8c55928d",
-      "files": 2,
-      "storage": "chrome-autolaunch",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "chrome-autolaunch"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "chrome-autolaunch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7a2275d4aa3d2c8c74d8823bf284c2b3dace0ede7e1a0d99d6fc7759197a1a56",
-        "scripts/open-chrome.ps1": "9d3a4f6d7736f63cfe5ab75867a4e39ace917cfee1e32d731fdb3560012ebbec"
+      "folder": "code-video-studio",
+      "name": "code-video-studio",
+      "skill_md_sha256": "c97dcf139aae2698a23b40766bbceb6e308351d7bef5fbf959a90c18169f8b46",
+      "install": {
+        "claude": "code-video-studio",
+        "agents": "code-video-studio"
       }
     },
     {
-      "skill": "chrome-autolaunch",
-      "content_sha256": "d988d368d7791c8f6a95820f277558cb8086606ccab6a0f7c73634ccdd5691dd",
-      "files": 2,
-      "storage": "skill-variants/chrome-autolaunch/d988d368d779",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "chrome-autolaunch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "67a42e0afcbc9b5f70066ee4b682b91645e75cdfb414478dd9e2f3b4a56a85e8",
-        "scripts/open-chrome.ps1": "9d3a4f6d7736f63cfe5ab75867a4e39ace917cfee1e32d731fdb3560012ebbec"
+      "folder": "codex-claude-collaboration",
+      "name": "codex-claude-collaboration",
+      "skill_md_sha256": "72a1b17f538b3b5677ed76bc1917a8e0dbb375c1e52dc6ded4579ea78d55ed64",
+      "install": {
+        "claude": "codex-claude-collaboration",
+        "codex": "codex-claude-collaboration",
+        "agents": "codex-claude-collaboration"
       }
     },
     {
-      "skill": "code-video-studio",
-      "content_sha256": "1722a5792fbc87ecce94bd35d62cf186efad6f5bf7188159ec85397646657fd4",
-      "files": 1,
-      "storage": "code-video-studio",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "code-video-studio"
-        },
-        {
-          "profile": "TonyVideo",
-          "installed_as": "code-video-studio"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "code-video-studio"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "c97dcf139aae2698a23b40766bbceb6e308351d7bef5fbf959a90c18169f8b46"
-      }
-    },
-    {
-      "skill": "code-video-studio",
-      "content_sha256": "e79e92ed4cf8a33336c07bf858322b19a34dd2d4fcb40d1eaf22d6aa5d7a085a",
-      "files": 1,
-      "storage": "skill-variants/code-video-studio/e79e92ed4cf8",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "code-video-studio"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "3079ac1ef9be6829d4c53a7b0e63a4db241874330657eb67293d7e164a9377c1"
-      }
-    },
-    {
-      "skill": "codex-claude-collaboration",
-      "content_sha256": "55ab8cf3e385e1de987c379c9a3fc5ddc20bebf76312074f8ef6c6f512702503",
-      "files": 1,
-      "storage": "codex-claude-collaboration",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Codex",
-          "installed_as": "codex-claude-collaboration"
-        },
-        {
-          "profile": "Claude",
-          "installed_as": "codex-claude-collaboration"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "codex-claude-collaboration"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "72a1b17f538b3b5677ed76bc1917a8e0dbb375c1e52dc6ded4579ea78d55ed64"
-      }
-    },
-    {
-      "skill": "cpp-tool-engineering",
-      "content_sha256": "9f9815e7950b5cf2b32a4843ac95d7c642cdf0a52a25a19306dd433097902cc4",
-      "files": 19,
-      "storage": "cpp-tool-engineering",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "cpp-tool-engineering"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ea78ffb15391b613c9b4f579d21ff6aeefe9623d24f1a50ce6abfb5f21ff7c1a",
-        "agents/openai.yaml": "7b33d05ea9c83de18c8de8f69e3f0a055583c4d8c234a1d07980065cdfe17843",
-        "assets/AGENTS.md.template": "1397c61b90d721499004d5ee1b7e9cd8d9d5171b7e351b93e3a9df2a6e1a96e7",
-        "assets/DESKTOP_SHIPPING_CHECKLIST.md.template": "ee6c7711485441e0126845ea14c845a17fd8de90a8472dca31bd21cf65fe9be9",
-        "assets/INTEGRATION_PLAN.md.template": "e6c746530f712b472a730ab69d316a2dd120a8902943a1487e11a9242c67086b",
-        "assets/PULL_REQUEST_TEMPLATE.md.template": "6bc7d75f2c38844efe262a2bbcb139637a44463833950d50b9c5e3b9ff21f819",
-        "references/agent-integration.md": "cb50a5cfc260713f26e35d265a4600d646286a857941c343fbf644609caa4902",
-        "references/collaboration.md": "ef7dff79536c7b254dc3eaeff6808ddc1029a9554185cbfe9ef0dc912d008b9e",
-        "references/cpp-architecture.md": "347f51f4f8bd2191ea0eea5e8a6dd5f06c87c6cb0e63a382f04147bfb247de47",
-        "references/desktop-productization.md": "f461834e145d8cec8715072e77213fc312af3ef46d06622225b1ae16f7fc37bc",
-        "references/interface-contracts.md": "2a37adfdf10ec5fa0fb15b843ce67682e01a0a8399cc894bc5e9a27e56c22484",
-        "references/testing-ci.md": "e9e8f1f65fabaae10011e0936eaa375812eb5e1e9b5f92eed6b3b632262b357c",
-        "references/ui-monitoring.md": "e9a1225ad302e009d3e6e060fb8efe08bc012b51f5c3309e3fe5ac3194e3835f",
-        "references/ui-visual-system.md": "645444e67d87ec349c2b9e79f0e0e8cdc8a1e1bb334794348ef2a3b2d651f0d4",
-        "references/updates-releases.md": "7bdc21d18f35e5c60e9425752843ad4898006bcb4ff2eab7e6e04a6c69f1a541",
-        "references/windows-product-capabilities.md": "39f7ae58c015484be650d75853f154bb2c5dbe80d98d88208ccf2510706c002e",
-        "scripts/release_preflight.py": "ad805a24d1581c2fa83859bb9c90180552219a3659e6c50ae8277ef7ce32d43c",
-        "scripts/repo_preflight.py": "b08b1df32b966d55f9feb0b2163e15df2f4354d39908925bb7e05315aa993148",
-        "scripts/shared_file_guard.py": "c429b7eb9b0e17700def78b9cbe1f90f3f12dda2efdfe23b033a8e55e5bd44ab"
-      }
-    },
-    {
-      "skill": "delegate-to-claude-code",
-      "content_sha256": "29ec4f1610dc04ba5876a36249ba6ec782fbaaf7d41234ad535316ebf127de63",
-      "files": 2,
-      "storage": "delegate-to-claude-code",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "delegate-to-claude-code"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "f49d173b6e832f2fb0b3522e7ff5391a851481cd97c03b4b36c88fd6010c3787",
-        "ask-claude.ps1": "1afe8f513bcd1256badae8d35d24f7a8521654ddd51ccfa4ab5165ce6e449d0f"
-      }
-    },
-    {
-      "skill": "delegate-to-claude-code",
-      "content_sha256": "b3438d35fdfb0c4c8203dae55d657af9cd06b2bcc5d043d7d64ee380f69265dc",
-      "files": 4,
-      "storage": "delegate-to-claude-code",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "delegate-to-claude-code"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "f49d173b6e832f2fb0b3522e7ff5391a851481cd97c03b4b36c88fd6010c3787",
-        "ask-claude.ps1": "1afe8f513bcd1256badae8d35d24f7a8521654ddd51ccfa4ab5165ce6e449d0f",
-        "agents/openai.yaml": "d5c5ff871b95da5821242fe959e7c945879ebf1f1ac8f65ff8d1421e6022a9bb",
-        "assets/icon.svg": "3f3f96be62fbfa23d84f780a81b97435c2c938e4c728c932ba3699a5f96b614d"
-      }
-    },
-    {
-      "skill": "delegate-to-claude-code",
-      "content_sha256": "b6159dc5a81bff217746fa4ce50516dd4f2d3b98561b54bb8f3dd3f35230e028",
-      "files": 2,
-      "storage": "skill-variants/delegate-to-claude-code/b6159dc5a81b",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "delegate-to-claude-code"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "fa755dd16c4eb92f73a702be43a08ccb9680b44a210ee6395271d5882f6dea61",
-        "ask-claude.ps1": "1afe8f513bcd1256badae8d35d24f7a8521654ddd51ccfa4ab5165ce6e449d0f"
-      }
-    },
-    {
-      "skill": "dropbox-artifact-roundtrip",
-      "content_sha256": "f56846ecc82a0909b4f6f4451817401c30a37ac22a5f8ccf324027f24a0d0b95",
-      "files": 6,
-      "storage": "dropbox-artifact-roundtrip",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "dropbox-artifact-roundtrip"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
-        "agents/openai.yaml": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
-        "references/connector-contracts.md": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
-        "references/incident-2026-10-15.md": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
-        "scripts/inspect_artifact.py": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
-        "scripts/test_inspect_artifact.py": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4"
-      }
-    },
-    {
-      "skill": "experiment-gap-planner",
-      "content_sha256": "ea82e43555e9a732ebc85f67af5d30b0e8cccc68b3fdd5256e49eb5a2c72268f",
-      "files": 3,
-      "storage": "experiment-gap-planner",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "experiment-gap-planner"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "432d92327b85eb421a288d968357403a120f0e37e02d9b421721f4a44db116f0",
-        "agents/openai.yaml": "e080fc01eeb447992d80ef09f88753b6c037ba3c8adf5e2296b4ead8f11774d5",
-        "references/range-and-verdict-rules.md": "d04c7a5f4839afcc6350e7570333a9e28bfeb6668a174ed7158fb44b9808ce94"
-      }
-    },
-    {
-      "skill": "figure-studio",
-      "content_sha256": "090ace8c2b493392ae127e0a6aa151455db0befde04cb5ee48d3fe8514b598e0",
-      "files": 47,
-      "storage": "figure-studio",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "figure-studio"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "e53cadcd168fc95fa25cfd90d0148454b2cbdfcd5dde061621afbff6d1b74040",
-        "agents/openai.yaml": "3077c30bedf95d6b749521e01466efea42f7023768d8140fe9cc1a1cc6924d05",
-        "assets/AdvancedGallery_A.pdf": "a51706b69de713f7c4061eb39a49dd0d8ebbbca991daa6623e4bc86ded7662bc",
-        "assets/AdvancedGallery_A.png": "1917c7d086460799dcd3f0cb4d5188462d80d465ac6ff138be95f66ba1c98375",
-        "assets/AdvancedGallery_A.svg": "8ac2e8ca8463afc0202de0ad6e7a010d4945d593f6ba8e1205a3eb796112d710",
-        "assets/AdvancedGallery_A.tweak_keys.json": "fe1f8e742b006951105ad8f46a664eb03e2ca0246a3c4820a43a83e36be5c51c",
-        "assets/AdvancedGallery_B.pdf": "6d5d01feb9a840ed3683c953e1c2942253e13ec4098b5689f106a87eb50fbaa3",
-        "assets/AdvancedGallery_B.png": "368e61bed681c127e75635277b466a63e49dc895f7efe2cf877857eec1fc9643",
-        "assets/AdvancedGallery_B.svg": "4a02e1b151e5df65de54c1e474e130b2015e243f32964588a1e67658c24cd56a",
-        "assets/AdvancedGallery_B.tweak_keys.json": "ceb400cb8c04f5731b51e45da7e200450badd3d877f7949661a81cf3e1f72c97",
-        "assets/AdvancedGallery_C.pdf": "7f4a56127a6119eaadb89a085dbea986fb15f151f7502d4120b603b31f85f4fc",
-        "assets/AdvancedGallery_C.png": "644e6af8ab9a0c836bb5a6abe79541de6889a06304354acecbf209dc873722fb",
-        "assets/AdvancedGallery_C.svg": "170664673c69e6c6e4bd586b97b2a4238f74e2d46281af2f83b3ae06278b72d9",
-        "assets/AdvancedGallery_C.tweak_keys.json": "acf3d5dd107a301771bd5d9350fb64decbb9fd0e2c5d3386d456d210991f5150",
-        "assets/AdvancedGallery_D.pdf": "5312a36ae576677d7e5f1e8edb1f9628e4f6bb357137a8e5aef8791f98b4be7e",
-        "assets/AdvancedGallery_D.png": "2dfd092a4c84fba6f33417d73e43fcea8f699d494445e9003832d4785db55fbd",
-        "assets/AdvancedGallery_D.svg": "1b77c12573e3f61f8ca7c9262a87da4f40ed170005fe0731442d31f213bb3930",
-        "assets/AdvancedGallery_D.tweak_keys.json": "ff0149f2987effad886f5e040a26537d6c26817ade49efaf5dbfa8bc9084bc53",
-        "assets/advanced.py": "8df6cb146aca29f2849a645e64744fec1df285cae3fa25a8b94f041cc615c794",
-        "assets/advanced_gallery.py": "78d39cbec8331edeaf79b29c086615955faad9294fceb7fcad8b479671c5a2d3",
-        "assets/chem.py": "085705e428513fccf57e7f04a123b66536f435a3723e47e536525abb2ec88652",
-        "assets/example_figure.pdf": "84265c07f35d73e26232270159c10a8788a443b061f7ec09ddd2ecfffd06f933",
-        "assets/example_figure.png": "c9c17580830121ebfdd19747f4f2e8a6572a54a20f6cf9ff285c000a433d999e",
-        "assets/example_figure.py": "bac36158a63033751ccdbbf88dc9ffe776842603af64d11ddda66ce03e03a728",
-        "assets/example_figure.svg": "15bab9ae0e9daa403c6d5ebcc8c477e8739435475c9bf012ad57dfc92584e568",
-        "assets/example_figure.tweak_keys.json": "d7067d7d2cf966c4b4a21a7f981985aa5e6f26c06f0aaf7f36037d92fc94537a",
-        "assets/figure_hub.html": "77a2137a5454df6e6dffe9799e729a712d4d0bc6573e01d04199cf9c3278b7f9",
-        "assets/figure_hub.ico": "e2cbc9e15d3bc22b29664ad0d2630e28fad2993faed621d659240af2c63bb93b",
-        "assets/figure_hub.py": "8cee988235e59fcc3824ae86adbd707853e4d6a9b3f8cbfa21d70382bd7f559b",
-        "assets/figure_hub_inject.js": "061d5d68b67b9f2bf3d48b9e528b55f6cad1ba7ee75ec829d83dcff9b37d7280",
-        "assets/figure_tweak.html": "f7fad0cac923a6ce2869c65e34f5487b98c2c5017179407ba75ff11092ab5432",
-        "assets/figure_tweak.py": "df3f099a51758e6cce1baac05b60610b02270a9db65f493b845d51066ba13208",
-        "assets/icon.svg": "eecaeae421bdd950b21d70ade4a0f59495fcf06c0d32e930d42ebd2b70052ec2",
-        "assets/layout.py": "fa247d9145edd889f275c7a631812fda5d27ac5ac2e7c687c617ec93e034e02c",
-        "assets/make_sheet.py": "77a359133da02d51fa5553a710b4b5b8e51f7009ce3bd2d5095835039549a88a",
-        "assets/onboard.py": "12a1e570b7aaa8c01c912cffc64ba8b7f2aac953579866364282eefd6ee39d4f",
-        "assets/strip.py": "da78c1e4b5f5f2212bcc8439086532215411ace74d358412d3d03f837bf5ae02",
-        "assets/style.py": "241bc7ce68a7130a61312cd4b51235d6d1a8627866373576a6c7663f97bebb90",
-        "assets/track.py": "7792831ce05595deaa927825d0b5b198b38654aba732ee5267b27bfeaa2948f6",
-        "assets/tweak.py": "d7752411539b9823092d37fc25d01a65d736bf3c6e628d7190d8357c4cc0bb65",
-        "projects/figure_papers.json": "102cab59603ed1f62d1e9b3dd72386dc4801f4abfdcd7e28ba13e06f6ea89e3d",
-        "projects/registry.md": "f4d0fd00675c042410448835a0f3f4f5bd20c6588259245bbe9c8b7db0c9810e",
-        "references/advanced-charts.md": "e89b6e5293d339c4951643c0509bc6d250c030f686343a284f1a71f44d991639",
-        "references/composition.md": "f91f8ecd8a00ec385df8015487b2048d0305e1ae26306114e2d94f309fcce1ca",
-        "references/house-style.md": "bfca804f6b46d65c25efc6d548a6e9f4bef2a3ecb5cc5d8cd2731ad4500981df",
-        "references/toolchain.md": "c436781689141a28de0888ad2049836cebdd89c1ba6811eb8a02acfb8a02be60",
-        "references/traps.md": "d824e0e7292aa5d36484dd271e80d44906b85be5c7e9196ea1f33c50eb8d0352"
-      }
-    },
-    {
-      "skill": "figure-studio",
-      "content_sha256": "480c34fd5ba06ab6c1194df58e5aadf403e72cb04cbfb936c8fc70a1eab16147",
-      "files": 45,
-      "storage": "skill-variants/figure-studio/480c34fd5ba0",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "figure-studio"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "9dd642818e37f564759db0f91cfaffc2bb2163baedeccb4501f69009347b4591",
-        "assets/AdvancedGallery_A.pdf": "a51706b69de713f7c4061eb39a49dd0d8ebbbca991daa6623e4bc86ded7662bc",
-        "assets/AdvancedGallery_A.png": "1917c7d086460799dcd3f0cb4d5188462d80d465ac6ff138be95f66ba1c98375",
-        "assets/AdvancedGallery_A.svg": "8ac2e8ca8463afc0202de0ad6e7a010d4945d593f6ba8e1205a3eb796112d710",
-        "assets/AdvancedGallery_A.tweak_keys.json": "fe1f8e742b006951105ad8f46a664eb03e2ca0246a3c4820a43a83e36be5c51c",
-        "assets/AdvancedGallery_B.pdf": "6d5d01feb9a840ed3683c953e1c2942253e13ec4098b5689f106a87eb50fbaa3",
-        "assets/AdvancedGallery_B.png": "368e61bed681c127e75635277b466a63e49dc895f7efe2cf877857eec1fc9643",
-        "assets/AdvancedGallery_B.svg": "4a02e1b151e5df65de54c1e474e130b2015e243f32964588a1e67658c24cd56a",
-        "assets/AdvancedGallery_B.tweak_keys.json": "ceb400cb8c04f5731b51e45da7e200450badd3d877f7949661a81cf3e1f72c97",
-        "assets/AdvancedGallery_C.pdf": "7f4a56127a6119eaadb89a085dbea986fb15f151f7502d4120b603b31f85f4fc",
-        "assets/AdvancedGallery_C.png": "644e6af8ab9a0c836bb5a6abe79541de6889a06304354acecbf209dc873722fb",
-        "assets/AdvancedGallery_C.svg": "170664673c69e6c6e4bd586b97b2a4238f74e2d46281af2f83b3ae06278b72d9",
-        "assets/AdvancedGallery_C.tweak_keys.json": "acf3d5dd107a301771bd5d9350fb64decbb9fd0e2c5d3386d456d210991f5150",
-        "assets/AdvancedGallery_D.pdf": "5312a36ae576677d7e5f1e8edb1f9628e4f6bb357137a8e5aef8791f98b4be7e",
-        "assets/AdvancedGallery_D.png": "2dfd092a4c84fba6f33417d73e43fcea8f699d494445e9003832d4785db55fbd",
-        "assets/AdvancedGallery_D.svg": "1b77c12573e3f61f8ca7c9262a87da4f40ed170005fe0731442d31f213bb3930",
-        "assets/AdvancedGallery_D.tweak_keys.json": "ff0149f2987effad886f5e040a26537d6c26817ade49efaf5dbfa8bc9084bc53",
-        "assets/advanced.py": "8df6cb146aca29f2849a645e64744fec1df285cae3fa25a8b94f041cc615c794",
-        "assets/advanced_gallery.py": "78d39cbec8331edeaf79b29c086615955faad9294fceb7fcad8b479671c5a2d3",
-        "assets/chem.py": "085705e428513fccf57e7f04a123b66536f435a3723e47e536525abb2ec88652",
-        "assets/example_figure.pdf": "84265c07f35d73e26232270159c10a8788a443b061f7ec09ddd2ecfffd06f933",
-        "assets/example_figure.png": "c9c17580830121ebfdd19747f4f2e8a6572a54a20f6cf9ff285c000a433d999e",
-        "assets/example_figure.py": "bac36158a63033751ccdbbf88dc9ffe776842603af64d11ddda66ce03e03a728",
-        "assets/example_figure.svg": "15bab9ae0e9daa403c6d5ebcc8c477e8739435475c9bf012ad57dfc92584e568",
-        "assets/example_figure.tweak_keys.json": "d7067d7d2cf966c4b4a21a7f981985aa5e6f26c06f0aaf7f36037d92fc94537a",
-        "assets/figure_hub.html": "9c95d4acae3549a8e32f8d358803a66ee8275bd6828f77a4a190e6aae6e98b16",
-        "assets/figure_hub.ico": "e2cbc9e15d3bc22b29664ad0d2630e28fad2993faed621d659240af2c63bb93b",
-        "assets/figure_hub.py": "c073db307571c3ad690fb82ef18ef2c7ab283d84059edb485d4fab91462b23ce",
-        "assets/figure_hub_inject.js": "061d5d68b67b9f2bf3d48b9e528b55f6cad1ba7ee75ec829d83dcff9b37d7280",
-        "assets/figure_tweak.html": "f7fad0cac923a6ce2869c65e34f5487b98c2c5017179407ba75ff11092ab5432",
-        "assets/figure_tweak.py": "df3f099a51758e6cce1baac05b60610b02270a9db65f493b845d51066ba13208",
-        "assets/layout.py": "fa247d9145edd889f275c7a631812fda5d27ac5ac2e7c687c617ec93e034e02c",
-        "assets/make_sheet.py": "77a359133da02d51fa5553a710b4b5b8e51f7009ce3bd2d5095835039549a88a",
-        "assets/onboard.py": "12a1e570b7aaa8c01c912cffc64ba8b7f2aac953579866364282eefd6ee39d4f",
-        "assets/strip.py": "da78c1e4b5f5f2212bcc8439086532215411ace74d358412d3d03f837bf5ae02",
-        "assets/style.py": "241bc7ce68a7130a61312cd4b51235d6d1a8627866373576a6c7663f97bebb90",
-        "assets/track.py": "7792831ce05595deaa927825d0b5b198b38654aba732ee5267b27bfeaa2948f6",
-        "assets/tweak.py": "b4df9ef23bd0465bce924a0d7238d37389c58344d518181933605b5e5b2a4c7c",
-        "projects/figure_papers.json": "102cab59603ed1f62d1e9b3dd72386dc4801f4abfdcd7e28ba13e06f6ea89e3d",
-        "projects/registry.md": "f4d0fd00675c042410448835a0f3f4f5bd20c6588259245bbe9c8b7db0c9810e",
-        "references/advanced-charts.md": "e89b6e5293d339c4951643c0509bc6d250c030f686343a284f1a71f44d991639",
-        "references/composition.md": "f91f8ecd8a00ec385df8015487b2048d0305e1ae26306114e2d94f309fcce1ca",
-        "references/house-style.md": "bfca804f6b46d65c25efc6d548a6e9f4bef2a3ecb5cc5d8cd2731ad4500981df",
-        "references/toolchain.md": "c436781689141a28de0888ad2049836cebdd89c1ba6811eb8a02acfb8a02be60",
-        "references/traps.md": "d824e0e7292aa5d36484dd271e80d44906b85be5c7e9196ea1f33c50eb8d0352"
-      }
-    },
-    {
-      "skill": "figure-studio",
-      "content_sha256": "621948c6134c7fa5c5ebb9619975a8de0ba846fb4bfeb11443e1a0358fe91fe3",
-      "files": 27,
-      "storage": "skill-variants/figure-studio/621948c6134c",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "figure-studio"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "4e0e09a1fd08ec719c83a774b16f45f1ef78ebaa6df17722276458369a4aab82",
-        "assets/AdvancedGallery_A.pdf": "33662e99f4f043e8930266c8bc66e37cf0d416b2a04403183e99ce2c34376127",
-        "assets/AdvancedGallery_A.png": "56e86c1a96620e07fe2d8a665e7690b43cc509dfa3dd895b0082bebfb02eb9b1",
-        "assets/AdvancedGallery_A.svg": "c383b0c31a130c6a335989ed39bd306b27177e07118f4d9d435cd2287bbad103",
-        "assets/AdvancedGallery_B.pdf": "6844b646712cd6feee1386d1b48777d4c0f7fe3289bb3eba99333488dd6460d7",
-        "assets/AdvancedGallery_B.png": "e9ccd3680696c9c25692398f6349c97f6c89cbfff55f562c53bb90790f290378",
-        "assets/AdvancedGallery_B.svg": "e83e70534dc5eb043a172b2f4f639b91380b4f82fb8170f18977fbbf48a44139",
-        "assets/AdvancedGallery_C.pdf": "07e22af147958b3d05b544cd10586e04560e2be70eeed7e0c85d9ff682108654",
-        "assets/AdvancedGallery_C.png": "f7f916b852227079cc29a1fce9dae33093200c46b39d96e98b4aab518a945f96",
-        "assets/AdvancedGallery_C.svg": "c8f79ad4832cbf7d5a54542db7e203f9edcecaed7c7d6e3f9eaf815d4abe9b74",
-        "assets/advanced.py": "be99fbeacf258414039116476fec357fc436b60b75fcfbb6ce3687c325769375",
-        "assets/advanced_gallery.py": "5dc08bfdb23fffd26276d8846af3a7be6b590c3a6ac216f9ddb5475c5b032847",
-        "assets/chem.py": "085705e428513fccf57e7f04a123b66536f435a3723e47e536525abb2ec88652",
-        "assets/example_figure.png": "c9c17580830121ebfdd19747f4f2e8a6572a54a20f6cf9ff285c000a433d999e",
-        "assets/example_figure.py": "bac36158a63033751ccdbbf88dc9ffe776842603af64d11ddda66ce03e03a728",
-        "assets/layout.py": "fa247d9145edd889f275c7a631812fda5d27ac5ac2e7c687c617ec93e034e02c",
-        "assets/make_sheet.py": "77a359133da02d51fa5553a710b4b5b8e51f7009ce3bd2d5095835039549a88a",
-        "assets/strip.py": "da78c1e4b5f5f2212bcc8439086532215411ace74d358412d3d03f837bf5ae02",
-        "assets/style.py": "90e3faaa74a1c3a171a67ab1a6f76eb8ab30e59f769c9c6ad0a4b4e7a2450f2d",
-        "assets/track.py": "01c7e8f5a55fc2c1cd0b485a1fdc72ff0955156edce0037c8e3131dae8547fa7",
-        "projects/registry.md": "a559c39e8fca979a1bf47db521046b59ff63f6ee016ae7cda1d00d8248b851e7",
-        "references/advanced-charts.md": "3fab28cb77f12206e4abcf8b364bfe6d1bd08982343bed83766a86c8e7584c6b",
-        "references/composition.md": "38fb3f3bf35e20ac9a31bb2ebc31e93e90387e05dd56a5a219149114b50fd825",
-        "references/house-style.md": "3c60ccf5da89fce59dc32a2054ae97127c1fbff1996608d5d1a5cbc7c3256176",
-        "references/toolchain.md": "c436781689141a28de0888ad2049836cebdd89c1ba6811eb8a02acfb8a02be60",
-        "references/traps.md": "9ccf05883cb3f962381fab49d5d8720b325f6a2bda10b5a0029bdc7c600a1b30",
-        "references/workflow-figures.md": "71ca2f1608375ed77bc75699bb742e61f959dc7cc73abe9ca714db1113054571"
-      }
-    },
-    {
-      "skill": "figure-tweak",
-      "content_sha256": "20cf870c8ac627376441bfc76ca54d853dd1e1d95b5c3f89b5e364aa68635fa4",
-      "files": 1,
-      "storage": "figure-tweak",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "figure-tweak"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "figure-tweak"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "caa501ba07f5c068c826d95984ce56ee09b4b3c5b7d260d4000cb8ef54ef7445"
-      }
-    },
-    {
-      "skill": "figure-tweak",
-      "content_sha256": "7c25e422bdea436d96af1d8c6d6eb63c35b263e8248135e8683d0540ef078d06",
-      "files": 1,
-      "storage": "skill-variants/figure-tweak/7c25e422bdea",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "figure-tweak"
-        },
-        {
-          "profile": "FigureTweak",
-          "installed_as": "figure-tweak"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "dada77a9840193b3033f3ae020e0cb8fd095ec5f570caa0cd7cc00482c450238"
-      }
-    },
-    {
-      "skill": "figure-tweak",
-      "content_sha256": "b2f909cde2a1cc61c49520e323955ff574bddb4cac71d6fe780beb4d9d8685b5",
-      "files": 1,
-      "storage": "skill-variants/figure-tweak/b2f909cde2a1",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "FigureTweak-editor2",
-          "installed_as": "figure-tweak"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b7ac5d5fd729d9a2872e3849c0900b32d3e26ac23c78442eccdeaf40dcb33a9c"
-      }
-    },
-    {
-      "skill": "figure-tweak",
-      "content_sha256": "e0a77b4877123365fa99258b5192cf2aaa7eecc46a616dee1356ba1354776171",
-      "files": 1,
-      "storage": "skill-variants/figure-tweak/e0a77b487712",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "FigureTweak-editor",
-          "installed_as": "figure-tweak"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7c86f018094c83872bf52eb024d1091deb6446ba6ea9476a784b1d04760c3c89"
-      }
-    },
-    {
-      "skill": "junbo-author-profile",
-      "content_sha256": "888c21a78ba8fb445b2443c777b91b77f1c4ed3911028b911e2d14d9a0e6820b",
-      "files": 1,
-      "storage": "junbo-author-profile",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "junbo-author-profile"
-        },
-        {
-          "profile": "Shared Agents",
-          "installed_as": "junbo-author-profile"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b15ceb0a690489c899a8b74d22d11551cc09b354ea78dac743e438842a8721d2"
-      }
-    },
-    {
-      "skill": "junbo-author-profile",
-      "content_sha256": "b9628334f89923e4b99e8086c419571ad0e8f020dca938536406c83a4e97494b",
-      "files": 2,
-      "storage": "junbo-author-profile",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "junbo-author-profile"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b15ceb0a690489c899a8b74d22d11551cc09b354ea78dac743e438842a8721d2",
-        "agents/openai.yaml": "dbacefda0fe501e6815d9de278869b25ed1644fa914d742e5bc5c13862ba778d"
-      }
-    },
-    {
-      "skill": "junbo-cv-tailor",
-      "content_sha256": "14acbafa797842c104c1c9cc6f7bc15c50ecdb3b6de250f032166750dee122b6",
-      "files": 7,
-      "storage": "skill-variants/junbo-cv-tailor/14acbafa7978",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Tony",
-          "installed_as": "junbo-cv-tailor"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "607bbb104c9ead66c1046abcb0b4f50a8ff38e00e2210801ae60df36517d4858",
-        "agents/openai.yaml": "17884261ea6b6eaf0ef29adf7d6bf3092b2425ac8bc69bb1c85edcfe67047fe4",
-        "references/cv-rules.md": "deec230ec5dc420ee66289216fd98997077fafc89ab60bd159053853ac8c9178",
-        "references/profile.md": "ce4e025f9b8e9af6881ac648f381616cbac0d9c8d16648ee23a8445908084862",
-        "references/release-gate.md": "bf2c40334ca01be832c307c40df2ed1f34953351b20d5ebd8f3bc8b98730e2e0",
-        "references/retrieval-map.md": "cea27b9ea7ec61a849cc0c6ba811df39cf171485bc098a804eaa185d77e10da2",
-        "scripts/check_orphans.py": "97e83c3a4b5fe47d86e6971677a1e906201d8b7a5769dc9c4e0280aaf6767d73"
-      }
-    },
-    {
-      "skill": "junbo-cv-tailor",
-      "content_sha256": "7f0c4f929bc9037571709d2005556f4285c1a7bf32eb36baf06f45c576134894",
-      "files": 7,
-      "storage": "skill-variants/junbo-cv-tailor/7f0c4f929bc9",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "junbo-cv-tailor"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "c1015781dfac31eb45234e915e9dd4b07ffc63217c677821cc75b503e5a65f0d",
-        "agents/openai.yaml": "97c63c35e7c2811367dd1f2c3fbfe85bc06260e67b9b7444cac14bc4e96ad86f",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/cv-rules.md": "aa82ab468df40a71d49afecdd3851a9cd986e42a156c9d2e037ab1a12943edbc",
-        "references/profile.md": "6016c7942489468646281c98c344cc2bfd6a2ab738593a8147d26f686c40a7ed",
-        "references/release-gate.md": "ce5895b49aaffcc7fc1b066b20545047f047e3822216c12e6d753bfd35a50ffb",
-        "references/retrieval-map.md": "cac71ed01852e3b8839600a578b938c609dfd064c872933ed28e09892f23f383"
-      }
-    },
-    {
-      "skill": "junbo-job-apply",
-      "content_sha256": "e397fcc2ef94ef8a6f15e036575efb8fd485cca563099cf80fb6a48e514a85af",
-      "files": 1,
-      "storage": "skill-variants/junbo-job-apply/e397fcc2ef94",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "junbo-job-apply"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b29e9c3977464c70293b994707a36854ed4f00b38dc7f90b64e00a81e31e97ec"
-      }
-    },
-    {
-      "skill": "junbo-job-apply",
-      "content_sha256": "f99cc908d40166d3f2322e714ccf37b0a6d05c29c8e2e58fcb9c61c3700770be",
-      "files": 1,
-      "storage": "junbo-job-apply",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "junbo-job-apply"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "e4a6812ab1afdaa3b64f6a2168282a9c56a63f1f33af735e1d2fdeae67ee69d4"
-      }
-    },
-    {
-      "skill": "junbo-reporting",
-      "content_sha256": "462577025771bc8bbfee508e7f13cd4aa2dc55fa58cc57e8ddfc739ae62f00f0",
-      "files": 1,
-      "storage": "junbo-reporting",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "junbo-reporting"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "junbo-reporting"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "045cc89d55a15ecccb2a65a503f0453783898fa368ae7a1e92fa2f3fed992a0f"
-      }
-    },
-    {
-      "skill": "junbo-reporting",
-      "content_sha256": "cb35dc981851f5502e6b1d4d873012fb2d28b21a7831558fab5a242fd5768992",
-      "files": 1,
-      "storage": "skill-variants/junbo-reporting/cb35dc981851",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "junbo-reporting"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "6b11477e72a3a7a8d8a5cd14753c3520650a45ca67b3611a25501d85e8c60d12"
-      }
-    },
-    {
-      "skill": "junbo-research-gist",
-      "content_sha256": "b4274ac3d8844b7cc1dda421f47f7db0f11861c961cb4092c72c7d66d4f846f5",
-      "files": 4,
-      "storage": "junbo-research-gist",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "junbo-research-gist"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "c1f6a52d43662fa40f443d3ca4721944ba32c48e4c1ec69013212949b193b0eb",
-        "agents/openai.yaml": "689dab66be2b01ffe0c6fc563c9de8d25b026edf6f8db486fef2172a8f01aa7e",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/gist-template.md": "91a1571f1f71d4a51794374eb507d42640f8742e048b2629dcf2fc27331a980b"
-      }
-    },
-    {
-      "skill": "junbo-scientific-writing",
-      "content_sha256": "0835311d21c66c391df5a100bf966f0446d1bdf469b41c7636b4451a06855f3b",
-      "files": 7,
-      "storage": "skill-variants/junbo-scientific-writing/0835311d21c6",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "junbo-scientific-writing"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ddb69375a3b1ae5d580a40d5329e7557157956441d96f630b75880b2022dd3f1",
-        "agents/openai.yaml": "70e9497bb27d3906d190faf3d39877febef0198c90f61be2fb05cdde4ce7c09d",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/agent-benchmark-reporting.md": "2f7321fe26146ab335dd05a401d21f3dc2b071413fe381cff6528107539a7308",
-        "references/equation-and-export-audit.md": "3bffcefa5dc04219ab67973fbc2fa095b305a0ca16c5ea3ef7b74d74712084a5",
-        "references/manuscript-rules.md": "96908331e40e23c9ffa9f041c505a5ae43c33251ec7ef87d29bef06d51f6a0e9",
-        "scripts/audit_manuscript.py": "37258ca486484fc2796dfcbe9d1978d7aaf7c57e4199d4c58ba1a527bbcf7d3b"
-      }
-    },
-    {
-      "skill": "junbo-scientific-writing",
-      "content_sha256": "c96f8094e98163f0b71baf8aaaaa6ccd80a37533f7c252cb5962176298dfa607",
-      "files": 12,
-      "storage": "junbo-scientific-writing",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "junbo-scientific-writing"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "junbo-scientific-writing"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "112d312c3bd2e9f3843df92c92cdcdb26cf63fb17de59ddcfb8031a1bf305928",
-        "agents/openai.yaml": "70e9497bb27d3906d190faf3d39877febef0198c90f61be2fb05cdde4ce7c09d",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/agent-benchmark-reporting.md": "2f7321fe26146ab335dd05a401d21f3dc2b071413fe381cff6528107539a7308",
-        "references/equation-and-export-audit.md": "3bffcefa5dc04219ab67973fbc2fa095b305a0ca16c5ea3ef7b74d74712084a5",
-        "references/manuscript-rules.md": "96908331e40e23c9ffa9f041c505a5ae43c33251ec7ef87d29bef06d51f6a0e9",
-        "references/overleaf-latex.md": "6cbd623ec8084174a4ce4bc36e3ecc4ea407a66b000ef8b9c723738e573640c6",
-        "references/user-and-advisor-rules.md": "5094cd9a96298c7c19b4685705495c177cea936d8fd211bafdb2da9d57f0c060",
-        "scripts/audit_manuscript.py": "37258ca486484fc2796dfcbe9d1978d7aaf7c57e4199d4c58ba1a527bbcf7d3b",
-        "scripts/overleaf/apply_changes.js": "47d9cb4f6b96f70b4da55a335fa270f538f392ba630fb126d72d38445b262015",
-        "scripts/overleaf/make_changes.py": "1470e48bd1e6d314b3f660bde7781ea934852e6608ee9e40d187263068127fa9",
-        "scripts/overleaf/tex_sentence_lines.py": "cb476d5858599d31173e2e3790ab398a1d3ce5451da4ba589b0068e62e311fdf"
-      }
-    },
-    {
-      "skill": "junbo-scientific-writing",
-      "content_sha256": "d4d2bcb175798595bed8db50a41777c22cfe240682d09cdc89063e7c42a208de",
-      "files": 7,
-      "storage": "skill-variants/junbo-scientific-writing/d4d2bcb17579",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "PUR-NEW",
-          "installed_as": "junbo-scientific-writing"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "72d6453034b4d952867fdd5936ac544e5268ad21ec00465feceb6d3cccd55cd6",
-        "agents/openai.yaml": "70e9497bb27d3906d190faf3d39877febef0198c90f61be2fb05cdde4ce7c09d",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/agent-benchmark-reporting.md": "2f7321fe26146ab335dd05a401d21f3dc2b071413fe381cff6528107539a7308",
-        "references/equation-and-export-audit.md": "3bffcefa5dc04219ab67973fbc2fa095b305a0ca16c5ea3ef7b74d74712084a5",
-        "references/manuscript-rules.md": "96908331e40e23c9ffa9f041c505a5ae43c33251ec7ef87d29bef06d51f6a0e9",
-        "scripts/audit_manuscript.py": "ce3ba969fd36d4f37531271818d3fbd1ee3add418c91f89ad95b22928c99cb6c"
-      }
-    },
-    {
-      "skill": "modular-slide-builder",
-      "content_sha256": "184992f2d349a4d17e3b0fab6637b27ff448e2afb2bb9c79a74704e16114f159",
-      "files": 6,
-      "storage": "modular-slide-builder",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "modular-slide-builder"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "e6a5dcfec2ff22fb6c8bbcbd4e5a403c27004f2efb219947024d771ebbdd8adf",
-        "agents/openai.yaml": "b7df38762139d2bf472db7284012e3f69d6a30a525dd35f1603a1c048159c24c",
-        "assets/icon.svg": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee",
-        "references/api_reference.md": "662d92427a2517e6f4cfbeb7a265883e122c45daaebbb97fe110936412b4601e",
-        "references/module-manifest.md": "9e02f64c7a86e2fa1a74228909c8d715f6a0ad131561319723e0ded51ac62daa",
-        "scripts/package_slide_assets.py": "47edf9486256a9d0ae73c8c2c1d4750183375a27ce55b6f572cc1250e61460d8"
-      }
-    },
-    {
-      "skill": "monitor-script-rules",
-      "content_sha256": "339eda05109f563d711377514b278029a4767a0531b5e7721b47c4aab9859310",
-      "files": 10,
-      "storage": "skill-variants/monitor-script-rules/339eda05109f",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "monitor-script-rules"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "c89429f25d0217da40b3930a8272b12ed44a254395b2c702465a480919ca10b5",
-        "agents/openai.yaml": "14d6f25793996d83305b6528c65391eb6783f9b35a2d36594d9c370302f98863",
-        "assets/icon.svg": "0c30e85fb9a578ddc42a59b5cdb221ff5c4069455bdf4246fb193739f2e0cf22",
-        "examples/dynsmsi-round2/claude_takeover.ps1": "002e4f5b2a09fa4ef5a3a0f0fe59f808b1b9bb31df9b117a75be6a1dcc57c6fe",
-        "examples/dynsmsi-round2/claude_takeover_prompt.md": "fd3f37682268a777d17664f337add961183dc498176e2cfc3bfe12fda309d1e9",
-        "examples/dynsmsi-round2/monitor_round2.ps1": "77b5985b81d2d9451dcc98ed5064cce33b3d1325769023e5cf8bcc7a405f4cb2",
-        "examples/dynsmsi-round2/monitor_round2.py": "fe98c935e072e208c3266c3deceb3463d9985c4e4a3510072e5a7300598f7b8c",
-        "examples/dynsmsi-round2/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255",
-        "examples/dynsmsi-round2/records.ps1": "40f87e64dd5942243120d54c4897f3a92bcc3ab029ce8fb087bdf13add40b1bf",
-        "references/history-to-checks.md": "eec37b98843f94b57b59ccc5159321928fcf8a1374f55eba7928e84fd3e51c3f"
-      }
-    },
-    {
-      "skill": "monitor-script-rules",
-      "content_sha256": "dbaa1e0b3cd668be8ab6dacfeb8f9e407f61e45a6bb3240817a57ad6b22698a7",
-      "files": 15,
-      "storage": "monitor-script-rules",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "monitor-script-rules"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "d510d5027c4c7212b163be1d85da488082a192613f0d81019aba2b374d9cfcdb",
-        "agents/openai.yaml": "14d6f25793996d83305b6528c65391eb6783f9b35a2d36594d9c370302f98863",
-        "assets/icon.svg": "0c30e85fb9a578ddc42a59b5cdb221ff5c4069455bdf4246fb193739f2e0cf22",
-        "examples/dynsmsi-round2/claude_takeover.ps1": "002e4f5b2a09fa4ef5a3a0f0fe59f808b1b9bb31df9b117a75be6a1dcc57c6fe",
-        "examples/dynsmsi-round2/claude_takeover_prompt.md": "fd3f37682268a777d17664f337add961183dc498176e2cfc3bfe12fda309d1e9",
-        "examples/dynsmsi-round2/monitor_round2.ps1": "77b5985b81d2d9451dcc98ed5064cce33b3d1325769023e5cf8bcc7a405f4cb2",
-        "examples/dynsmsi-round2/monitor_round2.py": "fe98c935e072e208c3266c3deceb3463d9985c4e4a3510072e5a7300598f7b8c",
-        "examples/dynsmsi-round2/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255",
-        "examples/dynsmsi-round2/records.ps1": "40f87e64dd5942243120d54c4897f3a92bcc3ab029ce8fb087bdf13add40b1bf",
-        "examples/dynsmsi-stage3/MONITOR_HANDOFF.md": "6f1bcba411a2e09daf3cf71b9d8ec621e234ccd4e15e8430778d2020f5485f85",
-        "examples/dynsmsi-stage3/claude_takeover_prompt_stage3.md": "0cdc74a6aef8a9ea57316af7a62d03357841081e24a9e016b13ed5700de18af0",
-        "examples/dynsmsi-stage3/claude_takeover_stage3.ps1": "0d220e2f230d04ace56d6f966e7c73c72e9a5c32813eca31f112ffa314cdad29",
-        "examples/dynsmsi-stage3/monitor_stage3.ps1": "10bf3961f0e0c09fff8ec8ade3886153a2f429286af5bc99f98d5b95c5b42618",
-        "examples/dynsmsi-stage3/monitor_stage3.py": "627eb3121ae9f0f69beb5c5d577f77e14537befa8c51107140c18ed2fad360e3",
-        "references/history-to-checks.md": "eec37b98843f94b57b59ccc5159321928fcf8a1374f55eba7928e84fd3e51c3f"
-      }
-    },
-    {
-      "skill": "monitor-script-rules",
-      "content_sha256": "ea7cac243da470a2e76a52a136dc9323c539a85889380815d7d2d48525a31732",
-      "files": 10,
-      "storage": "skill-variants/monitor-script-rules/ea7cac243da4",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "monitor-script-rules"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "997cbed77658d699ad99798c901cd63a324a34a28738bf2b1dd6ed3c65c6bb00",
-        "agents/openai.yaml": "14d6f25793996d83305b6528c65391eb6783f9b35a2d36594d9c370302f98863",
-        "assets/icon.svg": "0c30e85fb9a578ddc42a59b5cdb221ff5c4069455bdf4246fb193739f2e0cf22",
-        "examples/dynsmsi-round2/claude_takeover.ps1": "002e4f5b2a09fa4ef5a3a0f0fe59f808b1b9bb31df9b117a75be6a1dcc57c6fe",
-        "examples/dynsmsi-round2/claude_takeover_prompt.md": "fd3f37682268a777d17664f337add961183dc498176e2cfc3bfe12fda309d1e9",
-        "examples/dynsmsi-round2/monitor_round2.ps1": "77b5985b81d2d9451dcc98ed5064cce33b3d1325769023e5cf8bcc7a405f4cb2",
-        "examples/dynsmsi-round2/monitor_round2.py": "fe98c935e072e208c3266c3deceb3463d9985c4e4a3510072e5a7300598f7b8c",
-        "examples/dynsmsi-round2/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255",
-        "examples/dynsmsi-round2/records.ps1": "40f87e64dd5942243120d54c4897f3a92bcc3ab029ce8fb087bdf13add40b1bf",
-        "references/history-to-checks.md": "eec37b98843f94b57b59ccc5159321928fcf8a1374f55eba7928e84fd3e51c3f"
-      }
-    },
-    {
-      "skill": "nature-figures",
-      "content_sha256": "74da6137aae1db544c1aa5c574aaca921c345699c39df937c98543c40905227c",
-      "files": 5,
-      "storage": "nature-figures",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "nature-figures"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "9c588241936d4f77f5c6b4a1908c3641df3096de02c53814d680fcf12b20a49c",
-        "agents/openai.yaml": "8a1b187dd3269754f5606f16383ac56149a10ac884c8e26ab12e87c3ab5f80f9",
-        "assets/icon.svg": "8c9cd6277a9f89dfe2a966675b21d5746723e0657998fcd22c7784e23739f69e",
-        "references/origin-facts.md": "b8ae78820ddc102ec2767d4225074b96ebc024ba655118f49e8f7662978abd20",
-        "scripts/nature_figure.py": "f4fe089cabf31c6c13636dd70f32d0e61fec2b652a12a5ace5fb02c40e5bc7a3"
-      }
-    },
-    {
-      "skill": "nature-figures",
-      "content_sha256": "dd208169d6886b3c3276e3cfa57cc2d6ff177e5bdc5432c24b1c92f80a2d1d25",
-      "files": 3,
-      "storage": "nature-figures",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "nature-figures"
-        },
-        {
-          "profile": "Shared Agents",
-          "installed_as": "nature-figures"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "9c588241936d4f77f5c6b4a1908c3641df3096de02c53814d680fcf12b20a49c",
-        "references/origin-facts.md": "b8ae78820ddc102ec2767d4225074b96ebc024ba655118f49e8f7662978abd20",
-        "scripts/nature_figure.py": "f4fe089cabf31c6c13636dd70f32d0e61fec2b652a12a5ace5fb02c40e5bc7a3"
-      }
-    },
-    {
-      "skill": "nature-paper-to-patent",
-      "content_sha256": "d2ee2f42e72916662a05a83bbc3a7f6db491cfaa97f02539d41a25969a426d14",
-      "files": 64,
-      "storage": "nature-paper-to-patent",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "nature-paper-to-patent"
-        }
-      ],
-      "file_sha256": {
-        "README.md": "876de21f43cdc107eade856dc0d8a30ef9da977a72f249312715ba3f9a099592",
-        "README_EN.md": "0655ac539fa0dea5b8bfa09cad2db6a0ac0fdc6dbbfbcd7e81321e46076aa7d4",
-        "SKILL.md": "1a57ae613bb545debba02ce4d9d36a53974e717cdafb1a5feb2cbd341bcf36b0",
-        "manifest.yaml": "820d91b7bdd2ffc2172f7957ddaa6652ca4cd07ad599760c6cbcec07320bb63c",
-        "requirements.txt": "57cd4deb5e8f5e9cb4b3c2501271b9510e39ffa34f3f5b9163d0d388a2b3011b",
-        "agents/openai.yaml": "9e06a6ad232af51d469c9d2e42cf13569a5c8334f913043e75ab2c37a4817192",
-        "evals/evals.json": "7f57328a0734ad0dd7fb0fa3c75eab55f5353b11bd0ab084e4b0cd67ea75cc19",
-        "references/cn-patent-drafting-guide.md": "9b79ad9190433c3ce0d3a8281845765459a72add9a8f749f22cc92ca6f84a937",
-        "references/corpus-derived-patterns.md": "d33d3d56e4b78fffd939d5a85b0f8046bcdefc521c9bb07b5ac96fed6bea73a0",
-        "references/corpus-pair-audit.md": "12893e8f4601fc3e716c677762a087304f003a8c25a4273e8aa9806ab1cae3ab",
-        "references/draft-schema.md": "e86d953a21e989d57ea34bae9f9554b8187f66f90ff82cc9aba2515cffda9be2",
-        "references/patent-figure-guide.md": "b35a6929b55523de5f3792bbde9b45d7baf4f5af46158ee0a4142fb12555deb6",
-        "references/disclosure/correction_handler.md": "89bccf03df712ebc0fc9a42230048bbb6cd07aa90d362ffe71ed1a00ea5aae57",
-        "references/disclosure/disclosure_builder.md": "9b477c883e491ce6bc8eb24664ae71a3bd210de1c01367d2d5ac4bd72e2adccf",
-        "references/disclosure/disclosure_preview.md": "669b5ffb59cecb1bfa8a80e7d550dfefb18954166de26ebc0b812cc359fb854e",
-        "references/disclosure/disclosure_self_check.md": "71fa234871a50b6127f6fc459074ed904d4ed58ac3ab94bd8a0001bf9d2c996c",
-        "references/disclosure/intake.md": "e9d54f4fc5467383788e899dfc38aa89e287370e436c815758b2223ecce8a819",
-        "references/disclosure/iteration_context.md": "9e740073e9fcc6ca303ad90d707b025b9826e4124ca657a206a576956dd7fecb",
-        "references/disclosure/merger.md": "a0b778c2e2cca80d42facd91bc0caa0b224d2d9fdab8c83a59b50c602d0bc810",
-        "references/disclosure/patent-disclosure-skill-MIT-LICENSE.txt": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798",
-        "references/disclosure/patent_points_analyzer.md": "14da46b85319010912990d2c5c0f6060b2affa25c323dca56842977f6ff18429",
-        "references/disclosure/prior_art_search.md": "6c09ac58b79fbd1967d3a0d17e65024f8c9ba220a3c30d28ba8c0fa53ebf507e",
-        "references/disclosure/project_scan.md": "ea97a347e290821ebcfa5754a40044298ef0c5cff131ec09f7b129a0d5271278",
-        "references/disclosure/template_reference.md": "25c94c82991ebac2f511c4bd2da0eb864e9398f1686dfe2181f36287d011ef76",
-        "references/disclosure/tooling.md": "73a53d63112c385a9a9f9f0f7723e7ae52e538b85b38f111236907d6a2d25316",
-        "scripts/audit_claims.py": "ab1b2eed503f93203b6ac7f4a7ee68751a19c48d8db481a98b6aec60a08816bd",
-        "scripts/build_patent_package.py": "bc8c07e2ce09acb1202badf87396535a79285404916ff2664151f1222922777c",
-        "scripts/extract_pdf_text.py": "31496a1fce117cb4cbb7bc30290e7e537309a9c70354e73f68f9a463586379e1",
-        "scripts/init_patent_project.py": "903f83b95529a8043543bc5193eb21267133a6bbc7a219589d8face10c60f58b",
-        "scripts/math_to_omml.py": "ff431a548e4f8c29c0669f4cde7ba23b5725e5665936ddcda3a76306f1628100",
-        "scripts/render_flowchart_svg.py": "ca4a365aba9b31f10a498bdf050747bfc365a99476552dd5b607b6576cbc98a8",
-        "scripts/render_patent_docx.py": "d2ca47ef0cd077511ee9d1c038cd88f64cde63a334044c94f2cca9d77c0e0f4b",
-        "scripts/validate_patent_draft.py": "a21459e3b1cc427427866336b67984cc526ac8f33795c6a6d63a5e497e27f7b3",
-        "scripts/disclosure/cnipa_epub_crawler.py": "6245e31f39bec071a34103ced1f27e59f173b104528f05ad56dd2e491bcd37cc",
-        "scripts/disclosure/cnipa_epub_parse.py": "c2ed6175d61e71d57dee63e77f4ee78961065d003945c939b2557f61d7804a18",
-        "scripts/disclosure/cnipa_epub_search.py": "58d2f22a06cd825ab64a22fb109592326514f7c2667815b14ea82697e27d99fa",
-        "scripts/disclosure/docx_to_md.py": "f08b89add198e6806264041d691888d56508a622f2a9331b8bc9b51c03b2e90d",
-        "scripts/disclosure/iteration_dialog_log.py": "590a8d3452f364f5134e0e7ae65492d9b1fec287a5fb8c5253efd04d0d4b7ee2",
-        "scripts/disclosure/math_render.py": "cb58715e15b772590c501e10c33114b0b589eeec2248c0f1a9a52007e4f2c124",
-        "scripts/disclosure/md_to_docx.py": "2206410f7ef81e149fec1bb21ead18863c879a13e94a5f1a92c9d6db5971c19a",
-        "scripts/disclosure/mermaid_render.py": "7a32e65fe7f834184822462cc0b4b55b6496375cda71ab5720e6b37159337269",
-        "scripts/disclosure/package-lock.json": "05e9d0c3f68a69e34a4ff0c8ddb99f41046c2cc72d013967da444b9cc24c1be1",
-        "scripts/disclosure/package.json": "01842705490b028d332b983445f419eb2bb60339ef6ed8255ca97101733163a5",
-        "scripts/disclosure/pptx_to_md.py": "9aa95e5b143aee49cc00d1f127a5472ff5b464e185af92992545d3708b1d2f1f",
-        "scripts/disclosure/requirements-cnipa.txt": "298313b8e851399518d64afdcb09b276496dbef1a3c53174d0b554d2ec475011",
-        "static/core/output-contract.md": "5e94a9dd4cf1446db23140a865d9cd814b50f5c74fcf147efdffa099b92bf139",
-        "static/core/principles.md": "d2af37192ece5093c401deabe970b68524d7779ccf7dee0f265f2b3be373093c",
-        "static/core/workflow.md": "1d6daa76607825a08a07354e162d1b81a958ab763522e60c4b3831f5ef72db90",
-        "static/fragments/invention/algorithm-software.md": "d4f3410eaa608a8543bb29a0201e7daf4b9962258720822d6a6c533ed3ecb9ae",
-        "static/fragments/invention/apparatus-system.md": "62eb95ee21cdf1366b26ed5db40426edab03e90a318aae2bf5f562f4a0fcb378",
-        "static/fragments/invention/mixed.md": "1465c24f43dfde93d1425a4cd958695f339d606e959c7087ebae572d48e18622",
-        "static/fragments/invention/process-material.md": "418bc2d5fade2092079d8b1afc82f9519e2713a26f29beb40add3e4dd75e3c1a",
-        "static/fragments/source/mixed-project.md": "c531009c1369a3d0e6d76e93e9aa5fadb7b4e1fa3133d1837043ffdd1e534b11",
-        "static/fragments/source/pasted-text.md": "ecbaddd6cd889eb754e0d7342ba77a3cc702de641d8b20a706f9615d6d13104d",
-        "static/fragments/source/pdf-text.md": "4573f244b4543080a5e0bea96fce9d2ee7fe1a8b44416aa28062a9e81f75a7c9",
-        "static/fragments/source/scanned-pdf.md": "29c76c3aa9241f015d617d91196f7020e088647f1a2b641c7eefc536d1becae0",
-        "static/fragments/task/claim-set.md": "fbe24704f13dbd89704a9406c0c3c966455f0a93387250daa952608c83c7513e",
-        "static/fragments/task/disclosure-analysis.md": "628eb02506a2e0372805a9af9fcea60b7c8e8889dac6079c141d1d76d934d65f",
-        "static/fragments/task/disclosure-iteration.md": "3c6e72f4f8232f99f656dd3591f71782aab3fbb89b7ecd04ee0ccd83e61cf6bb",
-        "static/fragments/task/full-draft.md": "a4b25a3f26bcfa8a8fc23cc1ce843eaf161ba2fcbddedba468bc03855b15f3bd",
-        "static/fragments/task/paper-patent-audit.md": "4a3f4da6be185bc3dcc154e2b34dfe4685fef463ac3ff6a2cada18610d2f991b",
-        "static/fragments/task/technical-disclosure.md": "e5306c2fed651a282b70103e657311c4ee29d2f7b716dc1cc9496d02b62ea1ee",
-        "tests/test_mermaid_render.py": "87d767f979f1b91da780e94e5830788ae4dc5e265c20d50033ddf24299789f29",
-        "tests/test_validation.py": "d65effde0cdb9813357f2c174019e55514036649f4dd4b9382b95a9bb4feffc5"
-      }
-    },
-    {
-      "skill": "nature-polishing",
-      "content_sha256": "13adac48c482616be807e4a5a7d1e4d23cd7b13932b402d8f414d1cf0e565c04",
-      "files": 33,
-      "storage": "nature-polishing",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "nature-polishing"
-        }
-      ],
-      "file_sha256": {
-        "README.md": "0e3069ce6693d5324470f7d198561196a4af9014192ffa559dcadc236a8fe903",
-        "README_EN.md": "8a6f8d07417b31a0efd5b0b7bd17be9bcb70f1c9f0e3da32664511f7d6db4ee6",
-        "SKILL.md": "dc686be8d09008418b80700e09eeac999f35354dfac01d3175da386493f16f85",
-        "manifest.yaml": "df56341a95695c3720399496328106b21e42f1eb579f71f583472d32e191f57c",
-        "agents/openai.yaml": "5cbdbff93809f5cf0487fdde2f0ff5a037afd300847a802f4f622f3586af18d3",
-        "references/latex-layout.md": "9cdb4a2f69e1314a5a401bd1e90d880287940211a48b07e4eb0c62c3c9dd28a9",
-        "references/nat-comms-2025-diction.md": "eda03a75aa51e735d0343346543f6043544bc626c8520ce137783b4c81625598",
-        "references/phrasebank-playbook.md": "759e97c35051bc754f50a763c9cc8004b2fad8af72d8cf71970842ef5eea4ab7",
-        "references/published-article-patterns.md": "61aed79c2180e688079b175e81c751149f0dac6d3876300776ed2e6eb15e02c8",
-        "references/section-moves.md": "462b51c5ade4b64044c426db68b5b38e9367d311f7dc499d2736ef55901ae162",
-        "references/style-guardrails.md": "f909c7adfc46b96c1b8a80fb8da86bee5786d2eda13062ba4dc3dbeb38bbc509",
-        "references/writing-strategy.md": "61aed23835260560e43e54438c9cd2d4dd3dd69921d9ad2bada0494b4777d10d",
-        "static/core/failure-modes.md": "d7e8906fa67dc63bccb7585f207b5bf6978a4684ecc0bc8b2a45309830bbb414",
-        "static/core/output-format.md": "23b067fe52a9b3a5c5323a920df8ae2a234cd26d799116107ed3af2a5e043576",
-        "static/core/stance.md": "5aaa30bec7c2582e6267be107b9aa4d8085257e963a79fedeb951bc1ce19a66b",
-        "static/fragments/journal/generic.md": "6b410da672014d5140c8e251c2c2ad4aa3e90cdfe5be7c6d1e3bb76b17822b2e",
-        "static/fragments/journal/nat-comms.md": "fa170934e9db666afbe0802eb2cd2d49408a7ae672093c0d000363c0a10b9ba2",
-        "static/fragments/journal/nat-mach-intell.md": "e66bbdf9ca61a74cbd28a412f8678f0e688646f2134d36a74f4f6b7daf170883",
-        "static/fragments/journal/nature.md": "f7961aeaff118a518806e839470e78dc378defc180278a870f3b5cea95908b21",
-        "static/fragments/language/en.md": "296620f652317599c1bd66e572993087f7abad57b6e8133904f994462db128e4",
-        "static/fragments/language/zh-to-en.md": "ec618943ea631e168cc5d2dd7d9ddb98cb75347c524122ceddf2ff0b36cf35f1",
-        "static/fragments/paper_type/algorithmic.md": "fa915d8eb8e1e84ee991d5cedc8027978eb5e4a8246f9e8649e2267016f1ea35",
-        "static/fragments/paper_type/hypothesis.md": "2927fdefd79958ac8280a0a1d870d066136bfdfe277372f2389928c3ba8f332c",
-        "static/fragments/paper_type/methods.md": "3b00b801a733694772c78db1f8d2df19f12ab49b7cd395183d1b1075a0a4ea2e",
-        "static/fragments/paper_type/research.md": "e0738b1fd90e3bdc91caee732fc4c61ec97fed1eedd70723504e63cda0a40d6f",
-        "static/fragments/paper_type/review.md": "639c478596ba59434f94a7436021ae0ef208c4118a491be1a7779960f984acc6",
-        "static/fragments/section/abstract.md": "2cc338819da779895ea5ea38815683682bb981736b16b77c08e52d4c45752504",
-        "static/fragments/section/conclusion.md": "d8676e4871b7b58fd8f72ffec22bc83a7fce7df0220b86e41a38a2989d68da34",
-        "static/fragments/section/discussion.md": "9c536591a6f4b8cc2cff07f5297498cc307f5f049fd2d6a27a4b477bcc3a3d9b",
-        "static/fragments/section/intro.md": "6e09524cb4e1d7ec6659fc78ecf0e15b4117435d4b4239194f532e0a916307cb",
-        "static/fragments/section/methods.md": "5bc11e0a67f855ef26fc53d7857f380f1592723ad0e2fa5b565bf5b6072dbca3",
-        "static/fragments/section/results.md": "3ddb6b36f22935f0afae2d45b754328c3117d5cd6a1805d595b93c35c101c3b0",
-        "static/fragments/section/title.md": "699e514c4e88ce05d7577d358b76d31dfe337a25e2a8169e99d778c7e7636911"
-      }
-    },
-    {
-      "skill": "nature-shared",
-      "content_sha256": "ff6cda02c90b36c8a42f926e1149a4f0957ad8d1aabae6fd5ed5d89713f73c85",
-      "files": 15,
-      "storage": "nature-shared",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Codex",
-          "installed_as": "nature-shared"
-        }
-      ],
-      "file_sha256": {
-        "README.md": "a4702086d9a690935e75f7ab3d12e5904457b9453cf28448dfe64d505991735c",
-        "README_EN.md": "2c835764b54b3428654f51649f596825b624382bc6874ae486d5b78c8782498c",
-        "SKILL.md": "5ea6db5263347705608a673fab35b35520f8609efd0d30a6c7f4d94d29163f1a",
-        "manifest.yaml": "a5670ed87e1374505abd7a1e7bb6162f8f9338e4a7e52186848e1e90f52c91e8",
-        "agents/openai.yaml": "4bbf2e58b350269cf231f73ca12af1d097b9d64637023b037e238083151fbd67",
-        "core/consistency-sweep.md": "42b4f5337af441709951ecd9e60c7adc644b0a02a349fc41f64247d669adfe82",
-        "core/ethics.md": "065db5761d72c295eb1ed5c231deb0b0bcbb0f1065d530f994c044398bd75056",
-        "core/paper-type-taxonomy.md": "84878907fd0416f628c8e3969e583569b9930f0129e6553167112435d93a3ad1",
-        "core/reader-workflow.md": "acf54e59da3cd29d9179748895c7b5ed0da2d948704e97bee83771698ecbe10d",
-        "core/research-compliance.md": "0ac172d2af0c2089acd7280712a89b23a5f232d4e436e9ae78dd501ff30cd855",
-        "core/terminology-ledger.md": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784",
-        "journal-formats/nat-comms.md": "5a9eef685502e35d2289478d0b3815d5dbfbb6b2ed7d758accedfc7fd930e975",
-        "journal-formats/nature.md": "2c4d007f69b64a2e083f9511748c3726b349a4dce4bfccbdac3bf97d1c1afc10",
-        "scripts/check_consistency.py": "670ccc43aad4639fe3525d8dce7443d85f462f99958b560a539cc5b6b0b072a6",
-        "tests/test_check_consistency.py": "c70abcc137513cf947e44e0c35f99dd4438fbe4477faf89a6aa671ffa8fac1de"
-      }
-    },
-    {
-      "skill": "nature-writing",
-      "content_sha256": "482cc4e25f9f8e8cf20ee4b2da6ead2f2a146584fbf65f5bb7215ea6921bde71",
-      "files": 1,
-      "storage": "skill-variants/nature-writing/482cc4e25f9f",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "nature-writing"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "6ce63c38f89d46a9678910b76256edf5ff2047a02bf5ab5dfaf8914f32814e42"
-      }
+      "folder": "cpp-tool-engineering",
+      "name": "cpp-tool-engineering",
+      "skill_md_sha256": "ea78ffb15391b613c9b4f579d21ff6aeefe9623d24f1a50ce6abfb5f21ff7c1a",
+      "install": {}
     },
     {
-      "skill": "nature-writing",
-      "content_sha256": "ab0e7c162425b38b0f673c78c9f5485810e861dbba97fefd9efee2d36f93efe7",
-      "files": 75,
-      "storage": "nature-writing",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Codex",
-          "installed_as": "nature-writing"
-        }
-      ],
-      "file_sha256": {
-        "README.md": "dbe14f9b32b1ebfda6cc494d1589a421f8086a2194c515eb2b40403ab641f017",
-        "README_EN.md": "1024b84d1adf211dbc6fe2fdf72712b43d71d89f037b9721b512a8c7c6dc6429",
-        "SKILL.md": "564d1679b4611b38095ad3e9ede64b95a1f1bf29853ebb28395bd4ca1e4f35a7",
-        "manifest.yaml": "052ba7cc37e6ef03dd6cc34291d4b48d5b541f4e4fd63f6fc5c1263b21914ea3",
-        "agents/openai.yaml": "35275439e4108cea510a750d1368b017fe1b3e88cc8f341475f1478e3090f79c",
-        "references/abstract.md": "b639c44ada14a644a2823f16c9e7efa513525f8c9666357e8ccb33a136c7ed1e",
-        "references/article-architecture.md": "fc57ff3e8152ddd1d4eb72eb1f062c4a048a13cedac135b21ea32baee0c34ba9",
-        "references/chinese-author-workflow.md": "42fc1cb975d94d1ecdb8901fb6f6e727ca321379b0faa3745d4814c0b1268bf1",
-        "references/conclusion.md": "64de66f24ceb42ff5cefb4498a8bd16f595661bbaa604d9cde6e743b39dab9c6",
-        "references/experiments.md": "ba4f469b4e65f5ee042d0d5891ff5182512fde60b66f014a7b035993ae1d4548",
-        "references/introduction.md": "761213024d82264d1aec986066993492e6bdde95e84ef1e414b7afb341465353",
-        "references/method.md": "d67bcb9a8a3702897ac39ff3ad19042019f4da73f98717034b42f7247c53b35d",
-        "references/nat-comms-2025-corpus.md": "220398897991a1bbbfbda7c0a39390afdfac3706324e3c5b7c2c2a93f9195161",
-        "references/nature-summary-paragraph.md": "df3711242be9720e17c9a6631e10dd5aa4e5315626bacb4b95ed21de38c2da20",
-        "references/paper-review.md": "7a46e0805a7048e66f9f2f91cbc13134eff1864bf0152d699c987df078051f20",
-        "references/paragraph-flow.md": "7fe339e94763c97902d846fffb1116c64e140d3a3d6949fa65c88b2eebf014ec",
-        "references/related-work.md": "2b37fce3ae4ea604492689215e835d45f85cc39ed74e6f6132b2723bbe506e0d",
-        "references/submission-package.md": "9a0e6195e368fb922a321403c399e0f581b64be11a3ce350538aabec248fb940",
-        "references/examples/abstract-examples.md": "8228ce8ec4a35b8339bcb439c4292bb2d678e5be17af2ef1d7631d03ebf40010",
-        "references/examples/index.md": "8652823627fd0f56a5e2be3eff192dcc5925f482380d7b45321cd9cfc6ba4b03",
-        "references/examples/introduction-examples.md": "0fb5b62e4353f71e586f8873881d2a60a86ad756e02bd0e7ef626dcafa0e5d71",
-        "references/examples/method-examples.md": "8a8499c32096fbdf9baac6d00d71df750fba2909d29a0bc37e559ebd02d10210",
-        "references/examples/abstract/template-a.md": "c4cec6346be6d76350bfacea36c1abad5bce669e810f7facc2c884b664a8d83e",
-        "references/examples/abstract/template-b.md": "dc41e8d5206fca72dd41b2cd188ec447b7735b54c164b6da1785bd88c2e0b78d",
-        "references/examples/abstract/template-c.md": "4f6269a1b1ad47055eb4287cdd0410ea1d1d1198dbf02d74671f50d3fa0d1447",
-        "references/examples/introduction/novel-task-challenge-decomposition.md": "5613ddd24911efde77aaf35a7ff883a9ef886b99b9863782aeec426282cd286c",
-        "references/examples/introduction/pipeline-not-recommended-abstract-only.md": "33ab449b0eadc7cc968c0ff4cddcc4538811d2abc2a0497ebca15c629da80cd2",
-        "references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md": "a39b95c76a19f7fd214048dd2e8861d825495662b9144529326abc4ab94c7f23",
-        "references/examples/introduction/pipeline-version-2-two-contributions.md": "fc6d13cfdd6e69b9bf7238e86f400e7d120d35c053718a56ae9faf442f0e86f1",
-        "references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md": "71fe9465e12602517ca47a693572bd7db0c08b7cd046ae1c55ec88ba679e1d49",
-        "references/examples/introduction/pipeline-version-4-observation-driven.md": "f5e59e8c578cd3996870c3863ac1f2ce503fe74ec76c909a66a9cb9100020e70",
-        "references/examples/introduction/technical-challenge-version-1-existing-task.md": "470195180f159d7f240409c0685a927fea21c82ed7d7c766a03b76ed3765e276",
-        "references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md": "b90e9edf376f9dc2cac1fcbe9174b8878a090763dac08302a301c8b743301b1f",
-        "references/examples/introduction/technical-challenge-version-3-novel-task.md": "3b3b58cc0cffe2e1ae1e192b2344223924f9dfb880eeae3c955e09cd923269ef",
-        "references/examples/introduction/version-1-task-then-application.md": "d9296f2f23e8589e068a06fd063d2b9291b30b630ffeac19f0cf0290fde52284",
-        "references/examples/introduction/version-2-application-first.md": "3f57603bd5fd56bc185a3d78f12edc43bd202e2593b01d1bda943f3745af7ea5",
-        "references/examples/introduction/version-3-general-to-specific-setting.md": "0afbf79dd9c47e65ec0d9debf08c701838b5398327a0864b8f8a0421ea786a2a",
-        "references/examples/introduction/version-4-open-with-challenge.md": "974379058c3d5448bbb95ad989b68564ede2dc7e262f4b9bb82820058ad098b1",
-        "references/examples/method/example-of-the-three-elements.md": "a08a1201e6b4a9629262e16827b8d95e62eeee97f6117a1d97659a37200a4dea",
-        "references/examples/method/method-writing-common-issues-note.md": "265ca143a785401c29d754d022e761aca41cce7f17db316a3a12cf2e35b5bfa9",
-        "references/examples/method/module-design-instant-ngp.md": "a7c72221545e83d05b3becc4209b9fec71188a9a758434aa1ae3c4bc673e1dad",
-        "references/examples/method/module-motivation-patterns.md": "0d1476b9e31662ecd135eec0ec70bc959f91235622e874e2a1e12a5234d195ce",
-        "references/examples/method/module-triad-neural-body.md": "eabc41af8b001bcab30bc8373bb44b798ab0a21d32045d01d6b672d49c1ed76f",
-        "references/examples/method/neural-body-annotated-figure-text.md": "f671d284186011497291fcec22dadd1dabe835f60fb97dc607cfa0246d08b6be",
-        "references/examples/method/overview-template.md": "3328ea5b1100e8068bfd94455486a5934d55a888bf0095df727eef9ec7eadf93",
-        "references/examples/method/pre-writing-questions.md": "b6466d5d6fbe8785a45a0b67134c9c08a0d8b3e14f2e17db2f2fe3a2053b3c69",
-        "references/examples/method/section-skeleton.md": "e437a48be1e608bed3200844e1033b8b9da900aa1e4512dccb80f778e6fe0590",
-        "static/core/output-format.md": "9e854f614191b47a9734128ee852f772df0ec493a1785967c9df2955ee16bcb5",
-        "static/core/stance.md": "d3167ff9f1f61c1f39d3460b25571d3459721aed41776c9b30e5b02fc6acde30",
-        "static/core/workflow.md": "adc05f4c0a02ff24b7b77aa4ae179f52b5673e0c1dcadfdb5dc40585440f5068",
-        "static/fragments/journal/generic.md": "5e249c87e06ce3dbcaa0dd44551d2c6064465f88766bc89fd051f3a6e3379f6f",
-        "static/fragments/journal/nat-comms.md": "9150210f9dd1521ac78a830be51cc4a6397a84888cf0d8237ca495fe0223cd27",
-        "static/fragments/journal/nature-family.md": "1e124883a1d21552e005747283b2f4a16a6b2da6cc925b7eace6e4655320e10f",
-        "static/fragments/journal/nature.md": "4333c75dad3094bcd785060887986859152e53c1bed98d1b6d08e70ecf27de7f",
-        "static/fragments/language/en.md": "6de5e67bf7c90361237f998c10f98d6d2c61e9c067ce3c686cab6a3cdf919caf",
-        "static/fragments/language/zh-to-en.md": "a60506956df0a5b1e006fe17aec2bc843b1a0463662f5675cb9dc6db112a96c8",
-        "static/fragments/paper_type/algorithmic.md": "a6e548d38dfbb60bbc9beac713da4b51c625adcce55cdc688d4578a530b2c35b",
-        "static/fragments/paper_type/hypothesis.md": "c2ef6457304001a14fba41c615e62d47a852a9b0137ae13def6117669143da23",
-        "static/fragments/paper_type/methods.md": "eebf6bdd16e3114abf8b03b524af22c9183444d7e30e8c4ecc5fc37b32a636f0",
-        "static/fragments/paper_type/research.md": "29a20cfce7525107867faf5ff8b6215d4b86fc8587b1dc92993154c18b2f33e1",
-        "static/fragments/paper_type/review.md": "f26f847b44761faf44aee024bc05d079490ead7bd5ffa975b277add7795f2b21",
-        "static/fragments/section/abstract.md": "5088e0891eae48f05aef2a75a540a19e015147ec68a0fbc909be6682a46354bc",
-        "static/fragments/section/conclusion.md": "5287996cba0ef8f41a540abc4e50aae8e830a056a5de7188f6bc2b701ac78bd6",
-        "static/fragments/section/discussion.md": "99700796e9e1d51720c974218d7507c2a34bfc0a6791c033848a64dd78eb677b",
-        "static/fragments/section/experiments.md": "8c06aa04a4fcef43c938d8158eeac2b4331035eb6114ffc03b11cdef549affe3",
-        "static/fragments/section/intro.md": "3cd340e024c383ea1b5ba32453e624d11b506f6e4b775c0b5c5bc0cf8797b225",
-        "static/fragments/section/method.md": "47bbc70c2f61df13a5402ad404df13670400d58979a5d24750f1c64ae4478c70",
-        "static/fragments/section/related-work.md": "96f42b73af918123173c30467698e78d42ed00dc043171265cdd2bc6e5fb3bd6",
-        "static/fragments/section/title.md": "667fafc45b0a38c439998d6d8ed18fb98ffea1b196fc9343bc3a4629fcdc110a",
-        "static/fragments/task/manuscript.md": "c798ea7e70241be9d00b62a762650b0984e3ea1abc228c5f469499551ae6bf94",
-        "static/fragments/task/submission-package.md": "4767baf6b6f6aa307e781b94a089265e1b22b5a3b7ef3a5dfb90762904da5b05",
-        "templates/submission/declarations-and-reviewers.tex": "7fe9d93bcde4ba7f20dcf5a9194728e3cd156d99b0fe8567279bd9c399f2eba9",
-        "templates/submission/highlights-and-summary.tex": "d1ea1f6ccf6d91f6e1727a9e9d2befff1f6c90ef43030d1bbaf9fe583ff6dfb5",
-        "templates/submission/initial-cover-letter.tex": "4b040e28937d6dd467c7575bb3b043b7ce5a69f881635f8af544e5a031a024be",
-        "templates/submission/title-page.tex": "e25038ba6b300a2a567e6c8e45a1babf310f64eae14f902f89a6c9b881ecb6e4"
+      "folder": "delegate-to-claude-code",
+      "name": "delegate-to-claude-code",
+      "skill_md_sha256": "cfa1aabb9dcd0c8e053ad51cebf2df5f20abb98b4f361506e9cbf2a2f024ed15",
+      "install": {
+        "claude": "delegate-to-claude-code",
+        "agents": "delegate-to-claude-code"
       }
     },
     {
-      "skill": "nature-writing",
-      "content_sha256": "faf2a83ef04afb3aa4acb3aa89d94c16c2c82fc6097fae88a5e246619c661481",
-      "files": 1,
-      "storage": "skill-variants/nature-writing/faf2a83ef04a",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "nature-writing"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "2ac7bb3171a05c33b20c9d962ed3f7e1a73341aee862b5e7d3b9a2b9cf481295"
-      }
-    },
-    {
-      "skill": "notion-sync",
-      "content_sha256": "2c90885e1067ec626244ac3ffeb07e72dd16578ce88b57d965adcd06142dfea0",
-      "files": 2,
-      "storage": "skill-variants/notion-sync/2c90885e1067",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "notion-sync"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "aceaaa75c9886e2491b37be037bdadf05ce8a0b1c48edefc793ab2de1e00e931",
-        "scripts/sync_digest.py": "54482c3857783a9f7b95f649785d49e376a035a3035af1f04b299f8c41c34441"
-      }
-    },
-    {
-      "skill": "notion-sync",
-      "content_sha256": "b1a0df56dccfdde559ae7ee40aa50a2f5d9c9296dfcf916845af0c6d13334b3e",
-      "files": 2,
-      "storage": "notion-sync",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "notion-sync"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "notion-sync"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "379bb2adc68fcc66ccfd788fac350ca7308bf723f2b50dc30d03f66f603cea6c",
-        "scripts/sync_digest.py": "54482c3857783a9f7b95f649785d49e376a035a3035af1f04b299f8c41c34441"
-      }
-    },
-    {
-      "skill": "nus-fetch",
-      "content_sha256": "0201266f952f2c137a1d9eeb14ee2dba193f58f5c1f87757f00184af2ec6143b",
-      "files": 1,
-      "storage": "skill-variants/nus-fetch/0201266f952f",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "nus-fetch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "78b8d8bfc09447c5d6c453b68295e1c2c96808b733d37057711593c37d44fa41"
-      }
-    },
-    {
-      "skill": "nus-fetch",
-      "content_sha256": "c22661b97caabfe15a0740644f15a4596d865506785cde30183eb297b3667f07",
-      "files": 12,
-      "storage": "nus-fetch",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "nus-fetch"
-        }
-      ],
-      "file_sha256": {
-        "README.md": "80bc5f29b8a05304b7b1b9d1c8706f08b7852c04732ce5a8a7535f3b53a706a7",
-        "SKILL.md": "e75d43463d8b28895d7f3fd66f23468c8873515145344540b0bdee9ba198f81c",
-        "tool/.gitattributes": "1066de2e64b798c181ca378ebc34f8650823be1209c11329cb68630ce8bf2641",
-        "tool/.gitignore": "f9a79af0c72a5bea7678934a77372f2505433f02c10e3160cb846afc4395e409",
-        "tool/NUS论文下载器.bat": "82853b48aa95923062abc7a6e75b556abc981cd7281d7c84d65c31ee2249a8fe",
-        "tool/README.md": "45d3c5c6c2d9bd327461e1f7a2622fe2da794682cde021c7b1bd848ad8f96e12",
-        "tool/menu.ps1": "c61af17eef4a9476705cb3e3c399d976e56b0943d5fa87ae41fb84161c1035b3",
-        "tool/nus-fetch.cmd": "ea9329564db2be517a59d5e483c3281bd28ac2b6b01f92000c4d02c2e1c7154a",
-        "tool/nus_fetch.py": "b8748aa5388c849284625e4871f1c6a23dc25b53b80b7580ca9ea65ae5187748",
-        "tool/requirements.txt": "ee618d76c512ac709a0f07738afdbf8081d27a67e9a2ccf1acfc9a9590f56d9e",
-        "tool/test_assist.py": "8a83da1aa9eaaec415ecf59793dab2990e23e5432c557d914ccc8224e54168bc",
-        "tool/test_collect.py": "35bc9ca8c35ca51cd26b637873e31a670058d75daa68de72c136c49499530109"
-      }
-    },
-    {
-      "skill": "nus-fetch",
-      "content_sha256": "f996396a72ef95fa0ec6500faf5854ba8ba5d77db956eaa9d8a5d2acd089a45c",
-      "files": 1,
-      "storage": "skill-variants/nus-fetch/f996396a72ef",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "nus-fetch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "d4b6a93d880764e0b4e90db27aa0ec35d2b08b94367ec41da98e728e9fb4aa91"
-      }
-    },
-    {
-      "skill": "NUS-research-meeting",
-      "content_sha256": "0cb8bbc7a053f47d291b8e3f2923a920e5cf76969c8d4204d756c22cb599608c",
-      "files": 13,
-      "storage": "skill-variants/nus-research-meeting/0cb8bbc7a053",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "NUS-research-meeting"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "41055f93097e27908b4cfe277e779b8c17cd95565c86829ebfab795977cfc232",
-        "references/dynsmsi-howto.md": "293ca1d6cc4b42bbfe17b0e3d0201a07851466d09b1927d72593b73842452ab2",
-        "references/group-meeting-deck.md": "74cd5f65b5c7793f63bdd810d8b37f7530dc11465b542c0095aa356e8544caf8",
-        "references/vasp-workflow-playbook.md": "b2c7bd5f4b0ea975752fc979ea4303b4d8409b268f3a3ae37545e0a585c8984f",
-        "scripts/.gitignore": "b0b02d9d5e4e25f8ac2315164158b2aef4bd3995b7954fb56d5fb579bd616dbd",
-        "scripts/deckkit/.gitignore": "b0b02d9d5e4e25f8ac2315164158b2aef4bd3995b7954fb56d5fb579bd616dbd",
-        "scripts/deckkit/README.md": "634265d32bd8072f13118fad2f2644d3859f81afe43497681024b81e647fb6ae",
-        "scripts/deckkit/__init__.py": "dace6c1283ac5244a446c58e8621c9ff39bd68afe84ed27614bd49a5bcab7f85",
-        "scripts/deckkit/check.py": "e45a880369b6c87e3d4e1759f45c862015f35cf79fea5c3a3829ee6276f520cc",
-        "scripts/deckkit/compare.py": "9aa1769edc48424294ec347434f324bacf48ec8aabb1b5e3da003d3fc0a6a4c8",
-        "scripts/deckkit/core.py": "1f36303f878f79e241f396d5672d91e4afd7322d25da0ff4800f0c420c40f1e2",
-        "scripts/deckkit/slides.py": "443c0246fea69da3a9efa4643202323977fb2da326bbd8d2863d39b2faf7e63c",
-        "scripts/deckkit/examples/deck_20261029.py": "6a47ce0e6f8f282f189a2c366517311dc7cad23f1752726f22391efe6619e1ea"
-      }
-    },
-    {
-      "skill": "NUS-research-meeting",
-      "content_sha256": "136563b36424cbfc9e1d806e549adc0ca955a0cd9765ef02a127ad5e0f71c66d",
-      "files": 10,
-      "storage": "skill-variants/nus-research-meeting/136563b36424",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Codex",
-          "installed_as": "reproduce-rh-ceo2-vasp"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "d100b4f83ad38067b5fd507c899a9497bb1f734cabfe29bc177cb1bd61cd77d0",
-        "agents/openai.yaml": "e06582fe068252362301808b5bcd2cd4cd5a15a454b806f322b51323163aee73",
-        "references/dynsmsi-howto.md": "293ca1d6cc4b42bbfe17b0e3d0201a07851466d09b1927d72593b73842452ab2",
-        "references/dynsmsi-vasp-playbook.md": "b2c7bd5f4b0ea975752fc979ea4303b4d8409b268f3a3ae37545e0a585c8984f",
-        "references/evidence-gates.md": "bb6ec8f83042ecf878dc3a04e1c93b8eec3971729f61acc2647ab3479fa73e2b",
-        "references/lessons-learned.md": "24f866f470f31c0f4be11bf98bb04d2c2ee58bb39df1b8a31f507de8849ff340",
-        "references/project-contract.md": "fec9f6f7e2cca633b1da1e43628347c10e551b1ebab085f28d502e37ee702f73",
-        "references/rh3-next-stage.md": "6c52d5eea183ff061ebe81ed4930a890247381db411dc837b84bb323f2bf12e3",
-        "scripts/sum_pbs_usage.py": "d8b7569e72b9046e979fa1548171d8bd7ac0b8a2525298eb059113ec5a59637c",
-        "scripts/validate_vasp_run.py": "228a94efcfd004aa2fc1baec502ee37440e4a011c17d929f6acc9a85eaedc322"
-      }
-    },
-    {
-      "skill": "NUS-research-meeting",
-      "content_sha256": "a42d941ce58efee16933a42013cf1da3b9fdcc1a55d052b6ed3d35f13d92e76e",
-      "files": 2,
-      "storage": "skill-variants/nus-research-meeting/a42d941ce58e",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "NUS-research-meeting"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ae8c06a31f705d3ccb1138e7ea8448481cc75fbbc124656ef54a2302bc4c91c7",
-        "references/group-meeting-deck.md": "bb21fb2994873a2822ffbdb24060e0e3ea71195b898461cf98bdbc74d13f2be7"
-      }
-    },
-    {
-      "skill": "NUS-research-meeting",
-      "content_sha256": "df25fadff61b5f99097bd77f5306500b137ecc61dfb0e1b04673ab2e06bec14b",
-      "files": 20,
-      "storage": "NUS-research-meeting",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "NUS-research-meeting"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "fc2d72bbb9fa217ced21de4f95b25174131ba817b2098498858b189eb60fd976",
-        "claude-bridge.md": "ae0f553808ebd6f04c6061ef85754dfb70ccb8cfa48276e381f90d7dcca88590",
-        "agents/openai.yaml": "83b6424af79bfafad1fb7990d51c9ae66defc2a2a0bd4a3a31c2eac54b7729b1",
-        "references/dynsmsi-howto.md": "cd53b0e8ae651edf2cf8e6d000dc3b1b5ec74e0f54b1842f758fde970d8c3bd2",
-        "references/dynsmsi-vasp-playbook.md": "7a6a30dc1bf555196e8b8dc9e37d3166fb8f22d2dca0fc9ae9000dde5b72d8f7",
-        "references/evidence-gates.md": "bb6ec8f83042ecf878dc3a04e1c93b8eec3971729f61acc2647ab3479fa73e2b",
-        "references/group-meeting-deck.md": "74cd5f65b5c7793f63bdd810d8b37f7530dc11465b542c0095aa356e8544caf8",
-        "references/lessons-learned.md": "24f866f470f31c0f4be11bf98bb04d2c2ee58bb39df1b8a31f507de8849ff340",
-        "references/project-contract.md": "fec9f6f7e2cca633b1da1e43628347c10e551b1ebab085f28d502e37ee702f73",
-        "references/rh3-next-stage.md": "6c52d5eea183ff061ebe81ed4930a890247381db411dc837b84bb323f2bf12e3",
-        "scripts/sum_pbs_usage.py": "d8b7569e72b9046e979fa1548171d8bd7ac0b8a2525298eb059113ec5a59637c",
-        "scripts/validate_vasp_run.py": "228a94efcfd004aa2fc1baec502ee37440e4a011c17d929f6acc9a85eaedc322",
-        "scripts/deckkit/.gitignore": "b0b02d9d5e4e25f8ac2315164158b2aef4bd3995b7954fb56d5fb579bd616dbd",
-        "scripts/deckkit/README.md": "634265d32bd8072f13118fad2f2644d3859f81afe43497681024b81e647fb6ae",
-        "scripts/deckkit/__init__.py": "dace6c1283ac5244a446c58e8621c9ff39bd68afe84ed27614bd49a5bcab7f85",
-        "scripts/deckkit/check.py": "e45a880369b6c87e3d4e1759f45c862015f35cf79fea5c3a3829ee6276f520cc",
-        "scripts/deckkit/compare.py": "9aa1769edc48424294ec347434f324bacf48ec8aabb1b5e3da003d3fc0a6a4c8",
-        "scripts/deckkit/core.py": "7f3b3de0e31e2eac95814ee355b707ce9da75a73ae1f7135d2c41ddd87cd6d6f",
-        "scripts/deckkit/slides.py": "443c0246fea69da3a9efa4643202323977fb2da326bbd8d2863d39b2faf7e63c",
-        "scripts/deckkit/examples/deck_20261029.py": "6a47ce0e6f8f282f189a2c366517311dc7cad23f1752726f22391efe6619e1ea"
-      }
-    },
-    {
-      "skill": "pc-cleanup",
-      "content_sha256": "d7d840b26243d7907639e111b4272e8bd91e15efc798ee6908199b294ef0946c",
-      "files": 4,
-      "storage": "skill-variants/pc-cleanup/201a2065c23b",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "pc-cleanup"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "c259e1bb7129b883f56fa6c83fc034f6d7f552df9eebb3289dd31a50a4c435fc",
-        "references/baidu-archive-index.md": "282f655ea7c1acc9ed0ca251a3e604565354df17e7e45e55c914cdd1a3a91ba9",
-        "scripts/report.py": "d155528a59c75e1ff70810aee0b43632f88691d7c434463736d830cd70ddd128",
-        "scripts/scan.py": "436526d1037bdf45053af80ff18db612f0e8063d1967aa06fcf39552998bb571"
-      },
-      "source_content_sha256": "201a2065c23b45b35bd76ec7624f44d28449adf5f70da2e4f6962c4b2ab49d1b",
-      "local_data_only": [
-        "references/baidu-archive-files.tsv"
-      ]
-    },
-    {
-      "skill": "pc-cleanup",
-      "content_sha256": "c0335e4f606b8d6307b603503976893eb3029401bacf0bef9fa1f9817b4a07d1",
-      "files": 3,
-      "storage": "skill-variants/pc-cleanup/c0335e4f606b",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "pc-cleanup"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "21d75e991740fefe2796cef090e4b97b1cd058c365433aac6d448f5d592e0f1c",
-        "scripts/report.py": "d155528a59c75e1ff70810aee0b43632f88691d7c434463736d830cd70ddd128",
-        "scripts/scan.py": "436526d1037bdf45053af80ff18db612f0e8063d1967aa06fcf39552998bb571"
-      }
-    },
-    {
-      "skill": "pc-cleanup",
-      "content_sha256": "cc0a39bd1cef4d106680140bf03c8b29ba538f258eb84da0498b12a08113ea21",
-      "files": 3,
-      "storage": "pc-cleanup",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "pc-cleanup"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "b151dbee1c0fecac7672bcbae323e3a184a66e438c5db890870727a8ac769143",
-        "scripts/report.py": "d155528a59c75e1ff70810aee0b43632f88691d7c434463736d830cd70ddd128",
-        "scripts/scan.py": "436526d1037bdf45053af80ff18db612f0e8063d1967aa06fcf39552998bb571"
-      }
-    },
-    {
-      "skill": "personal-world-builder",
-      "content_sha256": "8b43cbfde8f3ae14fb1f62e2aab6b640c70769f26541a65f8e56868686ded113",
-      "files": 2,
-      "storage": "skill-variants/personal-world-builder/8b43cbfde8f3",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "personal-world-builder"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "df248564e8dec4f6fa255aa8b3f1402857877e63b9d1fd5889fe3a5d0b6ab75d",
-        "references/pitfalls.md": "7faa1fa946747e19ddc757e9ac7bc1a7d55e797cb134d482961ee2a1da7686c8"
-      }
-    },
-    {
-      "skill": "personal-world-builder",
-      "content_sha256": "905363603ce23ad1475b0033a19e84a1a32470b41a63becf4aa85ccb1eb0f6db",
-      "files": 3,
-      "storage": "personal-world-builder",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "personal-world-builder"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "personal-world-builder"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "4eabfcc6b9aef3bc3a9848d0523da8496852b4e6f5e92ff8d8458830ebf0a255",
-        "references/pitfalls.md": "4c881e297c5510f862d1f1bde7f5a8b9a883643afaaf5f2ef43087877095d20d",
-        "references/worldview.md": "8e3c7771d08c555487aab14d1326637a3b684864b54701f24a102b271510a292"
-      }
-    },
-    {
-      "skill": "quiet-debugging",
-      "content_sha256": "73da2b1d1d3a4245a840241693ef99db5ac9fbea5569dd2c4d28275a36665bd1",
-      "files": 2,
-      "storage": "skill-variants/quiet-debugging/73da2b1d1d3a",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "quiet-debugging"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "80b7f5c2c9d3d252c3a92a3c3647880d07cad0a8d1e887605d02a4769f92316f",
-        "scripts/probe-window.ps1": "93d7a7b06ec910c9b1047b3d9e19e75f463f71a7100883479140bca8271c2440"
-      }
-    },
-    {
-      "skill": "quiet-debugging",
-      "content_sha256": "9c5001fe6f846b79520e729254853547334a28d9cc837937ad630e680894f4d5",
-      "files": 2,
-      "storage": "quiet-debugging",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "quiet-debugging"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "quiet-debugging"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "819fed7386a65969084f466297dca4f55acc5a6dfb2fc4b15ab314c99af0fc13",
-        "scripts/probe-window.ps1": "93d7a7b06ec910c9b1047b3d9e19e75f463f71a7100883479140bca8271c2440"
-      }
-    },
-    {
-      "skill": "quiet-mail-forms",
-      "content_sha256": "878abcc5c57c6a04602ee6f9409263ab207014028874a5a5b663327a11163815",
-      "files": 2,
-      "storage": "quiet-mail-forms",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "quiet-mail-forms"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "quiet-mail-forms"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "31ce2eda4e9e95d24df48e5a3072d170bede191a118332fc90e95818def25bee",
-        "scripts/outlook_cache.py": "e3dc1a15b9a25047ba409d1ccb4bdeaaaff56636d3ae62369ef36cda32dbefc6"
-      }
-    },
-    {
-      "skill": "research-brainstorm",
-      "content_sha256": "8588240076c82222e61b1f4b241642d2cddab1321a957ccb4f16b1450e744d5b",
-      "files": 5,
-      "storage": "skill-variants/research-brainstorm/8588240076c8",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "research-brainstorm"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7d79ff23e90638f79e0704bf1e6ab3c6476cae4ee4af5e716a0fd9d0479dda1e",
-        "references/case_qoi_rhocodec.md": "ed324501af93e39077c6869d867ffa8d3ed33e96dbbc0a330e074225aae6a48d",
-        "references/cross_field_moves.md": "5434636957e74f149305d3c2df948ce1c1b7d044af6a019a0ce6535469dff053",
-        "references/innovation_lenses.md": "105cbe4ec803a07ff516f2882a8419d2f4163dc9238e19454540ad0a576f86b9",
-        "references/scorecard_template.md": "5ceaff767a9f01e8b26c7041bf5dea7bac692541c15baadfe96a1509f1ad3392"
-      }
-    },
-    {
-      "skill": "research-brainstorm",
-      "content_sha256": "fced92c14091199c4cd229035c2d1795957ba4530f2b9d651595e02def0498e5",
-      "files": 5,
-      "storage": "research-brainstorm",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "research-brainstorm"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "research-brainstorm"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "cebe3e89f264b2efc16f8d4b5e9e2d70360e4fdccb0788661dd26e886bbdf68c",
-        "references/case_qoi_rhocodec.md": "ed324501af93e39077c6869d867ffa8d3ed33e96dbbc0a330e074225aae6a48d",
-        "references/cross_field_moves.md": "5434636957e74f149305d3c2df948ce1c1b7d044af6a019a0ce6535469dff053",
-        "references/innovation_lenses.md": "105cbe4ec803a07ff516f2882a8419d2f4163dc9238e19454540ad0a576f86b9",
-        "references/scorecard_template.md": "5ceaff767a9f01e8b26c7041bf5dea7bac692541c15baadfe96a1509f1ad3392"
-      }
-    },
-    {
-      "skill": "research-upgrade-loop",
-      "content_sha256": "49f765a16cf67d91387c1ee2af9527976168061443cac9411a72ca8dca40564b",
-      "files": 3,
-      "storage": "skill-variants/research-upgrade-loop/49f765a16cf6",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "research-upgrade-loop"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "0beb3fc7f0a1f977a365db3b9e89e8389d2b5c577737942099213499c70e6cbb",
-        "references/pitfalls.md": "6cf3514ac8aafd5031e0bb8d93ff1990a5873dc377cb6676c13153f79f0a209e",
-        "references/research-agent-pitfalls.md": "c6bd4a93925338c4a72561074c2815f476f4db342b8e4e0c2ad4114b85e66e76"
-      }
-    },
-    {
-      "skill": "research-upgrade-loop",
-      "content_sha256": "5df71acd9ce072f1dcd420760791192720a737d3c597bc054e2e272ab07d2d8b",
-      "files": 3,
-      "storage": "research-upgrade-loop",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "research-upgrade-loop"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "f78efd62daff297f1fb920ecc807d40b29034d62166afbe334838b9449ed093e",
-        "references/pitfalls.md": "6cf3514ac8aafd5031e0bb8d93ff1990a5873dc377cb6676c13153f79f0a209e",
-        "references/research-agent-pitfalls.md": "c6bd4a93925338c4a72561074c2815f476f4db342b8e4e0c2ad4114b85e66e76"
-      }
-    },
-    {
-      "skill": "research-upgrade-loop",
-      "content_sha256": "7ba77d6424dc8efa4596d9d65ae5d975d14f93d820ca0114ef8b012d9afec3a3",
-      "files": 3,
-      "storage": "skill-variants/research-upgrade-loop/7ba77d6424dc",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "research-upgrade-loop"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "0beb3fc7f0a1f977a365db3b9e89e8389d2b5c577737942099213499c70e6cbb",
-        "references/pitfalls.md": "6cf3514ac8aafd5031e0bb8d93ff1990a5873dc377cb6676c13153f79f0a209e",
-        "references/research-agent-pitfalls.md": "cf738171c1fa5df8226d663de2a1b2c6c8c395f4acba2cccadf6dbf1b4930b9a"
-      }
-    },
-    {
-      "skill": "reverse-engineer-anything",
-      "content_sha256": "017163f388d88affde81a2f3fd5b97d0fe21db1a74c73a836715ba3e552e8cc3",
-      "files": 8,
-      "storage": "reverse-engineer-anything",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "reverse-engineer-anything"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "8818b645c9fd348399a50a8678b91cff20215690adad484e70282ff9f2ef91ee",
-        "references/android-applications.md": "24ecaa1798eb4f28591884a7deb68df31e90313865515a23e3b466403f1abc39",
-        "references/connection-and-recovery.md": "4754441e63e4252a0b230cf5aa12b78c0716463905305059bb7dea6713ba0bfc",
-        "references/environments.md": "83e041f0a5243172af69eaadf62da0699617add3ff1d46b294e4bba7ece9d95f",
-        "references/evidence-workflows.md": "f44b68acc6ebaa60c1f5d0670e4f9ff7212d351a0ecc6e6ca77ce38b9177ea57",
-        "references/javascript-applications.md": "619cfd15ffdf466452cc32002ae357fefec59d5dcad4c9dfc27630138f0f719d",
-        "references/native-and-artifacts.md": "cf394568ae91e9017d63056adb8872fb1df9e2f6bbe544a95d0fd9f064b06dd5",
-        "references/runtime-observation.md": "852bd1e25e9f83f0e8c7d4f8441a043e2b2a7d5e39f729bf22ac77259a0207bd"
-      }
-    },
-    {
-      "skill": "reverse-engineer-anything",
-      "content_sha256": "dd30e8513dacfb80ed08b4c338241ae9fb40d9443775da27762edf917d89253e",
-      "files": 8,
-      "storage": "skill-variants/reverse-engineer-anything/dd30e8513dac",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "reverse-engineer-anything"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "71749ccaae4312354ae2fb8e479497f20a29af7eb802cff88b0d0cffaeebaf91",
-        "references/android-applications.md": "24ecaa1798eb4f28591884a7deb68df31e90313865515a23e3b466403f1abc39",
-        "references/connection-and-recovery.md": "4754441e63e4252a0b230cf5aa12b78c0716463905305059bb7dea6713ba0bfc",
-        "references/environments.md": "83e041f0a5243172af69eaadf62da0699617add3ff1d46b294e4bba7ece9d95f",
-        "references/evidence-workflows.md": "f44b68acc6ebaa60c1f5d0670e4f9ff7212d351a0ecc6e6ca77ce38b9177ea57",
-        "references/javascript-applications.md": "619cfd15ffdf466452cc32002ae357fefec59d5dcad4c9dfc27630138f0f719d",
-        "references/native-and-artifacts.md": "cf394568ae91e9017d63056adb8872fb1df9e2f6bbe544a95d0fd9f064b06dd5",
-        "references/runtime-observation.md": "852bd1e25e9f83f0e8c7d4f8441a043e2b2a7d5e39f729bf22ac77259a0207bd"
-      }
-    },
-    {
-      "skill": "team-dispatch",
-      "content_sha256": "162ad57246ca0819eaf26efa88e891111349b6a0be2a25641404faf064593697",
-      "files": 3,
-      "storage": "team-dispatch",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "team-dispatch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "4070015434d44b1aa37cd8d0b8f96b13783669a532b070fb3ba3e3cfc4dfd281",
-        "dispatch.ps1": "a056b2335f8e31b3cdadaecb0e09d2bb3355d6ec65713a926aba7045ab2d7c8b",
-        "task_template.md": "2c89ac372d60731f5e710c220f19f34ac73d9e5af2241f1d8d8a052481eda642"
-      }
+      "folder": "dropbox-artifact-roundtrip",
+      "name": "dropbox-artifact-roundtrip",
+      "skill_md_sha256": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
+      "install": {}
     },
     {
-      "skill": "team-dispatch",
-      "content_sha256": "3ee7cd5a4905a46db61a6e78ebe17407be44bab6402159e10c501c8bafea2526",
-      "files": 3,
-      "storage": "skill-variants/team-dispatch/3ee7cd5a4905",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "team-dispatch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ba08f54cbeb23ed65a8e3f9f611980740ded1f4346755466e03b395830078dfd",
-        "dispatch.ps1": "a056b2335f8e31b3cdadaecb0e09d2bb3355d6ec65713a926aba7045ab2d7c8b",
-        "task_template.md": "2c89ac372d60731f5e710c220f19f34ac73d9e5af2241f1d8d8a052481eda642"
-      }
+      "folder": "experiment-gap-planner",
+      "name": "experiment-gap-planner",
+      "skill_md_sha256": "432d92327b85eb421a288d968357403a120f0e37e02d9b421721f4a44db116f0",
+      "install": {}
     },
     {
-      "skill": "team-dispatch",
-      "content_sha256": "b929b82f1054ced745eb158cb6711978e06364fea492cf95af005fe16c69d4b8",
-      "files": 3,
-      "storage": "skill-variants/team-dispatch/b929b82f1054",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "team-dispatch"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "fbf29c29d29dffc32992972784e7668b5a9c98f1913bc5cd9b0336bb9ae4f01d",
-        "dispatch.ps1": "a056b2335f8e31b3cdadaecb0e09d2bb3355d6ec65713a926aba7045ab2d7c8b",
-        "task_template.md": "2c89ac372d60731f5e710c220f19f34ac73d9e5af2241f1d8d8a052481eda642"
+      "folder": "figure-studio",
+      "name": "figure-studio",
+      "skill_md_sha256": "119f0e5d041605271c1582e8db2243ff2ae0c43b67c93c8f6c7af47936b2ae45",
+      "install": {
+        "claude": "figure-studio",
+        "agents": "figure-studio"
       }
     },
     {
-      "skill": "tencent-docs",
-      "content_sha256": "966cc18ff37242d9fa8507f0e8b358e7286a164cf8e609ec6f13b49bc983889d",
-      "files": 1,
-      "storage": "skill-variants/tencent-docs/966cc18ff372",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "tencent-docs"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "200a445bd00cb8cf2c33ffdbc9d4a017b6c9877b8efe8fba1793f58e075fbf85"
+      "folder": "figure-tweak",
+      "name": "figure-tweak",
+      "skill_md_sha256": "dada77a9840193b3033f3ae020e0cb8fd095ec5f570caa0cd7cc00482c450238",
+      "install": {
+        "claude": "figure-tweak",
+        "agents": "figure-tweak"
       }
     },
     {
-      "skill": "tencent-docs",
-      "content_sha256": "9c0b034faeb1da9052179de6bee8eb6f7e4119a4bf2790c137eed30842d5c49f",
-      "files": 1,
-      "storage": "tencent-docs",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "tencent-docs"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "tencent-docs"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "9b1e0ed4a7409a45d82b24a4c1ef62bfc7069a688759d2fb103b07fc88d2c209"
+      "folder": "junbo-author-profile",
+      "name": "junbo-author-profile",
+      "skill_md_sha256": "b15ceb0a690489c899a8b74d22d11551cc09b354ea78dac743e438842a8721d2",
+      "install": {
+        "claude": "junbo-author-profile",
+        "agents": "junbo-author-profile"
       }
     },
     {
-      "skill": "vanda-hpc",
-      "content_sha256": "1973715b7ded0fc7c128fce89dfb2e4b992f51b2f09d535532efd82b61ac8c2b",
-      "files": 23,
-      "storage": "vanda-hpc",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "vanda-hpc"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7425b4cc6beb737121776a555d90305ed56fca6b0eff530b51e6de3c7ecb4988",
-        "references/incidents.md": "fa66a132512bc70d747a2709174271827ab762946e187370d415b4c89cbe969b",
-        "scripts/job_template.pbs": "279c9912e01374b749a0edb44d752786bb16a507834b6754e8b8bae6367ac044",
-        "scripts/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255",
-        "scripts/vaspmon/.gitattributes": "3c80451f98e49f72aeb310414e4c705129043b5561d03ed34ea18fcd0622e4c1",
-        "scripts/vaspmon/README.md": "7f4844cb7ba1a5aef9fc070a4b25a849a8ec2eba73db65626742232bfa820528",
-        "scripts/vaspmon/_chain.py": "cfdddff9f0909414cbe82492b0b8267e1c011c16d848546b5a2a195db5f26040",
-        "scripts/vaspmon/_segmented.py": "94648f7d07d1d216e8f4cd67fc943a459912725a09ee3afb957444b4174fe385",
-        "scripts/vaspmon/core.py": "510d22b7e5439217ba1bd4aed5fc0e72c25deb2a899998eac4d1047056614beb",
-        "scripts/vaspmon/new_campaign.py": "559bf73b5091427091c41d3a27691cdd61f7a347bff4cb2ce71cd28b0eab7654",
-        "scripts/vaspmon/runner.py": "66517a815d8d850f26c14611c37af6c08703c36192ca026c6e78f5d2ff06555a",
-        "scripts/vaspmon/verify_live_stage7.py": "eb3f59ac5ac85743a355f280c70dd26ffc3d68d2ce07d36456c7c90ec18ffc80",
-        "scripts/vaspmon/vstat": "4fb39636e28e197e554b43e816fe2bf3db6e09ffd33942a314363999433b6475",
-        "scripts/vaspmon/vstat.py": "407b7d7f0524f1780a89ab458140e0d98e24b3aeeb97303e6fc67d2a64714fb7",
-        "scripts/vaspmon/campaigns/d3.json": "ed51940fc926b5ca6f06deabe2271c8303d7b22f93910e573ba625a7ea88ca10",
-        "scripts/vaspmon/campaigns/d3_hooks.py": "2682929edd835ffda1cfe3e1a10195e9290013669096facbe27ca3a0659dfba3",
-        "scripts/vaspmon/campaigns/stage7.json": "84bb2c60dda175209ef6e5545d51394fb6f641c3a66c63a65c4dd47ef5b8e92f",
-        "scripts/vaspmon/campaigns/stage7.local.json": "71e89dbc979f963ae8ec93c1e825e6996390c5f65adb68dad531c4167fa3c41b",
-        "scripts/vaspmon/campaigns/stage7_hooks.py": "5f1ba99196a953c0a3b931ef456e47f07023e9675e8805430fc5e1ba4be85b9c",
-        "scripts/vaspmon/local/claude_takeover.ps1": "7f740b1902799aa7a2809c059f41685fcf68990f19a99e999fdd651f293d52f2",
-        "scripts/vaspmon/local/claude_takeover_prompt.md": "c898bf5df8487893e8fb028733c3f73152d85b9b7644249f0a69d54a8512e7e3",
-        "scripts/vaspmon/local/monitor_local.ps1": "8cc20b14183bc2cc74eb079feb376dacbd845ab95ce4d3883421612dcddbd1fd",
-        "scripts/vaspmon/local/records.ps1": "c44ac8cab0f617c5235f8cda2e3463db47fa8c9a7f450f9dcd9900515840b581"
-      }
+      "folder": "junbo-cv-tailor",
+      "name": "junbo-cv-tailor",
+      "skill_md_sha256": "41669b9da6c2976ce7f38bc6dc0a75314f033cdfaa0b35d9073cdedb19033ebf",
+      "install": {}
     },
     {
-      "skill": "vanda-hpc",
-      "content_sha256": "5b8c600380e25b0f52f3fc9916e4a6aa6ca8a8e1c5ccb65b217e13ea12e8103f",
-      "files": 4,
-      "storage": "skill-variants/vanda-hpc/5b8c600380e2",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "vanda-hpc"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "f132c7573a0c636a41447b2e39fbc38f1a53d1b992653627783faee57b094e76",
-        "references/incidents.md": "b23d31aa331a627731dca16b7d62fcc0c09fa500b6f9facb08dc7a2928aacbf8",
-        "scripts/job_template.pbs": "279c9912e01374b749a0edb44d752786bb16a507834b6754e8b8bae6367ac044",
-        "scripts/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255"
+      "folder": "junbo-job-apply",
+      "name": "junbo-job-apply",
+      "skill_md_sha256": "e4a6812ab1afdaa3b64f6a2168282a9c56a63f1f33af735e1d2fdeae67ee69d4",
+      "install": {
+        "claude": "junbo-job-apply",
+        "agents": "junbo-job-apply"
       }
     },
     {
-      "skill": "vanda-hpc",
-      "content_sha256": "efa6375800217ddc8684843b709ab64a8fd50c744073e112b0bb301240150d26",
-      "files": 25,
-      "storage": "vanda-hpc",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "vanda-hpc"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7425b4cc6beb737121776a555d90305ed56fca6b0eff530b51e6de3c7ecb4988",
-        "agents/openai.yaml": "6fe2a69c43a8fc41350492790b78397e486909de0f019cea54de3e2ce474ccc6",
-        "assets/icon.svg": "ec345573607a24cd4d172548021372fce0770c0bcace142ab29ed4e2ef449b65",
-        "references/incidents.md": "fa66a132512bc70d747a2709174271827ab762946e187370d415b4c89cbe969b",
-        "scripts/job_template.pbs": "279c9912e01374b749a0edb44d752786bb16a507834b6754e8b8bae6367ac044",
-        "scripts/offload_to_scratch.sh": "acaaee86edf9e4650852eb17f64460b8d6202b0aaa4e682194e32e7d8f667255",
-        "scripts/vaspmon/.gitattributes": "3c80451f98e49f72aeb310414e4c705129043b5561d03ed34ea18fcd0622e4c1",
-        "scripts/vaspmon/README.md": "7f4844cb7ba1a5aef9fc070a4b25a849a8ec2eba73db65626742232bfa820528",
-        "scripts/vaspmon/_chain.py": "cfdddff9f0909414cbe82492b0b8267e1c011c16d848546b5a2a195db5f26040",
-        "scripts/vaspmon/_segmented.py": "94648f7d07d1d216e8f4cd67fc943a459912725a09ee3afb957444b4174fe385",
-        "scripts/vaspmon/core.py": "510d22b7e5439217ba1bd4aed5fc0e72c25deb2a899998eac4d1047056614beb",
-        "scripts/vaspmon/new_campaign.py": "559bf73b5091427091c41d3a27691cdd61f7a347bff4cb2ce71cd28b0eab7654",
-        "scripts/vaspmon/runner.py": "66517a815d8d850f26c14611c37af6c08703c36192ca026c6e78f5d2ff06555a",
-        "scripts/vaspmon/verify_live_stage7.py": "eb3f59ac5ac85743a355f280c70dd26ffc3d68d2ce07d36456c7c90ec18ffc80",
-        "scripts/vaspmon/vstat": "4fb39636e28e197e554b43e816fe2bf3db6e09ffd33942a314363999433b6475",
-        "scripts/vaspmon/vstat.py": "407b7d7f0524f1780a89ab458140e0d98e24b3aeeb97303e6fc67d2a64714fb7",
-        "scripts/vaspmon/campaigns/d3.json": "ed51940fc926b5ca6f06deabe2271c8303d7b22f93910e573ba625a7ea88ca10",
-        "scripts/vaspmon/campaigns/d3_hooks.py": "2682929edd835ffda1cfe3e1a10195e9290013669096facbe27ca3a0659dfba3",
-        "scripts/vaspmon/campaigns/stage7.json": "84bb2c60dda175209ef6e5545d51394fb6f641c3a66c63a65c4dd47ef5b8e92f",
-        "scripts/vaspmon/campaigns/stage7.local.json": "71e89dbc979f963ae8ec93c1e825e6996390c5f65adb68dad531c4167fa3c41b",
-        "scripts/vaspmon/campaigns/stage7_hooks.py": "5f1ba99196a953c0a3b931ef456e47f07023e9675e8805430fc5e1ba4be85b9c",
-        "scripts/vaspmon/local/claude_takeover.ps1": "7f740b1902799aa7a2809c059f41685fcf68990f19a99e999fdd651f293d52f2",
-        "scripts/vaspmon/local/claude_takeover_prompt.md": "c898bf5df8487893e8fb028733c3f73152d85b9b7644249f0a69d54a8512e7e3",
-        "scripts/vaspmon/local/monitor_local.ps1": "8cc20b14183bc2cc74eb079feb376dacbd845ab95ce4d3883421612dcddbd1fd",
-        "scripts/vaspmon/local/records.ps1": "c44ac8cab0f617c5235f8cda2e3463db47fa8c9a7f450f9dcd9900515840b581"
+      "folder": "junbo-reporting",
+      "name": "junbo-reporting",
+      "skill_md_sha256": "b5086f134351f7b66765b379c77d582713c03c4a11f6702a836d6ec6a3b50563",
+      "install": {
+        "claude": "junbo-reporting",
+        "agents": "junbo-reporting"
       }
     },
     {
-      "skill": "visual-check",
-      "content_sha256": "8f1b873a063897a0172b6fd3adc7377de2727388a2f4084e8de750a9e84b6789",
-      "files": 2,
-      "storage": "visual-check",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "visual-check"
-        },
-        {
-          "profile": "Shared Agents",
-          "installed_as": "visual-check"
-        },
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "visual-check"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "732208918cc8fa0adc803e1b514dd7d0d50e2faf43608ef3411b0175dd750901",
-        "scripts/vcheck.py": "5215a716e274dd11c70579426cdd1b37bb112f52af699088d168093e6bd9dbdb"
-      }
+      "folder": "junbo-research-gist",
+      "name": "junbo-research-gist",
+      "skill_md_sha256": "c1f6a52d43662fa40f443d3ca4721944ba32c48e4c1ec69013212949b193b0eb",
+      "install": {}
     },
     {
-      "skill": "windows-office-toolchain",
-      "content_sha256": "6b11b1d4f1e66785674a639a0137b98243c3b2e38a5d85cae57c2d0eda759419",
-      "files": 8,
-      "storage": "skill-variants/windows-office-toolchain/6b11b1d4f1e6",
-      "archive_kind": "variant",
-      "sources": [
-        {
-          "profile": "Shared Agents",
-          "installed_as": "windows-office-toolchain"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "7032203600ecb79174cd978993c386348656e2ea7a632e96a5e9a03edb2ec7f5",
-        "assets/md2docx.js": "2533af41afc42a9f5f22d60b1476efd2039cb2ebfcf0341c28ae29ad5a25cfef",
-        "references/pptx-recipes.md": "f24a179085361fe112117f28faa6973df9bff3672e8474725722f12d6f890677",
-        "references/traps.md": "0b546c16689b7952df2673bb022c9eaa4ce6783c376987f556524ac93a981cc3",
-        "scripts/Export-Slides.ps1": "efe6bfc970a18ba0dc4d3094db2d2e1848be8832e7911fb6695d8bc75e740091",
-        "scripts/find_pages.py": "926eb358636de3b7e97d9cdee9a6f59b750d9990648682d592a14c15b6cd536b",
-        "scripts/pdf2png.py": "58b8020a8a09c1bba8c238d6ac03545266ef886d889813f780cc789a078ce438",
-        "scripts/render_docx.ps1": "20c51ca07f7fa3ab9a4941e453f9c2229d23168bbba7d32c370987023195bd58"
+      "folder": "junbo-scientific-writing",
+      "name": "junbo-scientific-writing",
+      "skill_md_sha256": "112d312c3bd2e9f3843df92c92cdcdb26cf63fb17de59ddcfb8031a1bf305928",
+      "install": {
+        "claude": "junbo-scientific-writing",
+        "agents": "junbo-scientific-writing"
       }
     },
     {
-      "skill": "windows-office-toolchain",
-      "content_sha256": "82ef13b5212a5baf310277844fe23291dfd7d0fcbcfe28b8537a527a718af271",
-      "files": 11,
-      "storage": "windows-office-toolchain",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Personal-Skills local",
-          "installed_as": "windows-office-toolchain"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ccac9554f4ba72e7607eb95ab2be7a82e8b686814230c17366e87992a90fa511",
-        "agents/openai.yaml": "793c58fafe7dfbd68da945ed84b48bf12c38754f860f91dcc8dd744999a79132",
-        "assets/icon.svg": "afcde97201c19d62faf8df13365cd0b6b34c997a5e4d0b8629ddcb81972b3558",
-        "assets/md2docx.js": "2533af41afc42a9f5f22d60b1476efd2039cb2ebfcf0341c28ae29ad5a25cfef",
-        "references/pptx-recipes.md": "f24a179085361fe112117f28faa6973df9bff3672e8474725722f12d6f890677",
-        "references/traps.md": "7fe23824ce15be8d47f6e2479f254dcd2e9a917580c78640f48e61a24ec0c28f",
-        "scripts/Export-Slides.ps1": "efe6bfc970a18ba0dc4d3094db2d2e1848be8832e7911fb6695d8bc75e740091",
-        "scripts/find_pages.py": "926eb358636de3b7e97d9cdee9a6f59b750d9990648682d592a14c15b6cd536b",
-        "scripts/pdf2png.py": "58b8020a8a09c1bba8c238d6ac03545266ef886d889813f780cc789a078ce438",
-        "scripts/render_docx.ps1": "20c51ca07f7fa3ab9a4941e453f9c2229d23168bbba7d32c370987023195bd58",
-        "scripts/shrink_docx.py": "20ac5d517195eca4379e2ea5ca79f895de69ed6846fb2b475af7389434de8920"
-      }
+      "folder": "modular-slide-builder",
+      "name": "modular-slide-builder",
+      "skill_md_sha256": "e6a5dcfec2ff22fb6c8bbcbd4e5a403c27004f2efb219947024d771ebbdd8adf",
+      "install": {}
     },
     {
-      "skill": "windows-office-toolchain",
-      "content_sha256": "892ef0d2f8ad81ddeefbd291cc963c866d76e8585b7335ff9fa6bfa5fc3a8601",
-      "files": 9,
-      "storage": "windows-office-toolchain",
-      "archive_kind": "canonical",
-      "sources": [
-        {
-          "profile": "Claude",
-          "installed_as": "windows-office-toolchain"
-        }
-      ],
-      "file_sha256": {
-        "SKILL.md": "ccac9554f4ba72e7607eb95ab2be7a82e8b686814230c17366e87992a90fa511",
-        "assets/md2docx.js": "2533af41afc42a9f5f22d60b1476efd2039cb2ebfcf0341c28ae29ad5a25cfef",
-        "references/pptx-recipes.md": "f24a179085361fe112117f28faa6973df9bff3672e8474725722f12d6f890677",
-        "references/traps.md": "7fe23824ce15be8d47f6e2479f254dcd2e9a917580c78640f48e61a24ec0c28f",
-        "scripts/Export-Slides.ps1": "efe6bfc970a18ba0dc4d3094db2d2e1848be8832e7911fb6695d8bc75e740091",
-        "scripts/find_pages.py": "926eb358636de3b7e97d9cdee9a6f59b750d9990648682d592a14c15b6cd536b",
-        "scripts/pdf2png.py": "58b8020a8a09c1bba8c238d6ac03545266ef886d889813f780cc789a078ce438",
-        "scripts/render_docx.ps1": "20c51ca07f7fa3ab9a4941e453f9c2229d23168bbba7d32c370987023195bd58",
-        "scripts/shrink_docx.py": "20ac5d517195eca4379e2ea5ca79f895de69ed6846fb2b475af7389434de8920"
+      "folder": "monitor-script-rules",
+      "name": "monitor-script-rules",
+      "skill_md_sha256": "22eb8b0b71c28ae9f17a678409a501efce9193340165c4a27e4590e6e9ed5af6",
+      "install": {
+        "claude": "monitor-script-rules",
+        "agents": "monitor-script-rules"
       }
-    },
-    {
-      "skill": "rental-house-search",
-      "content_sha256": "b910cd57d9c876c822d7f381ed62e8bb769ef0d3ffdb2e702264b4961c40aa03",
-      "files": 4,
-      "storage": "rental-house-search",
-      "archive_kind": "repository",
-      "file_sha256": {
-        "SKILL.md": "cd8200846d7b4ec7f93f011422510c39bfd8573984087b6e148c887522e6867c",
-        "agents/openai.yaml": "d8b5507ae5878ccffbace58010d1a4f55f58e86353bf604b6bd823aca1aabb8d",
-        "references/listing-record.md": "c7b27ea1bee84245e1bdf6d29672cf71af0cbca244279fd26390e80782d02798",
-        "references/shanghai-shuttle-profile.md": "c4c8d404c4419c16fc872e49129bd5ca9581f82d84226099fe6ad47ac0bb989e"
-      },
-      "sources": [
-        {
-          "profile": "existing repository",
-          "installed_as": "rental-house-search"
-        }
-      ]
-    }
-  ],
-  "upstream_installations": [
-    {
-      "skill": "nature-academic-search",
-      "installed_as": "nature-academic-search",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-academic-search",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "8d3cea183e12d702200aaad9e8b005a5e9127c5b6532ce75a61847b192791174"
-    },
-    {
-      "skill": "nature-citation",
-      "installed_as": "nature-citation",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-citation",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "f283cf9f60033d52f996d7527f7660bc07104eb5c8d10560a6e5923668729cb1"
     },
-    {
-      "skill": "nature-data",
-      "installed_as": "nature-data",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-data",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "62e11474e46c1c0113c870daa144b74eaa224f3aa53f413f44f24227cabeddaa"
-    },
-    {
-      "skill": "nature-downloader",
-      "installed_as": "nature-downloader",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-downloader",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "fef7907b7d10e706fb414712b673075d2296502a527f85e935511dcb7bd4f731"
-    },
-    {
-      "skill": "nature-experiment-log",
-      "installed_as": "nature-experiment-log",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-experiment-log",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "0c2fddf8394fd236d31891fbc5ee414ff314d10c594bf54ea45cfa4c6ba4da04"
-    },
-    {
-      "skill": "nature-figure",
-      "installed_as": "nature-figure",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-figure",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "65a8b7bcd37dd31f4bba66e5a33fec29b3a54b89f39260d5a02d46d7c5f4f09d"
-    },
-    {
-      "skill": "nature-image2ppt",
-      "installed_as": "nature-image2ppt",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-image2ppt",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "17793090c8d0fcc6e7221d11ea2a1106074fd61004a0831cb4457816dbb35ffa"
-    },
-    {
-      "skill": "nature-literature-pipeline",
-      "installed_as": "nature-literature-pipeline",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-literature-pipeline",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "23968429fa7db122905e975c6113d13dd4f7031cfd54aa536aa528370ea60709"
-    },
-    {
-      "skill": "nature-paper-card",
-      "installed_as": "nature-paper-card",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-paper-card",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "12b22f028a2dc098320fddcece25e4b396bf21ff13710c3d746b3c18f5850f93"
-    },
-    {
-      "skill": "nature-paper2ppt",
-      "installed_as": "nature-paper2ppt",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-paper2ppt",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "a4b37fe18da8101e2fbb4dbe9393a80fbcbe6b4a349e6df207f58fec6f7dbba3"
-    },
-    {
-      "skill": "nature-proposal-writer",
-      "installed_as": "nature-proposal-writer",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-proposal-writer",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "19cdbffb47a7257d503b2e06a4773a6f05e01d2a0400c63bc3e08d55499b0185"
-    },
-    {
-      "skill": "nature-reader",
-      "installed_as": "nature-reader",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-reader",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "f3f5459c6b395ae299927410639fefe6e723effca14e2fb31443f7d1f7718e4f"
-    },
-    {
-      "skill": "nature-ref-verifier",
-      "installed_as": "nature-ref-verifier",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-ref-verifier",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "558d90d96fc4ba34cda6a5c9f5c6b1375da70070feeea8264a08b21cfc12d099"
-    },
-    {
-      "skill": "nature-response",
-      "installed_as": "nature-response",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-response",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "d7d6dc07d01a15a5a09ceb27ed43480f202fecf1169d15affb0bfe800c00b584"
-    },
-    {
-      "skill": "nature-reviewer",
-      "installed_as": "nature-reviewer",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-reviewer",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "529a709baf46c937ff2f59aa7783bb5642aaf724eb9e005df6f727af2d17e2a2"
-    },
-    {
-      "skill": "nature-shared",
-      "installed_as": "nature-shared",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-shared",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "c8c41e4b81ede039bf3758484ae6093fe15fd3b46cb7bd917e78ea0110256050"
-    },
-    {
-      "skill": "nature-statistics",
-      "installed_as": "nature-statistics",
-      "surface": "Claude",
-      "upstream": "nature-skills",
-      "path": "skills/nature-statistics",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "sha256": "ff9e1f402b452ce8441af79bd711600fab95592e306ffb8c0b94a34233fdb4d4"
-    }
-  ],
-  "upstream_packages": [
     {
+      "folder": "nature-academic-search",
       "name": "nature-academic-search",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-academic-search",
-      "locally_modified": false
+      "skill_md_sha256": "65f44bb5d31f8b2d26687dcdcbc22d3def3ab2b5a26c810cd5e18a6a98d5e681",
+      "install": {
+        "claude": "nature-academic-search",
+        "agents": "nature-academic-search"
+      }
     },
     {
+      "folder": "nature-citation",
       "name": "nature-citation",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-citation",
-      "locally_modified": false
+      "skill_md_sha256": "ada5720816a45e85d3b8c96eedf04255b814cf8bbc6f177d1f12639a2409ed85",
+      "install": {
+        "claude": "nature-citation",
+        "agents": "nature-citation"
+      }
     },
     {
+      "folder": "nature-data",
       "name": "nature-data",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-data",
-      "locally_modified": false
+      "skill_md_sha256": "f452776cf4b7620d753a1bb49b2b999bdb807de83fd03fbf1f3a32be70b459ed",
+      "install": {
+        "claude": "nature-data",
+        "agents": "nature-data"
+      }
     },
     {
+      "folder": "nature-downloader",
       "name": "nature-downloader",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-downloader",
-      "locally_modified": false
+      "skill_md_sha256": "0351f9069e77a4b027893592d295f3c511301bc7d2ec7d299ab49ee2c106be54",
+      "install": {
+        "claude": "nature-downloader",
+        "agents": "nature-downloader"
+      }
     },
     {
+      "folder": "nature-experiment-log",
       "name": "nature-experiment-log",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-experiment-log",
-      "locally_modified": false
+      "skill_md_sha256": "1f7fffcbc950d4f60fcb5ad9f2aabe82246ebbd83bf29621a0e90c9ff4ec4b8b",
+      "install": {
+        "claude": "nature-experiment-log",
+        "agents": "nature-experiment-log"
+      }
     },
     {
+      "folder": "nature-figure",
       "name": "nature-figure",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-figure",
-      "locally_modified": false
+      "skill_md_sha256": "456bec937a976b150053435884848387cea74b9f6ffba08860dff52e0d8d3104",
+      "install": {
+        "claude": "nature-figure",
+        "agents": "nature-figure"
+      }
     },
     {
+      "folder": "nature-figures",
+      "name": "nature-figures",
+      "skill_md_sha256": "9c588241936d4f77f5c6b4a1908c3641df3096de02c53814d680fcf12b20a49c",
+      "install": {
+        "claude": "nature-figures",
+        "agents": "nature-figures"
+      }
+    },
+    {
+      "folder": "nature-image2ppt",
       "name": "nature-image2ppt",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-image2ppt",
-      "locally_modified": false
+      "skill_md_sha256": "27eb02056403da56fc04543bcd2faf39a2d90fcf625005987a63ca0d8ffdb37f",
+      "install": {
+        "claude": "nature-image2ppt",
+        "agents": "nature-image2ppt"
+      }
     },
     {
+      "folder": "nature-literature-pipeline",
       "name": "nature-literature-pipeline",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-literature-pipeline",
-      "locally_modified": false
+      "skill_md_sha256": "1dcaa692457ec9c2be409cb7777f834a2db833788b2e9b680baf0e961126b01a",
+      "install": {
+        "claude": "nature-literature-pipeline",
+        "agents": "nature-literature-pipeline"
+      }
     },
     {
+      "folder": "nature-paper-card",
       "name": "nature-paper-card",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-paper-card",
-      "locally_modified": false
+      "skill_md_sha256": "9f0bc1412059805ae9fee9152d591ca22d59311db99f18c92381722555630d2f",
+      "install": {
+        "claude": "nature-paper-card",
+        "agents": "nature-paper-card"
+      }
     },
     {
+      "folder": "nature-paper-to-patent",
       "name": "nature-paper-to-patent",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-paper-to-patent",
-      "locally_modified": true
+      "skill_md_sha256": "1a57ae613bb545debba02ce4d9d36a53974e717cdafb1a5feb2cbd341bcf36b0",
+      "install": {
+        "claude": "nature-paper-to-patent",
+        "agents": "nature-paper-to-patent"
+      }
     },
     {
+      "folder": "nature-paper2ppt",
       "name": "nature-paper2ppt",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-paper2ppt",
-      "locally_modified": false
+      "skill_md_sha256": "945136f112001f3584360956a3dc8c98575bc426b7252e2fd0ccc4abc30e77a8",
+      "install": {
+        "claude": "nature-paper2ppt",
+        "agents": "nature-paper2ppt"
+      }
     },
     {
+      "folder": "nature-polishing",
       "name": "nature-polishing",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-polishing",
-      "locally_modified": true
+      "skill_md_sha256": "dc686be8d09008418b80700e09eeac999f35354dfac01d3175da386493f16f85",
+      "install": {
+        "claude": "nature-polishing",
+        "agents": "nature-polishing"
+      }
     },
     {
-      "name": "nature-proposal-writer",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-proposal-writer",
-      "locally_modified": false
+      "folder": "nature-proposal-writer",
+      "name": "researchwrite",
+      "skill_md_sha256": "aed7568f8e9fc99e7dad2d2257d2beadd47570b875071cadb29406f2c84a9c2c",
+      "install": {
+        "claude": "nature-proposal-writer",
+        "agents": "nature-proposal-writer"
+      }
     },
     {
+      "folder": "nature-reader",
       "name": "nature-reader",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-reader",
-      "locally_modified": false
+      "skill_md_sha256": "fb93710f348498f5e83aa4ef90761ee0fdc67cc0adc3c0aca7d3302074c6f71c",
+      "install": {
+        "claude": "nature-reader",
+        "agents": "nature-reader"
+      }
     },
     {
+      "folder": "nature-ref-verifier",
       "name": "nature-ref-verifier",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-ref-verifier",
-      "locally_modified": false
+      "skill_md_sha256": "6a975074d7a1c62c00dd9e8c7367cd2af0ef9d573d6d6ce5ea12f70d9320a516",
+      "install": {
+        "claude": "nature-ref-verifier",
+        "agents": "nature-ref-verifier"
+      }
     },
     {
+      "folder": "nature-response",
       "name": "nature-response",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-response",
-      "locally_modified": false
+      "skill_md_sha256": "909a819e1cb761a40cec67d77154f4e7d863073574f8a49f355280514529edd0",
+      "install": {
+        "claude": "nature-response",
+        "agents": "nature-response"
+      }
     },
     {
+      "folder": "nature-reviewer",
       "name": "nature-reviewer",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-reviewer",
-      "locally_modified": false
+      "skill_md_sha256": "88aab215096a1883b56a36e087fa8c2f64b39087461f1e69dbfcf5700ae80c19",
+      "install": {
+        "claude": "nature-reviewer",
+        "agents": "nature-reviewer"
+      }
     },
     {
+      "folder": "nature-shared",
       "name": "nature-shared",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-shared",
-      "locally_modified": false
+      "skill_md_sha256": "3d914e73f023cab4f247d82f906a948307de8a867fd6c33df999badf67c5d5f2",
+      "install": {
+        "claude": "nature-shared",
+        "codex": "nature-shared",
+        "agents": "nature-shared"
+      }
     },
     {
+      "folder": "nature-statistics",
       "name": "nature-statistics",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-statistics",
-      "locally_modified": false
+      "skill_md_sha256": "d2373a2eaff22c741d50e8b7f4886ec103d9393cae6087d07c97ee30f3e01ef8",
+      "install": {
+        "claude": "nature-statistics",
+        "agents": "nature-statistics"
+      }
     },
     {
+      "folder": "nature-writing",
       "name": "nature-writing",
-      "provider": "nature-skills",
-      "source": "https://github.com/Yuan1z0825/nature-skills",
-      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548",
-      "path": "skills/nature-writing",
-      "locally_modified": false
+      "skill_md_sha256": "927199d2c97300467b98a232a5ed6692e1008aac7fb6d1af73ba6bec73550b8f",
+      "install": {
+        "claude": "nature-writing",
+        "agents": "nature-writing",
+        "codex": "nature-writing"
+      }
     },
     {
-      "name": "catmap",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/catmap",
-      "locally_modified": false
+      "folder": "notion-sync",
+      "name": "notion-sync",
+      "skill_md_sha256": "fb5aebf1b1797006490be77af5114266ba6dff8055e7e13996465710af9ac889",
+      "install": {
+        "claude": "notion-sync",
+        "agents": "notion-sync"
+      }
     },
     {
-      "name": "cp2k",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/cp2k",
-      "locally_modified": false
+      "folder": "nus-fetch",
+      "name": "nus-fetch",
+      "skill_md_sha256": "350eb6affb91336d2e7abda53750b47c2538761ea20b6d6ded3ed8bb7a21d87c",
+      "install": {
+        "claude": "nus-fetch",
+        "agents": "nus-fetch"
+      }
     },
     {
-      "name": "deepmd",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/deepmd",
-      "locally_modified": false
+      "folder": "NUS-research-meeting",
+      "name": "nus-research-meeting",
+      "skill_md_sha256": "fc2d72bbb9fa217ced21de4f95b25174131ba817b2098498858b189eb60fd976",
+      "install": {
+        "claude": "NUS-research-meeting",
+        "agents": "NUS-research-meeting",
+        "codex": "reproduce-rh-ceo2-vasp"
+      }
     },
     {
-      "name": "gaussian",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/gaussian",
-      "locally_modified": false
+      "folder": "pc-cleanup",
+      "name": "pc-cleanup",
+      "skill_md_sha256": "fd832bb7f4973ef48895665e07b61d01021fbd9556d51a21aac5d27fb2e911ec",
+      "install": {
+        "claude": "pc-cleanup",
+        "agents": "pc-cleanup"
+      }
     },
     {
-      "name": "gromacs",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/gromacs",
-      "locally_modified": false
+      "folder": "personal-world-builder",
+      "name": "personal-world-builder",
+      "skill_md_sha256": "8a5a3c8b82c9aca5826c9517eac274ddcac06727b76caa06b2b9f9c2a0c7e018",
+      "install": {
+        "claude": "personal-world-builder",
+        "agents": "personal-world-builder"
+      }
     },
     {
-      "name": "hpc-submit",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/hpc-submit",
-      "locally_modified": false
+      "folder": "quiet-debugging",
+      "name": "quiet-debugging",
+      "skill_md_sha256": "4bb8ac0fa54f304f0e16bac4ba1e07ee709b16baa192f949df36dd5fce8c6615",
+      "install": {
+        "claude": "quiet-debugging",
+        "agents": "quiet-debugging"
+      }
     },
     {
-      "name": "lammps",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/lammps",
-      "locally_modified": false
+      "folder": "quiet-mail-forms",
+      "name": "quiet-mail-forms",
+      "skill_md_sha256": "31ce2eda4e9e95d24df48e5a3072d170bede191a118332fc90e95818def25bee",
+      "install": {
+        "agents": "quiet-mail-forms",
+        "claude": "quiet-mail-forms"
+      }
     },
     {
-      "name": "lobster",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/lobster",
-      "locally_modified": false
+      "folder": "rental-house-search",
+      "name": "rental-house-search",
+      "skill_md_sha256": "cd8200846d7b4ec7f93f011422510c39bfd8573984087b6e148c887522e6867c",
+      "install": {}
     },
     {
-      "name": "mlp",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/mlp",
-      "locally_modified": false
+      "folder": "research-brainstorm",
+      "name": "research-brainstorm",
+      "skill_md_sha256": "cebe3e89f264b2efc16f8d4b5e9e2d70360e4fdccb0788661dd26e886bbdf68c",
+      "install": {
+        "claude": "research-brainstorm",
+        "agents": "research-brainstorm"
+      }
     },
     {
-      "name": "multiwfn",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/multiwfn",
-      "locally_modified": false
+      "folder": "research-upgrade-loop",
+      "name": "research-upgrade-loop",
+      "skill_md_sha256": "f78efd62daff297f1fb920ecc807d40b29034d62166afbe334838b9449ed093e",
+      "install": {
+        "claude": "research-upgrade-loop",
+        "agents": "research-upgrade-loop"
+      }
     },
     {
-      "name": "ovito",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/ovito",
-      "locally_modified": false
-    },
-    {
-      "name": "phonopy",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/phonopy",
-      "locally_modified": false
-    },
-    {
-      "name": "report",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/report",
-      "locally_modified": false
-    },
-    {
-      "name": "rsess",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/rsess",
-      "locally_modified": false
-    },
-    {
-      "name": "structure-prep",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/structure-prep",
-      "locally_modified": false
-    },
-    {
-      "name": "vasp",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/vasp",
-      "locally_modified": false
-    },
-    {
-      "name": "vaspkit",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "tools/vaspkit",
-      "locally_modified": false
-    },
-    {
-      "name": "comp-chem-workflow",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "procedures/comp-chem-workflow",
-      "locally_modified": false
-    },
-    {
-      "name": "literature-to-calculation",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "procedures/literature-to-calculation",
-      "locally_modified": false
-    },
-    {
-      "name": "research-orchestrator",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "procedures/research-orchestrator",
-      "locally_modified": false
-    },
-    {
-      "name": "review-response",
-      "provider": "AICC",
-      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
-      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
-      "path": "procedures/review-response",
-      "locally_modified": false
-    },
-    {
-      "name": "rea-analysis-optimization",
-      "provider": "REA",
-      "source": "https://github.com/morluto/rea",
-      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec",
-      "path": ".agents/skills/rea-analysis-optimization",
-      "locally_modified": false
-    },
-    {
-      "name": "rea-changelog-update",
-      "provider": "REA",
-      "source": "https://github.com/morluto/rea",
-      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec",
-      "path": ".agents/skills/rea-changelog-update",
-      "locally_modified": false
-    },
-    {
-      "name": "rea-ci-tests-audit",
-      "provider": "REA",
-      "source": "https://github.com/morluto/rea",
-      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec",
-      "path": ".agents/skills/rea-ci-tests-audit",
-      "locally_modified": false
-    },
-    {
-      "name": "rea-tool-design",
-      "provider": "REA",
-      "source": "https://github.com/morluto/rea",
-      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec",
-      "path": ".agents/skills/rea-tool-design",
-      "locally_modified": false
-    },
-    {
+      "folder": "reverse-engineer-anything",
       "name": "reverse-engineer-anything",
-      "provider": "REA",
-      "source": "https://github.com/morluto/rea",
-      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec",
-      "path": ".agents/skills/reverse-engineer-anything",
-      "locally_modified": false
+      "skill_md_sha256": "8818b645c9fd348399a50a8678b91cff20215690adad484e70282ff9f2ef91ee",
+      "install": {
+        "claude": "reverse-engineer-anything",
+        "agents": "reverse-engineer-anything"
+      }
+    },
+    {
+      "folder": "team-dispatch",
+      "name": "team-dispatch",
+      "skill_md_sha256": "217a480f149c0cf9aab2770de5f7ac7659b513e9c1bdee3d64e33aff438cf66d",
+      "install": {
+        "claude": "team-dispatch",
+        "agents": "team-dispatch"
+      }
+    },
+    {
+      "folder": "tencent-docs",
+      "name": "tencent-docs",
+      "skill_md_sha256": "19a803bbd73d6b03a207b06f4bf2e773b3e4a75f2ab906e711bbcd72541ba3c2",
+      "install": {
+        "claude": "tencent-docs",
+        "agents": "tencent-docs"
+      }
+    },
+    {
+      "folder": "vanda-hpc",
+      "name": "vanda-hpc",
+      "skill_md_sha256": "7425b4cc6beb737121776a555d90305ed56fca6b0eff530b51e6de3c7ecb4988",
+      "install": {
+        "claude": "vanda-hpc",
+        "agents": "vanda-hpc"
+      }
+    },
+    {
+      "folder": "visual-check",
+      "name": "visual-check",
+      "skill_md_sha256": "732208918cc8fa0adc803e1b514dd7d0d50e2faf43608ef3411b0175dd750901",
+      "install": {
+        "claude": "visual-check",
+        "agents": "visual-check"
+      }
+    },
+    {
+      "folder": "windows-office-toolchain",
+      "name": "windows-office-toolchain",
+      "skill_md_sha256": "ccac9554f4ba72e7607eb95ab2be7a82e8b686814230c17366e87992a90fa511",
+      "install": {
+        "claude": "windows-office-toolchain",
+        "agents": "windows-office-toolchain"
+      }
     }
   ],
-  "builtin_skills": {
-    "Codex system": [
-      "create-statusline",
-      "imagegen",
-      "openai-docs",
-      "review-agent",
-      "skill-creator",
-      "skill-installer"
-    ],
-    "Synced platform skills": [
-      "doc-coauthoring",
-      "docs",
-      "docx",
-      "google-workspace",
-      "import-memory",
-      "learn",
-      "mcp-builder",
-      "morning",
-      "pdf",
-      "pptx",
-      "skill-creator",
-      "xlsx"
-    ]
+  "codex_added_from_claude": [
+    "nature-academic-search",
+    "nature-citation",
+    "nature-data",
+    "nature-downloader",
+    "nature-experiment-log",
+    "nature-figure",
+    "nature-image2ppt",
+    "nature-literature-pipeline",
+    "nature-paper-card",
+    "nature-paper-to-patent",
+    "nature-paper2ppt",
+    "nature-polishing",
+    "nature-proposal-writer",
+    "nature-reader",
+    "nature-ref-verifier",
+    "nature-response",
+    "nature-reviewer",
+    "nature-statistics"
+  ],
+  "historical_archive": {
+    "commit": "110c603ab5d07f7423f4bd4bac79ea3b03989c78",
+    "catalog": "https://github.com/stloendays/Personal-Skills/blob/110c603ab5d07f7423f4bd4bac79ea3b03989c78/LOCAL_SKILLS.md",
+    "manifest": "https://github.com/stloendays/Personal-Skills/blob/110c603ab5d07f7423f4bd4bac79ea3b03989c78/SKILLS_INVENTORY.json",
+    "versions": 82,
+    "variant_directories": 38
   },
-  "summary": {
-    "profile_counts": {
-      "Codex": 4,
-      "Claude": 48,
-      "Shared Agents": 29
+  "vendor_sources": {
+    "nature-skills": {
+      "repo": "https://github.com/Yuan1z0825/nature-skills",
+      "commit": "b1a37a2bf881feb6d71e2587c70f0e4e70b72548"
     },
-    "unique_installed_names": 49,
-    "personal_packages": 39,
-    "repository_only": 1,
-    "duplicate_groups": 18,
-    "divergent_names": [
-      "NUS-research-meeting",
-      "apple-style-trailer",
-      "chrome-autolaunch",
-      "code-video-studio",
-      "delegate-to-claude-code",
-      "figure-studio",
-      "figure-tweak",
-      "junbo-author-profile",
-      "junbo-cv-tailor",
-      "junbo-job-apply",
-      "junbo-reporting",
-      "junbo-scientific-writing",
-      "monitor-script-rules",
-      "nature-figures",
-      "nature-writing",
-      "notion-sync",
-      "nus-fetch",
-      "pc-cleanup",
-      "personal-world-builder",
-      "quiet-debugging",
-      "research-brainstorm",
-      "research-upgrade-loop",
-      "reverse-engineer-anything",
-      "team-dispatch",
-      "tencent-docs",
-      "vanda-hpc",
-      "windows-office-toolchain"
-    ],
-    "claude_only": [
-      "nature-academic-search",
-      "nature-citation",
-      "nature-data",
-      "nature-downloader",
-      "nature-experiment-log",
-      "nature-figure",
-      "nature-image2ppt",
-      "nature-literature-pipeline",
-      "nature-paper-card",
-      "nature-paper-to-patent",
-      "nature-paper2ppt",
-      "nature-polishing",
-      "nature-proposal-writer",
-      "nature-reader",
-      "nature-ref-verifier",
-      "nature-response",
-      "nature-reviewer",
-      "nature-statistics"
-    ],
-    "claude_without_codex_direct": [
-      "apple-style-trailer",
-      "cdesktop",
-      "chrome-autolaunch",
-      "code-video-studio",
-      "delegate-to-claude-code",
-      "figure-studio",
-      "figure-tweak",
-      "junbo-author-profile",
-      "junbo-job-apply",
-      "junbo-reporting",
-      "junbo-scientific-writing",
-      "monitor-script-rules",
-      "nature-academic-search",
-      "nature-citation",
-      "nature-data",
-      "nature-downloader",
-      "nature-experiment-log",
-      "nature-figure",
-      "nature-figures",
-      "nature-image2ppt",
-      "nature-literature-pipeline",
-      "nature-paper-card",
-      "nature-paper-to-patent",
-      "nature-paper2ppt",
-      "nature-polishing",
-      "nature-proposal-writer",
-      "nature-reader",
-      "nature-ref-verifier",
-      "nature-response",
-      "nature-reviewer",
-      "nature-statistics",
-      "notion-sync",
-      "nus-fetch",
-      "pc-cleanup",
-      "personal-world-builder",
-      "quiet-debugging",
-      "research-brainstorm",
-      "research-upgrade-loop",
-      "reverse-engineer-anything",
-      "team-dispatch",
-      "tencent-docs",
-      "vanda-hpc",
-      "visual-check",
-      "windows-office-toolchain"
-    ],
-    "claude_also_shared": [
-      "NUS-research-meeting",
-      "apple-style-trailer",
-      "cdesktop",
-      "chrome-autolaunch",
-      "code-video-studio",
-      "delegate-to-claude-code",
-      "figure-studio",
-      "figure-tweak",
-      "junbo-author-profile",
-      "junbo-job-apply",
-      "junbo-reporting",
-      "junbo-scientific-writing",
-      "monitor-script-rules",
-      "nature-figures",
-      "nature-writing",
-      "notion-sync",
-      "nus-fetch",
-      "pc-cleanup",
-      "personal-world-builder",
-      "quiet-debugging",
-      "research-brainstorm",
-      "research-upgrade-loop",
-      "reverse-engineer-anything",
-      "team-dispatch",
-      "tencent-docs",
-      "vanda-hpc",
-      "visual-check",
-      "windows-office-toolchain"
-    ],
-    "canonical_additions": [
-      "cdesktop",
-      "codex-claude-collaboration",
-      "junbo-job-apply",
-      "nature-paper-to-patent",
-      "nature-polishing",
-      "nature-shared",
-      "nature-writing",
-      "reverse-engineer-anything"
-    ],
-    "variants": 38,
-    "upstream_matched_installations": 17,
-    "upstream_matched_names": 17,
-    "upstream_packages": 46,
-    "system_names": [
-      "create-statusline",
-      "imagegen",
-      "openai-docs",
-      "review-agent",
-      "skill-creator",
-      "skill-installer"
-    ],
-    "synced_names": [
-      "doc-coauthoring",
-      "docs",
-      "docx",
-      "google-workspace",
-      "import-memory",
-      "learn",
-      "mcp-builder",
-      "morning",
-      "pdf",
-      "pptx",
-      "skill-creator",
-      "xlsx"
-    ],
-    "excluded_local_file_count": 136,
-    "excluded_personal_archive_index": "references/baidu-archive-files.tsv"
-  }
+    "AICC": {
+      "repo": "https://github.com/JCLiuGroup/AI-Computational-Chemist",
+      "commit": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1"
+    },
+    "REA": {
+      "repo": "https://github.com/morluto/rea",
+      "commit": "e54bf1006eadd0dfeea5c6c259cc3dc84bb414ec"
+    }
+  },
+  "compatibility_aliases": [
+    {
+      "legacy": "reproduce-rh-ceo2-vasp",
+      "folder": "reproduce-rh-ceo2-vasp",
+      "canonical": "NUS-research-meeting"
+    }
+  ]
 }

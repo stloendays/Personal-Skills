@@ -38,9 +38,7 @@ Run it directly with Python, not through `nus-fetch.cmd`, when a DOI contains `<
 3. Download: `python nus_fetch.py fetch -f dois.txt -o <project>\literature\pdf --headless --json`
    (or `find "query" -n 10 -o ... --headless --json` to do both). Read `<out>\last_run.json` or the JSON line:
    per DOI `status` ok / skip / manual / fail, `file`, `pages`, `doi_in_pdf`.
-4. `status: manual` = the publisher shows a bot check (all ScienceDirect without an Elsevier API key).
-   Do not automate it and never use computer use or any other means to pass a CAPTCHA / human-verification page.
-   Tell the user to run menu 7 (opens them in their browser) and then menu 8 (collect files them by DOI).
+4. For unresolved `status: manual` rows, run `nus_fetch.py auto -o <out> --no-browser` with the tool's interpreter. This searches lawful open copies for pending DOIs without launching Chrome. Omit `--no-browser` only when a permitted off-screen open-access check is useful. Leave publisher CAPTCHA or human-verification pages for the user's browser. Give the remaining manual queue to menu 7 (open links) and menu 8 (collect files by DOI).
    An Elsevier API key is saved (keyring). The API is called directly and only grants full text from an NUS IP:
    if notes say 当前网络无订阅权限, ask the user to connect NUS VPN and rerun the same fetch (manual rows retry).
    Never put the key in a URL or command; EZproxy drops the key header, so the proxied API host is not used.

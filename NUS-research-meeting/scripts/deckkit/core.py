@@ -66,7 +66,10 @@ def add_slide(prs, number=None):
 def renumber(prs):
     for i, slide in enumerate(prs.slides, 1):
         for fld in slide._element.xpath('.//a:fld[@type="slidenum"]'):
-            fld.find(qn('a:t')).text = str(i)
+            text = fld.find(qn('a:t'))
+            if text is None:  # WPS and PowerPoint can drop the cached field text.
+                text = etree.SubElement(fld, qn('a:t'))
+            text.text = str(i)
 
 
 def tag(shape, role):
@@ -200,6 +203,8 @@ def table(slide, header, rows, widths, top, row_h=0.42, hsize=16, bsize=14, red=
 
 
 def pic(slide, path, left, top, w=None, h=None, frame=False):
+    if isinstance(path, Path):
+        path = str(path)
     shp = slide.shapes.add_picture(path, left, top, width=w, height=h)
     if frame:
         shp.line.color.rgb = RGBColor(0x60, 0x60, 0x60)

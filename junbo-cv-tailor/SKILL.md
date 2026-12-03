@@ -127,6 +127,7 @@ Maintain a lightweight acronym registry across the visible CV, but do **not** fo
 
 - For DOCX creation/editing, invoke the document skill and follow its render-and-verify workflow.
 - For PDF creation/editing, invoke the PDF skill and visually inspect the rendered page.
+- Run the [PDF orphan-wrap check](scripts/check_orphans.py) from the release gate against the final PDF.
 - Run the full release gate in `references/release-gate.md` before presenting an artifact as final.
 
 ## 12. Update the application database

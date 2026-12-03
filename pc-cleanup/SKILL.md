@@ -1,11 +1,15 @@
 ---
 name: pc-cleanup
-description: Clean up the user's Windows C:/D drives the way they want it done — read-only scan for duplicates, history versions, obsolete installers, finished-task folders and junk; archive the worth-keeping history to Baidu Netdisk (MCP, unpacked) or a private GitHub repo; verify; then delete only the rows the user picks. Use for 电脑清理, 清理C盘/D盘, 磁盘空间, 历史重复文件, 废弃数据, 没用的软件/安装包, 已完成任务的文件, 上传到百度云/网盘归档, 释放空间.
+description: Clean up the user's Windows C:/D drives the way they want it done — read-only scan for duplicates, history versions, obsolete installers, finished-task folders and junk; archive the worth-keeping history to Baidu Netdisk (MCP, unpacked) or a private GitHub repo; verify; then delete only the rows the user picks. Use for 电脑清理, 清理C盘/D盘, 磁盘空间, 历史重复文件, 废弃数据, 没用的软件/安装包, 已完成任务的文件, 上传到百度云/网盘归档, 释放空间, 查找和恢复已归档的文件.
 ---
 
 # PC cleanup (C:/D drives)
 
 Distilled from the 2026-10-04 cleanup: about 64 GB freed, about 4.6 GB archived to Baidu and 246 MB to GitHub. The per-file record of that run is in `C:\Users\ASUS\Downloads\disk_audit_20261004\ARCHIVE_LOG.tsv`.
+
+## Find an existing archive
+
+`C:/Users/ASUS/.ai-shared/baidu-archive-index/` holds the local-only `baidu-archive-index.md` summary and `baidu-archive-files.tsv` file catalogue. Search the original path, filename or cloud path with `rg`, then verify the actual file in the recorded cloud directory. For new verified uploads, record SHA-256 when available, actual cloud path, size, fs_id and local disposition. Keep catalogue files outside Git and preserve stable cloud archive paths.
 
 ## The user's preferences
 
@@ -47,10 +51,15 @@ Distilled from the 2026-10-04 cleanup: about 64 GB freed, about 4.6 GB archived 
 5. **Report.** Give two tables: what was archived, and the delete candidates with sizes. Ask which rows to delete.
 6. **Delete the approved rows.**
    - Delete with explicit literal paths only.
-   - Use `git worktree remove --force --force` for worktrees, then `git worktree prune`.
+   - For worktrees, use `git worktree remove <verified-path>` after the checks above. Prune only stale Git worktree registrations.
    - Show free space before and after.
-   - Update the archive log and re-upload it to the cloud root.
-   - Update the cleanup memory.
+   - Write the final local disposition to the batch log. For Baidu batches, update the manifest at its existing location and update the successful mappings in the local archive catalogue.
+
+## Weekly monitor and worktree usage
+
+Before manual cleanup, check whether the `pc-cleanup-weekly` monitor is configured and read its latest `STATUS.md` and `candidates_worktrees.tsv` under `D:/Tools/pc-cleanup-weekly`. Existing automatic categories were approved separately. Keep this skill to the requested cleanup scope.
+
+For duplicate space estimates, collapse hard links using file IDs on the same volume. The scan's raw total may count several names for one allocation, especially between the uv cache and Python environments. For worktrees, verify branch commits on a permitted remote, tracked/ignored/untracked state, running jobs, and monitor references. Archive any needed local context first, and remove a verified clean worktree with Git.
 
 ## Candidate catalogue (seen on this machine)
 
@@ -70,7 +79,7 @@ Distilled from the 2026-10-04 cleanup: about 64 GB freed, about 4.6 GB archived 
 
 ## Never touch
 
-- **Assistant state and history:** `C:\Users\ASUS\.codex`, `C:\Users\ASUS\.claude\projects`, `C:\Users\ASUS\.claude.json`, `AppData\Roaming\Claude\claude-code-sessions`, and the sidebar or session archive state.
+- **Assistant state and history:** preserve Codex and Claude profiles, project history, session archives, configuration, credentials and sidebar state.
 - **Cloud-synced roots:** the OneDrive, Dropbox and BaiduSyncdisk link roots.
 - **Live repositories:** the `D:\Database\Tony` repo itself, and any active project repo or worktree (dated today or yesterday).
 - **System folders:** `Program Files`, Windows, and the driver stores (`C:\eSupport`, the Windows Installer cache `Downloaded Installations`).
@@ -94,9 +103,7 @@ The user wants WeChat history archived to Baidu Netdisk (user, 2026-10-19: "微�
   - `msg/video` is missing;
   - `db_storage` holds only bizchat/MMKV/session/message.
 - `/来自：微信备份/`: 14 images from WeChat's own "backup to netdisk" feature, 2026-04-29.
-- 2026-10-19, through MCP: `msg/file` 2024-03 … 2026-10 was filled into the same tree (881 files, ~5.7 GB), so `msg/file` is now complete to 2026-10. Left local:
-  - rejected with 31039: `2024-03\顾家北100句 (密码：mixedfeelings).pdf` and `2024-08\StudentLibraryList_1724655621429-for Ella.xlsx`;
-  - skipped because it holds a private key: `2026-04\11.pem`.
+- The 2026-10-19 incremental upload recorded successfully copied months and exceptions in the local archive catalogue. Consult the catalogue for exact paths and recheck the live cloud inventory before resuming.
 - Still missing from the cloud: `msg/video` (~2.6 GB), `msg/attach` (~4.9 GB) and `Backup` (~17 GB). These go through the desktop client.
 - For the next increment, start from the month after the newest cloud `msg/file` folder.
 
@@ -112,7 +119,7 @@ The user wants WeChat history archived to Baidu Netdisk (user, 2026-10-19: "微�
 ## Verify before deleting
 
 - **Monitors and scripts that reference the path.**
-  - Grep `C:\Users\ASUS\.claude\tools`, `D:\Research\Monitor\hub\monitor_hub_projects.json` and running process command lines for the target path.
+  - Check the current monitors under both assistant tool folders, `D:\Research\Monitor\hub\monitor_hub_projects.json` and running process command lines for the target path.
   - Example: `qoi_ext_monitor.py` hard-coded the WP-C/WP-D worktree paths. Deleting them would have crashed every round (it reads a CSV inside) and risked false restarts.
   - Fix it properly first:
     1. Mark the job `archived`.
