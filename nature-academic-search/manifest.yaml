@@ -1,5 +1,5 @@
 name: nature-academic-search
-version: 2.0.0
+version: 2.1.0
 description: >
   Declarative manifest for the static/dynamic split. SKILL.md uses this to
   decide which fragments to load for a literature-search request. The main axis
@@ -47,11 +47,13 @@ references:
       path: references/citation-parser.md
     - condition: query construction, source selection, and result ranking
       path: references/search-strategy.md
+    - condition: follow references or citing works from a seed paper, or verify what a candidate supports
+      path: references/citation-trails.md
     - condition: strict other-citation, high-profile citer, and citation-context audit workflow
       path: references/workflows/wf6-strict-other-citation-impact-audit.md
     - condition: RIS/BibTeX format specifications and field mappings
       path: references/ris-bibtex-format.md
-    - condition: no-MCP fallback discovery search (OpenAlex, stdlib) when the MCP server is unavailable
+    - condition: OpenAlex keyword and author search without MCP, or DOI-seeded citation expansion
       path: scripts/academic_search.py
     - condition: multi-source .nbib/.ris/.bib downloading and conversion
       path: scripts/format-converter.py

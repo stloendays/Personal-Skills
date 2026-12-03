@@ -9,7 +9,8 @@ Quick guide:
 | User need | Primary (T1) | Secondary (T2) | Last Resort (T3) |
 |-----------|-------------|-----------------|-------------------|
 | Medical / clinical | PubMed | Semantic Scholar | Google Scholar |
-| Cross-disciplinary | CrossRef | Semantic Scholar | Scopus |
+| Chemistry / materials / engineering | OpenAlex + CrossRef or publisher search | Scopus / Semantic Scholar | Targeted scholarly web search |
+| Seed DOI / references / citing works | OpenAlex graph | Semantic Scholar / publisher reference list | Targeted scholarly web search |
 | Preprints / CS / physics | arXiv | bioRxiv / medRxiv | — |
 | Exhaustive review | PubMed + CrossRef + arXiv | Semantic Scholar + bioRxiv/medRxiv | WoS / Scopus |
 | Citation count sensitive | Semantic Scholar | CrossRef | — |
@@ -21,6 +22,7 @@ Quick guide:
 
 | Service | Env Var | Register At | Free Tier |
 |---------|---------|-------------|-----------|
+| OpenAlex (CLI) | `OPENALEX_API_KEY` | [openalex.org/settings/api](https://openalex.org/settings/api) | [Limited keyless API use and a larger budget with a key](https://help.openalex.org/api/authentication/) |
 | Semantic Scholar | `SEMANTIC_SCHOLAR_API_KEY` | [api.semanticscholar.org](https://api.semanticscholar.org/) | 100 req/s with key (1/s without) |
 | NCBI E-utilities | `NCBI_API_KEY` | [ncbi.nlm.nih.gov/account](https://www.ncbi.nlm.nih.gov/account/) | 10 req/s with key (3/s without) |
 | Elsevier / Scopus / ScienceDirect | pybliometrics config | [dev.elsevier.com](https://dev.elsevier.com/) | Depends on API entitlement |
@@ -50,7 +52,7 @@ The format converter (`scripts/format-converter.py`) uses Python stdlib only —
 
 When the MCP server is not mounted (plain CLI use, skill auto-discovery, CI), the search workflow still runs via two stdlib-only scripts that hit public HTTP APIs directly — the same pattern `nature-citation/scripts/nature_citation.py` uses for CrossRef:
 
-- **Discovery** — `scripts/academic_search.py` queries OpenAlex (free, no API key). OpenAlex indexes CrossRef, PubMed and arXiv-deposited works, so one endpoint covers journals and preprints for keyword/author search, with relevance re-ranking and author disambiguation (`--affiliation` / `--orcid` / `--list-authors`). Returns ranked JSON (title, DOI, authors, year, citations, abstract).
+- **Discovery** — `scripts/academic_search.py` queries OpenAlex for keywords or authors, with relevance re-ranking and author disambiguation (`--affiliation` / `--orcid` / `--list-authors`). For DOI-seeded discovery use `--seed`. See [Citation Trails and Evidence](../../references/citation-trails.md).
 - **Download / convert** — `scripts/format-converter.py` turns the chosen DOIs/PMIDs/arXiv IDs into `.ris`/`.bib`/`.enw`/`.nbib` (CrossRef + PubMed + arXiv, also stdlib-only).
 
 ```bash
@@ -59,7 +61,7 @@ python scripts/academic_search.py "graph neural network potentials" --limit 10 -
 python scripts/format-converter.py --doi 10.1103/physrevlett.120.143001 --format ris
 ```
 
-Be polite to the OpenAlex pool: pass `--mailto` or set `OPENALEX_MAILTO` / `CROSSREF_MAILTO`. Each script reports per-source failures (HTTP 429, timeout, network) on stderr and exits non-zero, so a caller treats each source independently and continues with another tool. This fallback covers the same T1→T2→T3 sources for *discovery* via OpenAlex; the MCP path remains preferred when available (per-source tool selection, Semantic Scholar / Scopus providers).
+The CLI uses `OPENALEX_API_KEY` when available and sends a contact address only when configured via `--mailto` / `OPENALEX_MAILTO` / `CROSSREF_MAILTO`. Shared contact addresses can exhaust a pooled keyless budget across networks. HTTP 429 can mean a rate or quota limit. Retry only when appropriate, or use another source. OpenAlex is one index and its citation links can be incomplete. A seed report with partial success also lists the failed requests explicitly.
 
 ### MCP server runtime
 
@@ -79,6 +81,6 @@ uv run --no-project --directory <mcp-server> --with "mcp>=1.0.0,<2.0.0" --with "
 
 ## Limitations
 
-- Google Scholar and Semantic Scholar are scraped (not API-backed) — results may vary.
+- Google Scholar scrape results can be unstable. Semantic Scholar also offers an official API; check which provider a tool actually uses.
 - Chinese literature (CNKI / 万方) not indexed by CrossRef or PubMed.
 - Citation counts may be delayed (CrossRef updates monthly).

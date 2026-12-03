@@ -16,6 +16,7 @@ Every academic data source is classified by reliability tier to guide automated 
 
 | Source | API | Rate Limit | Notes |
 |--------|-----|------------|-------|
+| OpenAlex | REST API (JSON) | [Current budgets and limits](https://help.openalex.org/api/authentication/) | Broad discovery and backward/forward citation links |
 | PubMed | E-utilities (XML/JSON) | 3 req/s (10 with API key) | Biomedical + life sciences, MeSH indexing |
 | CrossRef | REST API (JSON) | 50 req/s (no key needed) | Cross-disciplinary, citation counts |
 | arXiv | OAI-PMH Atom XML | 1 req/3s | Preprints: physics, math, CS, biology |
@@ -55,7 +56,7 @@ For every literature search or citation verification:
 | Domain | T1 | T2 | T3 (if needed) |
 |--------|-----|-----|-----------------|
 | Medical / clinical | PubMed | Semantic Scholar | Google Scholar |
-| Cross-disciplinary | CrossRef | Semantic Scholar | Scopus |
+| Cross-disciplinary | OpenAlex + CrossRef | Semantic Scholar | Scopus |
 | Preprints / CS / physics | arXiv | bioRxiv / medRxiv | Google Scholar |
 | Exhaustive review | PubMed + CrossRef + arXiv | Semantic Scholar + bioRxiv/medRxiv | WoS / Scopus |
 | Citation verification | CrossRef (DOI) → PubMed (PMID) | Semantic Scholar | Google Scholar |

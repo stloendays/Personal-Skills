@@ -9,7 +9,8 @@ the MCP server (plain CLI use, skill auto-discovery, CI). It mirrors what
 `nature-citation/scripts/nature_citation.py` already does for CrossRef: a single
 self-contained file hitting a public HTTP API with no third-party dependencies.
 
-Source: OpenAlex (https://openalex.org) — free, no API key. OpenAlex indexes
+Source: OpenAlex (https://openalex.org) — supports limited keyless queries.
+Set OPENALEX_API_KEY for a larger request budget. OpenAlex indexes
 CrossRef, PubMed and arXiv-deposited works, so one endpoint covers journals,
 preprints and most of the T1/T2/T3 sources for *discovery*. Pair it with
 `format-converter.py` to download/convert the chosen DOIs/PMIDs into
@@ -31,11 +32,13 @@ Usage:
     python3 academic_search.py --orcid 0000-0002-1825-0097
     # By exact author ID (skip name resolution)
     python3 academic_search.py --author-id A5055881494
+    # Follow a paper's references and citing works, with optional topic filtering
+    python3 academic_search.py --seed 10.1016/j.apcata.2010.09.004 --limit 5
 
-Be polite to the OpenAlex pool: pass --mailto you@example.com or set the
-OPENALEX_MAILTO / CROSSREF_MAILTO environment variable.
+Use --mailto or OPENALEX_MAILTO / CROSSREF_MAILTO to supply a contact.
 
-Output: JSON list of papers with title, DOI, authors, year, citation count, abstract.
+Output: a JSON list for keyword/author searches, or a discovery report with
+per-seed coverage and directed citation links for seed searches.
 Per-source failures (HTTP 429 rate-limit, timeouts, network errors) are reported
 on stderr and exit non-zero, so a caller can treat this source independently and
 fall back to another tool.
@@ -44,16 +47,20 @@ fall back to another tool.
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 import urllib.parse
 import urllib.error
+from datetime import datetime, timezone
 
 
 OPENALEX_API = "https://api.openalex.org/works"
 AUTHORS_API = "https://api.openalex.org/authors"
-# Polite-pool contact; overridden by --mailto or OPENALEX_MAILTO / CROSSREF_MAILTO.
-MAILTO = "nature-skills@users.noreply.github.com"
+# A shared default contact would pool the keyless quota across installations.
+MAILTO = ""
+CITATION_FILTERS = {"backward": "cited_by", "forward": "cites"}
+REQUEST_ERRORS = (OSError, json.JSONDecodeError)
 
 # When re-ranking a query's results by citations/date, drop candidates whose
 # relevance_score is below this fraction of the top hit's score. OpenAlex's
@@ -63,6 +70,20 @@ MAILTO = "nature-skills@users.noreply.github.com"
 # the top. Empirically off-topic papers score ~0.2x the top hit while on-topic ones
 # stay above ~0.3x, so 0.3 cleanly separates them.
 RELEVANCE_FLOOR = 0.3
+
+
+def _get_json(endpoint: str, params: dict | None = None) -> dict:
+    query = dict(params or {})
+    if MAILTO:
+        query["mailto"] = MAILTO
+    url = f"{endpoint}?{urllib.parse.urlencode(query)}" if query else endpoint
+    headers = {"Accept": "application/json"}
+    api_key = os.environ.get("OPENALEX_API_KEY")
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return json.load(response)
 
 
 def _institution(author: dict) -> str:
@@ -115,11 +136,7 @@ def _cluster_summary(results: list[dict]) -> list[dict]:
 
 
 def fetch_author_candidates(name: str, per_page: int = 50) -> list[dict]:
-    params = {"search": name, "per_page": per_page, "mailto": MAILTO}
-    url = f"{AUTHORS_API}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode())
+    data = _get_json(AUTHORS_API, {"search": name, "per_page": per_page})
     return data.get("results", [])
 
 
@@ -185,11 +202,7 @@ def resolve_by_orcid(orcid: str) -> dict | None:
     # records carry; reject it so it can't resolve to whoever holds that junk tag.
     if set(oid) <= {"0", "-"}:
         return None
-    params = {"filter": f"orcid:{oid}", "mailto": MAILTO}
-    url = f"{AUTHORS_API}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode())
+    data = _get_json(AUTHORS_API, {"filter": f"orcid:{oid}"})
     results = data.get("results", [])
     # Defensive: only keep records that actually carry the requested ORCID, so a
     # server-side filter miss can't resolve to an unrelated author. OpenAlex
@@ -207,6 +220,37 @@ def resolve_by_orcid(orcid: str) -> dict | None:
     }
 
 
+def _work_record(work: dict) -> dict:
+    authors = [
+        a.get("author", {}).get("display_name", "")
+        for a in work.get("authorships", [])
+    ]
+    doi = work.get("doi", "")
+    if doi and doi.startswith("https://doi.org/"):
+        doi = doi[len("https://doi.org/"):]
+
+    abstract_index = work.get("abstract_inverted_index") or {}
+    word_positions = sorted(
+        (position, word)
+        for word, positions in abstract_index.items()
+        for position in positions
+    )
+    abstract = " ".join(word for _, word in word_positions)
+
+    return {
+        "title": work.get("title", ""),
+        "doi": doi,
+        "authors": authors[:5],
+        "year": work.get("publication_year"),
+        "publication_date": work.get("publication_date", ""),
+        "cited_by_count": work.get("cited_by_count", 0),
+        "journal": ((work.get("primary_location") or {}).get("source") or {}).get("display_name", ""),
+        "abstract": abstract[:500],
+        "openalex_id": work.get("id", ""),
+        "relevance_score": work.get("relevance_score"),
+    }
+
+
 def search(query: str | None = None, limit: int = 10, year_from: int | None = None,
            sort: str = "relevance_score", author_id: str | None = None) -> list[dict]:
     # A text query is ranked by relevance. Asking OpenAlex to sort that query by
@@ -219,10 +263,7 @@ def search(query: str | None = None, limit: int = 10, year_from: int | None = No
     rerank = bool(query) and sort != "relevance_score"
     per_page = min(max(limit * 5, limit), 200) if rerank else min(limit, 50)
 
-    params = {
-        "per_page": per_page,
-        "mailto": MAILTO,
-    }
+    params = {"per_page": per_page}
     if query:
         params["search"] = query
     if not rerank:
@@ -242,47 +283,8 @@ def search(query: str | None = None, limit: int = 10, year_from: int | None = No
     if filters:
         params["filter"] = ",".join(filters)
 
-    url = f"{OPENALEX_API}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode())
-
-    results = []
-    for work in data.get("results", []):
-        authors = [
-            a.get("author", {}).get("display_name", "")
-            for a in work.get("authorships", [])
-        ]
-        doi = work.get("doi", "")
-        if doi and doi.startswith("https://doi.org/"):
-            doi = doi[len("https://doi.org/"):]
-
-        abstract_index = work.get("abstract_inverted_index")
-        abstract = ""
-        if abstract_index:
-            # Reconstruct abstract from inverted index
-            word_positions = []
-            for word, positions in abstract_index.items():
-                for pos in positions:
-                    word_positions.append((pos, word))
-            word_positions.sort()
-            abstract = " ".join(w for _, w in word_positions)
-
-        results.append({
-            "title": work.get("title", ""),
-            "doi": doi,
-            "authors": authors[:5],  # first 5 authors
-            "year": work.get("publication_year"),
-            "publication_date": work.get("publication_date", ""),
-            "cited_by_count": work.get("cited_by_count", 0),
-            # OpenAlex returns source=null for repository deposits / some preprints,
-            # so guard with `or {}` instead of relying on .get's default.
-            "journal": ((work.get("primary_location") or {}).get("source") or {}).get("display_name", ""),
-            "abstract": abstract[:500] if abstract else "",
-            "openalex_id": work.get("id", ""),
-            # Present only for query searches (server orders by relevance then).
-            "relevance_score": work.get("relevance_score"),
-        })
+    data = _get_json(OPENALEX_API, params)
+    results = [_work_record(work) for work in data.get("results", [])]
 
     if rerank:
         # Drop weak matches before re-ranking, so an off-topic ultra-cited paper
@@ -301,10 +303,113 @@ def search(query: str | None = None, limit: int = 10, year_from: int | None = No
     return results[:limit]
 
 
+def _seed_identifier(value: str) -> str:
+    value = value.strip()
+    short_id = re.sub(r"^https?://(?:api\.)?openalex\.org/(?:works/)?", "", value, flags=re.I)
+    if re.fullmatch(r"W[0-9]+", short_id.rstrip("/"), flags=re.I):
+        return short_id.rstrip("/").upper()
+    doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", value, flags=re.I)
+    doi = urllib.parse.unquote(doi)
+    if re.fullmatch(r"10\.\d{4,}/\S+", doi):
+        return f"https://doi.org/{doi.lower()}"
+    raise ValueError(f"expected a DOI or OpenAlex work ID, got {value!r}")
+
+
+def _openalex_error(error: Exception) -> str:
+    if isinstance(error, urllib.error.HTTPError):
+        message = f"OpenAlex HTTP {error.code}: {error.reason}"
+        if error.code in (401, 403, 429):
+            message += " (check OPENALEX_API_KEY, the request budget, or try another source)"
+        return message
+    return str(error)
+
+
+def chase_citations(seeds: list[str], direction: str, limit: int,
+                    query: str | None = None, year_from: int | None = None,
+                    sort: str = "relevance_score") -> dict:
+    """Fetch one bounded result page per seed and citation direction."""
+    resolved = {}
+    failures = []
+    for identifier in dict.fromkeys(_seed_identifier(seed) for seed in seeds):
+        try:
+            path = urllib.parse.quote(identifier, safe=":/")
+            seed = _work_record(_get_json(f"{OPENALEX_API}/{path}"))
+        except REQUEST_ERRORS as error:
+            failures.append({"seed": identifier, "stage": "resolve", "error": _openalex_error(error)})
+            continue
+        seed_id = seed["openalex_id"]
+        if not seed_id:
+            failures.append({"seed": identifier, "stage": "resolve", "error": "missing OpenAlex work ID"})
+            continue
+        resolved.setdefault(seed_id, seed)
+
+    directions = tuple(CITATION_FILTERS) if direction == "both" else (direction,)
+    coverage = []
+    results = {}
+    for seed_id in resolved:
+        for relation in directions:
+            short_id = seed_id.rsplit("/", 1)[-1]
+            filters = [f"{CITATION_FILTERS[relation]}:{short_id}"]
+            if year_from:
+                filters.append(f"from_publication_date:{year_from}-01-01")
+            params = {"filter": ",".join(filters), "per_page": limit}
+            if query:
+                params["search"] = query
+            if sort != "relevance_score":
+                params["sort"] = f"{sort}:desc"
+            elif not query:
+                params["sort"] = "publication_date:desc" if relation == "forward" else "cited_by_count:desc"
+
+            link = {"seed": seed_id, "direction": relation}
+            try:
+                data = _get_json(OPENALEX_API, params)
+            except REQUEST_ERRORS as error:
+                failures.append({**link, "stage": "expand", "error": _openalex_error(error)})
+                continue
+
+            works = data.get("results", [])
+            total = (data.get("meta") or {}).get("count")
+            coverage.append({**link, "matched": total, "retrieved": len(works),
+                             "truncated": total > len(works) if total is not None else None})
+            for work in works:
+                record = _work_record(work)
+                if record["openalex_id"] in resolved:
+                    continue
+                key = (record["doi"] or "").lower() or record["openalex_id"]
+                if not key:
+                    continue
+                if key not in results:
+                    results[key] = {
+                        **record,
+                        "is_retracted": work.get("is_retracted"),
+                        "evidence_level": "abstract" if record["abstract"] else "metadata",
+                        "seed_links": [],
+                    }
+                links = results[key]["seed_links"]
+                if link not in links:
+                    links.append(link)
+
+    return {
+        "source": "OpenAlex",
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": ("partial" if coverage else "failed") if failures else "ok",
+        "parameters": {"query": query, "year_from": year_from, "direction": direction,
+                       "limit_per_seed_direction": limit, "sort": sort},
+        "seeds": list(resolved.values()),
+        "coverage": coverage,
+        "failures": failures,
+        "results": list(results.values()),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="No-MCP literature search via OpenAlex")
     parser.add_argument("query", nargs="?", default=None,
-                        help="Search query (optional when --author/--author-id/--orcid is given)")
+                        help="Search query (optional with --seed or an author filter)")
+    parser.add_argument("--seed", action="append", default=[],
+                        help="Expand citations by DOI or OpenAlex work ID; can be repeated")
+    parser.add_argument("--direction", choices=["backward", "forward", "both"],
+                        help="Citation direction with --seed (default: both)")
     parser.add_argument("--author", default=None,
                         help="Filter by author name (resolved to OpenAlex author IDs)")
     parser.add_argument("--affiliation", default=None,
@@ -316,22 +421,43 @@ def main():
                         help="List same-name author clusters for --author and exit (for disambiguation)")
     parser.add_argument("--author-id", default=None,
                         help="Filter by exact OpenAlex author ID(s), e.g. A5055881494 (OR-join with '|')")
-    parser.add_argument("--limit", type=int, default=10, help="Number of results (max 50)")
+    parser.add_argument("--limit", type=int, default=10,
+                        help="Number of results, or results per seed and direction (max 50)")
     parser.add_argument("--year-from", type=int, default=None, help="Filter papers from this year")
     parser.add_argument("--sort", default="relevance_score",
                         choices=["relevance_score", "cited_by_count", "publication_date"],
                         help="Sort order. With a query, cited_by_count/publication_date "
                              "re-rank within the relevance-matched pool (not the whole DB)")
     parser.add_argument("--mailto", default=None,
-                        help="Contact email for the OpenAlex polite pool "
+                        help="Contact email for OpenAlex "
                              "(falls back to OPENALEX_MAILTO / CROSSREF_MAILTO env)")
     parser.add_argument("--compact", action="store_true", help="Compact output (one line per paper)")
     args = parser.parse_args()
 
-    # Resolve the polite-pool contact: --mailto > OPENALEX_MAILTO > CROSSREF_MAILTO > default.
+    # Resolve the contact: --mailto > OPENALEX_MAILTO > CROSSREF_MAILTO > default.
     global MAILTO
     MAILTO = (args.mailto or os.environ.get("OPENALEX_MAILTO")
               or os.environ.get("CROSSREF_MAILTO") or MAILTO)
+
+    if args.seed:
+        if any((args.author, args.author_id, args.orcid, args.affiliation, args.list_authors)):
+            parser.error("--seed cannot be combined with author options")
+        if args.compact:
+            parser.error("--seed uses JSON output with citation provenance")
+        if not 1 <= args.limit <= 50:
+            parser.error("--limit must be between 1 and 50 for citation expansion")
+        try:
+            report = chase_citations(args.seed, args.direction or "both", args.limit,
+                                     args.query, args.year_from, args.sort)
+        except ValueError as error:
+            parser.error(str(error))
+        for failure in report["failures"]:
+            print(f"ERROR: {failure['seed']} ({failure.get('direction', failure['stage'])}): "
+                  f"{failure['error']}", file=sys.stderr)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 1 if report["status"] == "failed" else 0
+    if args.direction:
+        parser.error("--direction requires --seed")
 
     if (not args.query and not args.author and not args.author_id
             and not args.orcid and not args.list_authors):
@@ -405,8 +531,7 @@ def main():
     try:
         results = search(args.query, args.limit, args.year_from, args.sort, author_id)
     except urllib.error.HTTPError as e:
-        hint = " (429 = rate-limited; retry later or lower --limit)" if e.code == 429 else ""
-        print(f"ERROR: OpenAlex returned HTTP {e.code}: {e.reason}{hint}", file=sys.stderr)
+        print(f"ERROR: {_openalex_error(e)}", file=sys.stderr)
         return 1
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         print(f"ERROR: network request failed (check connectivity): {e}", file=sys.stderr)

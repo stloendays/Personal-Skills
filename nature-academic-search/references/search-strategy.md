@@ -17,17 +17,18 @@
 | Medical | `("disease"[MeSH] OR "disease"[tiab]) AND ("treatment"[MeSH] OR "treatment"[tiab])` |
 | Molecular | `("gene"[tiab] OR "protein"[tiab]) AND ("pathway"[tiab] OR "mechanism"[tiab])` |
 | Epidemiology | `("condition"[MeSH]) AND (incidence OR prevalence OR "risk factor")` |
-| Methods | `("method"[tiab]) AND ("application"[tiab]) AND (validation OR comparison)` |
+| Materials / chemistry | `("polyurethane" OR "urethane") AND ("shear thinning" OR "flow curve")`; try a separate application variant such as `hot-melt adhesive` |
+| Methods (PubMed) | `("method"[tiab]) AND ("application"[tiab]) AND (validation OR comparison)` |
 
 ## Source Selection
 
 ### Decision tree
 ```
 Topic is medical/clinical?
-├─ Yes → PubMed primary, Google Scholar secondary
+├─ Yes → PubMed primary, Semantic Scholar or other complementary source
 └─ No → Topic is CS/physics/math?
     ├─ Yes → arXiv primary, Semantic Scholar secondary
-    └─ No → CrossRef primary, Semantic Scholar secondary
+    └─ No → OpenAlex topical discovery + CrossRef or a publisher; expand from a verified DOI when useful
 ```
 
 ### Journal scope awareness
@@ -50,5 +51,5 @@ When user requests "recent" or "latest": sort by publication date descending.
 ### Citation-weighted
 When user cares about impact: sort by citation count descending (available via CrossRef or Semantic Scholar).
 
-### Combined scoring
-For systematic reviews: `score = relevance * 0.5 + recency * 0.3 + citations * 0.2`
+### Evidence-first screening
+For a scientific question, prefer studies that match the system, measurement, conditions, and comparator. Citation counts and recency can break ties or answer explicit user requests. For systematic reviews, apply the stated inclusion and exclusion criteria and retain the query, source, and screening log.

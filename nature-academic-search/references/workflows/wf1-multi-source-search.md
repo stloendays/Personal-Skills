@@ -1,23 +1,16 @@
 # Workflow 1: Multi-Source Literature Search
 
-**Purpose:** Search multiple academic databases in parallel, deduplicate, merge, and rank results.
-
-**Prerequisites:** MCP tools available (PubMed, CrossRef, arXiv, and optionally Semantic Scholar / Google Scholar).
+**Purpose:** Find and screen papers by keyword search and, when useful, by following citation links from relevant papers.
 
 **Uses:** [Dedup Engine](../dedup-engine.md) — deduplication and merge preference logic.
 
 ## Procedure
 
-1. **Analyze topic** — identify domain, consult [source routing](../search-strategy.md#source-selection).
-2. **Select sources by tier** — follow [Source Tiers](../source-tiers.md). Always try T1 first; escalate to T2 only if T1 insufficient; use T3 as last resort with explicit user warning.
-3. **Search in parallel** — call all relevant MCP search tools simultaneously:
-   - Biomedical → `pubmed_search_articles`
-   - Cross-disciplinary → `search_crossref`
-   - Preprints → `search_arxiv` / `search_biorxiv` / `search_medrxiv`
-   - Exhaustive → add `search_semantic_scholar` / `search_webofscience` / `search_scopus`
-4. **Deduplicate** — apply [Dedup Engine](../dedup-engine.md) to merged result list.
-5. **Merge and rank** — sort by relevance, date, or citation count per user preference. See [Result Ranking](../search-strategy.md#result-ranking).
-6. **Present results** — unified table with source labels, metadata, and abstract snippets.
+1. **Translate the question into screening criteria.** Identify the system, property or mechanism, and relevant methods or conditions. Use the user's limits and build provider-specific queries from a core keyword query plus useful synonyms or method variants. See [Search Strategy](../search-strategy.md).
+2. **Search independent routes in parallel.** Follow [source routing](../../static/core/routing-and-ops.md). For chemistry and materials start with broad discovery such as OpenAlex plus a complementary source such as CrossRef or a publisher search. Use PubMed for biomedical questions. Invoke the available `search_papers` or source-specific tools, or use the OpenAlex CLI when MCP is unavailable.
+3. **Expand from relevant seeds when useful.** Do this when supplied a known paper, when terminology varies, or when covering a topic comprehensively. Follow [Citation Trails and Evidence](../citation-trails.md). Ordinary known-item lookup and simple recent-paper requests can stop at step 2.
+4. **Merge and screen.** Keep retrieval source and citation direction when merging [duplicate records](../dedup-engine.md). Rank by whether the material, measurement, and conditions answer the question. Apply requested date or impact ranking among relevant candidates.
+5. **Present evidence at the level read.** For a quick map, report why each candidate is relevant and the evidence level. For a specific mechanism, comparison, or number, use the full text or supporting information and record a figure, table, section, or page locator where possible. Follow the [evidence rules](../citation-trails.md#screen-and-give-evidence) for claim-level requests.
 
 ## Output Format
 
@@ -27,11 +20,12 @@
 **Journal**: [Journal name]
 **Year**: [Year]  |  **DOI**: [DOI]  |  **PMID**: [PMID]
 **Citations**: [count if available]
-**Abstract**: [First 200 characters...]
+**Evidence**: [Metadata, abstract, full text, or supporting information]
+**Relevance**: [What it addresses and locator if read]
+**Discovery route**: [Keyword source and seed/direction when applicable]
 ```
 
 ## Error Modes
 
-- **MCP tool unavailable:** report specific failure, continue with remaining tools.
-- **No results:** broaden terms per [Query Construction](../search-strategy.md#query-construction), try alternative sources, suggest user refine query.
-- **All sources empty:** suggest MeSH strategy (Workflow 3) or manual query refinement.
+- **Tool unavailable:** continue with the next available source and identify any material gap in coverage.
+- **No results:** broaden synonyms or use a known DOI to find related terminology. Use MeSH only for an applicable biomedical query.

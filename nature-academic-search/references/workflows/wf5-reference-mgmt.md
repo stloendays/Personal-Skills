@@ -6,11 +6,10 @@
 
 ## 5a. Find Related Papers
 
-1. Fetch source paper metadata via `pubmed_fetch_articles`.
-2. Discover related articles via `pubmed_find_related`.
-3. Filter by relevance, date, or journal.
-4. Deduplicate against source using [Dedup Engine](../dedup-engine.md).
-5. Present with context notes.
+1. Resolve the seed by DOI, OpenAlex work ID, or PMID. If supplied a title, verify the exact paper first.
+2. For an explicit citation trail or a chemistry/materials paper, use [Citation Trails and Evidence](../citation-trails.md). PubMed related articles remain useful for biomedical seeds with PMIDs. Label similarity results separately from direct citation links.
+3. Filter by scientific relevance and any requested date or journal. [Deduplicate](../dedup-engine.md) against the seed and preserve discovery routes.
+4. Present why each paper was selected, how it relates to the seed, and the evidence level inspected.
 
 ## 5b. BibTeX Generation
 
@@ -34,5 +33,5 @@
 ## 5e. Full-Text Access
 
 1. `pubmed_fetch_fulltext` for articles with PMC copies (structured JATS).
-2. Fall back to `download_paper` for paywalled articles.
+2. Try publisher or repository open copies, then the existing `nus-fetch` / NUS Library tools if institutional full text is needed and available.
 3. Report: structured text / PDF-as-text / metadata-only.
