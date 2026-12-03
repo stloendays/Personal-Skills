@@ -100,7 +100,12 @@ the plotting code that made them (`DynSMSI_stage7_first_CH_cleavage_20261015\组
 - Each series gets its own marker shape.
 - x axis is "Image" with ticks IS, 1 … FS. y axis is "E − E(IS) (eV)". The right panel shows a physical observable, normally distances.
 - Annotate only the values the slide talks about. The one key value is red bold `#E00000`; the others are ink or the series colour, at 14–15 pt.
-- Two routes of the same model are told apart by two strong, clearly different colours and different marker shapes. Line dashes alone do not do it.
+- Running-band open markers stay heavy, as on slide 22 of 23 Nov: `ms 10`, `mew 1.8`, `lw 2.0–2.2`. Never use dotted
+  lines or thin open circles.
+- Two routes of the same model are told apart by two strong, clearly different colours and different marker shapes.
+  Line dashes alone do not do it. The second route never borrows another model's colour (blue is A, red is B, purple
+  is D). For model C: the first route uses the model green `#1E8449` with triangles, and the second uses charcoal
+  `#2C2C2C` with squares. The two differ in grayscale too.
 - Check the result at projection size and in grayscale.
 
 **Slide text:**
