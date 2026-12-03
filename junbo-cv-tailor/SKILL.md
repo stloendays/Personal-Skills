@@ -158,3 +158,7 @@ For database-only updates, write the canonical evidence record and state exactly
 - `references/cv-rules.md` - mandatory wording, education, typography, skills, awards, acronym, and layout rules.
 - `references/retrieval-map.md` - GitHub paths and role-family retrieval bundles.
 - `references/release-gate.md` - final evidence/JD/overlap/acronym/typography/artifact QA gate.
+
+## Academic internship selection
+
+For a tailored CV, choose exactly one academic experience for the internships section: UNNC or NUS. Match evidenced tasks to the job description and select the closer fit. Keep both degrees in Education and both source records in the database. For Dow adhesive TS&D, select UNNC Research Assistant for SOPs, experimental records, chemical inventory and laboratory safety. Record Lubrizol’s confirmed start at month precision as December 2026; use `Dec 2026 – Present` while the role is current.
