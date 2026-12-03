@@ -19,6 +19,49 @@ operation the largest or clearest visual treatment.
   scientific meanings such as element identities, data series or field values.
   Carry the same palette and colour mapping across comparable panels.
 
+## Line and arrow system (fixed; user, 2026-12-03: "线的风格起码要一致，你来规定一些具体的风格")
+
+Every connector in a workflow figure comes from `assets/flowlines.py`, so all lines share one look. The specimen
+`assets/flowlines_specimen.png` shows each kind. Sizes are at final print width (183 mm double column; scale
+everything by the same factor for a slide).
+
+| Kind | Function | Use | Line | Head |
+|---|---|---|---|---|
+| Main arrow | `main_arrow` | module → module | black `#000000`, filled shaft 2.0 pt, straight or right-angle elbows (round join) | filled triangle 3.0 × 2.8 mm |
+| Curved main arrow | `curve_arrow` | module → module where a straight route would cross artwork | tapered black body 0.3 → 1.1 mm (narrow tail, broad head: user 2026-12-02 "弯曲的时候要选择头大尾小的那种") | filled triangle 3.4 × 3.2 mm |
+| Step arrow | `step_arrow` | step inside one module | black 1.0 pt | filled triangle 1.8 × 1.6 mm |
+| Branch | `branch` | alternative outcome leaving a decision | curved 1.2 pt in the outcome's colour (one red per figure) | none; ends in a 1.4 mm node with its label |
+| Leader | `leader` | callout, zoom inset, label to object | black 0.5 pt | none; 0.5 mm dot on the object end |
+
+| Frame | `frame(kind=…)` | Line | Use |
+|---|---|---|---|
+| Core | `"core"` | solid black 1.0 pt | the one module that carries the paper's main operation |
+| Supporting | `"support"` | dashed black 0.75 pt, dash 4 / gap 2.5 | every other module |
+| Group | `"tint"` | no edge, fill `#EEF1F5` | a stage band that groups modules or stations |
+
+- All frames have a 2.5 mm corner radius. A frame title sits centred on the top edge, bold 8 pt, on a white knock-out
+  (as in the user's DJ-perovskite sample and PUR Fig. 1).
+- **One figure uses one arrow family.** Main arrows are either all straight/elbow or all curved, never mixed. Hollow
+  outlined block arrows (⇨), grey arrows, open-V heads and coloured frames are not used at all. PUR Fig. 1 v4 mixed
+  four kinds (grey elbow arrows, hollow block arrows, thin black arrows, a grey up-arrow) and blue, black, orange and
+  green frames. That mix is what the fixed system replaces.
+- Arrow tips stop 1.5 mm short of their target. Keep 2 mm between any line and text.
+- Text: Arial (or the paper's house font) everywhere; module title 8 pt bold, labels 7 pt, counts and small numbers
+  6 pt; variables in `\mathit{}`; all text black except a branch label, which takes its branch colour.
+- Colour is for data, elements and series only. Lines, frames and text stay black (user, 2026-12-02: "箭头是黑色的，
+  边框出现也是黑色的，不要乱搭配颜色").
+
+## Choosing the layout
+
+| Figure | Layout | Reference |
+|---|---|---|
+| A paper's main workflow figure (Fig. 1), several stages | Modules arranged along the reading order, each with its own visual job (render, real chart, icon), joined by main arrows; one core frame, the rest supporting | the user's samples (MOF → CO₂RR, DJ perovskite screening loop); PUR Fig. 1 v4 for content density |
+| A procedure or decision path inside one panel | Metro-map track (`assets/track.py`): one line, parameters as stations, failing verdicts as branches | QoI Fig. 1b |
+| One stage with a few parameters | Parameter strip (`assets/strip.py`) | |
+
+A bare track alone is too thin for a paper's main figure: the user rejected `operator_track.png` (2026-12-02,
+"这重流程图作为论文的主图太丑"). Pair a track with renders or real data panels, as QoI Fig. 1a does above 1b.
+
 ## Give each module its own visual job
 
 - Choose a 3D render or a real photograph if it helps identify the input,

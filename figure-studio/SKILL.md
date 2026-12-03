@@ -107,7 +107,9 @@ for or rejected by the user on a real figure.
 8. **No box-and-arrow flowcharts, and no rigid templates either.** (user, 2026-09-30:
    "我非常不喜欢这张box-and-arrow flowchart"; then "不用这么死板…让这个流程图更好看一些".) Rounded boxes
    joined by arrows, decision boxes and yes/no branches are out for every workflow, pipeline, method
-   or contract schematic. Design the workflow around the scientific object and its transformation:
+   or contract schematic. **Every line comes from `assets/flowlines.py`** (one arrow family per figure,
+   black ink, fixed weights; see the module's "Line and arrow system" and "Choosing the layout" tables;
+   user, 2026-12-03: "线的风格起码要一致"). Design the workflow around the scientific object and its transformation:
    [the scientific workflow figure module](references/workflow-figures.md) covers data-bearing insets,
    image provenance, black connectors and the final check in Figure-Best. A compact
    [metro-map track](assets/track.py) (one line, parameters as stations, soft bands grouping stages,
