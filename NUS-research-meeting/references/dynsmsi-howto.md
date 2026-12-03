@@ -78,11 +78,15 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
 
 ## 3. Procedure A: progress report
 
-1. Run the monitor once by hand (it accepts finished jobs and resumes stopped ones within protocol):
+1. **Resume stopped jobs during the inspection.** Junbo's instruction on 2026-12-03 was “如果检查发现了，就可以直接开始续算”. On both chat status checks and scheduled inspections, resume a stopped, unconverged relaxation or already authorized NEB with usable restart files during that check. Keep the existing physics and band type. A future `s7mon` slot provides a fallback. Honor an explicit read-only instruction for a particular check.
+   - Match the working directory in live PBS records (`PBS_O_WORKDIR`). A queued, running, exiting or held job already owns that directory. For a stopped job, read `qstat -xf <old-id>` and the last PBS/VASP output. A watchdog stop can have `Exit_status = 0` and still end with `NEB NOT converged`.
+   - For a relaxation, check its latest valid CONTCAR. For an ordinary NEB, use INCAR's `IMAGES` to verify every intermediate image's CONTCAR and the WAVECAR/CHGCAR required by the existing settings. Keep the endpoints, image count and physics. The failure-specific checks in procedures B and F still apply.
+   - Refresh the allocation as in section 2, then trigger the existing server monitor immediately:
    ```bash
    ssh vanda 'cd /scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/monitor && python3 monitor_stage7.py'
    ```
-   Upload the local `monitor_stage7.py` first if it was edited (`scp` it into that `monitor/` directory).
+   Its shared `monitor/lock` also covers scheduled runs. If another instance holds the lock, verify its outcome in PBS and `monitor/state.json` before retrying. Upload the local `monitor_stage7.py` first if it was edited (`scp` it into that `monitor/` directory).
+   - Verify the new ID, working directory and state with `qstat -f <new-id>`, and match the NEB's `jid` in `monitor/state.json`. Check the server's `SUBMISSION_stage7.txt` entry and record the old/new IDs and restart point in local `monitor/monitor_actions.md`. Report `Q` as queued, `R` as running, and new ionic progress only after the current output records it. If submission is refused, check the queue and the monitor's reason. Preserve any `*_before_rN` backups already made when retrying with the prepared inputs.
 2. Per running relaxation: ionic steps and last energy
    `grep F= <dir>/OSZICAR | tail -2`; SCF steps in the current ionic step
    `awk '/F=/{n=0;next}/^(DAV|RMM)/{n++}END{print n}' <dir>/OSZICAR`.
@@ -278,7 +282,7 @@ If the band geometry was shaped on a wrong electronic state, rebuild it from IDP
 
 ## 8. Procedure F: NEB stopped unconverged
 
-The monitor's `neb_resume` does this; by hand:
+Use procedure A to invoke the monitor's `neb_resume` as soon as the inspection finds an eligible stop. Its per-image restart steps are shown below for manual recovery:
 ```bash
 cd <stage>/neb_3x3/<M>_neb
 n_images=$(awk -F= 'toupper($1) ~ /^[[:space:]]*IMAGES[[:space:]]*$/ {print $2+0; exit}' INCAR)

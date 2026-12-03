@@ -22,7 +22,7 @@ often in this line:
 1. Report to the user in Chinese, result first, no risk tail.
 2. Before any qsub refresh the allocation silently: `ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'`; never read or print that script.
 3. Read the newest output segment (`OUTCAR_<stage>*`, newest CONTCAR), never an older one.
-4. Resume stopped relaxations and NEBs yourself with the same physics; stop and ask only for physics changes, new calculations, CI-NEB, or deletions.
+4. During a status check or scheduled inspection, immediately resume a stopped, unconverged relaxation or already authorized NEB if its checkpoints are usable and no live PBS job owns its directory. Keep the same physics. For Stage 7, [trigger the server monitor and verify the new PBS ID](references/dynsmsi-howto.md#3-procedure-a-progress-report). Honor an explicitly read-only request. Ask before changing physics, starting a new calculation or CI-NEB stage, or deleting files.
 5. Intermediate magnetic states do not matter; at acceptance the final Ce3+ count must match the parent.
 6. **Before any NEB run VTST `dist.pl` on the endpoints** (raw, H-matched, image spacing) and look at which atoms move: a CH3 that moves about 2 A or more sideways means the FS is not the IS's neighbouring elementary product - rebuild the FS.
 7. **Never hand-build NEB images or keyframes**; interpolate with IDPP (`build_neb.py`).
