@@ -5,6 +5,9 @@ description: Build and evolve C++/CMake/Qt command-line tools and Windows deskto
 
 # C++ tool engineering
 
+> **Archived (user, 2026-12-03: "放弃了").** The planned C++ port of the 监控总台 is abandoned; the hub stays in Python
+> (`D:\Research\Monitor\hub\monitor_hub.py`). Keep this skill for reference only; do not start a C++ port from it.
+
 Written by Codex on 2026-09-29 and expanded 2026-10-01; most of the body is general C++ product engineering kept in
 `references/`. This file holds what is specific to this machine and the user.
 
