@@ -5,6 +5,17 @@ description: Publication-first manuscript writing, auditing, and export rules fo
 
 # Junbo Scientific Writing
 
+## 最高优先级个人风格设定（用户明确指定，2026-11-10）
+
+- 延续用户前面已采用的主题、字体、字号层级、版式、配色与讲话风格。编辑前先查看用户最新版本，以其作为样式基准；新增内容融入原有表达与视觉体系。用户明确要求换风格时再调整。
+- 表达自信、直接、平实，先讲成果及其意义。禁止防御性写作、自我贬低和自降身价；完成一项陈述后，避免追加“暂时还不能确定”“还不能说明”“只能算初步”等自我削弱的尾句。
+- 优先使用正面、主动句，减少反复使用“不”“不能”“并非”“不是……而是……”及英文 not/only 等否定或限制式措辞。把待办直接写成下一步行动，把范围写进准确的研究对象、条件和数值定义。
+- 保持事实与数字准确；实验结果按实际指标陈述。信心通过清楚、有依据的结论体现，计划与已完成成果分别准确表达。
+- 中文论文、摘要和研究汇报采用成熟的学术中文。正文与图注不用“冻结”“口径”“哈希”及同类内部流程用语。用具体的分析方法、比较条件、误差指标和容差说明研究范围；文件校验等细节留在研究记录。
+- 对已有证据支持的发现和意义直接陈述，避免用过度谨慎的措辞冲淡结论。实际完成的研究按结果写，拟做的研究按计划写；只交代会改变科学解释的必要条件。
+- 本设定为用户指定的最高优先级个人风格偏好，覆盖本技能内冲突的旧风格惯例，适用于聊天、讲解、汇报、Gist、计划书与稿件；遵循当前明确任务范围。
+
+
 Treat the manuscript as a scientific evidence product, not a prose product. Freeze the scientific story, evidence hierarchy, statistics, notation, and figure logic before polishing sentences.
 
 ## 1. Source-of-truth hierarchy

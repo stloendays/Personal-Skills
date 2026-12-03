@@ -1,0 +1,12 @@
+interface:
+  display_name: Junbo CV Tailor
+  short_description: Evidence-grounded role-specific one-page CVs from Junbo's database
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -40,7 +40,7 @@ often in this line:
 6. Read [references/lessons-learned.md](references/lessons-learned.md) before changing optimization, restart, monitoring, or resource strategy.
 7. For the Rh/Rh3 stage, read [references/rh3-next-stage.md](references/rh3-next-stage.md) before creating structures or defining energies.
 8. For any group-meeting deck, speaker notes, parameter slide, literature screenshot, structure figure, Dropbox upload, or deliverable package, read [references/group-meeting-deck.md](references/group-meeting-deck.md) first. Its rules are the user's acceptance criteria.
-9. For any Dynamic-SMSI calculation (stages 2-7: CeOx layers/clusters on Rh(111) or CeO2(111), CH4 end states, ordinary NEB / CI-NEB, monitors), follow [references/dynsmsi-howto.md](references/dynsmsi-howto.md) and read [references/vasp-workflow-playbook.md](references/vasp-workflow-playbook.md) (identical to dynsmsi-vasp-playbook.md): the supervisor's and the user's binding rules, the stage chain and acceptance gates, and the dated table of every failure met so far with its rule.
+9. For any Dynamic-SMSI calculation (stages 2-7: CeOx layers/clusters on Rh(111) or CeO2(111), CH4 end states, ordinary NEB / CI-NEB, monitors), follow [references/dynsmsi-howto.md](references/dynsmsi-howto.md) and read [references/dynsmsi-vasp-playbook.md](references/dynsmsi-vasp-playbook.md): the supervisor's and the user's binding rules, the stage chain and acceptance gates, and the dated table of every failure met so far with its rule.
 
 ## Respect authorization and evidence boundaries
 
@@ -134,7 +134,7 @@ Never promote a soft-stopped or incomplete electronic segment to a converged res
 
 After a completed run or diagnosis produces a genuinely new, verified lesson:
 
-1. Update [references/lessons-learned.md](references/lessons-learned.md) in the same task (paper-reproduction line). For Dynamic-SMSI add a dated row to [references/dynsmsi-vasp-playbook.md](references/dynsmsi-vasp-playbook.md) and, when a procedure changes, to [references/dynsmsi-howto.md](references/dynsmsi-howto.md). These two files have identical copies in the Claude skill `~/.claude/skills/NUS-research-meeting/references/` (`vasp-workflow-playbook.md`, `dynsmsi-howto.md`): copy the edited file over its twin so both agents read the same rules.
+1. Update [references/lessons-learned.md](references/lessons-learned.md) in the same task (paper-reproduction line). For Dynamic-SMSI add a dated row to [references/dynsmsi-vasp-playbook.md](references/dynsmsi-vasp-playbook.md) and, when a procedure changes, to [references/dynsmsi-howto.md](references/dynsmsi-howto.md). Both agents use these shared sources.
 2. Merge with an existing rule instead of adding a duplicate.
 3. Record the date, scope, evidence, operational rule, and whether the lesson is project-specific or transferable.
 4. Update `project-contract.md`, `evidence-gates.md`, `rh3-next-stage.md`, the validator, or this file when the lesson changes an active rule.

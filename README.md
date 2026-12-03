@@ -2,6 +2,8 @@
 
 Personal Skills maintained for Junbo Tong, across ChatGPT, Codex and Claude Code.
 
+[本机技能盘点](LOCAL_SKILLS.md) · [安装、版本与逐文件清单](SKILLS_INVENTORY.json)
+
 Latest tool archive: 2026-11-15 — [`tools-2026.11.15`](https://github.com/stloendays/Personal-Skills/releases/tag/tools-2026.11.15).
 
 ## Desktop tools (2026-11-15)
@@ -80,6 +82,4 @@ Each skill is stored in its own top-level directory and contains its installable
 - optional `assets/`
 - optional `examples/` (reference implementations)
 
-These are the current installed personal Skills. Built-in OpenAI Skills and third-party/plugin Skills are intentionally
-excluded from this repository: the `nature-*` community package installed with `npx skills` (source clone in
-`D:\Tools\nature-skills`), the `cdesktop` environment skill, Claude plugin skills, and Codex `.system` skills.
+The [local inventory](LOCAL_SKILLS.md) lists installed sources, personal and project copies, and archived variants. The [machine-readable manifest](SKILLS_INVENTORY.json) pins matching upstream versions and lists platform-provided skills for reinstallation.

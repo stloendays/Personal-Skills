@@ -28,20 +28,9 @@ project rules supersede stale historical text in older README/status files.
   same project). Codes: Rh-CeO2 paper reproduction `CFP03-CF-126`;
   Dynamic-SMSI personal topic stage 4 onward `CFP04-CF-046`. Never copy
   credentials and never silently use a personal allocation.
-- **For any Dynamic-SMSI operation, follow `references/dynsmsi-howto.md`** (step-by-step
-  procedures with exact commands: status, resume, accept, build endpoint, dist.pl
-  NEB check, NEB build/resume/review, cluster problems, records). It and the
-  playbook have identical twins in the Codex skill
-  (`dynsmsi-howto.md`, `dynsmsi-vasp-playbook.md`); after editing one, copy it
-  over the other. Project-wide entry point: `ComputeChem\AGENTS.md`.
-- **Before any Dynamic-SMSI calculation, read `references/vasp-workflow-playbook.md`**:
-  the supervisor's rules (cluster = amorphous, layer = crystalline, ISPIN 2,
-  ordinary NEB before CI-NEB, follow the weekly plan literally), the user's
-  input contract (ENCUT 450, no MAGMOM without literature, ISMEAR 1/0.10 relax
-  and 0/0.05 final single point, z = 0 with >= 15 A vacuum, references rerun
-  with the same settings, CFP04-CF-046), the standard A/B/C stage chain and
-  acceptance gates, and the dated table of every SCF, geometry, script,
-  monitor, NEB and connectivity failure with the rule it produced.
+- For Dynamic-SMSI, follow the procedures in `references/dynsmsi-howto.md` and
+  the scientific and operational rules in `references/dynsmsi-vasp-playbook.md`. The two hosts
+  maintain the guide and the playbook in the same Personal-Skills checkout.
 - **Every NEB starts with a VTST `dist.pl` endpoint check on Vanda** (user
   2026-11-10): raw and H-matched IS-FS distance, image spacing, and which atoms
   carry it (playbook "NEB endpoint check"). For a first C-H cleavage only the
@@ -112,4 +101,3 @@ showed 3-4 A of vacuum on models that have 19-20 A ("上面的真空层真的没
 - Always export the finished deck to PNG with
   `C:\Users\ASUS\Desktop\Export-Slides.ps1` and look at every page before
   delivering.
-

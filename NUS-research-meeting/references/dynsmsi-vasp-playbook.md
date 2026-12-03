@@ -7,10 +7,7 @@ Cluster operations (ssh, allocation, queues, quota) live in the `vanda-hpc` skil
 `group-meeting-deck.md`. Each item carries the date it was set or learned. **When two items disagree, the later date
 wins**; superseded rules are kept and marked so the history stays readable.
 
-Two identical copies exist and must stay identical: Claude
-`~/.claude/skills/NUS-research-meeting/references/vasp-workflow-playbook.md` and Codex
-`~/.codex/skills/reproduce-rh-ceo2-vasp/references/dynsmsi-vasp-playbook.md`. The step-by-step procedures for an agent
-are in `dynsmsi-howto.md` next to each copy.
+Codex and Claude read this shared playbook. Agent procedures are in [dynsmsi-howto.md](dynsmsi-howto.md).
 
 ## 1. Binding requirements
 
@@ -173,6 +170,8 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
 | Problem | Rule |
 |---|---|
 | Endpoint WAVECARs copied into the images (01-03 IS, 04-06 FS, ISTART 1, ICHARG 0) to keep the Ce3+ localisation: images next to the ends converged, every image farther away broke - A04 -1508 eV and B05 -1220 eV with a frozen rms(c), C04 -3.8e7 eV, B02/B03 at NELM 300 - and B/C lost 9 h without one ionic step (first blamed on A's odd NBANDS, which was not the cause) | **NEB images start from scratch: ISTART 0, ICHARG 2, default NBANDS.** Check the Ce3+ count per image at the review gate instead |
+| 11-14, 11-20 | The same idea with the endpoint CHGCAR as well (B r2: WAVECAR+CHGCAR, ISTART 1 / ICHARG 1, NBANDS of the endpoint) on IDPP images kept 4 Ce3+ on every image and converged; the WAVECAR-only version (ICHARG 0) on the C run-2 geometry (CH3 on Ce, shaped on a 0-Ce3+ surface) again gave 10 h without an ionic step (01/04 NELM 300, 05/06 diverging at ~560 s per SCF step, moments 2 -> 0-1) | Seed a Ce band from the endpoints only with WAVECAR **and** CHGCAR (ICHARG 1), on IDPP images; rebuild the band from IDPP when its geometry was relaxed in a wrong electronic state |
+| 11-20, 11-21 | B CI-NEB was submitted on Ce3+ count and dist.pl alone; the per-image geometry later showed C-H scission (02->03), a CH3-Ce + OH plateau (03-05) and CH3 -> O44 (05->06) in one band, so the climbing image 05 (+1.355 eV) sat on the intermediate. Its C+4H frequency check (no imaginary mode, lowest 28.5 cm-1) froze O44, the atom that moves 1.17 A in 05->06, so it could not test the C-O step | Before any CI-NEB, read the per-image geometry (C-H, H-O, C-metal, C-O) and which slab atoms move between neighbours; several steps in one band -> split it at the intermediate. In a partial-Hessian frequency check, free every atom that moves along the step (here the accepting O) |
 | No ionic step after hours | Look at every image's OSZICAR: SCF count, dE, rms(c); one stuck image holds the whole band |
 | From scratch without MAGMOM (default 1 uB on every atom) the Ce-containing images converged into high-spin states: B06 -326.5 eV vs ~-353, total mag 31-42 (endpoints 4); C01 -452 vs ~-502 eV, mag 58 (endpoints 2). The endpoints never met this because stage A (ALGO All, NELM 500) settled the spin first | **Ce-containing NEB: MAGMOM = 1 on every Ce, 0 elsewhere** (user-approved exception to the no-MAGMOM rule, 2026-10-27, stage-4 precedent; valid when all Ce of both endpoints are Ce3+ - check the endpoint moments first, e.g. for model D). Metal-only bands (A) need nothing |
 | With MAGMOM Ce 1 but ALGO Normal / NELM 300 the Ce images still did not converge: B01-04 hit NELM, moments drifted 4 -> 2.7-3.8; C 0.6-1.6 instead of 2 (8 h lost) | **Ce-containing NEB = two steps in one job** (`neb_two_step_20261027.sh`, user 2026-10-27): stage A on all images with the endpoint's `INCAR_stageA_spinSP` + IMAGES 6 + the NEB layout (KPAR 2 / NCORE 6) + MAGMOM, IBRION -1 / NSW 0, one ISTART 1 resume round if NELM is hit; `STAGEA_DONE` marker; then the NEB with ISTART 1 / ICHARG 0 reading each image's own WAVECAR (same geometry and layout, so it reads cleanly). IMAGES with IBRION -1 runs the six single points in parallel |

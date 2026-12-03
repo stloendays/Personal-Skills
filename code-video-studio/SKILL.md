@@ -116,6 +116,7 @@ node render.mjs --cover                                                        #
 
 - **Cover = the first ~1 s of the film.**
 - **No 句号 or line-end punctuation in on-screen text** (2026-10-25). Use spaces between the words of one line; break lines instead of ending them with commas.
+- Leave production labels such as “模拟记者会” and “虚构对话” off the video, including the cover, headers, and subtitles.
 - Script rules:
   - no "讲清楚 / 带你看懂" openers;
   - little "你";

@@ -8,6 +8,25 @@ description: Find and download journal papers through the user's NUS Libraries l
 Tool: `D:\Tools\nus-fetch` (README there). Interpreter: `D:\Tools\nus-fetch\.venv\Scripts\python.exe nus_fetch.py`.
 Run it directly with Python, not through `nus-fetch.cmd`, when a DOI contains `<`, `>` or `;` (old Wiley SICI DOIs).
 
+## NUS EZproxy routing
+
+- **Everyday Chrome.** Open Zotero Connector → Options → Proxies. On this machine (verified 2026-12-02),
+  `Enable proxy redirection` and `Automatically detect new proxies` are on. The saved NUS rule has automatic
+  hostname association enabled. It sends matching sites to `https://login.libproxy1.nus.edu.sg/login?qurl=%u`
+  and recognizes proxied article URLs matching `%h.libproxy1.nus.edu.sg/%p`. The current host list includes
+  `www.sciencedirect.com`, `linkinghub.elsevier.com`, `www.nature.com`, `pubs.acs.org`, and `journals.aps.org`.
+- **Restore browser routing if needed.** Enable those two Zotero settings, open a supported publisher through
+  NUS Libraries or via `https://libproxy1.nus.edu.sg/login?url=<URL>`, sign in if prompted, and accept Zotero's
+  prompt to remember the proxy. Check the saved rule's hostnames if a publisher link opens without EZproxy.
+- **CLI and one-off links.** `fetch` sends each DOI explicitly to
+  `https://libproxy1.nus.edu.sg/login?url=https://doi.org/<DOI>` using the tool's own Chrome profile
+  (`D:\Tools\nus-fetch\profile`). To open a DOI or publisher URL manually through NUS, use the same `login?url=`
+  entry. Percent-encode the complete target when it contains query parameters. A proxied ACS page, for example,
+  uses the host `pubs-acs-org.libproxy1.nus.edu.sg`.
+- **ScienceDirect on campus or NUS VPN.** The assist queue chooses a direct article link on the NUS network
+  and an EZproxy link off it. It opens the default browser. If a direct-link test lands on `.libproxy1.nus.edu.sg`,
+  check the Zotero rule for `www.sciencedirect.com` and `linkinghub.elsevier.com`.
+
 ## Agent workflow
 
 1. Session check: `python nus_fetch.py status`. If it reports 未登录, run `python nus_fetch.py login`.

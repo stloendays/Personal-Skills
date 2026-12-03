@@ -1,7 +1,7 @@
 # Dynamic-SMSI on Vanda: step-by-step procedures for an agent
 
 Written 2026-11-10 for Codex and any agent that continues this project. It turns the rules in the playbook
-(`vasp-workflow-playbook.md` here, `dynsmsi-vasp-playbook.md` in the Codex skill) into procedures with exact commands.
+([`dynsmsi-vasp-playbook.md`](dynsmsi-vasp-playbook.md)) into procedures with exact commands.
 Follow the steps in order. When a step says **STOP and ask the user**, do not guess: write what you found and the
 decision that is needed, in Chinese, and wait.
 
@@ -37,6 +37,7 @@ Language and tone for every message to the user: Chinese, result first, short, n
 | Plan and history | local `next_steps\PLAN_20261029_advisor_3x3.md` (sections 10-12 are the latest decisions) |
 | Every qsub and manual action | Vanda `<stage>/SUBMISSION_stage7.txt`; local `monitor\monitor_actions.md` |
 | Monitor | local `monitor\monitor_stage7.py` (authoritative copy; uploaded each run), state on Vanda `<stage>/monitor/state.json`, last report local `monitor\status_latest.md` |
+| Server-side monitor (since 2026-11-20) | Vanda `<stage>/monitor/server/server_monitor.pbs`: auto_free 1-core job `s7mon` that ssh's to stdct-login-01 (compute nodes lack `hpc`), runs `monitor_stage7.py` and requeues itself with `qsub -a` (+`INTERVAL_H`, 5 h); crontab is forbidden. Stop: `touch monitor/server/STOP`. Log `monitor/server/server_monitor.log`. Resumes no longer need the laptop |
 | Endpoint CONTCARs used for analysis | local `results\raw_3x3\<system>\CONTCAR` |
 | Builders | `build_3x3.py`, `build_D_3x3_endpoints.py`, `build_D11_D12_onD10_20261110.py`, `build_B13_fromB5b_20261110.py`, `build_neb.py` |
 | VASP binary | `/nfs/home/svu/junbotong/software/vasp/NUS_HPC_VASP/vasp_632_vtst_solpp_beef_std` |
@@ -241,7 +242,10 @@ qstat -u junbotong                     # rule 5: nothing else may run in this di
 qsub job_neb.pbs
 ```
 Record the dist.pl numbers and the job id in SUBMISSION, and add the path to `NEB3` in `monitor_stage7.py`.
-Images start from scratch: never copy endpoint WAVECARs into the images (10-26: far images exploded).
+Images start from scratch (ISTART 0), or - for a Ce band whose images lose Ce3+ - from the endpoint WAVECAR **and CHGCAR**
+(ISTART 1 / ICHARG 1, 01-03 IS, 04-06 FS, NBANDS = endpoint; B r2 11-14 kept 4 Ce3+ to convergence). Never a WAVECAR-only
+seed (ICHARG 0): far images exploded on 10-26 and again on 11-20 (C 1595966, 10 h without an ionic step).
+If the band geometry was shaped on a wrong electronic state, rebuild it from IDPP before seeding (C, 11-20).
 
 ---
 
@@ -259,6 +263,11 @@ H-H distance < 1.2 A in an image means the band itself is wrong - **stop and rep
 band by hand.
 
 ---
+
+Reseed a band whose images lost the endpoints' electronic state (all Ce3+ gone; 11-20, NEB C: image 01, an intact
+CH4, sat +1.69 eV above the IS): put a file `RESEED_ENDPOINT_WAVECAR` in the NEB folder. At the next resume the monitor
+copies the IS WAVECAR+CHGCAR to 01-03 and the FS WAVECAR+CHGCAR to 04-06, sets NBANDS to the endpoint value, ISTART 1 / ICHARG 1,
+keeps the image CONTCARs and the physics, and renames the flag `.done_rN`. B r2 (11-14) proved the seed keeps Ce3+.
 
 ## 9. Procedure G: NEB converged - review, then ask
 

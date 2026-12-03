@@ -5,6 +5,17 @@ description: How to report to Junbo Tong and write what he forwards to his advis
 
 # Reporting to the user and for the advisor
 
+## 最高优先级个人风格设定（用户明确指定，2026-11-10）
+
+- 延续用户前面已采用的主题、字体、字号层级、版式、配色与讲话风格。编辑前先查看用户最新版本，以其作为样式基准；新增内容融入原有表达与视觉体系。用户明确要求换风格时再调整。
+- 表达自信、直接、平实，先讲成果及其意义。禁止防御性写作、自我贬低和自降身价；完成一项陈述后，避免追加“暂时还不能确定”“还不能说明”“只能算初步”等自我削弱的尾句。
+- 优先使用正面、主动句，减少反复使用“不”“不能”“并非”“不是……而是……”及英文 not/only 等否定或限制式措辞。把待办直接写成下一步行动，把范围写进准确的研究对象、条件和数值定义。
+- 保持事实与数字准确；实验结果按实际指标陈述。信心通过清楚、有依据的结论体现，计划与已完成成果分别准确表达。
+- 中文论文汇报和给老师看的材料采用成熟的学术中文。正文与图注不用“冻结”“口径”“哈希”及同类内部流程用语。读者需要知道的条件直接写为“规定的比较条件”“采用同一误差指标”“事先确定的方案”；文件校验等细节留在研究记录。
+- 对已有证据支持的结果及意义直接下判断，用对象、条件和定量结果限定结论。仅在影响科学解释或下一步决定时交代限制；把尚待完成的工作写成具体计划，避免给已成立的结论添加犹豫或自我削弱的表述。
+- 本设定为用户指定的最高优先级个人风格偏好，覆盖本技能内冲突的旧风格惯例，适用于聊天、讲解、汇报、Gist、计划书与稿件；遵循当前明确任务范围。
+
+
 Collected from the user's corrections in past sessions (2026-08-28 to 2026-10-26). Global rules that already apply
 everywhere (Chinese by default, results first, no risk tails, full file paths) are in the global CLAUDE.md and
 GLOBAL_MEMORY; this skill adds what those do not say.
@@ -42,7 +53,7 @@ GLOBAL_MEMORY; this skill adds what those do not say.
 - **Internal reports to the advisor state the protocol outcome as it is**, including a gate that failed by a small
   margin ("按预注册如实写…S6 P1 差 0.4 个百分点未通过", 2026-10-15). This differs from the manuscript, which follows
   the manuscript posture rules.
-- **Only frozen numbers go to the advisor**; see `junbo-scientific-writing` → `references/user-and-advisor-rules.md`.
+- **Use verified results in reports to the advisor.** State the object, metric and relevant comparison conditions in ordinary academic language.
 - **Decisions that are the advisor's to make**: write them as one short paragraph of questions for the user to ask,
   instead of deciding ("先写一段话，我要问老师一下问题，就是你拿不定的决定", 2026-10-12).
 

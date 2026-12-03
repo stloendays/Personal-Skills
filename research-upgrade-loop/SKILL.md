@@ -139,6 +139,8 @@ loop twice in 24 hours (revisions 11 and 12). Choosing the idea is `research-bra
 
 ## 8. Pitfalls met (symptom → cause → fix)
 
+For an autonomous research agent or harness, read [Research-agent pitfalls](references/research-agent-pitfalls.md) before changing the protocol, running a paid cohort, or interpreting results.
+
 See `references/pitfalls.md` for the full table. The ones that cost the most:
 
 - **A certificate read the wrong artifact.** A cache keyed by a reused id (Bader REFCAR, id "dec") meant later
