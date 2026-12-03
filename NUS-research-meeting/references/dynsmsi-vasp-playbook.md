@@ -206,20 +206,21 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
 - **Stage files:** each stage keeps `OSZICAR_<tag>`, `OUTCAR_<tag>`; resumes add `_rN`. `.o<jobid>` holds
   `stage=... end=... rc=` lines and `watchdog_stop`.
 - **Parallel layouts:** 36 ranks, KPAR 4 / NCORE 3 for 4-k-point slabs; Gamma-only relaxations KPAR 1 / NCORE 6;
-  NEB on 2 nodes = 12 ranks per image, KPAR 2 / NCORE 6.
+  the Stage 7 NEB builder uses 2 nodes and 12 ranks per intermediate image, KPAR 2 / NCORE 6.
 - **Gamma relax + full-mesh single point** cut a D ionic step from 2-4 h to 0.5-1.3 h at 150 atoms.
 - **Endpoint builders** reuse the stage-6 site logic (`ch4`, `ch3`, `add`, `tidy`); `tidy` flags the intended
   methoxy C-O bond (1.43 A) as a contact - expected, as in B4.
 - **NEB build** (`build_neb.py`): match the FS H atoms onto the IS H by minimum summed displacement, unwrap in-plane,
-  6 IDPP images, endpoint OUTCARs (newest relaxation segment, same ISMEAR 1) in 00/ and 07/. Report the largest atom
-  moves (B: the transferred H travels 4.3 A) and the shortest pair in the images (< 0.9 A = overlap).
+  and build the approved number of IDPP images (six by default). Put endpoint OUTCARs (newest relaxation segment,
+  same ISMEAR 1) in 00/ and the IMAGES + 1 directory. Run the [structural preflight](dynsmsi-howto.md#preflight-for-the-built-band)
+  on staged inputs. Report the largest atom moves and the shortest periodic pair (< 0.9 A = overlap).
 - **NEB endpoint check with VTST `dist.pl` (user 2026-11-10, mandatory for every NEB).** `dist.pl` is on PATH on
   Vanda (`~/opt/vtstscripts/dist.pl`); it prints the total mass-unweighted distance sqrt(sum |dr_i|^2) between two
   POSCAR/CONTCAR files, minimum image per atom, atom i against atom i. Run it on Vanda and put the numbers in the
   build report and in `SUBMISSION_*.txt`:
-  1. `dist.pl <IS>/CONTCAR <FS>/CONTCAR` on the raw endpoints, then `dist.pl 00/POSCAR 07/POSCAR` after the H
+  1. `dist.pl <IS>/CONTCAR <FS>/CONTCAR` on the raw endpoints, then `dist.pl 00/POSCAR <FS image>/POSCAR` after the H
      matching. Atom order matters: A1 -> A2 is 6.08 A raw and 4.49 A matched, so judge the matched value.
-  2. Image spacing: `for k in 0 1 2 3 4 5 6; do dist.pl 0$k/POSCAR 0$((k+1))/POSCAR; done`. IDPP gives equal steps
+  2. Image spacing: run `dist.pl` on consecutive POSCARs from 00 through IMAGES + 1 (procedure E1). IDPP gives similar steps
      (NEB D run 1: 0.79 A each); a jump between two neighbours means an atom swap or a wrap.
   3. Which atoms carry the distance (ase per-atom minimum-image displacement, or `diffcon.pl`). For a first C-H
      cleavage only the transferred H travels far and the C mainly drops onto the site below it: A1 -> A2 C lateral
@@ -232,7 +233,7 @@ Result flow (stage 7): newest CONTCAR -> `results/raw/<name>/`, single-point E0 
      different parents: re-relax the FS on the IS's parent first.
   Only a pair that passes 1-4 goes to `build_neb.py`; when the IDPP band misbehaves, go back to this check, never to
   hand-made keyframes.
-- **NEB INCAR:** the model's own relaxation INCAR plus IMAGES 6, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3,
+- **NEB INCAR:** the model's own relaxation INCAR plus the approved IMAGES count, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3,
   POTIM 0, IOPT 7, EDIFFG -0.05, NSW 500, LCHARG .FALSE., ISTART 0, ICHARG 2, KPAR 2, NCORE 6, and for
   Ce-containing bands MAGMOM = (number of Ce)*1 (rest)*0 in POSCAR species order (D: `MAGMOM = 14*1 32*0`); VTST binary
   `vasp_632_vtst_solpp_beef_std`; VTST perl scripts on PATH (`nebef.pl`, `nebresults.pl`; no gnuplot).

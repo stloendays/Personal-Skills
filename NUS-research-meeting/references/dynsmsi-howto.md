@@ -33,7 +33,7 @@ Language and tone for every message to the user: Chinese, result first, short, n
 | Current stage (local) | `...\ComputeChem\DynSMSI_stage7_first_CH_cleavage_20261015\` |
 | Current stage (Vanda) | `/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/` |
 | Endpoint directories (Vanda) | `<stage>/inputs_3x3/<system>/` (A, B, C on Rh(111) p(3x3); D on CeO2(111) p(2x2)) |
-| NEB directories (Vanda) | `<stage>/neb_3x3/<M>_neb/` (00 = IS, 01-06 images, 07 = FS); failed bands are kept as `<M>_neb_run*` |
+| NEB directories (Vanda) | `<stage>/neb_3x3/<M>_neb/` (00 = IS, 01 through IMAGES = intermediate images, IMAGES + 1 = FS); failed bands are kept as `<M>_neb_run*` |
 | Plan and history | local `next_steps\PLAN_20261029_advisor_3x3.md` (sections 10-12 are the latest decisions) |
 | Every qsub and manual action | Vanda `<stage>/SUBMISSION_stage7.txt`; local `monitor\monitor_actions.md` |
 | Monitor | local `monitor\monitor_stage7.py` (authoritative copy; uploaded each run), state on Vanda `<stage>/monitor/state.json`, last report local `monitor\status_latest.md` |
@@ -86,8 +86,10 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
 2. Per running relaxation: ionic steps and last energy
    `grep F= <dir>/OSZICAR | tail -2`; SCF steps in the current ionic step
    `awk '/F=/{n=0;next}/^(DAV|RMM)/{n++}END{print n}' <dir>/OSZICAR`.
-3. Per NEB: `cd <stage>/neb_3x3/<M>_neb && nebef.pl` prints image, max force, energy, energy relative to 00.
-   Converged when every image's max force <= 0.05 eV/A (EDIFFG -0.05).
+3. Per NEB: `cd <stage>/neb_3x3/<M>_neb && nebef.pl` gives a quick image, force, and energy snapshot.
+   While files are being written, align each image's OSZICAR E0 with the VTST OUTCAR `FORCES: max atom, RMS` record
+   at the latest complete ionic step common to the whole band. Keep the energy-peak image and the maximum-force image
+   distinct in the report. Use the force threshold from INCAR (0.05 eV/A for the current C bands).
 4. Report in Chinese as two tables (finished / not finished) plus "what blocks the critical path". Never call a
    running NEB "done"; the highest image of an ordinary NEB is an "普通 NEB 估计", not a barrier.
 
@@ -185,15 +187,20 @@ dist.pl <IS>/CONTCAR <FS>/CONTCAR            # raw distance
 Then build locally (E2) and check the matched pair and the images on Vanda after upload (E3):
 ```bash
 cd <stage>/neb_3x3/<M>_neb
-dist.pl 00/POSCAR 07/POSCAR                  # after H matching - this is the number that counts
-for k in 0 1 2 3 4 5 6; do dist.pl 0$k/POSCAR 0$((k+1))/POSCAR; done   # should be nearly equal steps
+n_images=$(awk -F= 'toupper($1) ~ /^[[:space:]]*IMAGES[[:space:]]*$/ {print $2+0; exit}' INCAR)
+last=$(printf '%02d' "$((n_images + 1))")
+dist.pl 00/POSCAR "$last/POSCAR"             # after H matching
+for ((k=0; k<=n_images; k++)); do
+  dist.pl "$(printf '%02d' "$k")/POSCAR" "$(printf '%02d' "$((k+1))")/POSCAR"
+done
 ```
 Then which atoms carry the distance (local, `cfpy`):
 ```python
 import numpy as np
 from ase.io import read
 from ase.geometry import find_mic
-I, F = read('00/POSCAR'), read('07/POSCAR'); s = I.get_chemical_symbols(); C = s.index('C')
+I, F = read('00/POSCAR'), read('<FS directory>/POSCAR')  # FS directory = IMAGES + 1
+s = I.get_chemical_symbols(); C = s.index('C')
 d = find_mic(F.positions - I.positions, I.cell)[0]
 print('C lateral %.2f  vertical %+.2f' % (np.linalg.norm(d[C, :2]), d[C, 2]))
 for i in np.argsort(-np.linalg.norm(d, axis=1))[:8]: print(i, s[i], '%.2f' % np.linalg.norm(d[i]))
@@ -217,11 +224,29 @@ Put both accepted CONTCARs under `results\raw_3x3\<name>\CONTCAR` and a local co
 ```powershell
 cfpy build_neb.py --pair <M> <IS> <FS> --raw results\raw_3x3 --out next_steps\neb_3x3 --inputs <inputs dir>
 ```
-It matches the H atoms (the C-H that points at the acceptor breaks), unwraps, interpolates 6 images by IDPP, writes
-INCAR (relaxation INCAR + IMAGES 6, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3, POTIM 0, IOPT 7, EDIFFG -0.05,
+It matches the H atoms (the C-H that points at the acceptor breaks), unwraps, interpolates by IDPP (six intermediate
+images by default; use the approved `--nimages` for the run), and writes
+INCAR (relaxation INCAR + IMAGES set by the run, SPRING -5, LCLIMB .FALSE., ICHAIN 0, IBRION 3, POTIM 0, IOPT 7, EDIFFG -0.05,
 NSW 500, ISTART 0, ICHARG 2, LCHARG .FALSE., KPAR 2, NCORE 6), KPOINTS, ENDPOINTS, job_neb.pbs (2 nodes, 72 h), and
-prints the largest moves and the shortest atom pair in the images. Shortest pair < 0.9 A: **stop**, the endpoints are
-wrong.
+prints the largest moves and the shortest atom pair in the images. Shortest pair < 0.9 A: **stop** and inspect the
+mapping, endpoint, and affected image.
+
+### Preflight for the built band
+
+Run the read-only checker locally on the staged input copy:
+
+```powershell
+& 'D:\Research\CatalystForge\ml_env\Scripts\python.exe' -B 'D:\Research\Personal-Skills\NUS-research-meeting\scripts\validate_neb_inputs.py' '<local NEB directory>'
+```
+
+Check numbering against INCAR, species and atom counts, the common lattice, Selective Dynamics flags and fixed
+directions, and the nearest periodic pair in each POSCAR. The checker reports the preceding-image distance and uses
+the existing 0.9 Å overlap threshold. Review the H mapping and per-atom displacement from E1 for chemical identity
+within each element block and compare the staged endpoints to the two accepted CONTCARs.
+Record the source endpoint identities, IMAGES, IDPP mapping, and VTST distances with the submission.
+For VTST-specific INCAR tags, confirm the configured VASP executable is the project VTST build.
+The acceptance sequence remains ordinary NEB, path review, then CI-NEB when authorized in G. The structural and
+evidence checks are adapted from the [Codex slab workflow](https://github.com/Nanhuai-X/codex-vasp-skill/blob/main/skills/slab-workflow/SKILL.md).
 
 ### E3. Stage on Vanda and submit
 
@@ -230,9 +255,11 @@ S=/scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015
 test -e $S/neb_3x3/<M>_neb && echo "exists - archive it first, never overwrite"
 # upload next_steps/neb_3x3/<M>_neb and neb_profile.py (scp -r), then on Vanda:
 cd $S/neb_3x3/<M>_neb
+n_images=$(awk -F= 'toupper($1) ~ /^[[:space:]]*IMAGES[[:space:]]*$/ {print $2+0; exit}' INCAR)
+last=$(printf '%02d' "$((n_images + 1))")
 cp ../../inputs_3x3/<IS>/POTCAR .
 cp "$(ls -t ../../inputs_3x3/<IS>/OUTCAR_stageB_relax* | head -1)" 00/OUTCAR
-cp "$(ls -t ../../inputs_3x3/<FS>/OUTCAR_stageB_relax* | head -1)" 07/OUTCAR
+cp "$(ls -t ../../inputs_3x3/<FS>/OUTCAR_stageB_relax* | head -1)" "$last/OUTCAR"
 # Ce-containing band: MAGMOM 1 on every Ce, 0 elsewhere, in POSCAR species order
 sp=($(sed -n 6p 00/POSCAR)); nn=($(sed -n 7p 00/POSCAR)); mg=''
 for i in "${!sp[@]}"; do v=0; [ "${sp[$i]}" = Ce ] && v=1; mg="$mg ${nn[$i]}*$v"; done
@@ -254,7 +281,11 @@ If the band geometry was shaped on a wrong electronic state, rebuild it from IDP
 The monitor's `neb_resume` does this; by hand:
 ```bash
 cd <stage>/neb_3x3/<M>_neb
-for k in 01 02 03 04 05 06; do (cd $k && for f in POSCAR CONTCAR OUTCAR OSZICAR; do [ -e $f ] && cp -p $f ${f}_before_rN; done; cp CONTCAR POSCAR); done
+n_images=$(awk -F= 'toupper($1) ~ /^[[:space:]]*IMAGES[[:space:]]*$/ {print $2+0; exit}' INCAR)
+for ((i=1; i<=n_images; i++)); do
+  k=$(printf '%02d' "$i")
+  (cd "$k" && for f in POSCAR CONTCAR OUTCAR OSZICAR; do [ -e "$f" ] && cp -p "$f" "${f}_before_rN"; done; cp CONTCAR POSCAR)
+done
 [ -e vasp_neb.out ] && cp -p vasp_neb.out vasp_neb.out_before_rN; touch STAGEA_DONE
 qsub job_neb.pbs
 ```
@@ -271,12 +302,16 @@ keeps the image CONTCARs and the physics, and renames the flag `.done_rN`. B r2 
 
 ## 9. Procedure G: NEB converged - review, then ask
 
-1. `nebef.pl` and `nebresults.pl` in the NEB directory; energy profile relative to 00.
+1. Check PBS completion and the final complete SCF/force records for each intermediate image. Retain the per-image
+   ionic step, E0, maximum band force, and OUTCAR termination marker alongside PBS exit evidence. Compare the largest
+   intermediate-image force with the INCAR threshold before declaring the band converged. Run `nebef.pl` and
+   `nebresults.pl` in the NEB directory and reference the energy profile to 00.
 2. Path continuity: consecutive-image `dist.pl` roughly equal; no atom jumps.
 3. Final Ce3+ count of every image (OUTCAR magnetization block) and the largest C/H moment.
 4. Report to the user: highest image (普通 NEB 估计), dE, anything odd. **CI-NEB is the user's/supervisor's decision**
    (supervisor 10-15 plan): never start it yourself. When approved: resume from the image CONTCARs with
-   `LCLIMB = .TRUE.`, then a frequency check of the climbing image (exactly one imaginary mode along the C-H stretch).
+   `LCLIMB = .TRUE.`. Verify which image actually climbed in the converged VTST output before the frequency
+   check (one imaginary mode along the intended C-H cleavage coordinate).
 
 ---
 
