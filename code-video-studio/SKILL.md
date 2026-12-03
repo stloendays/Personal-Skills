@@ -142,6 +142,8 @@ node render.mjs --cover                                                        #
   - fills the text and clicks 发布;
   - waits for the success page and saves `publish/_session/<platform>_published.png`.
 - Without `--publish` it stops before 发布.
+- Screen use follows `quiet-debugging` → "Any other screen use" (user, 2026-12-03): this script or the page-level
+  browser tools first; computer-use only for the native file picker when a file over 10 MB cannot go any other way.
 
 **Login.**
 - The profile is `publish/.chrome-publish`; a login made there persists.

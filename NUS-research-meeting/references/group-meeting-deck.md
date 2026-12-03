@@ -201,7 +201,10 @@ literature behind it (2026-10-14).
   programmatic overflow check does not replace this.
 - **Dropbox upload** (LiGroup@NUS/.../TONG Junbo/Slides): the deck, plus minimal
   inputs only (INCAR, KPOINTS, POSCAR, POTCAR species note, job script). No .py
-  files, no plotting scripts, no long README (2026-09-28).
+  files, no plotting scripts, no long README (2026-09-28). How to upload
+  without the mouse or a file dialog (Chrome connector + synthetic drop, also
+  whole folder trees): skill `quiet-debugging`, "Recipe: upload a file without
+  the native picker".
 - **Deliverable package** when a topic is finished:
   `<topic>_deliverable_<YYYYMMDD>` containing:
   - inputs and OUTCAR/OSZICAR/CONTCAR;
