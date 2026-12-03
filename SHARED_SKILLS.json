@@ -279,6 +279,13 @@
       }
     },
     {
+      "folder": "promptfoo-evals",
+      "install": {
+        "claude": "promptfoo-evals",
+        "agents": "promptfoo-evals"
+      }
+    },
+    {
       "folder": "quiet-debugging",
       "install": {
         "claude": "quiet-debugging",

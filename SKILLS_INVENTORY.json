@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "shared_entries": 49,
+  "shared_entries": 50,
   "packages": [
     {
       "folder": "apple-style-trailer",
@@ -391,6 +391,15 @@
       "install": {
         "claude": "personal-world-builder",
         "agents": "personal-world-builder"
+      }
+    },
+    {
+      "folder": "promptfoo-evals",
+      "name": "promptfoo-evals",
+      "skill_md_sha256": "3b032c6f4a4b2121e08c38c6d9136c69b667b584ed98706826336b76705f09bb",
+      "install": {
+        "claude": "promptfoo-evals",
+        "agents": "promptfoo-evals"
       }
     },
     {

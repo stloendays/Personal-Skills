@@ -57,6 +57,7 @@
 | [NUS-research-meeting](NUS-research-meeting/SKILL.md) | agents, claude, codex |
 | [pc-cleanup](pc-cleanup/SKILL.md) | agents, claude |
 | [personal-world-builder](personal-world-builder/SKILL.md) | agents, claude |
+| [promptfoo-evals](promptfoo-evals/SKILL.md) | agents, claude |
 | [quiet-debugging](quiet-debugging/SKILL.md) | agents, claude |
 | [quiet-mail-forms](quiet-mail-forms/SKILL.md) | agents, claude |
 | [rental-house-search](rental-house-search/SKILL.md) | 存档或项目专用 |
