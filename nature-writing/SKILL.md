@@ -5,6 +5,8 @@ description: Draft, restructure, or plan Nature-style manuscript sections and in
 
 # Nature-Style Scientific Writing — Router
 
+For Junbo’s manuscripts, apply the [personal scientific-writing rules](../junbo-scientific-writing/SKILL.md) to the exported article and supplement. Use the target journal’s current submission-stage guidance for typography, page geometry, figure lettering, captions and colour. Check the rendered article at its actual page size.
+
 This skill is split into two layers:
 
 - A **static layer** under `static/` that holds versioned, reusable content fragments (core stance + workflow, paper-type playbooks, per-section drafting guidance, initial-submission guidance, language-specific rules, per-journal style).

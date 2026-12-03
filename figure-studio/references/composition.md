@@ -1,5 +1,17 @@
 # Composition
 
+## Objects and measurements in a figure set
+
+Junbo asks for visual variety that explains the research (3 December 2026). Identify what readers need to recognize: a molecule, specimen, interface, instrument, sampled region or signal. Put the sourced object alongside the observation it explains. Use individual cases, paired outcomes, distributions or sampling intervals when those forms best answer the question.
+
+- For chemistry, distinguish an exact molecule from a repeat unit or a documented mixture. Check attachment points, heteroatoms, valence and formula subscripts. For an apparatus, draw the reported geometry and identify which source, sample and measurement conditions it represents.
+- Use a sample photograph, calibrated micrograph or raw trace when it answers the scientific question. Record the actual specimen, acquisition conditions, scale and image rights. Identify original schematics, reproduced measurements and visual references.
+- Plan the whole sequence and check the figures inside the final article. Follow the target journal's current guidance for the relevant submission stage. Compare typefaces, physical widths, captions, colour meanings and line weights across the manuscript and supplement. Preserve group distinctions in greyscale.
+
+Figure 1 of *A molecularly impermeable polymer from two-dimensional polyaramids* puts chemical structure beside microscopy and relates a marked scan to its intensity profile. The connection between object, sampled region and readout is transferable. [Nature, Fig. 1](https://www.nature.com/articles/s41586-025-09674-9#Fig1)
+
+Figure 1 of *Designing supramolecular pastes by controlling host–guest dynamics in reconfigurable networks* compares gel and paste through network drawings, sample photographs, micrographs and rheological measurements. Keeping the two materials in a consistent order makes the comparisons legible across scales. [Nature Communications, Fig. 1](https://www.nature.com/articles/s41467-025-63033-w#Fig1)
+
 ## Panel count comes from the argument, not from the grid
 
 The default failure is to pick a 2×2 (or 4×4) grid and then hunt for data to

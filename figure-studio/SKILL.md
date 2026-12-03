@@ -69,6 +69,8 @@ deterministic; the layout is fast and iterated twenty times.
 
 ## Non-negotiables
 
+For a manuscript set, plan the mix of scientific objects and measurements across the paper. See [objects and measurements in a figure set](references/composition.md#objects-and-measurements-in-a-figure-set) for source-verified examples and checks at the final page width.
+
 Before building or changing a figure, read `references/house-style.md` → "The user's figure feedback": every
 item there (whitespace, separable panels, out-of-range points, the 2026-10-23 mark-up, no AI-feel text cards, no
 3D icons, asset sourcing and review, no text backgrounds, one frame and outline style, bold legends) was asked
