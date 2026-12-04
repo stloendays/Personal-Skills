@@ -67,3 +67,11 @@ Each entry: the rule in one line, then the dated case. Task-only lessons go to
     matched sentences.
 22. **Screen last.** 12-03: Codex drove the mouse to publish a 抖音 video; the page-level upload worked without it.
     See `quiet-debugging`.
+23. **A rerun of a timing study copies the baseline's run conditions, caches included.** 12-04 QoI reader 0.4.2: the
+    rerun pointed `NUMBA_CACHE_DIR` at a fresh temporary folder, so the first read carried JIT compilation (5.38 s vs
+    about 1 s). Only one row this time; a resumed run would pay it again per restart. Use a persistent cache and say so.
+24. **Read the drift control and draw its conclusion.** Same run: the source reader, unchanged between runs, was 8.1%
+    slower in the new session (laptop busier, 1.0 GB free RAM). That makes the 1.71x reader gain conservative; the
+    report listed the drift but did not say which way it biases the result.
+25. **No try/except just to annotate and re-raise.** Same run: `except MemoryError: exc.add_note(...); raise` around
+    each read. The traceback already names the line; print the task id before the read if it must be known.
