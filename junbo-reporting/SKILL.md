@@ -19,6 +19,11 @@ description: How to report to Junbo Tong and write what he forwards to his advis
 Collected from the user's corrections in past sessions (2026-08-28 to 2026-10-26). Global rules that already apply
 everywhere (Chinese by default, results first, no risk tails, full file paths) come from the active host's global instructions (`AGENTS.md` for Codex or `CLAUDE.md` for Claude) and the shared `GLOBAL_MEMORY.md`. This skill adds guidance for reporting and advisor-facing material.
 
+Before sending a report, reply or advisor message longer than a few lines, run the reply linter from
+`claude-house-style` (hedges, risk tails, process narration, English sentences, relative paths; `--advisor` adds
+internal codes and 冻结/口径/哈希):
+`cfpy C:\Users\ASUS\.agents\skills\claude-house-style\scripts\reply_lint.py <draft.md> [--advisor]`.
+
 ## Language and tone
 
 - **Everything to the user is in Chinese**: chat, the wrap-up box, the task list, figure walkthroughs. Keep English

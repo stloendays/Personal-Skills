@@ -1,6 +1,6 @@
 # 本机共用技能
 
-2026-12-03 核对。49 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 56 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
+2026-12-04 核对。50 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 57 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
 
 ## 本次合并
 
@@ -15,6 +15,7 @@
 | [apple-style-trailer](apple-style-trailer/SKILL.md) | agents, claude |
 | [cdesktop](cdesktop/SKILL.md) | agents, claude |
 | [chrome-autolaunch](chrome-autolaunch/SKILL.md) | agents, claude |
+| [claude-house-style](claude-house-style/SKILL.md) | agents, claude |
 | [code-video-studio](code-video-studio/SKILL.md) | agents, claude |
 | [codex-claude-collaboration](codex-claude-collaboration/SKILL.md) | agents, claude, codex |
 | [cpp-tool-engineering](cpp-tool-engineering/SKILL.md) | 存档或项目专用 |

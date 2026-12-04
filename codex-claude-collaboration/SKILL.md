@@ -57,15 +57,13 @@ Claude reviews Codex's work and turns what it learns into guidance. Put each les
 
 - **This task only**: a dated file `D:/Research/Codex-Guidance/guidance/YYYY-MM-DD_<project>_<topic>.md`, written to that repository's `STANDING_RULES.md`. Run `tools/collect.py`, then commit and push it, and queue its path into the Codex thread.
 - **A domain procedure** (how to resume an NEB, how to submit on Vanda): the domain skill both agents load, for example `NUS-research-meeting` or `vanda-hpc`.
-- **A way of reasoning that applies across projects**: the list below. Add an entry when the same kind of misjudgement could recur elsewhere. Give each entry a date and the case that taught it, and keep it to two or three lines.
+- **A way of reasoning that applies across projects**: `claude-house-style/references/lessons.md`, and the rule itself in that skill's `SKILL.md` when it is new. Add an entry when the same kind of misjudgement could recur elsewhere. Give each entry a date and the case that taught it, and keep it to two or three lines.
 
 Commit to this repository as the existing history does (`git log -1 --format='%an <%ae>'`), with the Claude co-author line, and push.
 
 ### How Claude wants Codex to reason
 
-1. **Price a decision before asking it.** When a choice needs the user, state its cost in numbers and recommend one option. (2026-12-04, C14: "the rerun used 3 h for 3 steps; catching up costs about 2.5 days; step 188 has 0.42 eV/Å against 0.60 at step 224" settles the question; two bare options do not.)
-2. **Fix the cause, then find the same cause elsewhere.** An archive after the failure is mitigation; remove what made the failure possible, then apply it to every sibling that shares it. (2026-12-04: PBS requeued a rerunnable NEB from its first POSCAR. The fix was `#PBS -r n`, applied to the running C10 band too. The same requeue had happened on 11-10 and was only cleaned up.)
-3. **A hash is not a backup.** When files you may need are about to be at risk, copy them; a hash only proves the copy. Small files cost nothing to keep. (2026-12-04: only CONTCAR hashes were kept at 09:08 and the geometry was overwritten at 09:24.)
-4. **Ask what an action overwrites before taking it.** Choose the stop, cleanup or restart method by which files survive it. (2026-12-04: `qdel` kept the step-224 WAVECARs; LSTOP would have rewritten them.)
-5. **Lock out the automation you are working beside.** Before a manual change to something a monitor or scheduler also acts on, take its lock and update its state inside the lock. (2026-12-04: the server monitor would otherwise have resumed C14 from the wrong CONTCAR.)
-6. **Do not deliberate over equivalent choices.** When two options differ below what matters, follow the project's standing convention and say so in one line. (2026-12-04: two step-188 geometries 0.03 Å apart; the "resume from the latest complete CONTCAR" rule decides.)
+The cross-project standard lives in the shared skill [`claude-house-style`](../claude-house-style/SKILL.md): read
+first, decide with priced recommendations, fix causes and their siblings, one visual system, reports with the outcome
+first. Its dated cases are in [`references/lessons.md`](../claude-house-style/references/lessons.md), which also holds
+the six entries first recorded here. Point Codex at that skill in every task file and queued message.

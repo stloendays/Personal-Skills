@@ -111,6 +111,8 @@ Before reporting anything a partner produced:
 1. Read the `result.md` and `git diff --stat` (or `git log`) of what it changed.
 2. Rerun the key check yourself: a test, a recomputed number, the audit, or looking at the PNG of a figure.
 3. Report it to the user as verified work, and say which partner did it only if that matters.
+4. Use the self-review list in `claude-house-style` §6 as the review checklist. A new kind of misjudgement goes into
+   that skill's `references/lessons.md` (see `codex-claude-collaboration` → Coach Codex).
 
 If the partner changed something outside its boundary, revert that part and note it in the ledger line's follow-up.
 

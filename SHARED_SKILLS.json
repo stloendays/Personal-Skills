@@ -23,6 +23,13 @@
       }
     },
     {
+      "folder": "claude-house-style",
+      "install": {
+        "claude": "claude-house-style",
+        "agents": "claude-house-style"
+      }
+    },
+    {
       "folder": "code-video-studio",
       "install": {
         "claude": "code-video-studio",
