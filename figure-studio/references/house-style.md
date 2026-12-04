@@ -67,6 +67,8 @@ Rules:
   no red/green), `SEQ` (white → navy) and `SEQ_G` (white → dark green). Signed changes use
   `POS #D8894E` / `NEG #4F86B0`, so `RED` stays free for the one highlighted element.
 
+Set the hierarchy when each artist is created. A final loop over all text or lines can erase the hierarchy in the exported file. In the PUR temperature paper, an 8 pt text reset and a 1 pt line-width floor flattened every panel. Check artist sizes, palette meanings and panel spacing in the final PDF at publication width. The [PUR temperature entry](../projects/registry.md#pur-temperature-manuscript--processing-setpoints-2026-12-04) gives the approved line and fill colours.
+
 ## Per-project divergence
 
 Projects are allowed their own palette and page rhythm. What does **not**

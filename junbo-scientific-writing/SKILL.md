@@ -402,6 +402,10 @@ tests that bear on a conclusion.
   projects do the same before the manuscript is sent out. Check the rendered PDF for any leftover `^`, `_`,
   `rac` or raw LaTeX.
 
+### Print proof and colour meaning
+
+Inspect the final embedded plates at the journal's column width. Match the declared roles for letters, titles, axes, ticks, and annotations. Check stroke widths and white space between rows against the author's approved visual example. Trace one category across the main paper and SI to confirm that hue retains its meaning. In the PUR temperature manuscript, polyether uses blue, polyester green and polycarbonate orange. Methods use grey, line style and marker shape. Its exact line and fill pairs and the failed 8 pt and 1 pt export overrides are recorded in the [figure-studio project registry](../figure-studio/projects/registry.md#pur-temperature-manuscript--processing-setpoints-2026-12-04). Set figure and caption together so readers can locate the stated comparison at final size.
+
 ## 14. Concrete top-journal benchmark
 
 Before major restructuring, identify one recent paper with a closely matched scientific task and evidence architecture. Emulate its rhetorical architecture, not its wording.

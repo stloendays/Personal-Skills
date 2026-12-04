@@ -6,6 +6,18 @@ is not listed, run the intake table, build the first figure, then add an entry.
 
 ---
 
+## PUR temperature manuscript — processing setpoints (2026-12-04)
+
+Use the author's approved PUR teaching examples in `D:/Research/Codex-Guidance/guidance/2026-12-04_PUR_figure-teaching/` with the separate manuscript `PUR_Temperature_Final_20261204`. Its 183 mm main and SI plates use the same mapping throughout.
+
+| Polyol | Line or edge | Fill |
+| --- | --- | --- |
+| Polyether | `#5A6480` | `#7789B7` |
+| Polyester | `#5E7A52` | `#89AA7B` |
+| Polycarbonate | `#B0703F` | `#D8894E` |
+
+Reserve the family hues for these three materials. Use `#1B1B1B`, greys, line patterns or marker shapes for runs, methods, measurement directions and datasets. A single red `#EB6969` may mark a reference or one outcome per panel. Give incomplete measurements a different encoding from missed targets. The first implementation used saturated teal for five unrelated meanings and a final `print_style()` pass that flattened font sizes and thickened all lines. Set sizes at artist creation through the local `Page` and `RC`. Use 9 pt letters, 7 pt titles and axes, 6.5 pt ticks, and 5.3–6 pt annotations. Use 0.6 pt frames and marker edges, 0.8–1.1 pt data lines and 0.5 pt guides. Compare every rendered plate at print width with the approved exemplars and examine row gaps, keys and exposed data before embedding.
+
 ## PUR-NEW — polyurethane / agent-driven formulation
 
 - **Root** `D:\Research\PUR-NEW`
