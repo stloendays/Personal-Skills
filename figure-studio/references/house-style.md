@@ -143,6 +143,14 @@ Every item is something the user asked for or rejected on a real figure. Apply t
 - **Legends are bold by default** (2026-10-26). `tweak.apply` sets legend text bold before the figure is keyed, so
   the editor shows bold as the base; a hand-built key next to a panel is written bold too. If a bold legend reaches
   data, move it out (above the panel, two columns) rather than unbolding it.
+- **No global post-pass over the finished figure** (PUR temperature paper, 2026-12-04: "图好丑，即使用了你的skill").
+  A `print_style()` that forced every text to 8 pt and every line to ≥ 1 pt erased the type hierarchy and made the
+  whole set look heavy. Sizes and widths come only from `RC` and the table above; nothing rescales them afterwards.
+- **One colour = one entity for the whole paper** (same review). Colour encodes the material or class that recurs
+  across figures (there: polyol), fixed in one palette block. Methods and policies are told apart by line style,
+  marker and grey level. The same hue meaning five things in five figures was the second cause of that "ugly" set.
+  Use the house palette, not a project's own dark saturated set. Worked before/after:
+  `D:/Research/Codex-Guidance/guidance/2026-12-04_PUR_figure-teaching/`.
 - **No undefined symbol on a figure** ("laboratory X" → "laboratory conversion", 2026-10-24).
 - **Variety and beauty**: not only bar and line charts. Show a series of the same property as a column of panels for
   direct comparison, and use structure renders where they help (2026-09-04, 09-21, 09-23).
