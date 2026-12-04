@@ -52,6 +52,7 @@ Then read the references you actually need:
 - `references/advanced-charts.md` — claim → advanced chart (raincloud, forest, UpSet, Taylor, parity,
   ternary, clustered heatmap, free-energy diagram, …) implemented in `assets/advanced.py`
 - `references/traps.md` — verified silent failures; read before touching Origin
+- `references/review-checklist.md` — code pass (`lint`) + eye pass + how to write a review for another agent
 - `projects/registry.md` — per-project visual identity
 
 ## The two-stage pattern
@@ -106,6 +107,12 @@ for or rejected by the user on a real figure.
    reports real intersections. It catches the 20 % overlaps you read past. It
    does **not** check text against data marks, or data marks against each
    other — those you still have to see. An n = 6 strip once showed five dots.
+   `lint.lint(pg.fig)` runs next to it (both inside `Page.save`) and reports what a
+   reviewer otherwise finds by eye: two-point reference lines on symlog/semilog axes,
+   keyless or word-only legends, uneven title gaps, empty bands, mixed decimals,
+   look-alike series, partial frames, and a flattened type hierarchy. Before reviewing
+   anyone's figure set, and before reporting your own, follow
+   [the review checklist](references/review-checklist.md).
 8. **No box-and-arrow flowcharts, and no rigid templates either.** (user, 2026-09-30:
    "我非常不喜欢这张box-and-arrow flowchart"; then "不用这么死板…让这个流程图更好看一些".) Rounded boxes
    joined by arrows, decision boxes and yes/no branches are out for every workflow, pipeline, method
@@ -236,6 +243,7 @@ stats line running into the next panel. The audit caught none of them.
     style.py            # project's visual system; copy, do not import across projects
     tweak.py            # editor hand-edits layer; Page.save calls it
     layout.py           # legend boxes and the overlap audit
+    lint.py             # review checks the overlap audit cannot see
     advanced.py         # advanced chart types, if the project uses any
     chem.py             # skeletal primitives, if the project draws structures
     make_sheet.py       # composes the figures into one sheet (svg/pdf/png)

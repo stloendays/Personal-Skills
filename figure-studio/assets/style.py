@@ -64,7 +64,9 @@ class Page:
         """Writes svg/pdf/png. Before that, tweak.apply re-applies the hand edits made in the figure editor
         (<stem>.tweaks.json) and records how to re-render this figure (<stem>.tweak_keys.json).
         rerun_args: the command-line arguments that re-render only this figure, when one script draws several."""
-        import tweak
+        import layout, lint, tweak
+        layout.audit(self.fig)      # text and legend boxes that intersect
+        lint.lint(self.fig)         # review findings the overlap audit cannot see (lint.py docstring)
         tweak.apply(self.fig, here, stem, rerun_args)
         for ext in ("svg", "pdf", "png"):       # figure facecolour: white unless the editor changed the background
             self.fig.savefig(os.path.join(here, "%s.%s" % (stem, ext)), dpi=600,

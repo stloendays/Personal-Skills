@@ -18,6 +18,11 @@ Use the author's approved PUR teaching examples in `D:/Research/Codex-Guidance/g
 
 Reserve the family hues for these three materials. Use `#1B1B1B`, greys, line patterns or marker shapes for runs, methods, measurement directions and datasets. A single red `#EB6969` may mark a reference or one outcome per panel. Give incomplete measurements a different encoding from missed targets. The first implementation used saturated teal for five unrelated meanings and a final `print_style()` pass that flattened font sizes and thickened all lines. Set sizes at artist creation through the local `Page` and `RC`. Use 9 pt letters, 7 pt titles and axes, 6.5 pt ticks, and 5.3–6 pt annotations. Use 0.6 pt frames and marker edges, 0.8–1.1 pt data lines and 0.5 pt guides. Compare every rendered plate at print width with the approved exemplars and examine row gaps, keys and exposed data before embedding.
 
+Review rounds 2–3 (2026-12-04) left four rules for this paper. Earlier labels are not reliable sources for temperatures, and
+the frozen estimate 43.7451549889 °C prints as 43.7 °C. Measured sweeps are thin `#6B6F76` traces labelled "measured".
+Every filled/open encoding needs a symbol key. Panel titles are about 3 mm above the frame (`heading(..., y = top + 5)`).
+The project's `figure_tools/lint.py` runs in `Page.save`, and all eight plates pass with no findings.
+
 ## PUR-NEW — polyurethane / agent-driven formulation
 
 - **Root** `D:\Research\PUR-NEW`

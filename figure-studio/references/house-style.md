@@ -101,7 +101,7 @@ Framed legends are allowed. `layout.legend(...)` gives the house form: 0.5 pt
 - A legend belongs in a corner the data cannot reach, not floated over it.
 - More than five series: legend. Three or four well separated: direct labels.
 - Give a legend a title when the encoding needs a word ("dashed = 1 d retest").
-- Never ship one without running `layout.audit`.
+- Never ship one without running `layout.audit` and `lint.lint` (both run inside `Page.save`).
 
 ## Export
 
@@ -153,6 +153,16 @@ Every item is something the user asked for or rejected on a real figure. Apply t
   marker and grey level. The same hue meaning five things in five figures was the second cause of that "ugly" set.
   Use the house palette, not a project's own dark saturated set. Worked before/after:
   `D:/Research/Codex-Guidance/guidance/2026-12-04_PUR_figure-teaching/`.
+- **Review findings, PUR paper round 2–3** (2026-12-04; full list and lint mapping in
+  [the review checklist](review-checklist.md)):
+  - measured data is the thin MID-grey line labelled "measured", and models are dark and dashed;
+    raw spikes stay;
+  - every encoding has a symbol key; if the curves converge at one end, put a line-sample key in an
+    empty corner;
+  - offset coincident markers by 0.3 of a categorical step instead of nesting symbols;
+  - every printed number is rounded once from the frozen value;
+  - panel titles sit about 3 mm above their frames throughout the paper;
+  - auxiliary bar panels are boxed too.
 - **No undefined symbol on a figure** ("laboratory X" → "laboratory conversion", 2026-10-24).
 - **Variety and beauty**: not only bar and line charts. Show a series of the same property as a column of panels for
   direct comparison, and use structure renders where they help (2026-09-04, 09-21, 09-23).

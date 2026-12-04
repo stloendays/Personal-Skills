@@ -290,3 +290,26 @@ hashes from repository bytes (`git show HEAD:<path> | sha256sum`), and keep a CI
 job that verifies the manifests on a fresh checkout. When a figure changes,
 recompute its manifest entry in the same commit, or CI goes red later
 (a Fig. 3 colour change on 2026-10-21 left its hash stale until 2026-10-23).
+
+## Numbers and reference lines that lie quietly (PUR review, 2026-12-04)
+
+**A two-point line is straight only on linear-linear axes.** `ax.plot([0, .42], [0, .42])` on a
+symlog y axis draws a straight segment in display space, which is not y = x: at x = 0.1 it sat at
+y = 0.025, and it survived the first review. On semilog and symlog axes, sample reference lines
+(`xs = np.linspace(lo, hi, 200)`). On log-log axes, y = x is still straight; y = 2x + 1 is not.
+`lint` reports this as `nonlinear_line`.
+
+**Round once, from the stored value.** The first round printed the label "43.75 °C". Rounding that
+label to one decimal gave 43.8 °C, but the frozen estimate is 43.7451549889 °C, so it should be 43.7 °C. Format
+labels with `f"{value:.1f}"` on the source float. Never use `Decimal(f"{v:.2f}")` followed by `quantize`, and never
+use the previous figure's label. Then check the manuscript sentence that repeats the number.
+
+**A legend in words is not a key.** "filled ±3 °C open ±1 °C" placed as `ax.text` passes the overlap
+audit and still leaves the reader to decode it. Build the key from `Line2D` handles that carry the
+real marker and fill. Check the legend entries with `lint` (`keyless_legend`). An entry with no visible
+handle is also caught.
+
+**Near-black and dark grey are one ink in print.** `#1B1B1B` at 0.8 pt and `#474B50` at 1.1 pt were
+indistinguishable at 183 mm. Separate series by a grey step of at least about 0.25 in value, or by
+dash or width (ratio ≥ 1.6). `lint` reports `twin_series` when two lines also run within 3 mm of
+each other.
