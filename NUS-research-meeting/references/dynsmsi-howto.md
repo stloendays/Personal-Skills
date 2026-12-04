@@ -277,6 +277,10 @@ touch STAGEA_DONE                      # stage A is not run (user 11-09)
 qstat -u junbotong                     # rule 5: nothing else may run in this directory
 qsub job_neb.pbs
 ```
+Every `job_neb.pbs` carries `#PBS -r n` (after `#PBS -j oe`). The script always starts from POSCAR, so a rerunnable job
+that PBS requeues after a server outage silently restarts the band from its first geometry and overwrites the
+CONTCARs: NEB C 1525494 on 11-10, C14 1659570 on 12-04 (224 steps lost, recovered only from the midnight snapshot).
+For a job already running without it: `qalter -r n <jid>` (walltime untouched).
 Record the dist.pl numbers and the job id in SUBMISSION, and add the path to `NEB3` in `monitor_stage7.py`.
 Images start from scratch (ISTART 0), or - for a Ce band whose images lose Ce3+ - from the endpoint WAVECAR **and CHGCAR**
 (ISTART 1 / ICHARG 1, 01-03 IS, 04-06 FS, NBANDS = endpoint; B r2 11-14 kept 4 Ce3+ to convergence). Never a WAVECAR-only
@@ -298,6 +302,12 @@ done
 [ -e vasp_neb.out ] && cp -p vasp_neb.out vasp_neb.out_before_rN; touch STAGEA_DONE
 qsub job_neb.pbs
 ```
+If the stop is eligible but the resume cannot be submitted now (PBS refuses connections, quota, waiting for Junbo),
+copy every image's CONTCAR, OSZICAR and OUTCAR tail into `monitor/checkpoint_archive/<band>/<jid>/` at once. A hash
+proves a copy; it is not one (12-04: only hashes were kept and the requeued job overwrote the geometry).
+To stop a live band whose WAVECARs must survive, use `qdel`, not LSTOP: LSTOP lets VASP write new CONTCAR/WAVECAR on
+exit. Hold `monitor/lock` from the qdel to the qsub so `s7mon` cannot resume from the wrong CONTCAR.
+
 Same INCAR. Before resuming, look at the profile (`nebef.pl`): an image far above its neighbours (several eV) or an
 H-H distance < 1.2 A in an image means the band itself is wrong - **stop and report**, go back to E1, never patch the
 band by hand.
