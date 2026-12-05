@@ -316,6 +316,11 @@ neb_inputs_YYYYMMDD/            (or <kind>_inputs_YYYYMMDD for relaxations)
   <route>/                      e.g. C10_C9, C14_C9: INCAR, KPOINTS, job_neb.pbs, 00 ... NN/POSCAR
 ```
 
+- For a transition-state review (advisor, 2026-12-05: "过渡态的结构整理……初态、末态和搜索的过渡态……INCAR 也放上去"),
+  upload `ts_structures_YYYYMMDD/<band>/` with `IS.vasp`, `TS.vasp`, `FS.vasp`, `INCAR_IS_FS`, `INCAR_NEB` and
+  `KPOINTS`, plus a three-line `notes.txt` saying which image each TS is. Upload it together with a short deck
+  `ts_structures_YYYYMMDD.pptx` holding one IS | TS | FS slide per band, the full INCAR texts and a table of the NEB
+  tags that differ between bands. The generator is `DynSMSI_stage7_first_CH_cleavage_20261015\组会_20261205	s.py`.
 - Take INCAR, KPOINTS, the job script and each image's POSCAR straight from the live Vanda directory. Read the
   PAW titles with `grep TITEL POTCAR` on Vanda.
 - Leave these out:
