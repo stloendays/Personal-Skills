@@ -22,6 +22,11 @@ Language and tone for every message to the user: Chinese, result first, short, n
 4. **Never mix conventions in one comparison:** same cell, same parent, same k mesh, same smearing, same ENCUT (450).
 5. **One live job per directory.** Before any `qsub`, check that the directory has no queued or running job
    (11-10: PBS requeued an old NEB into the directory of its resume job).
+6. **Reject known-bad hosts before VASP starts.** For affected NEB scripts, follow the
+   vanda-hpc Skill's "Node-health preflight and bounded requeue": inspect every allocated host,
+   reject GN-A40-065 before touching calculation files, delay a retry by 900 s, cap it at
+   6 attempts, and persist the latest PBS ID and attempt count. A queued job has not reached
+   this check; a running job submitted with an older script does not inherit it.
 
 ---
 
@@ -73,6 +78,12 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
    ssh vanda 'bash "$HOME/hpc_login.sh" > /dev/null 2>&1; hpc project'
    ```
    Never `cat` that script and never print its output. Require `CFP04-CF-046` in the table with a positive balance.
+5. For every affected NEB submission or automatic requeue, inspect the exact PBS script that will
+   be submitted and confirm the pre-VASP host guard is present. It must inspect the complete
+   allocation host list, reject GN-A40-065 before modifying band files, and preserve the
+   900-s / 6-attempt limit. A job in Q has not executed the guard. After a retry, reconcile
+   the newest PBS ID and attempt count in monitor/state.json and SUBMISSION_stage7.txt
+   before the monitor treats the band as running.
 
 ---
 
