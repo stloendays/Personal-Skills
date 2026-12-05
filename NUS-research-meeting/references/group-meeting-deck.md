@@ -286,12 +286,7 @@ literature behind it (2026-10-14).
   look at every page. Check that the title slide is centred, that every page
   number is right, and that nothing wraps, overflows or duplicates. A
   programmatic overflow check does not replace this.
-- **Dropbox upload** (LiGroup@NUS/.../TONG Junbo/Slides): the deck, plus minimal
-  inputs only (INCAR, KPOINTS, POSCAR, POTCAR species note, job script). No .py
-  files, no plotting scripts, no long README (2026-09-28). How to upload
-  without the mouse or a file dialog (Chrome connector + synthetic drop, also
-  whole folder trees): skill `quiet-debugging`, "Recipe: upload a file without
-  the native picker".
+- **Dropbox upload:** follow "Dropbox upload" below.
 - **Deliverable package** when a topic is finished:
   `<topic>_deliverable_<YYYYMMDD>` containing:
   - inputs and OUTCAR/OSZICAR/CONTCAR;
@@ -299,3 +294,57 @@ literature behind it (2026-10-14).
   - the figures and the deck.
   - It contains none of Claude's scripts, no POTCAR, and no WAVECAR, CHGCAR or
     vasprun files.
+
+## Dropbox upload (user, 2026-09-23 to 2026-12-05)
+
+Upload only when the user asks for it in the current conversation.
+
+**Destination.** Everything goes under `/LiGroup@NUS/Group members/TONG Junbo/` in the group Dropbox
+(web: `https://www.dropbox.com/home/LiGroup@NUS/Group%20members/TONG%20Junbo`).
+- The deck goes in `Slides/`.
+- The input folder goes in the stage folder under `Rh-CeO2-SMSI-Junbo Tong performed/`. For Stage 7 that is
+  `CH4_first_CH_cleavage_20261015/`, beside `endpoints/` and `ordinary_NEB/`; the first upload there was
+  `neb_inputs_20261205/`.
+
+**What goes up.** Upload the deck plus one folder of minimal inputs for the calculations the deck discusses
+(user, 2026-09-28: "最简即可，不要太多废话，不要上传无关的py脚本，作图的脚本也不用"):
+
+```
+group_meeting_YYYYMMDD.pptx
+neb_inputs_YYYYMMDD/            (or <kind>_inputs_YYYYMMDD for relaxations)
+  POTCAR.txt                    3 lines max: PAW species in POSCAR order, which folders are endpoints, restart band
+  <route>/                      e.g. C10_C9, C14_C9: INCAR, KPOINTS, job_neb.pbs, 00 ... NN/POSCAR
+```
+
+- Take INCAR, KPOINTS, the job script and each image's POSCAR straight from the live Vanda directory. Read the
+  PAW titles with `grep TITEL POTCAR` on Vanda.
+- Leave these out:
+  - POTCAR itself;
+  - OUTCAR, WAVECAR, CHGCAR and vasprun;
+  - any .py, plotting or building script;
+  - figures already in the deck;
+  - README files longer than three lines.
+- Names follow the naming rule: kind plus date, nothing else.
+
+**Before uploading.**
+- The user edits decks in the cloud. If a deck of the same name is already in the folder, pull it first. Check that
+  its `server_modified` has not changed since you last read it, so no user edit is overwritten.
+- Stage the files in a new short folder such as `D:\s7up_YYYYMMDD`. The browser upload tool rejects long OneDrive
+  paths, and each call must stay under 10 MB.
+- Never delete an older staging folder without asking.
+
+**How.**
+1. Use the user's signed-in Chrome through the Claude in Chrome connector. If it reports "not connected", run the
+   `chrome-autolaunch` skill and retry. Never use the mouse or the native file dialog.
+2. Open the Slides page and find the hidden input `#uploader-file-field`. Put the files into it with `file_upload`.
+3. Dispatch synthetic `dragenter`, `dragover` and `drop` events carrying those files on `main`. For one file,
+   `new DragEvent(type, {bubbles: true, cancelable: true, dataTransfer: dt})` is enough. For a folder tree, attach a
+   fake FileSystemEntry tree. The full recipe is in skill `quiet-debugging`, "Recipe: upload a file without the
+   native picker".
+4. A file with the same name becomes a new version. The old version stays in Dropbox history.
+
+**Afterwards.**
+- Wait for the page to report that every file uploaded ("已上传 N 个文件（共 N 个文件）"). Reload the folder and
+  check that the deck's listed size matches the local size in MiB. Open the input folder and check its tree.
+  When a Dropbox connector is available, also fetch the deck back and compare SHA-256.
+- Record the upload in `PROJECT_STATE.md`: what was uploaded, where, and when.
