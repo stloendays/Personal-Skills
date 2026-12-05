@@ -1,6 +1,6 @@
 ---
 name: codex-claude-collaboration
-description: Coordinate an authorized Codex and Claude consultation, joint task, independent review, or handoff using the same local project state. Use when the user asks one agent to advise or review the other, asks them to work together, or requests shared project memory across the two tools.
+description: Coordinate an authorized Codex and Claude consultation, joint task, independent review, or handoff using the same local project state. Use when the user asks one agent to advise or review the other, asks them to work together, asks Codex to pass their words to a specific Claude conversation (转达给 Claude、告诉 Claude 那个对话), or requests shared project memory across the two tools.
 ---
 
 # Codex and Claude collaboration
@@ -24,6 +24,20 @@ $reply = & 'C:/Users/ASUS/.claude/skills/delegate-to-claude-code/ask-claude.ps1'
 ```
 
 For a follow-up, call the same adapter with `-Resume $reply.session_id` and the updated task. Check `is_error` and the reply itself before treating the consultation as complete.
+
+**Codex relays the user's words into an existing Claude conversation.** When the user tells Codex to pass something to a particular Claude conversation (one they know by its sidebar title), use [`scripts/send-to-claude-session.ps1`](scripts/send-to-claude-session.ps1). It finds the conversation in the desktop app's session index, continues it with `claude -p --resume` in that conversation's own folder and model, so Claude answers with the full earlier context, and returns the reply. The turn also shows in the desktop app when that conversation is opened again.
+
+```powershell
+$relay = 'C:/Users/ASUS/.claude/skills/codex-claude-collaboration/scripts/send-to-claude-session.ps1'
+& $relay -Title '水族馆' -List                     # check which conversation the title picks
+& $relay -Title '水族馆装饰和交互优化' -Message $userWords -OutFile $replyPath
+& $relay -SessionId $cliOrLocalId -MessageFile $relayFile -Note $codexContext
+```
+
+- Put the user's words in `-Message`/`-MessageFile` verbatim; anything Codex adds goes in `-Note`, which is printed apart as "Codex 附注". The script prefixes 【用户经 Codex 转达｜time】.
+- Exit 2: no match, or several (they are listed; narrow the title or pass `-SessionId`). Archived conversations need `-IncludeArchived`.
+- Exit 3: the desktop app holds that conversation open (a `claude.exe` with `--resume=` or `--session-id=` its id). Do not work around it: a turn written from outside would fork the conversation the next time the app continues it. Tell the user to stop or archive it in the sidebar, or to send the message in the app.
+- The relayed turn runs headless: the desktop-only tools (sidebar, browser pane, messages between sessions) are not there. Permissions default to `acceptEdits`; use `plan` for a question.
 
 **Claude asks Codex.** Use the installed dispatcher in read mode for review.
 
