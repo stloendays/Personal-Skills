@@ -10,7 +10,7 @@ Language and tone for every message to the user: Chinese, result first, short, n
 
 ---
 
-## 0. The five rules that cost the most when broken
+## 0. The six rules that cost the most when broken
 
 1. **Same parent, same step.** An NEB final state (FS) must be the direct product of its initial state (IS) on the
    same parent slab/cluster: only the transferred H moves far. Check with `dist.pl` (procedure E). Two NEB D bands
