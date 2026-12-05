@@ -5,7 +5,8 @@ description: >-
   allocation refresh with ~/hpc_login.sh, choosing the project code and queue,
   PBS script template with 72 h walltime and STOPCAR watchdog, home 40 G quota
   and scratch offload, diagnosing jobs that queue forever, die together or get
-  held, pausing and resuming campaigns, light-touch monitoring, and cleaning up
+  held, pre-VASP node-health guards and bounded requeue of known-bad hosts,
+  pausing and resuming campaigns, light-touch monitoring, and cleaning up
   staged files. Use for any Vanda / PBS / qsub / qstat / hpc project / amgr /
   walltime / queue / quota / scratch question in any project (Rh-CeO2,
   Dynamic-SMSI, RhoCodec, QoI). Triggers: Vanda, 投作业, 提交作业, 排队, 额度,
@@ -112,6 +113,74 @@ cut to 48 h and could not be restored, so an external watchdog had to be
 improvised. Treat walltime edits to running jobs as irreversible. When the
 user's wording is a question, confirm before touching them.
 
+## Node-health preflight and bounded requeue
+
+A PBS allocation can be valid while one allocated host is operationally
+unhealthy. Distinguish two failure modes:
+
+- **The node fails before the user script starts** (for example, repeated
+  launch failures, no VASP output, and a PBS start error). A shell guard cannot
+  catch this; use the existing qdel + unchanged resubmission procedure.
+- **The node starts the user script but is known to be abnormally slow.** A
+  script-level guard can reject the allocation before VASP consumes compute
+  time or touches the calculation files.
+
+### Incident-specific denylist
+
+In the December 2026 C14 incident, GN-A40-065 carried the PBS comment
+"Unable to clean up one or more cgroups". It was co-scheduled with another
+user's job, and the affected band ran about 7× slower. Treat this host as
+unhealthy for the affected campaign until a fresh check or cluster
+administrator confirms recovery. This is an incident-specific denylist, not a
+general rule that every cgroup warning makes a node unusable.
+
+### Guard contract
+
+For an affected multi-node VASP/NEB script, put the guard at the very start,
+before VASP launch and before any operation that can modify POSCAR, CONTCAR,
+WAVECAR, CHGCAR, OUTCAR, OSZICAR, or other calculation files:
+
+1. Read the **full allocated host list** from the PBS node list (or the site's
+   equivalent), normalize hostnames and deduplicate them. Do not inspect only
+   the first hostname for a multi-node job. If the allocation list cannot be
+   read or parsed, do not silently bypass the guard or start VASP.
+2. If **any** allocated host matches the explicit campaign denylist
+   (gn-a40-065 for this incident), do not start VASP and do not modify the
+   calculation inputs, restart files, or outputs. Only the external guard
+   metadata may be updated.
+3. Release the current allocation, then schedule one retry after 900 seconds
+   (15 minutes). Persist the attempt count across new PBS job IDs and stop
+   after 6 attempts; on exhaustion, mark the run for manual review rather than
+   looping indefinitely.
+4. After each new submission, write the new PBS job ID and attempt count to
+   the campaign state.json and submission log. The monitor must follow the
+   latest ID, and the working directory must still have at most one live job.
+5. If every allocated host passes, continue the original VASP script without
+   changing the scientific inputs or run parameters.
+
+### Placement and resource safeguards
+
+- In this Vanda configuration, direct PBS node exclusion was not available for
+  this incident. Pinning a two-node job also requires a compatible healthy
+  same-switch pair; if no such pair is idle, the pinned job can remain queued
+  without solving the placement problem. Do not leave a job pinned indefinitely
+  while waiting for a pair that is not available.
+- This guard is **execution-side rejection**, not scheduler-level exclusion.
+  It rejects the named host but does not guarantee that two allocated nodes
+  share a switch group. Validate topology separately whenever the job's MPI
+  performance depends on it.
+- The 15-minute delay must not hold an allocated compute node/CPU idle. Release
+  the allocation before the delay and arrange the later submission outside
+  the occupied job slot. If the implementation sleeps inside the allocated
+  job, treat that as a resource-wasting defect and fix/test it before scaling.
+- Test at least three simulated allocations: the bad host, a healthy host, and
+  a multi-node list containing both. The bad-host case must exit before VASP
+  and before calculation-file writes; the healthy case must proceed; a mixed
+  allocation must be rejected.
+- A queued (Q/Pending) job has not run this check yet. A live job submitted
+  with an older script does not inherit a later script edit; the guard applies
+  only to subsequent submissions.
+
 ## Diagnose in this order
 
 1. **Several jobs died in the same minute, or you see Exit −3 / "job held,
@@ -126,8 +195,12 @@ user's wording is a question, confirm before touching them.
    looked empty). An empty `Resource_List.am_job_cache = "{}"` only means the
    job has not started. It does not mean the allocation expired; `hpc project`
    decides that. Core count is rarely the cause.
-3. **A node failed before the user script ran:** pin a healthy host
-   temporarily, and remove the pin once the cluster recovers.
+3. **A node-side failure or slowdown:** if PBS fails before the user script
+   starts, use qdel and resubmit unchanged; the script-level guard cannot
+   catch pre-script launch failures. If a known-bad host starts the script but
+   runs abnormally slowly, use the pre-VASP host guard above. Pin a healthy
+   host only when a compatible placement is actually available, and remove
+   the pin once the cluster recovers.
 4. **`Exit_status=0`:** this is not proof of a result. A watchdog stop exits 0
    too. Check the final-segment SCF, the complete force block and the
    project's evidence gates.
