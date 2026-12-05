@@ -1,6 +1,6 @@
 interface:
   display_name: Vanda HPC
-  short_description: NUS Vanda/PBS operations — allocation refresh, project codes, queues, 72 h watchdog template, home quota and offload, pause/resume, cleanup.
+  short_description: NUS Vanda/PBS operations — allocation, queues, 72 h watchdog, quota/scratch, node-health guard, bounded requeue, PBS state tracking.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
