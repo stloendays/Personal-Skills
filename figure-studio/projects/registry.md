@@ -145,6 +145,15 @@ The project's `figure_tools/lint.py` runs in `Page.save`, and all eight plates p
   Fig. 8 discrete contracts never joined by lines; 8c every certified row as a per-codec swarm; 8d stacked
   eligible / non-evaluable bars. SI Fig. S10 certifying writer (cost-retention plane, waterfall, shortfall strip).
   Outcome labels are exactly certified / not certified / non-evaluable.
+- **2026-12-05 unified system (current; supersedes the palette above).** Worktree `D:\Research\QoI-figures-20261205`,
+  branch `paper/figures-unified-20261205`; spec `figures/STYLE_UNIFIED_20261205.md`, tokens in
+  `figures/composite/style.py`. Colour = entity for the whole paper: operator-aware allocation and its outputs green
+  (`OURS_*`, ramp for variants), reference/comparator/original blue (`REF_*`), pointwise codecs and external
+  baselines grey with line style and marker (`BASE_*`), one `RED` per panel; bulk/slab by shape. Open frames, no
+  grid (the user's own Figure-Best edits set `frame: open`, `grid: none`), tick 6 / label 7 / letter 8 pt, ticks
+  out. Fig. 3 keeps the author's SZ3 red / ZFP navy. Local-use figures (Fig. 9, SI 4–11) moved from
+  `studies/local_use_20261130/make_*` into `figures/nc/fig9` and `figures/nc/si/figS4…S11`; `figS11` is the
+  reference implementation.
 - **Trap 2026-10-03** `layout.audit` measures an `Annotation`'s box including its arrow path, so an annotated
   label can "overlap" text the arrow merely passes. Draw the arrow with `annotate("", ...)` and the label with
   `ax.text`. `advanced.density_scatter` already passes `rasterized=True`; passing it again raises.

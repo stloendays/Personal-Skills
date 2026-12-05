@@ -69,6 +69,26 @@ Rules:
 
 Set the hierarchy when each artist is created. A final loop over all text or lines can erase the hierarchy in the exported file. In the PUR temperature paper, an 8 pt text reset and a 1 pt line-width floor flattened every panel. Check artist sizes, palette meanings and panel spacing in the final PDF at publication width. The [PUR temperature entry](../projects/registry.md#pur-temperature-manuscript--processing-setpoints-2026-12-04) gives the approved line and fill colours.
 
+## Current Nature-family figures (read 2026-12-05)
+
+The user asked figures to follow current top-journal practice ("学习最新的一些顶刊的优秀作图风格"). From the
+published artwork of Nature Computational Science 2026 papers (s43588-026-01076-9, -01066-x, -01065-y) and the
+Nature research figure guide (5–7 pt text, 89/183 mm, keys inside the figure, no red/green pairs):
+
+- open frames (left + bottom), no background grid, short ticks; reference lines thin, dashed, grey or the accent;
+- colour by family: variants of one method step along one hue from light to dark; one contrasting accent for the
+  other family or the key result; baselines grey, told apart by line style and marker;
+- filled markers with a dark hairline edge; uncertainty as a light band of the line's own hue;
+- quiet type: bold lowercase letters about 8 pt, panel subtitles are a dataset or condition name centred above the
+  frame, never a sentence; statistics as one small corner line (`r = −0.904`);
+- short frameless keys in an empty corner, related entries grouped by a bracket, or direct end labels;
+- flat two-tone schematics with grey stage names across the top; dense pages with narrow gutters.
+
+The user's own Figure-Best edits on the QoI paper agree: every main figure was set to `frame: open`, grids to
+`none`. So open frames now apply to QoI (see `projects/registry.md`); the 2026-10-26 full-box rule still holds where a
+project's figures already use boxes. Either way, one frame style per paper. Worked example:
+`D:\Research\QoI-figures-20261205\figures\STYLE_UNIFIED_20261205.md` and `figures\nc\si\figS11\make_figS11.py`.
+
 ## Per-project divergence
 
 Projects are allowed their own palette and page rhythm. What does **not**
