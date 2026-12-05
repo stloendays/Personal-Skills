@@ -75,3 +75,11 @@ Each entry: the rule in one line, then the dated case. Task-only lessons go to
     report listed the drift but did not say which way it biases the result.
 25. **No try/except just to annotate and re-raise.** Same run: `except MemoryError: exc.add_note(...); raise` around
     each read. The traceback already names the line; print the task id before the read if it must be known.
+26. **The paper's own method gets the strongest ink.** 12-05 QoI figure restyle: the green ramp was assigned so the
+    closed-form law came out paler than the navy comparator; Fig. 4 read as if truncation were the result. Check the
+    hierarchy at a glance before reporting: the method the paper is about must be the darkest or most saturated line.
+27. **A spec bans a pattern everywhere, including the panel you are proud of.** Same run: Fig. 9e kept a left-side
+    text card ("Paired change … −2.96% (95% CI …)") although the spec forbids text cards; the number belongs on the
+    point or in the caption. Same run: "3.67 / 3.7 / 0.0467" printed side by side (`.3g`) — one precision per unit.
+28. **A signed field gets a diverging map centred at zero.** Same run: magnetization (−1…+1) drawn white → grey →
+    near-black, which hides the sign. Use the project's sign colours.
