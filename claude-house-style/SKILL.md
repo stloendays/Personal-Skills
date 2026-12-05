@@ -90,6 +90,10 @@ The same principles run through figures, slides, documents and pages. Domain det
   no dates or clock times on result pages; a caveat is never the slide's conclusion; plain markers, not ornament
   (「图案也很花哨」).
 - **Workflows are designed schematics** (metro-map tracks), not boxes and arrows.
+- **Names are kind plus date** (`group_meeting_20261216.pptx`, folder `组会_20261216`). No written, final,
+  updated, report or the user's name; a coexisting second version gets `_v2` (「一切从简」, 2026-12-05).
+- **Keep the user's deck template.** A group-meeting deck goes on the NUS master in
+  `NUS-research-meeting/assets/nus_template.pptx`, never on the plain default theme.
 - **Look at it at the size it will be used,** next to the project's approved example, before calling it done. Use
   `vcheck` to keep that cheap.
 

@@ -16,6 +16,19 @@ style suggestions. Each item carries the date the user set it.
 The system `python` is the Microsoft Store stub. Always call one of the two
 interpreters above by absolute path.
 
+**Template: the NUS master** (user, 2026-12-05: "模板为啥不用之前的那个了？套回去").
+- Every deck uses `assets/nus_template.pptx`: the master of the 29 Oct deck, with a navy bar at the top left of the
+  title, the NUS Department of Chemistry logo at the bottom left, and a navy line along the bottom.
+- `deckkit.new_deck(template=...)` takes it directly. When a deck was built or patched without it, move every slide
+  onto it, as `apply_template` in `DynSMSI_stage7_first_CH_cleavage_20261015\组会_20261216uild.py` does. The
+  geometry is the same 16:9, so shapes keep their positions.
+- Keep content above 6.9 in. The logo and the line occupy the bottom 0.55 in.
+- The 12 Nov to 3 Dec decks were built on the plain default theme by mistake. Do not copy that.
+
+**Names: kind plus date, nothing else** (user, 2026-12-05: "之后不要随便写什么written啥的……一切从简").
+- Folder `组会_YYYYMMDD`, deck `group_meeting_YYYYMMDD.pptx`, scripts `build.py` and `render.py`.
+- No written, final, updated, report, draft or the user's name. A second version beside the first gets `_v2`.
+
 **Build every new deck with `deckkit`** (`scripts/deckkit/`, README there; 2026-10-27).
 - The library holds the helpers and one function per slide kind:
   - `title_slide`, `table_slide`, `figure_slide`, `states_slide`;
