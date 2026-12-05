@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "shared_entries": 50,
   "packages": [
     {
@@ -474,7 +474,7 @@
     {
       "folder": "vanda-hpc",
       "name": "vanda-hpc",
-      "skill_md_sha256": "7425b4cc6beb737121776a555d90305ed56fca6b0eff530b51e6de3c7ecb4988",
+      "skill_md_sha256": "a87a1310afc4febce483af868eb558e07346e2874af4ac9bf2bcba47fb47adae",
       "install": {
         "claude": "vanda-hpc",
         "agents": "vanda-hpc"
