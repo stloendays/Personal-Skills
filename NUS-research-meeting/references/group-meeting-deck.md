@@ -255,6 +255,14 @@ literature behind it (2026-10-14).
 
 ## Structure figures
 
+- **IS / TS / FS slides use the Materials Studio default views** (user, 2026-12-06: "得和MS那种default的三视图视角一样"):
+  View along A, along B and along C. The camera looks from the positive end of each axis, with c up in the along-a
+  and along-b views and a to the right in the along-c view. Use the model's own fractional coordinates: no
+  in-plane shift to centre the adsorbate, the bottom plane at z = 0, in-plane fractional-0 atoms repeated at 1, and
+  the real cell as the frame. Lay out each structure with the a and b views side by side and the c view below them.
+  Put a small white "a", "b" or "c" in the corner of each view, and the energy and distances to the right. The
+  renderer is `render.py` in `组会_20261205\`. Save the renders as JPEG (quality 92) so the deck stays under 10 MB.
+
 - OVITO, orthographic, one cell, bonds drawn, bond lengths labelled (2026-09-02).
 - The top view looks straight down the surface normal. The side view has
   elevation 0 and looks along a lattice direction in the surface plane (for
@@ -318,9 +326,10 @@ neb_inputs_YYYYMMDD/            (or <kind>_inputs_YYYYMMDD for relaxations)
 
 - For a transition-state review (advisor, 2026-12-05: "过渡态的结构整理……初态、末态和搜索的过渡态……INCAR 也放上去"),
   upload `ts_structures_YYYYMMDD/<band>/` with `IS.vasp`, `TS.vasp`, `FS.vasp`, `INCAR_IS_FS`, `INCAR_NEB` and
-  `KPOINTS`, plus a three-line `notes.txt` saying which image each TS is. Upload it together with a short deck
-  `ts_structures_YYYYMMDD.pptx` holding one IS | TS | FS slide per band, the full INCAR texts and a table of the NEB
-  tags that differ between bands. The generator is `DynSMSI_stage7_first_CH_cleavage_20261015\组会_20261205	s.py`.
+  `KPOINTS`, plus a three-line `notes.txt` saying which image each TS is. The slides go into the meeting deck itself,
+  never a separate deck (user, 2026-12-06: "我不是让你单独做，接合回到原来的PPT里面"). Add one IS | TS | FS slide
+  after each band's energy profile, and an appendix with the full INCAR texts and a table of the NEB tags that differ
+  between bands. The generator is `build.py` in `DynSMSI_stage7_first_CH_cleavage_20261015\组会_20261205\`.
 - Take INCAR, KPOINTS, the job script and each image's POSCAR straight from the live Vanda directory. Read the
   PAW titles with `grep TITEL POTCAR` on Vanda.
 - Leave these out:
