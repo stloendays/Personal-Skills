@@ -255,13 +255,13 @@ literature behind it (2026-10-14).
 
 ## Structure figures
 
-- **IS / TS / FS slides use the Materials Studio default views** (user, 2026-12-06: "得和MS那种default的三视图视角一样"):
-  View along A, along B and along C. The camera looks from the positive end of each axis, with c up in the along-a
-  and along-b views and a to the right in the along-c view. Use the model's own fractional coordinates: no
-  in-plane shift to centre the adsorbate, the bottom plane at z = 0, in-plane fractional-0 atoms repeated at 1, and
-  the real cell as the frame. Lay out each structure with the a and b views side by side and the c view below them.
-  Put a small white "a", "b" or "c" in the corner of each view, and the energy and distances to the right. The
-  renderer is `render.py` in `组会_20261205\`. Save the renders as JPEG (quality 92) so the deck stays under 10 MB.
+- **IS / TS / FS slides use the Materials Studio default views** (user, 2026-12-06: "得和MS那种default的三视图视角一样",
+  then "侧视图放一个就行"). Show one side view, View along A with c up, and the top view, View along C with a to the
+  right, both from the positive end of the axis. Use the model's own fractional coordinates: no in-plane shift to
+  centre the adsorbate, the bottom plane at z = 0, in-plane fractional-0 atoms repeated at 1, and the real cell as the
+  frame. Each structure has the side view on the left, the energy and distances at the top right and the top view
+  below them. Put a small white "a" or "c" in the corner of each view. The renderer is `render.py` in
+  `组会_20261205\`. Save the renders as JPEG (quality 92) so the deck stays under 10 MB.
 
 - OVITO, orthographic, one cell, bonds drawn, bond lengths labelled (2026-09-02).
 - The top view looks straight down the surface normal. The side view has
