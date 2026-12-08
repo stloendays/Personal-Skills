@@ -375,6 +375,10 @@ For the 3 December model-C ordinary NEBs (`IOPT=7, IBRION=3, POTIM=0`), C10 PBS 
    (supervisor 10-15 plan): never start it yourself. When approved: resume from the image CONTCARs with
    `LCLIMB = .TRUE.`. Verify which image actually climbed in the converged VTST output before the frequency
    check (one imaginary mode along the intended C-H cleavage coordinate).
+5. Parallel routes for the same step (user, 2026-12-08): once one route converges and goes on, the user stops the
+   others, as with C14 -> C9 stopped when C10 -> C9 went to CI-NEB. Set that band's monitor state to `stopped` so it is
+   not resumed. Keep its files and log lines. Do not offer it a CI-NEB, a frequency check or a resume, and leave it
+   out of reports and decks ([group-meeting-deck.md](group-meeting-deck.md) → Content boundaries).
 
 ---
 

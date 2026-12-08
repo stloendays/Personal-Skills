@@ -250,6 +250,13 @@ literature behind it (2026-10-14).
 - No "Issues found" slide and no rework narrative ("first attempt gave…")
   (2026-09-02). Write methods as the current state. Report a real scientific
   uncertainty as part of the results.
+- **Parallel routes: once one succeeds, the others drop out of every report** (user, 2026-12-08: "失败的尝试，或者
+  多个方案一起做，有一个成功，其他的就不需要做了"). When several routes or attempts were run for the same step and one
+  converges, decks, written reports, figures, tables and chat summaries present only the successful route. A failed
+  attempt or an abandoned alternative is not mentioned, compared or offered as a follow-up. Example: C10 → C9 converged
+  and went to CI-NEB on 12-08. C14 → C9 was stopped and is not mentioned again. The abandoned run stays on Vanda and in
+  the logs (`SUBMISSION_stage7.txt`, `monitor_actions.md`) as provenance. Do not propose a CI-NEB, a frequency
+  check or a resume for it unless the user brings it back.
 - No stage-A material anywhere the supervisor sees it: Dropbox, deck or
   deliverable (2026-09-28).
 
