@@ -96,7 +96,7 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
    ```bash
    ssh vanda 'cd /scratch/junbotong/Dynamic_SMSI_stage7_first_CH_cleavage_20261015/monitor && python3 monitor_stage7.py'
    ```
-   Its shared `monitor/lock` also covers scheduled runs. If another instance holds the lock, verify its outcome in PBS and `monitor/state.json` before retrying. Upload the local `monitor_stage7.py` first if it was edited (`scp` it into that `monitor/` directory).
+   Its shared `monitor/lock` also covers scheduled runs. If another instance holds the lock, verify its outcome in PBS and `monitor/state.json` before retrying. Upload the local `monitor_stage7.py` first if it was edited (`scp` it into that `monitor/` directory). Edit only the local copy, then upload: a local monitor run uploads its copy, so an edit made only on Vanda is lost at the next run (the 12-08 `C5img_ci` entry vanished on 12-10 at 10:42 and that CI-NEB went untracked). Before uploading, compare the Vanda md5 with the local copy; if Vanda holds something the local copy lacks, merge it into the local copy first.
    - Verify the new ID, working directory and state with `qstat -f <new-id>`, and match the NEB's `jid` in `monitor/state.json`. Check the server's `SUBMISSION_stage7.txt` entry and record the old/new IDs and restart point in local `monitor/monitor_actions.md`. Report `Q` as queued, `R` as running, and new ionic progress only after the current output records it. If submission is refused, check the queue and the monitor's reason. Preserve any `*_before_rN` backups already made when retrying with the prepared inputs.
 2. Per running relaxation: ionic steps and last energy
    `grep F= <dir>/OSZICAR | tail -2`; SCF steps in the current ionic step
@@ -107,6 +107,7 @@ NEB D = D9 -> D11. Parents: A0, B11 (B5b registry), C0, D10.
    distinct in the report. Use the force threshold from INCAR (0.05 eV/A for the current C bands).
    Junbo's instruction for each scheduled check is “你之后的监控任务也要报告趋势” (2026-12-03). Send one short Chinese trend per band to the current conversation every five hours, including while jobs progress normally. Compare with the previous check in the conversation or the same PBS run in `monitor/monitor.log`. State how many common ionic steps finished and identify the image with the largest force.
    For each comparable step, take the maximum across all intermediate images of the first number after `FORCES: max atom, RMS`. Report the direction across two adjacent, equally sized groups of up to five complete steps using their medians, and give the recent values if they show a rebound or oscillation. Compare with the force target from the active INCAR. For a new run, give the saved old step and new segment step separately. With too few complete steps, report the available observations, current SCF activity or PBS queue state and retain the last verified baseline.
+   On every C10/C14 poll, report the job's actual `exec_host` and requested `Resource_List.place` from `qstat -xf -F json <jid>`. Count distinct physical hostnames before the slash in each chunk. Pair each image's OUTCAR `Iteration i(j)` and `LOOP: ... real time` in seconds with the same OSZICAR electronic iteration. The Stage 7 monitor writes `monitor/records/C10_<jid>_scf_seconds.csv` and `C14_<jid>_scf_seconds.csv`; the Windows monitor copies the tables locally. Link the full table per job and give per-image medians over identical ionic/electronic indices in the most recent five complete ionic steps, with the number shared. Blank cells carry no measured duration. Queued jobs have no assigned host or new SCF times.
    A sustained rebound calls for comparing the per-image energies, bond distances and atoms carrying the force with a [historical geometry](#historical-neb-geometries). A low band force is a reason to inspect that step. The routine restart still uses the latest valid CONTCARs.
    A PBS job can start twice under the same ID. Check `qstat -f <jobid>` for `run_count` and `stime`, and its `.o<jobid>` for both launch lines. If it reran, compare every image's input POSCAR and first evaluated coordinates with the previous segment's archived CONTCAR and the original interpolation. Restart the step count at this launch. Report steps in a queued directory as previous output until the current attempt has written all images.
    At a completed exit, store the actual bytes of every intermediate CONTCAR together with both unchanged endpoints and the inputs outside the live band. On C2 and C5img the PBS exit profiler writes `monitor/checkpoint_archive/exits/<band>/<job-id>/step_<n>_<hash>.zip`. Read back each structure and compare its SHA-256, including when a manual check finds the job finished while PBS is unreachable. If the exit archive is missing, copy the completed files immediately. Before copying, ensure each OUTCAR has its footer, all OSZICARs agree on the final step and the files still belong to that execution.
@@ -293,10 +294,24 @@ that PBS requeues after a server outage silently restarts the band from its firs
 CONTCARs: NEB C 1525494 on 11-10, C14 1659570 on 12-04 (224 steps lost, recovered only from the midnight snapshot).
 For a job already running without it: `qalter -r n <jid>` (walltime untouched).
 Record the dist.pl numbers and the job id in SUBMISSION, and add the path to `NEB3` in `monitor_stage7.py`.
+A CI-NEB key in `NEB3` ends in `_ci` (`B_ci`, `C5img_ci`, `C5img45_ci`); the monitor raises the convergence ATTENTION
+only for such keys (`C5img_45ci` would have converged unnoticed, 12-10). To rename a key, change `NEB3`, `state.json` and
+the band key in `job_neb.pbs`; never qdel and resubmit a running job for a name.
 Images start from scratch (ISTART 0), or - for a Ce band whose images lose Ce3+ - from the endpoint WAVECAR **and CHGCAR**
 (ISTART 1 / ICHARG 1, 01-03 IS, 04-06 FS, NBANDS = endpoint; B r2 11-14 kept 4 Ce3+ to convergence). Never a WAVECAR-only
 seed (ICHARG 0): far images exploded on 10-26 and again on 11-20 (C 1595966, 10 h without an ionic step).
 If the band geometry was shaped on a wrong electronic state, rebuild it from IDPP before seeding (C, 11-20).
+A CI-NEB resumed on the converged band reads each image's own WAVECAR (ISTART 1 / ICHARG 0, same geometry): A_ci, B_ci
+and C5img_ci all converged their first SCF with the endpoint moments (C5img_ci 2.01-2.07). A segment band (new IDPP images
+between two ordinary images) has no matching CHGCAR, because the ordinary NEB runs with LCHARG .FALSE.. From scratch it
+failed on C5img45_ci 1731593 (12-10): 6 h 42 min without one ionic step, 275-290 SCF steps per image, E -306.0 to
+-308.5 eV against -309.2 eV at the ends, moments 1.2/1.6/1.2 against 2.0. The alternative is the ordinary step's WAVECAR
+of the nearer segment end (0.7-1.4 A away, unlike the far-image failures above); record its outcome here.
+
+**First-hour SCF gate for every new band.** About one hour after the start, read each image's OSZICAR. The first SCF
+should end well below NELM and the moments should approach the endpoints'. An image past ~150 SCF steps with the energy
+wandering eV above the endpoints and the moment off the endpoint value is in a wrong electronic state: report it to the
+user with the options (wait for NELM and the next ionic step, or reseed) instead of finding it hours later.
 
 ---
 
@@ -375,6 +390,13 @@ For the 3 December model-C ordinary NEBs (`IOPT=7, IBRION=3, POTIM=0`), C10 PBS 
    (supervisor 10-15 plan): never start it yourself. When approved: resume from the image CONTCARs with
    `LCLIMB = .TRUE.`. Verify which image actually climbed in the converged VTST output before the frequency
    check (one imaginary mode along the intended C-H cleavage coordinate).
+   While it runs, check that the climbing image stays on the path. Off-path signs: its energy rises step after step and
+   a key distance passes the end-state value. C5img_ci 1720199 (12-10) climbed image 05 from +0.79 to +1.27 eV in 246
+   steps (band maximum force 0.09 -> 0.30 eV/A) while C-Ce36 grew 3.16 -> 3.53 A, beyond 3.08 A in the FS: the CH3
+   Ce36 -> Rh33 transfer lay between ordinary images 04 and 05. With the user's approval, stop it and run a CI-NEB on
+   that segment: endpoints = the two converged ordinary images (CONTCAR and OUTCAR copied byte-identical), 3 IDPP images,
+   `IMAGES = 3`, `LCLIMB = .TRUE.`, the ordinary INCAR otherwise, and `E00` of the full band in `state.json` so the
+   energies stay referenced to the IS.
 5. Parallel routes for the same step (user, 2026-12-08): once one route converges and goes on, the user stops the
    others, as with C14 -> C9 stopped when C10 -> C9 went to CI-NEB. Set that band's monitor state to `stopped` so it is
    not resumed. Keep its files and log lines. Do not offer it a CI-NEB, a frequency check or a resume, and leave it
