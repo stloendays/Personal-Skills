@@ -125,4 +125,10 @@ If the partner changed something outside its boundary, revert that part and note
 - **Codex model not supported (2026-10-21).** Codex CLI 0.151 refused the configured model (gpt-6.1-sol). Upgrade the client (`npm i -g @openai/codex@latest`, then 0.163) instead of falling back to an older model.
 - **Codex could not commit (2026-10-21, `wt-keestra20`).** Even with the common `.git` added, the sandbox could not write the worktree's git metadata. Let Codex compute and write files, then commit from the main session after review.
 - **Scheduled partner runs (2026-10-26).** A desktop scheduled task started without this session's permission mode and waited 8 h on its first tool call. See `delegate-to-claude-code` → "Running a job later, or unattended".
+- **Codex binary broken after an npm upgrade (2026-12-12).** An interrupted `npm i -g @openai/codex` left
+  `codex.cmd` renamed and `codex.exe` missing, and `.codex\.sandbox-bin\codex.exe` lacked `codex-code-mode-host.exe`.
+  `C:\Users\ASUS\.codex\plugins\.plugin-appserver\codex.exe exec --skip-git-repo-check -C <dir> -o <result.md>
+  -s workspace-write - < task.md` still ran. Files that Codex's sandbox creates in a fresh folder can be unreadable by
+  the user account (`Access is denied`, ACL for `CodexSandboxUsers` only). Rename that build-output folder aside and
+  rebuild it from the main session.
 - **Cross-agent hedging (2026-10-12).** A cloud audit agent turned scope facts into self-deprecating caveats in the manuscript and wrote tests that require the caveat sentences. Review such edits against the user's manuscript rule: keep factual corrections, turn each claimed weakness into data (often already in the committed results), and make tests check definitions and recomputed numbers instead of phrasing.

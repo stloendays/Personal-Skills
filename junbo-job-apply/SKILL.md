@@ -64,6 +64,27 @@ four pieces that already exist; this skill says who does what and in which order
 - `tests/test_sites.py` checks every config (actions known, files exist, job in the pool): run
   `.venv\Scripts\python -m pytest tests -q -p no:cacheprovider` after editing.
 
+## 4a. Filling the form yourself in the user's Chrome — formkit (2026-12-13)
+
+When the agent applies in the user's signed-in Chrome (Claude in Chrome, Codex), fill forms with
+`tools/auto_register/formkit/` instead of screenshots and field-by-field typing. Its `README.md` is the procedure:
+
+- `.venv\Scripts\python.exe formkit/formkit.py loader` prints a ~700-byte expression for `javascript_tool`. It adds a
+  hidden file input labelled **formkit loader**. Upload `state\formkit\boot.js` to it with the file-upload tool, then
+  run `await window.__fkLoaded` and `await __fk.autofill()`. Reload after every full-page navigation.
+- If `__fkLoaded` returns `csp`, or no upload tool is available, paste the output of `formkit.py boot` (~46 KB) once.
+- The report lists `filled / unresolved / failed / skipped`. Settle each unresolved row with
+  `__fk.set(id, value)`. GPA, rank and scores come from the user. `__fk.addRepeat("教育经历")` adds repeat sections.
+  Check `__fk.missing()`, then save hand-confirmed answers with `formkit.py learn '<json of __fk.learned()>'`.
+- Supported widgets: native, React, Element / Ant / iView / Arco / TDesign, SuccessFactors, Workday, Oracle JET,
+  open shadow DOM and same-origin iframes; `formkit.py platforms` lists 19 platforms. For a cross-origin iframe,
+  switch to that frame first.
+- The runtime never types into password, captcha or verification-code fields, never touches file inputs or
+  next/submit buttons, and ticks only privacy / 诚信承诺 consent boxes. Résumé uploads and the final click stay with the
+  agent's own tools under the rules above.
+- Data: `formkit/applicant.yaml` (transcribed from the vault) plus local `answers.yaml`. When a vault fact changes,
+  update `applicant.yaml` too. Run `tests` after editing (`tests/formkit/`, 76 tests with the rest).
+
 ## 5. Queue it and hand off — the user double-clicks 「自动投递」
 
 Append an entry to `tools/auto_register/state/queue.yaml` (`site`, `title`, `url`, `job`, `files`,
