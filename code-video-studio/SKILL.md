@@ -23,6 +23,7 @@ document wins over the defaults below.
 | **manga commentary 漫画解说** | Comic panels as shots, third-person storytelling about 5.3 字/秒, one line per shot | `manga/` (`narration.json`, `render.py`, `post.md`) | `manga/ep2–ep4`, `baki/` |
 | **apple-trailer 苹果风宣传片** | Music only; short lines on white cards; footage in a rounded screen that grows; flat illustrations from ChatGPT that dissolve into footage; app-icon logo | **skill `apple-style-trailer`** | `dusklake_v2/` |
 | **toy-world 3D 玩具世界** (Blender) | Pastel pink-lavender world, a round block character hopping across app-icon keycaps and floating code cards, low dolly with very shallow focus, music only; ends with "这条视频是它自己做的" | `style4/STYLE_GUIDE.md`, scene script `style4/keys.py` (Blender `-b -P`, Eevee) | `style4/out/style4_keys.mp4` (5 s trial) |
+| **paper-cut 二维纸片荒诞短片** (东西有意见) | The approved 《自动门只认快递》 look: flat paper-cut people and rooms, grain, plain bilingual subtitles with a dark edge, synthesized classical score, odd voices (machine filter, babble) | `docs/VIDEO_FEEDBACK.md`; kit `studio/anim/` (draw · motion · film · sound); starter `studio/templates/anim/` | `animations/parcel-only-door/assets/v7/` |
 
 When the user brings a new reference video, break it down into a new `styleN/STYLE_GUIDE.md` covering:
 - size and fps;
@@ -80,7 +81,25 @@ tvpy studio.py render --ep <folder> [--sheet 1.2,3.4 --cols 4 --w 360] [--cover]
 tvpy studio.py music --ep <folder>; tvpy studio.py mix --ep <folder>
 tvpy studio.py check --ep <folder>                      # delivery checks -> out/check/check.json + section sheets
 tvpy studio.py all --ep <folder>                        # the style's pipeline in order
+tvpy studio.py qc <mp4> [--platform xhs,douyin] [--times 16.2,16.5] [--transcribe --expect lines.txt]  # any video
+tvpy studio.py post publish/meta/<name>.json --video <mp4> --platforms xhs[,douyin] [--publish]       # lint+qc+upload+log
+tvpy studio.py post <meta> --lint; tvpy studio.py post --log                                           # copy check / history
+tvpy studio.py board [--md]                                                                             # every film at a glance
 ```
+
+**2D frame animations (paper-cut style) use `studio/anim/` instead of a copied script** (2026-12-12).
+- `tvpy studio.py new <folder> --style paper-cut` copies `studio/templates/anim/` (`animate.py` + `storyboard.md`), a
+  runnable 8 s sample. `studio.py all --ep <folder>` renders picture and sound into `out/<folder>_final.mp4`, then checks.
+- `draw`: 4x supersampled `SDraw` in logical coordinates, `clipped()` occlusion, `under()` opacity layers, grain, floor
+  shade, box-free bilingual `subtitle()`. `motion`: `Track` keyframes, `gait()` (walk phase from distance, so feet never
+  slide), `footsteps()` times for foley, `hop` / `squash` / `shake` / `pulse`, `depth_scale()`, checked `timeline()`.
+  `film`: parallel encode with one-pass loudnorm to -14 LUFS, `proof`, `actions` (start / middle / result row per
+  beat: the motion-QA rule), SRT, cover = frame 0. `sound`: piano, clarinet, pizz, cello, bassoon, flute, music box,
+  timpani, shaker, steps, knocks, pings, whoosh, roll, stamp, typing, reverb, cached edge-tts lines, `machine()` /
+  `deep()` / `babble()` voices, ducking `mixdown()`, stems.
+- `qc` works on any file, studio or not: specs, loudness, black and freeze, a 1 fps contact sheet, platform limits,
+  and with `--transcribe` a Whisper transcript (`D:/Tools/tts-venv`) matched line by line to the script (timestamps
+  are approximate after long silence).
 
 **How to run them.**
 - Every step runs in the foreground. Piped, it prints only its outcome line, so do not poll logs with
@@ -134,6 +153,10 @@ node render.mjs --cover                                                        #
 - **Publish directly; no confirmation needed.** After publishing, tell the user what went out and send the success screenshot.
 
 **How.**
+- **Use `tvpy studio.py post` (2026-12-12)**: it lints the copy (links and 讲清楚-type phrases block; 首先/总之/干货,
+  句号-heavy lines, many 你, long lines, tag count warn), runs `qc` for the platforms, closes only Chrome processes on
+  `publish/.chrome-publish`, runs `real_upload.mjs` (routed direct through `D:/Tools/gateway`), and appends the result
+  and a kept screenshot to `publish/log.jsonl`. `--login-wait 2` fails fast when the QR login has lapsed.
 - Script: `publish/real_upload.mjs --video <mp4> --platforms xhs[,douyin] --meta publish/meta/<name>.json --publish`.
 - The meta file holds `title` (小红书 ≤ 20 characters), `desc` and `tags`.
 - What the script does:
