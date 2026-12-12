@@ -306,12 +306,15 @@ and C5img_ci all converged their first SCF with the endpoint moments (C5img_ci 2
 between two ordinary images) has no matching CHGCAR, because the ordinary NEB runs with LCHARG .FALSE.. From scratch it
 failed on C5img45_ci 1731593 (12-10): 6 h 42 min without one ionic step, 275-290 SCF steps per image, E -306.0 to
 -308.5 eV against -309.2 eV at the ends, moments 1.2/1.6/1.2 against 2.0. The alternative is the ordinary step's WAVECAR
-of the nearer segment end (0.7-1.4 A away, unlike the far-image failures above); record its outcome here.
+of the nearer segment end (0.7-1.4 A away, unlike the far-image failures above). That seed (1734512, 12-11) gave
+ionic steps within hours; images 01/02 sat at 2.0 and image 03 at about 1.0 mid-run.
 
-**First-hour SCF gate for every new band.** About one hour after the start, read each image's OSZICAR. The first SCF
-should end well below NELM and the moments should approach the endpoints'. An image past ~150 SCF steps with the energy
-wandering eV above the endpoints and the moment off the endpoint value is in a wrong electronic state: report it to the
-user with the options (wait for NELM and the next ionic step, or reseed) instead of finding it hours later.
+**First-hour SCF check for every new band.** About one hour after the start, read each image's OSZICAR. If no image can
+finish its first SCF (NELM reached, hours without one ionic step), the band cannot run: report it. Magnetic moments and
+the Ce3+ count during the run are **not** a reason to stop, reseed, gate or change MAGMOM (supervisor 11-06: 中途磁性态的
+错误不需要考虑). 12-10 to 12-12 broke this rule: a moment gate auto-reseeded C5img45_ci and a parallel branch was built
+only to fix image 03's mid-run moment. Run the band to convergence and check the final geometry and Ce3+ count of every
+image in procedure G; recompute only if the converged state differs.
 
 ---
 
