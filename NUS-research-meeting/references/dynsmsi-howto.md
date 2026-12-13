@@ -316,6 +316,14 @@ the Ce3+ count during the run are **not** a reason to stop, reseed, gate or chan
 only to fix image 03's mid-run moment. Run the band to convergence and check the final geometry and Ce3+ count of every
 image in procedure G; recompute only if the converged state differs.
 
+**Diagnose a climbing image that keeps rising before changing anything.** Read the per-site Ce moments (OUTCAR
+`magnetization (x)`, f column) of the climber and its neighbours against the endpoints. C5img_ci 1720199 kept Ce36/Ce37
+at 0.99/0.99 and still rose +0.79 -> +1.24 eV: a resolution failure (two images over a 2.8 A CH3 transfer), fixed by a
+segment band. C5img45_ci 1738407 image 03 lost Ce37 3+ (total 1.0) and climbed to +1.93 eV 0.1 A from an end at +0.79
+eV: an electronic failure. With the user's go-ahead (12-13) the segment was rebuilt from its IDPP images with
+NUPDOWN = 2, the endpoints' total moment (C5img45r3_ci 1748526); confirm the converged climber with an unconstrained
+single point from its WAVECAR. Record the outcome here.
+
 ---
 
 ## 8. Procedure F: NEB stopped unconverged
