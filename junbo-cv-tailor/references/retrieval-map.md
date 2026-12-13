@@ -162,3 +162,9 @@ Consult the project relationship graph. Prefer one flagship multimodal sensing p
 `Hydrogen Production Plant Design | Final-Year Design` is one project family. Its PSA, Pd-gate MOSFET, TEA and LCA modules can be foregrounded or hidden, but must not be counted as independent unrelated projects when applying the one-page overlap filter.
 
 The Smart Agriculture & Fruit Quality Intelligence cluster contains overlapping/supporting projects; consult `项目关系图谱.md` before combining them. `overlaps_with` entries normally should not both receive full-size bullets on one page, while `supports` and `methodologically_complements` can be paired when they close different JD gaps. Database-structured relationships guide retrieval only and must not be presented externally as historical integration unless confirmed.
+
+## ATOMALIGN / RANKSHIFT (2026-12-13)
+
+- ATOMALIGN: `10_经历项目/02_项目与科研/Decision-Aligned Post-Training of Atomistic Models for Catalyst Screening.md`. Use for scientific ML, atomistic foundation-model adaptation, LoRA, force retention, decision-focused learning, active learning and matched evaluation. Current 12-13 evidence supersedes early 1.1 head-only summaries. Distinguish real backbone training from frozen-physics risk reranking; use role-specific HR bullets and precise pilot/holdout scope.
+- RANKSHIFT: `10_经历项目/02_项目与科研/Catalyst Agent and AI Data Operations for Electrochemistry.md`. Use for chemical/process engineering, reaction engineering, TEA, multiscale ranking and inverse design. Oxford collaboration is specific to this canonical project; the portfolio alias does not create a new experience.
+- Both names are optional display aliases with descriptive subtitles; preserve the two stable evidence families. See PROJECT_ROLE_VARIANTS.json and current evidence pages.
