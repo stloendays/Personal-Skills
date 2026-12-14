@@ -73,6 +73,9 @@ title slide were all found only by looking.
   - `---pagebreak` inserts a page break and `> ` makes a callout.
 - **Editing an existing docx:** use python-docx. Keep the original, write a new
   file name, then render and compare.
+- **Text colour:** pure black `#000000` for every run, headings, header/footer, table text and captions
+  (user, 2026-12-14). Set it explicitly in python-docx builds: Word styles such as Title and Heading 1–2 carry a
+  blue theme colour by default. `md2docx.js` already writes black.
 - **Fonts that render well in WPS:**
   - body text: 宋体 for Chinese, Times New Roman for Latin;
   - headings: 黑体 for Chinese, Arial for Latin;

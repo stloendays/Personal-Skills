@@ -85,6 +85,9 @@ The same principles run through figures, slides, documents and pages. Domain det
   with a zero line and write 12/12. Direct labels at line ends beat legends; failure states get the most visible colour.
 - **No dead space, nothing on top of anything.** Size the page to its content; align panel edges; legends and labels
   never sit on data.
+- **Documents default to pure black** (user, 2026-12-14: 「之后文档都默认纯黑色」): body, headings, header/footer,
+  table text, captions and bold emphasis are all `#000000`; no navy or coloured headings. Data colours inside figures
+  follow the project palette.
 - **Slides and documents:** white tables with visible grid lines, no grey banding; dark text, never light grey;
   conclusions 16–24 pt, table body 12–14 pt; one table per slide; state the fact, not the reasoning. Titles bold;
   no dates or clock times on result pages; a caveat is never the slide's conclusion; plain markers, not ornament
