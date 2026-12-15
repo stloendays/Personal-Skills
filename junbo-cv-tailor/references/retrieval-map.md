@@ -52,7 +52,7 @@ Repository: `stloendays/Database`
 
 ### Semiconductor / process / materials
 
-- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — polymer manufacturing, laboratory process development, pilot-scale validation, product/process scale-up, industrial manufacturing introduction, product-quality analysis, PI Vision process-data digitalization, alarm/interlock management and P&ID updates
+- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — polymer manufacturing, laboratory process development, pilot-scale validation, product/process scale-up, industrial manufacturing introduction, high-performance coatings stability monitoring with Minitab across 40 production batches (100 samples), Cpk 0.75→1.25 (+66.7%), defect rate 9%→4% (55.6% relative reduction), PCG DT analytics, PI Vision, alarm/interlock management and P&ID updates; Process Optimization department, confirmed ABB/Emerson DCS use and PHA support scope (specific review/deliverables pending)
 - `10_经历项目/05_实习与工作/Assistant Process Engineer - Shanghai Lianfeng Gas.md` or the current renamed process-internship record — process simulation, balances and reaction-furnace CFD
 - `10_经历项目/05_实习与工作/Materials Informatics and Workflow Automation Intern - Ningbo Yinjun Technology.md`
 - `10_经历项目/02_项目与科研/Hydrogen Production Plant Design.md` — Aspen Plus, AutoCAD PFD/P&ID, ATR + CCS plant design, utilities and engineering drawings.
@@ -106,7 +106,8 @@ Prioritize:
 
 Prioritize by role emphasis:
 1. **Process Development / Pilot / Manufacturing Scale-up:** Lubrizol Process Engineering Internship — completed pilot-scale validation, product/process scale-up and industrial manufacturing introduction, supported by product-quality analysis.
-2. **Process Digitalization / Process Safety / Manufacturing Optimization:** Lubrizol — PI Vision process monitoring, batch-to-quality data integration, alarm/interlock management, P&ID updates and polymer-process optimization.
+2. **Process Improvement / Statistical Quality:** Lubrizol — Minitab-based high-performance coatings stability analysis across 40 production batches (100 samples); Cpk 0.75→1.25 (+0.50; +66.7%) and defect rate 9%→4% (−5 percentage points; 55.6% relative reduction), alongside Cpk/Ppk analysis.
+3. **Process Digitalization / Process Safety / Manufacturing Optimization:** Lubrizol — PI Vision process monitoring, Power BI-based DT analytics, batch-to-quality data integration, alarm/interlock management, P&ID updates and polymer-process optimization. For PHA / process-safety JDs, retrieve the new PHA module in the internship record; use role scope and evidence status to tailor hazard identification, safeguard review and action tracking.
 3. **Industrial Process Engineering / Simulation:** Shanghai Lianfeng Gas Internship — HF production process analysis, Aspen Plus, material/energy balances and ANSYS Fluent reaction-furnace CFD.
 4. **Process Design / Plant Engineering:** Hydrogen Production Plant Design; use PSA, TEA and LCA as linked capstone submodules according to JD.
 5. **Process Control / Equipment Performance:** Heat-exchanger dynamics and cascade control.
@@ -168,3 +169,8 @@ The Smart Agriculture & Fruit Quality Intelligence cluster contains overlapping/
 - ATOMALIGN: `10_经历项目/02_项目与科研/Decision-Aligned Post-Training of Atomistic Models for Catalyst Screening.md`. Use for scientific ML, atomistic foundation-model adaptation, LoRA, force retention, decision-focused learning, active learning and matched evaluation. Current 12-13 evidence supersedes early 1.1 head-only summaries. Distinguish real backbone training from frozen-physics risk reranking; use role-specific HR bullets and precise pilot/holdout scope.
 - RANKSHIFT: `10_经历项目/02_项目与科研/Catalyst Agent and AI Data Operations for Electrochemistry.md`. Use for chemical/process engineering, reaction engineering, TEA, multiscale ranking and inverse design. Oxford collaboration is specific to this canonical project; the portfolio alias does not create a new experience.
 - Both names are optional display aliases with descriptive subtitles; preserve the two stable evidence families. See PROJECT_ROLE_VARIANTS.json and current evidence pages.
+
+
+## Data Science / Analytics / BI / ML / Data Engineering retrieval (mandatory)
+
+Read `20_能力地图/Data Science and Industrial Analytics.md` for the source-linked selection matrix and `20_能力地图/Master Skill Inventory.md` for the full skills. Retrieve current source evidence for Lubrizol, MCM battery SOC, processed peach, FlavorSearch, MPNN, ATOMALIGN, PUR/Ningbo Yinjun, distillation soft sensing and scientific harness as appropriate. Match the JD to skills and classify evidence before calling any skill a learning gap. Data-focused roles should foreground data work and evaluation rather than defaulting to a chemical-only narrative.
