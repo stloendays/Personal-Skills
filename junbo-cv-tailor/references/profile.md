@@ -110,7 +110,7 @@ Role: Process & Control Systems Engineer.
 
 ## Process Engineering Internship | The Lubrizol Corporation
 
-- Process Engineering Intern; **Nov 2026 - Present**.
+- Process Engineering Intern; **Dec 2026 - Present**.
 - Completed laboratory process development, pilot-scale validation, product/process scale-up and industrial manufacturing introduction for polymer manufacturing.
 - Analysed operating conditions, batch records and product-quality results to assess process transfer and manufacturing consistency.
 - Additional process-engineering evidence: PI Vision process monitoring and dashboard work; critical process parameter and batch-to-quality data integration; alarm/interlock database management; P&ID field verification and updates; process capability, troubleshooting and manufacturing optimization.
