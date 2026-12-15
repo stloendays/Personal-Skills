@@ -16,6 +16,9 @@ For education display, `50_CV数据库/PERSONAL_PROFILE.md` overrides legacy sta
 - Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them. Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as `Full Term (ABC)`; use the acronym thereafter.
 - When audience familiarity is uncertain, expand once. Avoid repeated full-term expansions and avoid mechanically expanding every standard technical abbreviation.
 - Numbers must identify what they measure.
+- When the user asks for a data-collection template or to quantify an experience, use `50_CV数据库/CV_METRIC_INTAKE_TEMPLATE.md` and present a compact grouped fill-in table/form (work scope, sample/batch scale, before/after KPIs, methods/tools, actions/validation); allow blank and partial answers.
+- For percentage metrics, calculate and state percentage-point change separately from relative percentage change. For capability indices such as Cpk/Ppk, distinguish absolute index-point change from relative change.
+- Record metric units, baseline/after values, sample sizes, batch counts, time windows and denominators when available; do not infer counts from percentages without a confirmed denominator.
 - Do not fabricate values to fill space. User-confirmed values are acceptable and must remain internally labeled as such.
 - Keep `code-backed`, `document-backed`, `user-confirmed`, and `user-confirmed-project` distinct.
 - Project existence does not prove every planned method was implemented or every target metric was achieved.
