@@ -71,6 +71,16 @@ The lead agent's habit is to look, judge and act, and to come back with a result
 - Keep the user's wording when revising their text. Change what is wrong or what new results require.
 - Never "fix" what the user said is deliberate. Never weaken a frozen protocol.
 
+### Portable command-line snippets (user, 2026-12-16)
+
+Apply when giving Junbo copy/paste commands or writing Windows PowerShell, Git, setup, download, or build scripts.
+
+- State which shell the block expects. Use the current working directory, paths relative to the script, or an explicit destination argument. Do not hard-code a user name, drive, or absolute install path. Quote paths and pass native-command arguments separately so spaces work.
+- Preflight the tools and required versions once, plus the target folder or files the next operation depends on. Distinguish downloading source, installing dependencies, building, and launching. Do not overwrite an existing checkout or restart a download that is already running.
+- Stop at the first failed step. In PowerShell, terminate on cmdlet errors and capture `$LASTEXITCODE` immediately after each external program such as `git`, `curl.exe`, or `pnpm`; do not assume `$ErrorActionPreference` alone catches native failures in Windows PowerShell 5.1.
+- Keep the original error output visible. Report the failed step, command (without credentials), and native exit code or exact error. Distinguish a missing tool, an existing path, a network/HTTP failure, and a build failure. Do not replace the real error with a generic message or proceed to later stages.
+- Check the actual expected result before reporting success. Include only guards for failures that matter to the task; no speculative retries, automatic dependency installs, destructive cleanup, or global setting changes. Never print or commit tokens.
+
 ## 4. Taste: one visual system, hierarchy, the conclusion drawn
 
 The same principles run through figures, slides, documents and pages. Domain details: `figure-studio` (and its
