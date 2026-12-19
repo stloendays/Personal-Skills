@@ -229,6 +229,9 @@ Do not mention pre-registration anywhere in the paper — main text, abstract, M
 
 Define scope precisely without turning the manuscript into a disclaimer.
 
+- **State each finding directly** (user, 2026-12-20). In analysis, advisor updates and drafts, present the
+  result, the conditions that shape it and its scientific significance. Describe competing explanations as
+  testable hypotheses. Explain what each comparison isolates and how that helps a reader make a decision.
 - Lead with **what the model is designed to resolve**, why the controlled boundary is scientifically appropriate, and what decision or mechanism becomes identifiable under that design.
 - Treat model scope as a **design choice**, not a confession. Prefer positive formulations such as `catalyst-responsive economic objective`, `descriptor-level reconstruction`, `controlled multiscale model`, `ranking-level validation`, or `frozen evaluation environment` when those labels accurately describe the work.
 - Do not cluster a list of absences in a reader-facing `applicability domain` paragraph unless the journal explicitly requires it. Put necessary model definitions in Methods, place secondary caveats in SI, and keep the Discussion centered on scientific consequence.
@@ -463,20 +466,19 @@ numbers all passed an automated audit:
 - **Two values of "the same" threshold from two models need the reason next to the figure.** The all-Ru/C
   break-even was 2.46%/y in the adiabatic three-bed converter and 4.57%/y in the isothermal loop. The cause, a
   460 °C Ru/C limit, was shown by rerunning at 500 and 530 °C (4.32 and 4.96%/y).
-- **A claim that holds only under the main setting** (the bed order at the reference rate, with Ru/C capped at
-  460 °C) is reported in the user's chat summary, not written into the paper as a caveat.
+- **Connect each result to the conditions that produce it.** For the bed order at the reference rate with
+  Ru/C capped at 460 °C, give that setting alongside the order and identify where the order changes.
 
-Robustness checks that turn out unfavourable stay in the repository with their analysis folder and are not
-written into the paper (user, 2026-10-24: "结果不利就不做"). Report them to the user in chat. Headline results and
-every basis the advisor asked for are still reported at their real values; see
-`references/user-and-advisor-rules.md` → "Unfavourable results: the boundary".
+Report robustness checks in both directions. Keep findings that change the interpretation beside the main
+result and give the full comparisons in the supporting tables. See
+[Reporting results across conditions](references/user-and-advisor-rules.md#reporting-results-across-conditions).
 
 ### The user's and the advisor's standing rules
 
 `references/user-and-advisor-rules.md` holds every rule the user and the advisor have given for manuscripts, with
 dates: framing (plant-level optimum, three optima, the Agent's place), counting rules fixed before counting, both
-bases reported, fitted-range comparisons, printed values first, extraction-accuracy wording, the boundary for
-unfavourable results, and the writing process (Claude rewrites the prose as the last step; keep the full version
+bases reported, fitted-range comparisons, printed values first, extraction-accuracy wording, reporting results
+across conditions, and the writing process (Claude rewrites the prose as the last step; keep the full version
 before compressing). Read it before revising a manuscript or an advisor-facing document.
 
 ### Word limits and reference compression

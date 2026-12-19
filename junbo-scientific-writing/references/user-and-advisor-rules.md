@@ -19,7 +19,8 @@ with the date it took effect.
   databases.** It sits in Methods and Discussion and is not the paper's core scientific question (author decision
   2026-10-12; `docs/MANUSCRIPT_EDITORIAL_LOCKS.md` LOCK-01).
 - **What the title and abstract claim must be shown in the main text**; a flowchart is not evidence ("审稿人第一句就是
-  show me", advisor 2026-09-05). Iterate on small models if useful, but draw no conclusion from them.
+  show me", advisor 2026-09-05). Describe exploratory small-model results in terms of the behavior they test
+  (user preference, 2026-12-20).
 - **An external case is an independent prediction only if its decision criterion was committed before the
   calculation**; otherwise it is a Discussion-level example (advisor 2026-10-20).
 - **Report the real numbers of rank-preserving and rank-inverting cases.** Do not add cases to reach a 50/50
@@ -59,15 +60,23 @@ with the date it took effect.
 - **No unfrozen number goes to the advisor or outside**, and during a verification round nothing new is added
   (advisor 2026-10-08).
 
-## Unfavourable results: the boundary
+## Reporting results across conditions
 
-Two instructions meet here and both hold:
+The user’s 2026-12-20 preference supersedes the 2026-10-24 guidance on robustness checks.
 
 - The headline results, and every basis the advisor asked for, are reported with their real values even when they
   fall ("掉多少就报多少；站得住的 20% 比站不住的 40% 值钱", advisor 2026-10-08; both bases, 10-12).
-- Additional robustness checks that the user commissions are reported to the user in chat. When one is
-  unfavourable, it stays in the repository with its analysis folder and is not written into the paper ("结果不利就不
-  做", user 2026-10-24; also 09-30, 10-13, 10-14).
+- Preserve positive, negative, null, tied and anomalous outcomes, including additional robustness checks.
+  State what changed, by how much, against which comparator and under what conditions. Keep observations,
+  model estimates and hypotheses distinct. For each proposed explanation, identify a test that could distinguish
+  it from alternatives.
+- In catalyst comparisons, a retained leader shows where laboratory selection holds at plant scale. A change of
+  leader identifies a condition under which the economic choice differs. For a tie, report the resolution of the
+  comparison. When no second catalyst shares the conditions, describe the operating range covered and identify
+  the missing matched comparison. Keep these outcomes separate in the counts.
+- Explain a method’s advantage through the comparison it enables. For AI4SCI, reproducing costs at the published
+  performance values tests the process calculation. Comparing catalyst choices at matched conditions tests how
+  laboratory rankings translate to plant economics. Report both outcomes independently.
 
 Never delete, alter or drop data, groups or comparisons to change a count. The repository keeps every result, and
 the project's AGENTS.md forbids concealing a known contradictory outcome in its records.
