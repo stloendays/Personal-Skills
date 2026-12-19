@@ -62,6 +62,11 @@ Choosing the idea is `research-brainstorm`. Server specifics are `vanda-hpc` and
    - the paid launch entry point itself refuses to start without the agreed development cases, the same harness
      digest, a finished ledger and a passed model check;
    - an early blind start is a protocol deviation outside the formal slots.
+   - For catalytic processes, [check target feasibility and price assumptions](references/research-agent-pitfalls.md#catalyst-comparisons)
+     before paid trials. Register process reproduction and catalyst ranking separately.
+   - Give each planned run one ledger entry. On a timeout, reconcile the provider's usage and any saved
+     response before paying again. Keep the selected account and budget in force on resumed runs.
+     Distinguish observed charges from a token-based estimate.
 
 ## 3. Code and tests
 

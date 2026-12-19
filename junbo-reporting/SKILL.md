@@ -1,6 +1,6 @@
 ---
 name: junbo-reporting
-description: How to report to Junbo Tong and write what he forwards to his advisor — 汇报给老师的话、群消息、Gist、工作汇报、讲解与教学、监控总台问答、学习手册 — language, length, tone, what to keep from earlier versions, which decisions to hand back as a question for the advisor, and keeping other sessions informed. Use whenever writing a report, a message for the user to send, an advisor-facing summary, a Gist update, an explanation or a tutorial for the user.
+description: How to report to Junbo Tong and write what he forwards to his advisor — 解读老师反馈、整理老师指导、汇报给老师的话、群消息、Gist、工作汇报、讲解与教学、监控总台问答、学习手册 — language, length, tone, what to keep from earlier versions, which decisions to hand back as a question for the advisor, and keeping other sessions informed. Use whenever writing a report, a message for the user to send, an advisor-facing summary, a Gist update, an explanation or a tutorial for the user.
 ---
 
 # Reporting to the user and for the advisor
@@ -20,10 +20,18 @@ description: How to report to Junbo Tong and write what he forwards to his advis
 Collected from the user's corrections in past sessions (2026-08-28 to 2026-10-26). Global rules that already apply
 everywhere (Chinese by default, results first, no risk tails, full file paths) come from the active host's global instructions (`AGENTS.md` for Codex or `CLAUDE.md` for Claude) and the shared `GLOBAL_MEMORY.md`. This skill adds guidance for reporting and advisor-facing material.
 
-Before sending a report, reply or advisor message longer than a few lines, run the reply linter from
-`claude-house-style` (hedges, risk tails, process narration, English sentences, relative paths; `--advisor` adds
-internal codes and 冻结/口径/哈希):
-`cfpy C:\Users\ASUS\.agents\skills\claude-house-style\scripts\reply_lint.py <draft.md> [--advisor]`.
+## Distinguish an incoming instruction from an outgoing report
+
+- **“老师这段话是什么意思”** 先用一句话概括老师最关心的判断，再解释每项建议会改变什么。区分老师已确认的决定、带条件的目标和自己的推断。只解读时，把提到的操作保留为待办。
+- **“整理老师指导”** 按原对话顺序记录。原话、截图、转述和个人分析分别注明来源。技术缩写听不清时保留原词，把可能的解释标作推测。用户指定同步时沿用 `notion-sync` 中的老师指导目录规则。
+- **“给老师汇报”** 写成用户能直接转发的口吻。先给关键发现和对照条件，再交代已完成的验证与下一步。仅在确有待老师决定的事项时补一个明确问题。
+- **版本间数字变化** 先核对比较对象、分母、单位和计算条件，再解释变化。用“从 40% 到 44%，提高 4 个百分点”区分绝对变化与相对增幅 10%。原因还在核对时，给出最能区分两种解释的验证办法。
+
+Before finalizing a report or advisor draft longer than a few lines, locate the installed
+[reply linter](../claude-house-style/scripts/reply_lint.py) relative to the skill root. Run
+`python "<path to reply_lint.py>" "<draft.md>"`, adding `--advisor` for a message the user will forward.
+If unavailable, check the draft directly for jargon, unnecessary narration, unsupported numbers and hedging.
+Keep quotations faithful to the speaker.
 
 ## Language and tone
 

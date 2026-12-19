@@ -32,6 +32,34 @@ status use the run ledger; for scientific claims use the version-matched analysi
   replays as diagnostics, keep original scores with their original version, confirm a new claim on an independent
   cohort, keep tolerances fixed and log deviations.
 
+### Catalyst comparisons
+
+**Before commissioning a run**, check whether even the ideal feed demand fits the benchmark. For one
+limiting feed and a single target path, use pure-component tonnes and selectivity on converted limiting
+reactant. With full recycle of unconverted feed and perfect product recovery, the feed floor is
+`stoichiometric_mass_ratio / selectivity`. Use the optional
+[feed bound calculator](../scripts/feed_bound.py) to check a fixed operating point. Fractions use 0–1.
+If the ideal floor exceeds the upper limit, quantify the gap and identify which assumption needs to change.
+A feasible bound still leaves recovery, purge losses, utility demand and cost to evaluate.
+
+**Process reproduction.** Freeze the model before applying the study's conversion and selectivity on the
+scoring side. Check both against realized reactor flows. Recompute cost independently, withholding the target
+cost, product recovery and feed consumption from the model. Keep the study-year comparison beside any repricing
+scenario. When prices differ, separate currency and year adjustments from replacement quotes. Record feed grade,
+contained fraction, conditioning cost, product purity and cost boundary. Apply purity conversion once.
+A feed concentration after dilution or recycle does not establish the purchased grade.
+
+**Catalyst ranking.** Let the agent choose from the eligible evidence without seeing reference prices or
+rankings from the held-out study. Keep repeated operating points of one catalyst separate from multi-catalyst
+comparisons. Match temperature, pressure, composition, contact time and age, flag unknown conditions and
+label interpolation separately. Compare each named lab metric to plant cost. Report a retained leader,
+a changed leader, a tie or insufficient overlap. Across runs distinguish agreement on the winner from
+agreement on the entire order. If candidate sets differ, give the shared subset and coverage by run.
+
+**Exposure log.** Mark any case used for tuning. If a pilot revealed held-out outcomes that shaped the
+revision, keep its reruns as diagnostics and use fresh held-out evidence for an independent evaluation.
+Preserve all planned runs in the ledger, including failed and incomplete attempts.
+
 ### Before trusting a number
 
 - Bind every quantitative input to its source: bibliographic identity of the downloaded paper, a page/figure/table

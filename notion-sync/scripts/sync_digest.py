@@ -35,7 +35,35 @@ def find_repo(root, explicit):
     if base is None:
         return None
     trees = [Path(l[9:]) for l in git(base, "worktree", "list", "--porcelain").splitlines() if l.startswith("worktree ")]
-    return max((t for t in trees if t.exists()), key=lambda t: int(git(t, "log", "-1", "--format=%ct") or 0))
+    return max((t for t in trees if t.exists()), key=lambda t: int(git(t, "log", "-1", "--format=%ct") or 0),
+               default=None)
+
+
+def github_slug(remote):
+    """Keep only a GitHub owner/repository pair in the digest and CLI arguments."""
+    match = re.fullmatch(
+        r"(?:git@github\.com:|(?:https?|ssh)://(?:[^/@]+@)?github\.com(?::\d+)?/)"
+        r"([a-z0-9-]+/[a-z0-9_.-]+)/?(?:[?#].*)?", remote, re.I)
+    return match[1].removesuffix(".git") if match else ""
+
+
+def open_prs(slug):
+    # Fetch one extra to distinguish a complete page from a truncated list.
+    try:
+        result = subprocess.run(
+            ["gh", "pr", "list", "--repo", slug, "--state", "open", "--limit", "11",
+             "--json", "number,title,headRefName,url"],
+            check=True, capture_output=True, text=True, encoding="utf-8", timeout=20)
+        rows = json.loads(result.stdout)
+        if not isinstance(rows, list):
+            raise ValueError("unexpected PR listing")
+        count = str(len(rows)) if len(rows) <= 10 else "至少 11"
+        lines = [f"- 未合并 PR {count} 个"]
+        for pr in rows[:10]:
+            lines.append(f"  - [#{pr['number']} {pr['title']}]({pr['url']})（`{pr['headRefName']}`）")
+        return lines
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+        return ["- 未合并 PR 数量待核实，GitHub CLI 未返回可用列表"]
 
 
 def git_section(repo, since):
@@ -43,7 +71,8 @@ def git_section(repo, since):
     branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD")
     head = git(repo, "log", "-1", "--format=%h %cs %s")
     remote = git(repo, "remote", "get-url", "origin")
-    web = re.sub(r"^git@github\.com:", "https://github.com/", remote).removesuffix(".git") if remote else ""
+    slug = github_slug(remote)
+    web = f"https://github.com/{slug}" if slug else ""
     out.append(f"- 仓库：`{repo}`" + (f"（{web}）" if web else ""))
     out.append(f"- 分支 `{branch}`，HEAD `{head}`")
     log = git(repo, "log", f"--since={since} 00:00", "--no-merges", "--format=%h %cs %s")
@@ -65,15 +94,8 @@ def git_section(repo, since):
         if per_dir:
             out.append("- 改动文件（按顶层目录：文件数 / 行数）：" + "，".join(
                 f"`{k}` {v[0]}/{v[1]}" for k, v in sorted(per_dir.items(), key=lambda kv: -kv[1][1])[:10]))
-    if "github.com" in web:
-        r = subprocess.run(["gh", "pr", "list", "--repo", web.split("github.com/")[1], "--state", "open",
-                            "--json", "number,title,headRefName,url"], capture_output=True, text=True, encoding="utf-8")
-        prs = json.loads(r.stdout or "[]") if r.returncode == 0 else []
-        out.append(f"- 未合并 PR {len(prs)} 个" + ("：" if prs else ""))
-        for p in prs[:10]:
-            out.append(f"  - [#{p['number']} {p['title']}]({p['url']})（`{p['headRefName']}`）")
-        if len(prs) > 10:
-            out.append(f"  - ……另有 {len(prs) - 10} 个，最早 #{prs[-1]['number']}")
+    if slug:
+        out.extend(open_prs(slug))
     return out
 
 

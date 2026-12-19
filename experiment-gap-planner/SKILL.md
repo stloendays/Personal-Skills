@@ -114,6 +114,19 @@ blank result tables, QC checklist, verdict rubric, allowed wording per outcome, 
 opened in WPS. Open the delivered file in WPS and look at every sheet before handing it over: formulas point at the
 intended cells and the `Verdict` sheet reads correctly with empty `Actual` cells.
 
+### Test the verdict formulas on a disposable copy
+
+- Use `COUNT` over the required numeric inputs of each endpoint. For three required replicates in B2:D2,
+  `=IF(COUNT(B2:D2)<3,"待补测",AVERAGE(B2:D2))` keeps zero as a measurement and treats blanks, text
+  and formulas returning `""` as incomplete. Keep `<LOD` with its detection limit and use the planned
+  rule for censored readings. A zero denominator needs a separate undefined-ratio status.
+- Check the actual number of independent preparations. Multiple readings of one preparation share a batch ID.
+  The final verdict requires every planned primary endpoint and its QC result. Missing QC stays pending.
+  A confirmed QC failure follows the existing comparability rule.
+- Try an empty row, a partial row, a real zero, a text flag such as `<LOD`, a failed QC and values on and
+  just across each predeclared boundary. Recalculate in a spreadsheet engine and inspect the overall verdict.
+  Deliver the original blank form with the test values confined to the disposable copy.
+
 ### 8. Adjudicate returned values
 
 When the user returns measurements (or the filled workbook):
