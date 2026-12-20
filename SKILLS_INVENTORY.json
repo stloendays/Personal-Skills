@@ -490,6 +490,15 @@
       }
     },
     {
+      "folder": "website-builder",
+      "name": "website-builder",
+      "skill_md_sha256": "7f9d73edf14bbe181aad266efe217b0d5156564231d045b287b5956bab8cba58",
+      "install": {
+        "agents": "website-builder",
+        "claude": "website-builder"
+      }
+    },
+    {
       "folder": "windows-office-toolchain",
       "name": "windows-office-toolchain",
       "skill_md_sha256": "ccac9554f4ba72e7607eb95ab2be7a82e8b686814230c17366e87992a90fa511",

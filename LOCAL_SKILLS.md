@@ -69,6 +69,7 @@
 | [tencent-docs](tencent-docs/SKILL.md) | agents, claude |
 | [vanda-hpc](vanda-hpc/SKILL.md) | agents, claude |
 | [visual-check](visual-check/SKILL.md) | agents, claude |
+| [website-builder](website-builder/SKILL.md) | agents, claude |
 | [windows-office-toolchain](windows-office-toolchain/SKILL.md) | agents, claude |
 
 [原 VASP 技能名的兼容入口](reproduce-rh-ceo2-vasp/SKILL.md) 指向同一份 NUS 正文。

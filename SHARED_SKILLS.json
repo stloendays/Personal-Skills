@@ -356,6 +356,13 @@
       }
     },
     {
+      "folder": "website-builder",
+      "install": {
+        "claude": "website-builder",
+        "agents": "website-builder"
+      }
+    },
+    {
       "folder": "windows-office-toolchain",
       "install": {
         "claude": "windows-office-toolchain",
