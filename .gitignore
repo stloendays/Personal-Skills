@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local credentials and tokens (never commit)
+.env
+.env.*
+!.env.example
+*.token
+*_token.json
+token*.json
+credentials*.json
+!**/credentials.example.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
