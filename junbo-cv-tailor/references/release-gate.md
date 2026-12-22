@@ -73,7 +73,7 @@ If the page looks like a keyword inventory or requires technical decoding to und
 - No duplicate skill across categories without independent JD value.
 - No TypeScript, Git, or Bash/Shell; no GitHub URL in the header (project-entry links allowed).
 - No Microsoft Excel skill or CV selling-point mention unless the user explicitly requests a role-specific exception.
-- NUS end date is `Jun 2027` or `Dec 2027` (matches the README's stated target logic); `Oct 2027` / `Jun 2028` are release-blocking.
+- NUS academic estimate matches the latest scoped evidence; role family did not change it. Employer start, candidate availability, and conferral are checked separately when relevant. Resolve precise-date conflicts before submission; existing snapshots stay intact.
 
 ## Exclusion gate
 - The Tony Edge LLM Gateway project does not appear anywhere on the CV (release-blocking).
@@ -83,6 +83,9 @@ If the page looks like a keyword inventory or requires technical decoding to und
 - Every award/competition includes the competition name and Junbo's own project/topic/title.
 - Submission/participation records are not mislabeled as awards.
 - Publication status matches the current canonical record.
+- Each publication and award occupies exactly one line, bold name first, year right-aligned and not touching the text; no personal-contribution or findings sentence.
+- No first person (`I`, `my`, `we`, `our`) anywhere on the CV.
+- Every company internship (Lubrizol, Yinjun, Lianfeng) is present unless the user chose otherwise.
 
 ## Artifact gate
 For DOCX/PDF final outputs:

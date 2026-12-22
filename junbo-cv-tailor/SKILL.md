@@ -22,16 +22,16 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Read the current global CV rules before producing a final artifact:
      - `50_CV数据库/README.md`
      - `50_CV数据库/PERSONAL_PROFILE.md`
-     - `50_CV数据库/CV_VISUAL_LAYOUT_STANDARD.md`
-     - `50_CV数据库/CV_DESCRIPTION_ALIGNMENT_STANDARD.md`
-     - `50_CV数据库/HR_READABILITY_STANDARD.md`
-     - `50_CV数据库/ROLE_DEPENDENT_PROJECT_POSITIONING_STANDARD.md`
-     - `50_CV数据库/ROLE_SPECIFIC_PROJECT_NARRATIVE_STANDARD.md`
+     - `50_CV数据库/01_规则/CV_VISUAL_LAYOUT_STANDARD.md`
+     - `50_CV数据库/01_规则/CV_DESCRIPTION_ALIGNMENT_STANDARD.md`
+     - `50_CV数据库/01_规则/HR_READABILITY_STANDARD.md`
+     - `50_CV数据库/01_规则/ROLE_DEPENDENT_PROJECT_POSITIONING_STANDARD.md`
+     - `50_CV数据库/01_规则/ROLE_SPECIFIC_PROJECT_NARRATIVE_STANDARD.md`
      - `20_能力地图/Master Skill Inventory.md`
      - `20_能力地图/Master Coursework Inventory.md`
      - `10_经历项目/00_索引/项目关系图谱.md`
-   - Read `50_CV数据库/JD_COMPETENCY_MAP_2026-10.md` and `50_CV数据库/HR_OPTIMIZED_BULLET_INDEX.md`; prefer each evidence file's `## HR-Optimized Resume Bullets (2026-10-19)` section as the first-draft bullets for the matching role family, then tailor to the JD. Never write "Do not claim" / "不可声称" lists or any negative-claim guard list (supervisor instruction 2026-10-21; see `50_CV数据库/README.md`).
-   - For Catalyst Modeling Harness / Scientific Agent Harness Engineering roles, also read `50_CV数据库/HARNESS_ENGINEERING_CV_INTERVIEW_CORPUS.md` for bilingual role-specific bullets, pitches, STAR examples, interview answers and ATS keywords.
+   - Read `50_CV数据库/02_素材库/JD_COMPETENCY_MAP_2026-10.md` and `50_CV数据库/02_素材库/HR_OPTIMIZED_BULLET_INDEX.md`; prefer each evidence file's `## HR-Optimized Resume Bullets (2026-10-19)` section as the first-draft bullets for the matching role family, then tailor to the JD. Never write "Do not claim" / "不可声称" lists or any negative-claim guard list (supervisor instruction 2026-10-21; see `50_CV数据库/README.md`).
+   - For Catalyst Modeling Harness / Scientific Agent Harness Engineering roles, also read `50_CV数据库/02_素材库/HARNESS_ENGINEERING_CV_INTERVIEW_CORPUS.md` for bilingual role-specific bullets, pitches, STAR examples, interview answers and ATS keywords.
    - For Data Scientist, Data Analyst, BI, Industrial Data Scientist, Manufacturing Analytics, Applied ML / ML Engineer, Data Engineer or Industrial AI/Digitalization JDs, **always read `20_能力地图/Data Science and Industrial Analytics.md`** with the master inventory and current linked evidence before declaring any skill gaps. Surface SQL, pandas, scikit-learn, time-series analysis, Power BI, XGBoost, PyTorch, Docker, FastAPI and other JD-relevant capabilities with evidence classification. Prioritize data scale, analytical/modeling method, validation and impact; preserve formal role and actual research/industrial objects.
    - Screen the complete experience coverage index (`50_CV数据库/05_岗位母版/EVIDENCE-COVERAGE.md`) and project graph before narrowing. Then load only relevant canonical project/experience files. Existing default bullets are not the candidate universe.
    - If the user has uploaded a current resume or source document in the conversation, inspect it too, but do not let an older resume override newer database facts.
@@ -60,6 +60,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
 5. **Write recruiter-readable bullets.**
    - Apply `Object -> Action -> Method -> Result`. Start from the corresponding canonical CV Database HR-optimized bullet, not generic job-description prose. Write confidently with specific ownership verbs (e.g. built, evaluated, led, identified) and the best supported result. Keep comparisons, estimates, simulation, and plant outcomes distinct; do not convert team results into sole personal impact.
    - Name the real material, process, dataset, product, device, experiment, or engineering problem.
+   - No first person (`I`, `my`, `we`) in bullets; evidence records' narrative paragraphs are not CV text.
    - Maintain a document-level acronym registry across titles, bullets, Education, Technical Skills, publications and awards.
    - Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them. Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as `Full Term (ABC)`; use the acronym thereafter.
    - When audience familiarity is uncertain, expand once. Avoid repeated full-term expansions and avoid mechanically expanding every standard technical abbreviation.
@@ -87,8 +88,9 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - The UNNC Research Assistant role stays under `INTERNSHIPS` but its visible English title is exactly `Research Assistant`, not `Research Assistant Internship`.
 
 8. **Apply publication/competition naming rules.**
-   - Publications must include the real paper title or a faithful shortened title plus authorship/journal/year where useful.
+   - Publications must include the real paper title or a faithful shortened title plus journal, authorship and year.
    - Competitions/awards must include the competition name **and Junbo's own project/topic/title**, plus result/status and year.
+   - One line each: `**Paper title** | *Journal*, authorship` and `**Competition** | Result: project`, year right-aligned. No sentence on what Junbo did for the paper; state the paper's facts only (user, 2026-12-22).
    - Do not present a submission/planning record as an award.
 
 9. **Apply visual rules.**
@@ -107,6 +109,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Follow `references/cv-rules.md` for the exact personal rules.
 
 10. **Create and verify artifacts when requested.**
+   - Start from the newest rules-compliant `build.py` listed in `50_CV数据库/10_简历版本/README.md` (currently `PG_Regulatory_Intern_2026-12`); name outputs `CV.docx` / `CV.pdf`; run `50_CV数据库/tools/docx_release.py` for the page, orphan and keyword checks, then `50_CV数据库/tools/version_index.py` to refresh the index.
    - For DOCX creation/editing, invoke the document skill and follow its rendering/QA workflow.
    - For PDF creation/editing, invoke the PDF skill and visually inspect the rendered page.
    - Run the full release gate in `references/release-gate.md` before presenting an artifact as final.
@@ -121,7 +124,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
 
 ## Quantified Experience Data Intake / 经历量化数据采集
 
-When the user asks for a fill-in template, a data-collection form, or help quantifying an experience, use the reusable template `50_CV数据库/CV_METRIC_INTAKE_TEMPLATE.md`.
+When the user asks for a fill-in template, a data-collection form, or help quantifying an experience, use the reusable template `50_CV数据库/02_素材库/CV_METRIC_INTAKE_TEMPLATE.md`.
 
 - Present a compact, grouped fill-in table/form similar to the user's preferred format: **A. Work Scope**, **B. Work Scale**, **C. Before-and-After KPIs**, **D. Methods and Tools**, and **E. Actions / Validation**.
 - Tailor fields to the specific experience instead of showing every possible field. Allow blanks and partial answers; do not require every field before proceeding.
@@ -173,7 +176,7 @@ For database-only updates, write the canonical evidence record and state exactly
 - `references/cv-rules.md` — mandatory wording, formatting, skills, awards, and QA rules.
 - `references/retrieval-map.md` — GitHub paths and role-family evidence map.
 - `references/release-gate.md` — mandatory evidence/JD/overlap/acronym/typography/artifact QA gate.
-- `50_CV数据库/CV_METRIC_INTAKE_TEMPLATE.md` — reusable structured form for collecting quantified experience evidence.
+- `50_CV数据库/02_素材库/CV_METRIC_INTAKE_TEMPLATE.md` — reusable structured form for collecting quantified experience evidence.
 
 ## Deliverable format (user instruction 2026-10-06)
 
@@ -181,5 +184,7 @@ For database-only updates, write the canonical evidence record and state exactly
 - Never show an undergraduate average/GPA. Use the current, source-backed academic estimate regardless of job family. The 2026-12-17 general CV displays an expected Dec 2027; verify current evidence for a new render. Record candidate availability and employer required start separately; a graduation window does not authorize changing the candidate date. For precise end or conferral dates, resolve conflicting records before submitting. Do not rewrite existing CV snapshots.
 
 ## Academic internship selection
+
+Show all three company internships (Lubrizol, Yinjun, Lianfeng) whenever one page allows; cut projects first (user, 2026-12-22).
 
 For a tailored CV, choose exactly one academic experience for the internships section: UNNC or NUS. Match evidenced tasks to the job description and select the closer fit. Keep both degrees in Education and both source records in the database. For Dow adhesive TS&D, select UNNC Research Assistant for SOPs, experimental records, chemical inventory and laboratory safety. Record Lubrizol’s confirmed start at month precision as December 2026; use `Dec 2026 – Present` while the role is current.

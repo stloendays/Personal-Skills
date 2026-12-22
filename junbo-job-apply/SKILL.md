@@ -12,7 +12,7 @@ four pieces that already exist; this skill says who does what and in which order
 |---|---|---|
 | Find and score | `50_CV数据库/tools/jobsearch.py` (CatalystForge venv, `python -I`) `search` / `detail` / `score` / `show` | agent |
 | CV | `junbo-cv-tailor` (`D:\Research\Personal-Skills\junbo-cv-tailor\SKILL.md`) + `50_CV数据库/README.md`; builder pattern: `10_简历版本/<role>/build.py` importing `10_简历版本/Reference_Samples_2026-10/build.py` | agent |
-| Cover letter | `50_CV数据库/COVER_LETTER_DRAFTING_LOGIC.md` → spec JSON → `tools/build_cover_letter.py <spec.json>` | agent |
+| Cover letter | `50_CV数据库/01_规则/COVER_LETTER_DRAFTING_LOGIC.md` → spec JSON → `tools/build_cover_letter.py <spec.json>` | agent |
 | Release check | `tools/docx_release.py <docx> --pages 1 --keywords ... --preview NAME`, then look at the PNG in `90_预览/` | agent |
 | Choose uploads | rules below | agent |
 | Queue it | add an entry to `tools/auto_register/state/queue.yaml` | agent |
@@ -29,6 +29,8 @@ four pieces that already exist; this skill says who does what and in which order
 
 ## 2. Materials — the agent's job
 
+- **Start here.** `50_CV数据库/README.md` (read order, latest hard rules, folder map) and `10_简历版本/README.md`
+  (version index; copy the newest rules-compliant `build.py`).
 - **Reuse or build.** Reuse a version in `10_简历版本/` only when it was built for the same role family and the JD's
   must-haves are covered; otherwise build a new version folder `10_简历版本/<Company>_<Role>_<JobID>/` following
   `junbo-cv-tailor` and the vault README (one A4 page, Word + PDF, NUS end date by target).
@@ -132,7 +134,7 @@ Recruiters often reply by e-mail with a Chinese registration form (应聘人员�
   question numbers, ticks on □), `box`, and `image` (ID photo `90_模板与附件/证件照/Tong_Junbo_ID_photo_2026.jpg`).
   Values `√` are drawn as a tick. Check the generated `-p<N>.png` previews before handing over.
 - **Data** comes from `50_CV数据库/PERSONAL_PROFILE.md` (identity, ID number, family, ethnicity, health, overtime)
-  and, for Chinese employers, `50_CV数据库/中国公司网申填写指南.md` (see §8). Leave a field empty only when the vault
+  and, for Chinese employers, `50_CV数据库/01_规则/中国公司网申填写指南.md` (see §8). Leave a field empty only when the vault
   has nothing for it, never invent it, and list the empty fields to the user.
 - **Values / personality tests**: answer them for the user (user, 2026-10-27) following the profile's
   「价值观 / 性格测评答题口径」: positive, honest about facts, rules-abiding, hard-working. Keep the scores in a
@@ -142,7 +144,7 @@ Recruiters often reply by e-mail with a Chinese registration form (应聘人员�
 ## 8. Chinese employers — fill every section (user, 2026-10-31)
 
 For any Chinese company (online form such as 北森 / Moka, or an e-mailed 登记表), open
-`50_CV数据库/中国公司网申填写指南.md` first and follow it.
+`50_CV数据库/01_规则/中国公司网申填写指南.md` first and follow it.
 
 - **Fill every section, optional ones included**, from the full vault rather than the one-page tailored CV:
   - education: all three stages, with official CHSI dates and certificate numbers;

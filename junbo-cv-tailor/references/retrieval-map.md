@@ -13,11 +13,11 @@ Repository: `stloendays/Database`
 
 - `50_CV数据库/README.md`
 - `50_CV数据库/PERSONAL_PROFILE.md`
-- `50_CV数据库/CV_VISUAL_LAYOUT_STANDARD.md`
-- `50_CV数据库/CV_DESCRIPTION_ALIGNMENT_STANDARD.md`
-- `50_CV数据库/HR_READABILITY_STANDARD.md`
-- `50_CV数据库/ROLE_DEPENDENT_PROJECT_POSITIONING_STANDARD.md`
-- `50_CV数据库/ROLE_SPECIFIC_PROJECT_NARRATIVE_STANDARD.md`
+- `50_CV数据库/01_规则/CV_VISUAL_LAYOUT_STANDARD.md`
+- `50_CV数据库/01_规则/CV_DESCRIPTION_ALIGNMENT_STANDARD.md`
+- `50_CV数据库/01_规则/HR_READABILITY_STANDARD.md`
+- `50_CV数据库/01_规则/ROLE_DEPENDENT_PROJECT_POSITIONING_STANDARD.md`
+- `50_CV数据库/01_规则/ROLE_SPECIFIC_PROJECT_NARRATIVE_STANDARD.md`
 - `20_能力地图/Master Skill Inventory.md`
 - `20_能力地图/Master Coursework Inventory.md`
 - `20_能力地图/Programming and Query Languages.md`
@@ -30,7 +30,7 @@ Repository: `stloendays/Database`
 
 ## Harness Engineering / CV and interview corpus
 
-- `50_CV数据库/HARNESS_ENGINEERING_CV_INTERVIEW_CORPUS.md` — bilingual role-specific bullets, pitches, technical explanations, STAR stories, interview Q&A and ATS keywords for Catalyst Modeling Harness.
+- `50_CV数据库/02_素材库/HARNESS_ENGINEERING_CV_INTERVIEW_CORPUS.md` — bilingual role-specific bullets, pitches, technical explanations, STAR stories, interview Q&A and ATS keywords for Catalyst Modeling Harness.
 
 ## Core evidence files
 

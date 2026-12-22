@@ -16,7 +16,7 @@ For education display, `50_CV数据库/PERSONAL_PROFILE.md` overrides legacy sta
 - Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them. Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as `Full Term (ABC)`; use the acronym thereafter.
 - When audience familiarity is uncertain, expand once. Avoid repeated full-term expansions and avoid mechanically expanding every standard technical abbreviation.
 - Numbers must identify what they measure.
-- When the user asks for a data-collection template or to quantify an experience, use `50_CV数据库/CV_METRIC_INTAKE_TEMPLATE.md` and present a compact grouped fill-in table/form (work scope, sample/batch scale, before/after KPIs, methods/tools, actions/validation); allow blank and partial answers.
+- When the user asks for a data-collection template or to quantify an experience, use `50_CV数据库/02_素材库/CV_METRIC_INTAKE_TEMPLATE.md` and present a compact grouped fill-in table/form (work scope, sample/batch scale, before/after KPIs, methods/tools, actions/validation); allow blank and partial answers.
 - For percentage metrics, calculate and state percentage-point change separately from relative percentage change. For capability indices such as Cpk/Ppk, distinguish absolute index-point change from relative change.
 - Record metric units, baseline/after values, sample sizes, batch counts, time windows and denominators when available; do not infer counts from percentages without a confirmed denominator.
 - Do not fabricate values to fill space. User-confirmed values are acceptable and must remain internally labeled as such.
@@ -32,6 +32,14 @@ For education display, `50_CV数据库/PERSONAL_PROFILE.md` overrides legacy sta
 - General English CVs must include `Language: English (IELTS 7.0), Mandarin (Native)` (Chinese CVs: `普通话（母语）`) as a dedicated standalone line in Education.
 - Use only verified formal module titles; normally show 3-6 relevant modules maximum.
 - Display course titles only; omit internal module codes (e.g. `CHEE3030`, `CHEE3031`) unless the user explicitly requests them for a specific application.
+
+## Voice
+
+- CV bullets and lines never use the first person (`I`, `my`, `we`, `our`). Start with the action verb; write `the fuel-saving change was adopted`, not `my proposal was adopted` (user, 2026-12-22). First-person narrative paragraphs in evidence records are interview material and are not copied into a CV.
+
+## Company internships
+
+- Show every company internship on an internship/job CV whenever one page allows it: currently Lubrizol (Dec 2026 – Present), Ningbo Yinjun Technology (Jun – Aug 2026) and Shanghai Lianfeng Gas (Jun – Sep 2024) (user, 2026-12-22). To make room, shorten projects, publications and skills first; a company internship may shrink to one bullet but is not dropped.
 
 ## Excluded content
 
@@ -73,6 +81,9 @@ For education display, `50_CV数据库/PERSONAL_PROFILE.md` overrides legacy sta
 - Add result/status and year.
 - Never present `Submitted`, `Planning`, or participation as an award.
 - Do not list only journal + authorship or only rank/result.
+- **One line per publication and per award (user, 2026-12-22).** Publication: `**Paper title** | *Journal*, authorship` with the year right-aligned; a submitted paper adds `, submitted`. Award: `**Competition name** | Result: project title` with the year right-aligned. The paper or competition name is bold, the journal italic.
+- State the paper's facts only: title, journal, authorship position, status, year. Do not add what Junbo did on the paper (wrote, edited, revised, curated, analysed) or a summary of its findings.
+- If a line runs over, use a faithful shortened title first; never let the year collide with the text.
 
 ## Visual layout
 

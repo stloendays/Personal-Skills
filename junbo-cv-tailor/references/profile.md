@@ -11,6 +11,9 @@ Use this as a compact cache. When GitHub is connected, prefer newer records in `
 - Allowed role-specific undergraduate major labels: `Chemical Engineering` or `Chemical and Environment Engineering`; show one based on the target role.
 - Language must be a standalone Education line: `Language: English (IELTS 7.0), Mandarin (Native)`.
 
+- China applications: CET-6 (大学英语六级) confirmed by user on 2026-12-16; score not supplied. Use for roles asking for CET-6; do not infer a numerical score. Keep the default general-English CV language line unchanged.
+- China mainland job matching: do not automatically exclude 2028-graduation/2028-cohort postings for NUS expected graduation in December 2027. Recommend close fits, enter December 2027 truthfully, and distinguish an employer-confirmed rejection of this date from a screening preference. This does not change the actual 2027 summer availability (May 10–July 30).
+
 ## Contact / Application Forms
 
 - Email junbotong@u.nus.edu | Phone +65 8387 8296 | LinkedIn https://www.linkedin.com/in/junbo-tong/
@@ -106,15 +109,20 @@ Role: Process & Control Systems Engineer.
 - Acid-production process analysis
 - Aspen Plus, ANSYS Fluent (CFD), material/energy balances
 - Evaluated temperature, pressure, flowrate and energy-use trends
-- Estimated **7% energy-use reduction**
+- Fuel-saving proposal **field-validated and adopted**: kiln fuel use per tonne HF 135 -> 125.5 (**-7.0%**); 30,000 t/a plant; Aspen Plus 14 units / 28 streams (ELECNRTL); Fluent Eulerian, 4 cases
 
 ## Process Engineering Internship | The Lubrizol Corporation
+
+- Industry: Fine Chemical Manufacturing / Specialty Chemical Manufacturing（精细化工／特种化学品制造）. Formal title remains Process Engineering Intern.
 
 - Process Engineering Intern; **Dec 2026 - Present**.
 - Completed laboratory process development, pilot-scale validation, product/process scale-up and industrial manufacturing introduction for polymer manufacturing.
 - Analysed operating conditions, batch records and product-quality results to assess process transfer and manufacturing consistency.
 - Additional process-engineering evidence: PI Vision process monitoring and dashboard work; critical process parameter and batch-to-quality data integration; alarm/interlock database management; P&ID field verification and updates; process capability, troubleshooting and manufacturing optimization.
-- Manufacturing context: continuous TPU twin-screw extrusion and batch PCG production; TPU line uses Emerson DCS and PCG line uses ABB DCS (as recorded from interview discussion).
+- Manufacturing context: continuous TPU twin-screw extrusion and batch PCG production; TPU line uses Emerson DCS and PCG line uses ABB DCS ; 3 TPU lines and 4 PCG lines (1C–4C) followed.
+- Scale-up (user-confirmed 2026-12-20): 2 ESTANE® grades (ALR 87A aliphatic optical TPU; ZHF 90AM9 halogen-free flame-retardant cable TPU), 8 pilot batches.
+- Coatings stability: 40 batches / 100 samples, Cpk 0.75 -> 1.25, defect rate 9% -> 4%. Downtime: 3,484.41 h, changeover 63.5%; 3 proposals, 2 adopted.
+- Process safety: 3 HAZOP reviews; 4 alarm-rationalisation proposals, 2 adopted. Works 5 days/week across Shanghai R&D center and plant.
 
 ## Research Assistant | UNNC
 
