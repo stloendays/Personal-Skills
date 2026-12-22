@@ -14,6 +14,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Prefer the employer careers page. Use LinkedIn or other current sources only as supporting evidence.
    - Extract: role, domain, must-have skills, preferred skills, deliverables, seniority, location, internship duration/availability, and repeated keywords.
    - If the user provides only a broad direction, infer the most likely role family from context and say what positioning you are using.
+   - For an existing job family, start with the reusable content template in `50_CV数据库/05_岗位母版/README.md` and apply `COMPANY-PATCH.md`: map the official JD's hard gates, select three evidence signals, and change positioning, ordering, and one or two bullets as needed. Reuse layout and current facts, never substitute a company name for actual tailoring. Use the current evidence and release gate; preserve previously submitted CVs.
 
 2. **Retrieve canonical personal evidence.**
    - Prefer the connected GitHub repository `stloendays/Database` as the source of truth.
@@ -32,7 +33,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Read `50_CV数据库/JD_COMPETENCY_MAP_2026-10.md` and `50_CV数据库/HR_OPTIMIZED_BULLET_INDEX.md`; prefer each evidence file's `## HR-Optimized Resume Bullets (2026-10-19)` section as the first-draft bullets for the matching role family, then tailor to the JD. Never write "Do not claim" / "不可声称" lists or any negative-claim guard list (supervisor instruction 2026-10-21; see `50_CV数据库/README.md`).
    - For Catalyst Modeling Harness / Scientific Agent Harness Engineering roles, also read `50_CV数据库/HARNESS_ENGINEERING_CV_INTERVIEW_CORPUS.md` for bilingual role-specific bullets, pitches, STAR examples, interview answers and ATS keywords.
    - For Data Scientist, Data Analyst, BI, Industrial Data Scientist, Manufacturing Analytics, Applied ML / ML Engineer, Data Engineer or Industrial AI/Digitalization JDs, **always read `20_能力地图/Data Science and Industrial Analytics.md`** with the master inventory and current linked evidence before declaring any skill gaps. Surface SQL, pandas, scikit-learn, time-series analysis, Power BI, XGBoost, PyTorch, Docker, FastAPI and other JD-relevant capabilities with evidence classification. Prioritize data scale, analytical/modeling method, validation and impact; preserve formal role and actual research/industrial objects.
-   - Load only the project/experience files relevant to the target role.
+   - Screen the complete experience coverage index (`50_CV数据库/05_岗位母版/EVIDENCE-COVERAGE.md`) and project graph before narrowing. Then load only relevant canonical project/experience files. Existing default bullets are not the candidate universe.
    - If the user has uploaded a current resume or source document in the conversation, inspect it too, but do not let an older resume override newer database facts.
    - Use `references/profile.md` and `references/retrieval-map.md` as compact caches only; never let them override newer GitHub evidence.
    - Resolve conflicts in this order: latest explicit user correction -> current specifically scoped canonical GitHub record -> current mandatory global standards -> current master inventories/relationship graph -> Skill caches -> historical CVs/archived files.
@@ -57,7 +58,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - The factual project record is fixed, but the CV narrative is role-dependent. Never reuse one canonical bullet set unchanged across materially different role families; adapt emphasis, ordering, technical depth, and truthful subtitle/positioning while preserving the real object, dates, implementation facts, metrics, ownership, conclusions, and evidence class.
 
 5. **Write recruiter-readable bullets.**
-   - Apply `Object -> Action -> Method -> Result`.
+   - Apply `Object -> Action -> Method -> Result`. Start from the corresponding canonical CV Database HR-optimized bullet, not generic job-description prose. Write confidently with specific ownership verbs (e.g. built, evaluated, led, identified) and the best supported result. Keep comparisons, estimates, simulation, and plant outcomes distinct; do not convert team results into sole personal impact.
    - Name the real material, process, dataset, product, device, experiment, or engineering problem.
    - Maintain a document-level acronym registry across titles, bullets, Education, Technical Skills, publications and awards.
    - Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them. Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as `Full Term (ABC)`; use the acronym thereafter.
@@ -67,6 +68,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Prefer 1-2 strong bullets per entry. Use 3 only for a uniquely central experience.
 
 6. **Build Technical Skills with taxonomy discipline.**
+   - If both Aspen Plus and Aspen HYSYS appear in the visible Skills section, list them once under the same software family: `Aspen（Plus／HYSYS）` in Chinese or `Aspen (Plus / HYSYS)` in English. Do not repeat them as two peer entries. In experience or projects, keep the exact product that was actually used; if only one is relevant in Skills, name that product directly.
    - Keep each line at one abstraction level.
    - Never flatten parent/child relationships as peers, e.g. `Python | pandas`, `DFT | VASP`, `CFD | ANSYS Fluent`.
    - Prefer hierarchical forms such as `DFT (VASP)`, `Molecular Dynamics (LAMMPS)`, `CFD (ANSYS Fluent)`, or split into `Programming`, `Methods`, `Scientific Software`, `Characterization`, etc.
@@ -130,6 +132,22 @@ When the user asks for a fill-in template, a data-collection form, or help quant
 - Distinguish measured outcomes from project targets, team-level KPIs, user-owned actions and user-confirmed results. Do not invent missing figures.
 - When only partial data are supplied, update the canonical evidence with known values and leave the remaining fields available for later completion.
 
+## Guided Experience Recall / 逐层追问式经历补充（2026-12-22）
+
+Use this workflow whenever Junbo wants to reconstruct an internship, research, laboratory, manufacturing or engineering case, especially when he remembers the phenomenon but not the exact details. Treat this as an interviewer-led conversation, not a questionnaire dump. The separate grouped metric-intake form remains available when he explicitly requests a fillable table.
+
+1. **Read the current evidence first.** Find the canonical record and relevant prior discussion; start with the next consequential unknown. Work through one real case at a time. An existing verified detail should not be asked again.
+2. **Identify the object.** Ask for exact public/authorised product grade, trade name, material/chemistry, equipment or production line, experiment or processing stage, intended application, and predecessor/successor grade pair where relevant. If the exact grade is not remembered, use the verified product family and mark the grade pending.
+3. **Reconstruct the abnormality.** Ask for the actual test or process variable, name, units, instrument, direction of deviation, target/specification, before/after values, batch/sample scale and when the abnormality occurred (e.g. lab versus pilot/production, startup, changeover, steady-state). Ask one of these questions per turn, prioritising what most narrows the case.
+4. **Provide realistic recall cues.** Explain several technically plausible alternatives using actual equipment and process conditions (e.g. residence time, feed and mixing, temperature, viscosity, humidity, pressure, shear, materials, test preparation). Use public primary technical sources when needed, and label illustrative numbers or options as examples. Link each alternative to the expected phenomenon, discriminating observation and why it matters. Keep questions open to corrections: offer short selectable answers, including “其他/还记不清”, and allow free-form replies.
+5. **Separate root cause from mechanism.** Ask what the team actually found, how (QC, repeat measurement, trend, batch records, control or comparison), what factor or condition triggered it, and whether the cause was confirmed or still a hypothesis. An assistant's suggested explanation is a teaching cue; only the user's confirmed details or independently verified evidence enter the actual history.
+6. **Ask what actually changed.** Drill down from general improvement to equipment/process step and concrete intervention, e.g. extended purge/transition segregation, mixing or premixing time, feed order, speed/temperature, filtration, control logic, inspection or test method. Record the actual changed parameter, direction, before/after values and approved conditions only as known. Distinguish upstream prevention, intermediate controls and downstream defect removal; a proposed solution is not an installed solution.
+7. **Ask how it was verified and the result.** Capture measured/observed direction, achieved versus target or still optimising, repeated samples/batches, scope, test methods, before/after denominator, and any trade-offs (scrap, downtime, throughput, energy, quality). Stage-level improvement counts even when the final target has not yet been achieved. Do not press for invented precision or supply leading false memories.
+8. **Identify Junbo's individual contribution.** Ask separately: what he inspected, sampled, tested, calculated, modelled, proposed, implemented, verified or delivered. Distinguish his own action from the team's intervention and outcome. For external interview/CV wording, include only authorised details; omit proprietary recipes, internal batch/customer information and sensitive setting values unless disclosure is confirmed.
+9. **Save incrementally and reuse.** After a meaningful confirmed detail or coherent case, update the canonical experience record in `10_经历项目/` and refresh the bilingual interview case. Include an evidence-labeled factual summary, a 30–60 second Chinese and English answer, STAR, the specific object/grade, actual engineering conditions, intervention and validation, plus realistic technical follow-up Q&A. Keep open fields available for later; avoid duplicate project entries. Maintain the corresponding Notion learning note when the user expects concept synchronization. For completed or partly completed outcomes, retain exact status rather than embellishing. Ask the next single question rather than restarting the interview.
+
+**Example path (TPU):** identify predecessor/successor grade and optical application → yellow/black specks or MFI abnormality → when/how measured → directional result → possible causes explained using real process equipment → user-confirmed cause → actual change in purge or mixing → QC retest and stage-level improvement → personal role → bilingual interview narrative. Do not assume the two cases concern the same product or that a suggested cause is established.
+
 ## Personal Evidence Rules
 
 - Use the exact dates and quantified values in `references/profile.md` unless a newer database record or explicit user correction supersedes them.
@@ -156,7 +174,7 @@ For database-only updates, write the canonical evidence record and state exactly
 ## Deliverable format (user instruction 2026-10-06)
 
 - Always produce the final CV as an editable Word (.docx) file, plus a PDF export used for one-page visual QA.
-- Never show an undergraduate average/GPA. NUS M.Sc. end date: `Jun 2027` or `Dec 2027` chosen per target (internships default Dec 2027; full-time default Jun 2027); never Oct 2027 / Jun 2028.
+- Never show an undergraduate average/GPA. Use the current, source-backed academic estimate regardless of job family. The 2026-12-17 general CV displays an expected Dec 2027; verify current evidence for a new render. Record candidate availability and employer required start separately; a graduation window does not authorize changing the candidate date. For precise end or conferral dates, resolve conflicting records before submitting. Do not rewrite existing CV snapshots.
 
 ## Academic internship selection
 
