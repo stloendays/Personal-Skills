@@ -51,7 +51,11 @@ From `D:\Database\Tony\tools\auto_register`, with its own `.venv` (Playwright):
 
 `--query` searches the whole mailbox; `--folder sent|drafts|deleted|junk|archive` switches folders. If the session
 has expired, the user logs in once with `.venv\Scripts\python login.py outlook` and types the password themselves.
-`outlook.py reply … --send` sends mail: draft first, send only after the user approves that draft.
+`outlook.py reply … --send` sends mail: draft first, send only after the user approves that draft. A new message
+(an e-mail application) uses `outlook.py compose --body-file email.md --attach CV.pdf [--send]`; the file's leading
+`To:` / `Subject:` lines give recipient and subject. Without `--send` it checks recipient, subject, body and
+attachment, saves a screenshot and discards the draft. With `--send` it sends only if the same checks pass.
+Afterwards confirm with `outlook.py list --query "<subject words>"`: the first screen of Sent Items can be stale.
 
 ### Pitfalls
 

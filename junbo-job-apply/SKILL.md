@@ -140,6 +140,10 @@ Recruiters often reply by e-mail with a Chinese registration form (应聘人员�
   「价值观 / 性格测评答题口径」: positive, honest about facts, rules-abiding, hard-working. Keep the scores in a
   script (example: `state/forms/科映未来/测评作答.py`) so totals are computed, not added by hand.
 - Replying to the recruiter with the forms is outward-facing: draft it and ask before sending.
+- **E-mail applications:** keep the letter in the version folder as `email.md` (leading `To:` / `Subject:` lines),
+  dry-run `outlook.py compose --body-file email.md --attach CV.pdf`, check the screenshot, then add `--send` once the
+  user says to send. Confirm in Sent Items, then archive `CV.pdf`, `email.md` and `SUBMISSION.md` under
+  `20_申请记录/<Company>/<role>/` and set the tracker row to `Applied`.
 
 ## 8. Chinese employers — fill every section (user, 2026-10-31)
 
