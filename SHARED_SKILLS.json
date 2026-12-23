@@ -80,6 +80,13 @@
       }
     },
     {
+      "folder": "junbo-official-forms",
+      "install": {
+        "claude": "junbo-official-forms",
+        "agents": "junbo-official-forms"
+      }
+    },
+    {
       "folder": "junbo-reporting",
       "install": {
         "claude": "junbo-reporting",

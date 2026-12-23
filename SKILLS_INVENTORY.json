@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "shared_entries": 50,
+  "shared_entries": 51,
   "packages": [
     {
       "folder": "apple-style-trailer",
@@ -115,6 +115,15 @@
       "install": {
         "claude": "junbo-job-apply",
         "agents": "junbo-job-apply"
+      }
+    },
+    {
+      "folder": "junbo-official-forms",
+      "name": "junbo-official-forms",
+      "skill_md_sha256": "79893561993e4ed8181fa94138d97bd540b70a3f01d678632b4bbe3a176d7cf0",
+      "install": {
+        "claude": "junbo-official-forms",
+        "agents": "junbo-official-forms"
       }
     },
     {
