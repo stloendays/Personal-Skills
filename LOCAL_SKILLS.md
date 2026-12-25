@@ -1,6 +1,6 @@
 # 本机共用技能
 
-2026-12-23 更新。51 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 58 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
+2026-12-25 更新。50 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 57 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
 
 ## 本次合并
 
@@ -26,8 +26,7 @@
 | [figure-tweak](figure-tweak/SKILL.md) | agents, claude |
 | [junbo-author-profile](junbo-author-profile/SKILL.md) | agents, claude |
 | [junbo-cv-tailor](junbo-cv-tailor/SKILL.md) | 存档或项目专用 |
-| [junbo-job-apply](junbo-job-apply/SKILL.md) | agents, claude |
-| [junbo-official-forms](junbo-official-forms/SKILL.md) | agents, claude |
+| [junbo-applications](junbo-applications/SKILL.md) | agents, claude |
 | [junbo-reporting](junbo-reporting/SKILL.md) | agents, claude |
 | [junbo-research-gist](junbo-research-gist/SKILL.md) | 存档或项目专用 |
 | [junbo-scientific-writing](junbo-scientific-writing/SKILL.md) | agents, claude |

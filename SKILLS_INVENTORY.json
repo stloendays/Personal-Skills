@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "shared_entries": 51,
+  "shared_entries": 50,
   "packages": [
     {
       "folder": "apple-style-trailer",
@@ -109,21 +109,12 @@
       "install": {}
     },
     {
-      "folder": "junbo-job-apply",
-      "name": "junbo-job-apply",
-      "skill_md_sha256": "e4a6812ab1afdaa3b64f6a2168282a9c56a63f1f33af735e1d2fdeae67ee69d4",
+      "folder": "junbo-applications",
+      "name": "junbo-applications",
+      "skill_md_sha256": "e4ec76aa48e7ea00cc2173787c9cc275e4607077bb0bfa99c2460b0f7c24f78b",
       "install": {
-        "claude": "junbo-job-apply",
-        "agents": "junbo-job-apply"
-      }
-    },
-    {
-      "folder": "junbo-official-forms",
-      "name": "junbo-official-forms",
-      "skill_md_sha256": "79893561993e4ed8181fa94138d97bd540b70a3f01d678632b4bbe3a176d7cf0",
-      "install": {
-        "claude": "junbo-official-forms",
-        "agents": "junbo-official-forms"
+        "claude": "junbo-applications",
+        "agents": "junbo-applications"
       }
     },
     {

@@ -73,17 +73,10 @@
       }
     },
     {
-      "folder": "junbo-job-apply",
+      "folder": "junbo-applications",
       "install": {
-        "claude": "junbo-job-apply",
-        "agents": "junbo-job-apply"
-      }
-    },
-    {
-      "folder": "junbo-official-forms",
-      "install": {
-        "claude": "junbo-official-forms",
-        "agents": "junbo-official-forms"
+        "claude": "junbo-applications",
+        "agents": "junbo-applications"
       }
     },
     {

@@ -1,12 +1,11 @@
----
-name: junbo-job-apply
-description: Apply for an internship or job for Junbo Tong end to end — find and score the posting with jobsearch.py, have the agent choose or tailor the CV and write the cover letter, pick the files to upload, prepare the auto_register site config, hand the user one command that opens Chrome, clicks Apply, fills the account form and saved dropdown answers and uploads the chosen files, then archive and record the application once the user confirms submission. Use for 投实习, 投简历, 投递, 网申, 申请岗位, apply for this job, 帮我投一个, 注册招聘网站账号, 上传简历, 求职信附件, SuccessFactors / Workday / Moka / 北森 application forms.
----
+# Jobs and internships
 
-# Junbo job apply
+Read `../SKILL.md` first (data, authorizations, form loop, records). `50_CV数据库/README.md` is binding here; the PhD
+rules under `60_PhD申请数据库/` do not apply.
 
-The career vault is `D:\Database\Tony` (its `AGENTS.md` and `50_CV数据库/README.md` are binding). The pipeline joins
-four pieces that already exist; this skill says who does what and in which order.
+**Default route since 2026-11-06:** the agent fills the application in the user's signed-in Chrome and presses the final
+submit itself (user: "别走我的投递了，你自己填好点击发送"), using §4a. The 「自动投递」 launcher (§4, §5) is the second
+route, for a site that already has a config or when the user wants to run it.
 
 | Stage | Tool / rule | Who |
 |---|---|---|
@@ -15,9 +14,9 @@ four pieces that already exist; this skill says who does what and in which order
 | Cover letter | `50_CV数据库/01_规则/COVER_LETTER_DRAFTING_LOGIC.md` → spec JSON → `tools/build_cover_letter.py <spec.json>` | agent |
 | Release check | `tools/docx_release.py <docx> --pages 1 --keywords ... --preview NAME`, then look at the PNG in `90_预览/` | agent |
 | Choose uploads | rules below | agent |
-| Queue it | add an entry to `tools/auto_register/state/queue.yaml` | agent |
-| Account, form, uploads | desktop shortcut 「自动投递」 (`launcher.py`) → `register.py` | **user double-clicks it**; the script does the clicking |
-| Record | `confirm_submitted` step → `record.py`: archive + tracker `Applied` + version README | automatic once the success page is seen or the user types `y` |
+| Form, uploads, submit | formkit in the user's Chrome (§4a) | agent; the user signs in and creates accounts |
+| Second route | queue entry in `tools/auto_register/state/queue.yaml` → desktop shortcut 「自动投递」 (`launcher.py`) → `register.py` (§5) | user double-clicks; the script does the clicking |
+| Record | `record.py`: archive + tracker `Applied` + version README | automatic once the success page is seen (launcher), or the agent calls it after the receipt |
 
 ## 1. Pick the role
 
@@ -46,7 +45,7 @@ four pieces that already exist; this skill says who does what and in which order
   a 学历/学位证明 or 学信网 report slot takes `90_模板与附件/附件/学历学位证明/童俊博-学历学位证明材料.pdf` without asking.
 - State the chosen files and why in one line each in the hand-off message.
 
-## 4. Site config — `tools/auto_register/sites/<company>.yaml`
+## 4. Launcher route: site config — `tools/auto_register/sites/<company>.yaml`
 
 - First run `python known_accounts.py <company>` (registry `tools/auto_register/known_accounts.yaml`: company, ATS,
   login e-mail, row in the user's Chrome password export, profile-name problems, past applications). A company already
@@ -66,9 +65,9 @@ four pieces that already exist; this skill says who does what and in which order
 - `tests/test_sites.py` checks every config (actions known, files exist, job in the pool): run
   `.venv\Scripts\python -m pytest tests -q -p no:cacheprovider` after editing.
 
-## 4a. Filling the form yourself in the user's Chrome — formkit (2026-12-13)
+## 4a. Default route: fill and submit in the user's Chrome — formkit (2026-12-13)
 
-When the agent applies in the user's signed-in Chrome (Claude in Chrome, Codex), fill forms with
+In the user's signed-in Chrome (Claude in Chrome, Codex), fill forms with
 `tools/auto_register/formkit/` instead of screenshots and field-by-field typing. Its `README.md` is the procedure:
 
 - `.venv\Scripts\python.exe formkit/formkit.py loader` prints a ~700-byte expression for `javascript_tool`. It adds a
@@ -82,12 +81,17 @@ When the agent applies in the user's signed-in Chrome (Claude in Chrome, Codex),
   open shadow DOM and same-origin iframes; `formkit.py platforms` lists 19 platforms. For a cross-origin iframe,
   switch to that frame first.
 - The runtime never types into password, captcha or verification-code fields, never touches file inputs or
-  next/submit buttons, and ticks only privacy / 诚信承诺 consent boxes. Résumé uploads and the final click stay with the
-  agent's own tools under the rules above.
+  next/submit buttons, and ticks only privacy / 诚信承诺 consent boxes. Résumé uploads and the final click are done with
+  the agent's own browser tools.
 - Data: `formkit/applicant.yaml` (transcribed from the vault) plus local `answers.yaml`. When a vault fact changes,
   update `applicant.yaml` too. Run `tests` after editing (`tests/formkit/`, 76 tests with the rest).
+- Run `python known_accounts.py <company>` before signing in, so a company with an account never gets a second one.
+- After the receipt, call `record.record_application(app, files, url, login, how)` (`app`: company, role, job_id).
+- BOSS直聘: use the user's Chrome, never the built-in pane (its login check closes the pane). The user scans the QR code.
+  「立即沟通」 sends the default greeting at once; press 「发送」, since Enter does not send. At most 3 attachment
+  résumés, and they can be sent only after both sides have replied. Decline the 同步至在线简历 popup.
 
-## 5. Queue it and hand off — the user double-clicks 「自动投递」
+## 5. Launcher route: queue it, the user double-clicks 「自动投递」
 
 Append an entry to `tools/auto_register/state/queue.yaml` (`site`, `title`, `url`, `job`, `files`,
 `application: {company, role, job_id, location}`, `status: ready`), run `launcher.py --list` to check it shows, then
@@ -99,15 +103,14 @@ else the unified default password from `secret_store.py setup`, else asks once a
 {click: Apply}` submits by itself when every required field is filled and stops only when something is missing or a
 step fails. Configs for sites with an existing account use `sign_in` + `pause {only_if: <login-page text>}`.
 
-The user starts it, not the agent:
+The user starts the launcher, not the agent:
 
 - the pauses read the keyboard (the agent's shell has no interactive stdin);
-- creating accounts, entering passwords and pressing the final submit are the user's actions. The agent never runs
-  `register.py`/`launcher.py` against a real site, never writes a password into a file or command, and never clicks
-  a final submit. Reading a public job page headless to check that `click_apply` finds the button (without
+- the agent never runs `register.py`/`launcher.py` against a real site and never writes a password into a file or
+  command. Reading a public job page headless to check that `click_apply` finds the button (without
   clicking) is fine.
 
-## 6. After the run
+## 6. After a launcher run
 
 - Failures: read `tools/auto_register/state/accounts.json` (status, error) and the screenshot it names in
   `state/screenshots/`, fix the config, ask the user to double-click again.
@@ -139,7 +142,7 @@ Recruiters often reply by e-mail with a Chinese registration form (应聘人员�
 - **Values / personality tests**: answer them for the user (user, 2026-10-27) following the profile's
   「价值观 / 性格测评答题口径」: positive, honest about facts, rules-abiding, hard-working. Keep the scores in a
   script (example: `state/forms/科映未来/测评作答.py`) so totals are computed, not added by hand.
-- Replying to the recruiter with the forms is outward-facing: draft it and ask before sending.
+- Replying to the recruiter with the forms: draft it, send it once the user approves the draft.
 - **E-mail applications:** keep the letter in the version folder as `email.md` (leading `To:` / `Subject:` lines),
   dry-run `outlook.py compose --body-file email.md --attach CV.pdf`, check the screenshot, then add `--send` once the
   user says to send. Confirm in Sent Items, then archive `CV.pdf`, `email.md` and `SUBMISSION.md` under
