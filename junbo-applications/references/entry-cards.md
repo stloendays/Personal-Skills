@@ -61,9 +61,14 @@ submission is not complete until the user has passed it and the success page sho
 
 - Due within 14 days of moving; online only, free, processed within 5 working days (ICA page, updated 25 Nov 2026).
 - Site: https://eservices.ica.gov.sg/esvclandingpage/ecoa → *Apply for Change of Residential Address* → Singpass login.
-  The user logs in: QR code with the Singpass app, or password plus a face scan, which needs a camera.
-- ICA lists as documents: tenancy agreement, telecommunication or internet bill, utilities bill. None is in the vault as
-  of 2026-12-25; ask for the tenancy agreement at the start.
+  Open it in the user's Chrome from the start: the login ends in a face scan, and the built-in browser pane blocks the
+  camera. The user logs in.
+- Form (run on 2026-12-25): residential type → postal code → *Retrieve Address* fills block and street → floor → unit
+  (both dropdowns, so a missing unit means a wrong postal code); then mobile (optional) and email; then the declaration
+  checkbox and *Proceed*, which submits. No document upload and no move-in date were asked for.
+- In the email box click and type; ctrl+A typed a literal "a" there. Read the values back before *Proceed*.
+- Submitting is not the end: ICA posts a verification PIN to the new address within 5 working days, and the user must
+  log in again at the same site → *Verify Pin* to complete the change. Record this as an open item.
 - The current address is in the profile. After the change is accepted, tell the user which other records still hold the
   old one (NUS, bank, employer).
 
