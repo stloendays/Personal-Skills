@@ -59,7 +59,9 @@ to `applicant.yaml` when a form uses it, so it is asked only once.
 | Job applications in Chrome | Fill and press send: "你自己填好点击发送" | 2026-11-06 |
 | Chinese employers | Fill every section, all published papers | 2026-10-31 |
 | Health and yellow-fever questions on entry cards | No symptoms; not visited | 2026-12-23 |
-| Undergraduate grade or GPA in any form | The user gives the figure | 2026-10-06 |
+| Undergraduate honours class in any form | 2:1, i.e. 2nd Class Upper Honours / 二等一; not shown on CVs | 2026-12-26 |
+| "Do you intend to further your studies?" | Yes | 2026-12-26 |
+| Undergraduate average, GPA or rank in any form | The user gives the figure | 2026-10-06 |
 
 E-mails to a person (HR, recruiter, professor) are drafted first and sent once the user approves that draft.
 

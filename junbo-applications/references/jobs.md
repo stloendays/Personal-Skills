@@ -73,10 +73,11 @@ In the user's signed-in Chrome (Claude in Chrome, Codex), fill forms with
 - `.venv\Scripts\python.exe formkit/formkit.py loader` prints a ~700-byte expression for `javascript_tool`. It adds a
   hidden file input labelled **formkit loader**. Upload `state\formkit\boot.js` to it with the file-upload tool, then
   run `await window.__fkLoaded` and `await __fk.autofill()`. Reload after every full-page navigation.
-- If `__fkLoaded` returns `csp`, or no upload tool is available, paste the output of `formkit.py boot` (~46 KB) once.
+- If `__fkLoaded` returns `csp`, or no upload tool is available, paste the output of `formkit.py boot` (~50 KB) once.
 - The report lists `filled / unresolved / failed / skipped`. Settle each unresolved row with
-  `__fk.set(id, value)`. GPA, rank and scores come from the user. `__fk.addRepeat("教育经历")` adds repeat sections.
-  Check `__fk.missing()`, then save hand-confirmed answers with `formkit.py learn '<json of __fk.learned()>'`.
+  `__fk.set(id, value)`. GPA, rank and scores come from the user; the honours class (2:1) is filled. `__fk.addRepeat("教育经历")` adds repeat sections.
+  `autofill({keep:true})` fills only empty fields, `autofill({dryRun:true})` previews, `autofill({skip:'<label regex>'})`
+  passes over matching fields. Check `__fk.missing()`, then save hand-confirmed answers with `formkit.py learn '<json of __fk.learned()>'`.
 - Supported widgets: native, React, Element / Ant / iView / Arco / TDesign, SuccessFactors, Workday, Oracle JET,
   open shadow DOM and same-origin iframes; `formkit.py platforms` lists 19 platforms. For a cross-origin iframe,
   switch to that frame first.
@@ -84,12 +85,41 @@ In the user's signed-in Chrome (Claude in Chrome, Codex), fill forms with
   next/submit buttons, and ticks only privacy / 诚信承诺 consent boxes. Résumé uploads and the final click are done with
   the agent's own browser tools.
 - Data: `formkit/applicant.yaml` (transcribed from the vault) plus local `answers.yaml`. When a vault fact changes,
-  update `applicant.yaml` too. Run `tests` after editing (`tests/formkit/`, 76 tests with the rest).
+  update `applicant.yaml` too. Run `tests` after editing (`tests/formkit/`, 80 tests with the rest).
 - Run `python known_accounts.py <company>` before signing in, so a company with an account never gets a second one.
 - After the receipt, call `record.record_application(app, files, url, login, how)` (`app`: company, role, job_id).
 - BOSS直聘: use the user's Chrome, never the built-in pane (its login check closes the pane). The user scans the QR code.
   「立即沟通」 sends the default greeting at once; press 「发送」, since Enter does not send. At most 3 attachment
   résumés, and they can be sent only after both sides have replied. Decline the 同步至在线简历 popup.
+
+## 4b. SuccessFactors candidate forms and Singapore research posts (A*STAR 563, 2026-12-26)
+
+Order that works:
+
+1. Open the job page and click **Apply now**; the apply URL alone goes to the home page.
+2. Upload the CV first. The site parses it, clears the other sections and makes a Work Experience row of every project.
+3. Delete the project rows. Keep the internships.
+4. Load formkit and run `autofill()`. About 100 fields take 3 s. Work rows are matched by company name, whatever their
+   order; honours class, citizenship type, salutation, pass type, study and work rows are covered.
+5. **Save**. The page rebuilds every control, so load formkit again before `missing()` or further changes.
+6. Settle the job-specific fields by hand: attachment dates, institute, supervisor, research interests, funding.
+7. Click **Apply** when nothing required is missing, and read the success page.
+
+If a control has to be driven without formkit: its lists show the first 100 options and search only on key events
+(`keydown`/`keyup` after the value is set); radios are `span[role=radio]` named through `aria-labelledby`; the date input
+sits two shadow roots inside `ui5-date-picker-*` and takes `DD/MM/YYYY` with `input` + `change`.
+
+Research attachments (A*STAR and similar) ask for more than an internship form does:
+
+| Field | How to answer |
+|---|---|
+| Institute, first and second choice | Match to the topic: ISCE² for catalysis, IMRE for materials, IHPC for computation |
+| Preferred supervisor | One or two names, each checked on the institute's own page for current post and topic |
+| Research interests | One paragraph: present project, method, the group's platform it fits |
+| Preferred period | Inside the vacation; A*STAR asks for at least 2 months |
+| Part of school requirements | No, unless the user says otherwise |
+| External funding, scholarship, stipend | Not in the vault: ask the user |
+| Transcript | Optional upload at A*STAR; submit without it when the user has none |
 
 ## 5. Launcher route: queue it, the user double-clicks 「自动投递」
 
