@@ -118,7 +118,7 @@ Research attachments (A*STAR and similar) ask for more than an internship form d
 | Research interests | One paragraph: present project, method, the group's platform it fits |
 | Preferred period | Inside the vacation; A*STAR asks for at least 2 months |
 | Part of school requirements | No, unless the user says otherwise |
-| External funding, scholarship, stipend | Not in the vault: ask the user |
+| External funding, scholarship, stipend | None (user, 2026-12-26) |
 | Transcript | Optional upload at A*STAR; submit without it when the user has none |
 
 ## 5. Launcher route: queue it, the user double-clicks 「自动投递」
