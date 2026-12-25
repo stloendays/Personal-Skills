@@ -185,6 +185,7 @@ For any Chinese company (online form such as 北森 / Moka, or an e-mailed 登�
 | Symptom | Cause / fix |
 |---|---|
 | SuccessFactors `/talentcommunity/apply/<id>` opened directly lands on `/search` | The flow must start from the job page: keep `click_apply` as the first step |
+| SuccessFactors form is empty again after the CV upload (A*STAR, career44) | The upload parses the CV, clears the other sections and turns each project into a Work Experience row. Upload the CV first, remove the project rows, then fill; element numbers change after upload and after Save |
 | "Disability is required" or another dropdown left empty | Not in `answers.yaml` yet: the user picks it at the `remember` pause; it is saved for next time |
 | Gmail login password rejected by IMAP | Gmail needs a 16-character app password (`secret_store.py set-mail`); sites without e-mail codes do not need it |
 | New-tab Apply links do nothing in a test page | Chrome blocks `target=_blank` from `about:blank`; serve test pages over http (route or local server) |
