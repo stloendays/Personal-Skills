@@ -1,6 +1,6 @@
 ---
 name: junbo-applications
-description: "Every application and official form Junbo Tong has to submit, in one skill: jobs and internships (find and score a posting, tailor the CV and cover letter, fill the form in Chrome, submit, record), study-abroad and PhD applications (套磁, academic CV, SOP / research statement, referees, programme portals, scholarships), entry cards (Singapore SGAC, Malaysia MDAC, health declarations) and company onboarding paperwork. Shares one data source, one set of standing answers and one form-filling loop. Use for 投实习, 投简历, 投递, 网申, 申请岗位, 帮我投一个, 应聘人员登记表, 求职信附件, SuccessFactors / Workday / Moka / 北森; 留学申请, 申请博士, PhD 申请, 申请学校, 申请硕士, 交换, 奖学金申请, 套磁, 联系导师, 推荐信, 推荐人, 个人陈述, SOP, 研究计划, 网申系统, graduate application; 入境卡, 入境申报, 健康申报, 回新加坡, 去马来西亚, 去新山, SGAC, MDAC; 入职, 入职表, 入职材料, 员工登记, onboarding form."
+description: "Every application and official form Junbo Tong has to submit, in one skill: jobs and internships (find and score a posting, tailor the CV and cover letter, fill the form in Chrome, submit, record), study-abroad and PhD applications (套磁, academic CV, SOP / research statement, referees, programme portals, scholarships), entry cards (Singapore SGAC, Malaysia MDAC, health declarations) and company onboarding paperwork. Shares one data source, one set of standing answers and one form-filling loop. Use for 投实习, 投简历, 投递, 网申, 申请岗位, 帮我投一个, 应聘人员登记表, 求职信附件, SuccessFactors / Workday / Moka / 北森; 留学申请, 申请博士, PhD 申请, 申请学校, 申请硕士, 交换, 奖学金申请, 套磁, 联系导师, 推荐信, 推荐人, 个人陈述, SOP, 研究计划, 网申系统, graduate application; 入境卡, 入境申报, 健康申报, 回新加坡, ICA 改地址, 更改住址, change of address, 去马来西亚, 去新山, SGAC, MDAC; 入职, 入职表, 入职材料, 员工登记, onboarding form."
 ---
 
 # Applications and official forms
@@ -15,7 +15,7 @@ Read this file, then only the reference for the task.
 |---|---|---|
 | Job, internship, 应聘人员登记表 | [references/jobs.md](references/jobs.md) | `50_CV数据库/README.md`, `junbo-cv-tailor` |
 | PhD, master's, exchange, scholarship, 套磁 | [references/study.md](references/study.md) | `60_PhD申请数据库/README.md` and its standards |
-| Singapore or Malaysia entry card, health declaration | [references/entry-cards.md](references/entry-cards.md) | official site |
+| Singapore or Malaysia entry card, health declaration, ICA change of address | [references/entry-cards.md](references/entry-cards.md) | official site |
 | Company onboarding after an offer | [references/onboarding.md](references/onboarding.md) | profile section 入职表补充资料 |
 
 Jobs and study share facts and the form loop below. Their **writing** stays separate, as
@@ -25,11 +25,18 @@ version in each system.
 
 ## 2. Data
 
-Vault: `D:\Database\Tony`.
+The vault is the user's private GitHub CV repository `stloendays/Database` (branch `main`); `D:\Database\Tony` is its local
+clone, and all paths below are relative to the repository root.
+
+- On this laptop: `git fetch`, then fast-forward when the clone is behind, before reading personal facts. If local edits
+  block it, compare both versions of the file and use the newer fact.
+- Without the clone (cloud session, another machine, ChatGPT or Claude on the web): read the same paths through the
+  GitHub connector or `gh api repos/stloendays/Database/contents/<path>`.
+- After writing a new fact back, commit only the files of this task and push, so the GitHub copy stays the current one.
 
 | Need | Source |
 |---|---|
-| Identity, contacts, ID numbers, family, addresses, bank card, standing answers | `50_CV数据库/PERSONAL_PROFILE.md` (the only store of actual values; this skill holds none) |
+| Identity, contacts, current Singapore address, ID numbers, family, addresses, bank card, standing answers | `50_CV数据库/PERSONAL_PROFILE.md` (the only store of actual values; this skill holds none) |
 | Official education dates and certificate numbers | `90_模板与附件/附件/学历学位证明/README.md` |
 | Published papers, author order, DOI | `50_CV数据库/01_规则/中国公司网申填写指南.md` §4 |
 | Courses | `20_能力地图/Master Coursework Inventory.md` |

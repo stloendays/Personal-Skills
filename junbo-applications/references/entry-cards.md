@@ -1,4 +1,4 @@
-# Entry cards and health declarations
+# Entry cards, health declarations and ICA change of address
 
 Read `../SKILL.md` first. Both cards are free on the official sites below; paid look-alike sites exist, so never start
 from a search advertisement. For a trip, normally only the arrival date, transport and accommodation have to be asked.
@@ -56,5 +56,15 @@ submission is not complete until the user has passed it and the success page sho
 - Ask once, together: passport number and expiry (not in the vault as of 2026-12-23), both dates, transport number,
   accommodation name and address. Record the passport details in the profile once given.
 - This form has not been submitted for the user yet. After the first run, correct this section from what the site did.
+
+## 4. ICA: change of residential address (Student's Pass)
+
+- Due within 14 days of moving; online only, free, processed within 5 working days (ICA page, updated 25 Nov 2026).
+- Site: https://eservices.ica.gov.sg/esvclandingpage/ecoa → *Apply for Change of Residential Address* → Singpass login.
+  The user logs in: QR code with the Singpass app, or password plus a face scan, which needs a camera.
+- ICA lists as documents: tenancy agreement, telecommunication or internet bill, utilities bill. None is in the vault as
+  of 2026-12-25; ask for the tenancy agreement at the start.
+- The current address is in the profile. After the change is accepted, tell the user which other records still hold the
+  old one (NUS, bank, employer).
 
 Other countries: find the immigration authority's own site, read the fields, then add a section here after the first run.
