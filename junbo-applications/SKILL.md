@@ -1,6 +1,6 @@
 ---
 name: junbo-applications
-description: "Every application and official form Junbo Tong has to submit, in one skill: jobs and internships (find and score a posting, tailor the CV and cover letter, fill the form in Chrome, submit, record), study-abroad and PhD applications (套磁, academic CV, SOP / research statement, referees, programme portals, scholarships), entry cards (Singapore SGAC, Malaysia MDAC, health declarations) and company onboarding paperwork. Shares one data source, one set of standing answers and one form-filling loop. Use for 投实习, 投简历, 投递, 网申, 申请岗位, 帮我投一个, 应聘人员登记表, 求职信附件, SuccessFactors / Workday / Moka / 北森; 留学申请, 申请博士, PhD 申请, 申请学校, 申请硕士, 交换, 奖学金申请, 套磁, 联系导师, 推荐信, 推荐人, 个人陈述, SOP, 研究计划, 网申系统, graduate application; 入境卡, 入境申报, 健康申报, 回新加坡, ICA 改地址, 更改住址, change of address, 去马来西亚, 去新山, SGAC, MDAC; 入职, 入职表, 入职材料, 员工登记, onboarding form."
+description: "Every application and official form Junbo Tong has to submit, in one skill: jobs and internships (find and score a posting, tailor the CV and cover letter, fill the form in Chrome, submit, record), study-abroad and PhD applications (套磁, academic CV, SOP / research statement, referees, programme portals, scholarships), entry cards (Singapore SGAC, Malaysia MDAC, health declarations), visas (Schengen / Europe, UK and others), company onboarding paperwork, and campus or everyday official forms (internship approval, pass renewal, conference registration, grants, reimbursement, address changes). Shares one data source, one set of standing answers and one form-filling loop. Use for 投实习, 投简历, 投递, 网申, 申请岗位, 帮我投一个, 应聘人员登记表, 求职信附件, SuccessFactors / Workday / Moka / 北森; 留学申请, 申请博士, PhD 申请, 申请学校, 申请硕士, 交换, 奖学金申请, 套磁, 联系导师, 推荐信, 推荐人, 个人陈述, SOP, 研究计划, 网申系统, graduate application; 入境卡, 入境申报, 健康申报, 回新加坡, ICA 改地址, 更改住址, change of address, 去马来西亚, 去新山, SGAC, MDAC; 入职, 入职表, 入职材料, 员工登记, onboarding form; 申根签证, 欧洲签证, 英国签证, 办签证, 签证材料, 行程单, visa application, Schengen; 国企暑期实习, 国聘, 会议注册, 差旅资助, 报销, 学生准证续签, 实习审批, 在读证明, 学历认证."
 ---
 
 # Applications and official forms
@@ -16,7 +16,9 @@ Read this file, then only the reference for the task.
 | Job, internship, 应聘人员登记表 | [references/jobs.md](references/jobs.md) | `50_CV数据库/README.md`, `junbo-cv-tailor` |
 | PhD, master's, exchange, scholarship, 套磁 | [references/study.md](references/study.md) | `60_PhD申请数据库/README.md` and its standards |
 | Singapore or Malaysia entry card, health declaration, ICA change of address | [references/entry-cards.md](references/entry-cards.md) | official site |
+| Schengen or other visa | [references/visas.md](references/visas.md) | the consulate's own checklist |
 | Company onboarding after an offer | [references/onboarding.md](references/onboarding.md) | profile section 入职表补充资料 |
+| Internship approval, pass renewal, conference, grant, reimbursement, address change, tenancy, certificates | [references/everyday.md](references/everyday.md) | the organisation's own page |
 
 Jobs and study share facts and the form loop below. Their **writing** stays separate, as
 `60_PhD申请数据库/00_申请总则/SEPARATION_POLICY.md` requires: the CV, letters, project selection and layout of one route
@@ -90,6 +92,7 @@ continue with other work meanwhile.
 | Study | `60_PhD申请数据库/50_申请记录/APPLICATION_TRACKER.md` + `<School>_<Programme>_<Intake>/` with the exact files sent |
 | Onboarding | the application's `SUBMISSION.md` and `PROJECT_STATE.md` |
 | Entry cards | nothing beyond the chat, unless something is left open |
+| Visas | `90_模板与附件/签证/<Country>_<YYYY-MM>/`; validity dates in `PERSONAL_PROFILE.md` |
 
 Mark a row `Applied` only after a success page, a receipt mail or the user's word. Submitted files are never overwritten.
 

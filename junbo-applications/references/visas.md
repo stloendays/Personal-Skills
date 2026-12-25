@@ -1,0 +1,86 @@
+# Visas
+
+Added 2026-12-25 for European (Schengen) visas, with a short table for other countries. Rules below were read on the
+official pages that day; none of these applications has been run yet. Re-read the official page of the destination first,
+then update this file with the flow as run, as `entry-cards.md` §4 does.
+
+## 1. Facts to settle first
+
+Take them from the user's message or the vault, and ask for the missing ones in one message.
+
+| Fact | Why it decides the application |
+|---|---|
+| Cities, nights per country, first entry, exact dates | Decides which country handles it, and the insurance dates |
+| Purpose: tourism, conference, academic visit, internship | Decides the checklist and the supporting letter |
+| Where he applies: Singapore (Student's Pass) or China | The consulate serves people who live in its district |
+| Passport number, issue and expiry dates | Not in the vault yet; write them to `PERSONAL_PROFILE.md` once given |
+| Student's Pass expiry date | Shows legal residence and the return after the trip |
+| Earlier Schengen visas and fingerprints | Fingerprints from the last 59 months can be reused |
+| Who pays: himself, supervisor's grant, NUS, host | Decides the proof of funds |
+
+## 2. Schengen short stay (up to 90 days in any 180)
+
+He travels on a Chinese passport, so he needs a visa, not ETIAS (ETIAS is for visa-exempt travellers).
+
+| Rule | Value | Source |
+|---|---|---|
+| Country to apply to | The main destination; with equal stays, the first entry | visa code |
+| Earliest / latest application | 6 months / 15 days before the trip | [European Commission](https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en) |
+| Decision | Normally 15 days, up to 45 | same |
+| Fee | EUR 90 for an adult, plus the visa centre's service fee | same |
+| Passport | Valid at least 3 months after leaving Schengen, two blank pages, issued within 10 years | same; [Spain, Singapore](https://www.exteriores.gob.es/Embajadas/singapur/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx) |
+| Insurance | At least EUR 30,000, all Schengen states, whole stay, repatriation included | same |
+| Residence | Proof that he lives in the consular district | same |
+
+Plan to submit 6 to 10 weeks before departure: appointments fill first, and 45 days is the possible maximum.
+
+**Where in Singapore:** Netherlands: VFS Global, with the form completed online so it carries its own code
+([NetherlandsWorldwide](https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-singapore)).
+Spain: BLS (`singapore.blsspainvisa.com`). For any other country open the embassy's own page and follow its link to the
+centre; do not trust a search result, since agents imitate these sites.
+
+**Document pack.** Collect in `90_模板与附件/签证/<Country>_<YYYY-MM>/`:
+
+1. The country's own checklist for the purpose, downloaded from the visa centre.
+2. Application form, filled from the vault; print and leave the signature to the user.
+3. Passport, copy of the data page and of earlier visas.
+4. Photo to ICAO standard, recent, light background. Check the size on the checklist before reusing the ID photo.
+5. Student's Pass, copy of both sides or the digital pass.
+6. NUS enrolment letter; for travel in term, the supervisor's leave approval.
+7. Itinerary by day, return flight reservation, accommodation for every night.
+8. Bank statements for the period on the checklist, plus the scholarship or stipend letter.
+9. Insurance certificate with his name, dates, area and amount.
+10. Conference: invitation or registration receipt, acceptance letter, programme. Visit: signed host invitation.
+11. Cover letter, one page: purpose, dates, route, who pays, and the return to NUS until December 2027.
+
+The itinerary, flights, hotels, insurance and letters must show the same dates. Check them against each other before the
+appointment. Reserve only what can be cancelled free of charge; buying anything is the user's decision.
+
+**Split of work.** Agent: country and centre, form, itinerary, cover letter, letter requests to NUS or the host (drafts),
+consistency check, appointment slots found. User: visa-centre account and password, payment, signature, fingerprints and
+photo at the centre.
+
+**After the decision:** read the sticker: name, passport number, valid from/until, duration of stay, number of entries.
+Record the validity dates in `PERSONAL_PROFILE.md`.
+
+**Longer than 90 days** (exchange, long internship, PhD): a national visa (type D) from that country, started at least
+3 months ahead. It follows the admission or contract, so begin from [study.md](study.md) or [jobs.md](jobs.md).
+
+## 3. Other destinations
+
+| Destination | Start from | Known on 2026-12-25 |
+|---|---|---|
+| United Kingdom | <https://www.gov.uk/standard-visitor/apply-standard-visitor-visa> | Not Schengen. Apply online at most 3 months before travel, then biometrics; usually decided within 3 weeks |
+| Ireland | Irish immigration service | Not Schengen; separate visa |
+| United States, Japan, Korea, Australia, Canada | The embassy page for applicants living in Singapore | Read the current rules first; same document pack as section 2 |
+| Malaysia | [entry-cards.md](entry-cards.md) §3 | Arrival card |
+| Mainland China | none | Citizen |
+
+## 4. Pitfalls
+
+| Symptom | Cause / fix |
+|---|---|
+| No appointment before the trip | Check early morning releases and the other countries on the route only if one of them is truly the main destination |
+| Form and passport disagree on the name | Copy the passport line: surname `TONG`, given name `JUNBO` |
+| Student's Pass ends soon after the trip | Renew it first, or attach the renewal receipt |
+| Trip also passes London or Dublin | A Schengen visa does not cover it: add the separate visa or change the route |

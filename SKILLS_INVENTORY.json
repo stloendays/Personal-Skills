@@ -111,7 +111,7 @@
     {
       "folder": "junbo-applications",
       "name": "junbo-applications",
-      "skill_md_sha256": "7028215d685ac845e70f0dfae8e196654a2ebce8e7a0a2458a2b856cdf3996ed",
+      "skill_md_sha256": "c6d770690f2af5c4f857641dba008ad8ced028b94d01a787a89039d154837b9c",
       "install": {
         "claude": "junbo-applications",
         "agents": "junbo-applications"

@@ -163,6 +163,23 @@ For any Chinese company (online form such as 北森 / Moka, or an e-mailed 登�
 - Before the user submits, check the form section by section against the guide and list any field still empty. Write
   back anything the user filled by hand.
 
+## 9. State-owned enterprises: summer internships
+
+- **Start date first** (user, 2026-12-25: "看看5月份开始的，目前的有点早"). For a summer request, apply only to posts that
+  start around May to July. A post without a start date is normally an immediate start: list it, do not apply.
+- **Cohort.** MSc ends December 2027, so summer 2027 programmes for 2028届 are the target. Some define the cohort by
+  calendar year, which would make him 2027届: read the definition in each notice.
+- **Season.** No programme for summer 2027 was open on 2026-12-25. Last cycle they opened from mid-March and closed between
+  late May and August; the starts were June or July, not May. Dates per company:
+  `50_CV数据库/20_申请记录/CHINA_SUMMER_INTERNSHIP_2027.md`.
+- **CV.** Start from the nearest direction in `50_CV数据库/10_简历版本/Templates_CN/` and change the subtitle,
+  availability and one skill line with its `build.py` options.
+
+| Platform | How to list posts as data |
+|---|---|
+| 国聘 | `POST https://gp-api.iguopin.com/api/jobs/v1/list`, JSON `{"page":1,"page_size":50,"nature":["11bTac9"],"keyword":"材料"}` (`nature` must be a list; `11bTac9` = 实习), headers `Device: pc`, `Version: 5.0.0`, `Subsite: iguopin`, Origin and Referer `https://www.iguopin.com`. Page: `https://www.iguopin.com/job/detail?id=<job_id>`. Eight threads read all internships in about 10 s |
+| 中化 | `POST https://sinochem.hotjob.cn/wecruit/positionInfo/listPosition/SU610b91ee0dcad4106ff11c21?iSaJAx=isAjax&request_locale=zh_CN`, form `isFrompb=true&recruitType=12&pageSize=15&currentPage=1` (12 = internship); at most 2 applications per project |
+
 ## Pitfalls
 
 | Symptom | Cause / fix |
