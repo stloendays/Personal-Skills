@@ -2,6 +2,8 @@
 
 Run every gate before calling a CV final. If any gate fails, revise before delivery.
 
+Start with `python scripts/check_cv.py <CV.docx>`. It checks the mechanical rules below: banned words and skills, first person, GPA, module codes, header links and location, font floor, company internships, language line and repeated opening verbs. The evidence, JD, overlap and 10-second gates still need reading.
+
 ## Evidence gate
 - Trace every date, metric, method, instrument, software package, publication status, and result to current evidence.
 - Keep code-backed, document-backed, user-confirmed, and user-confirmed-project distinct internally.
@@ -25,6 +27,7 @@ Run every gate before calling a CV final. If any gate fails, revise before deliv
 - Widely recognized, unambiguous abbreviations in the target field may appear directly when the intended reader will understand them.
 - Expand uncommon, ambiguous, internal, role-specific or cross-domain acronyms at first visible use as Full Term (ABC); use the acronym thereafter.
 - When audience familiarity is uncertain, expand once. Remove duplicate expansions and apply the same decision consistently across the document.
+
 ## Education gate
 - NUS is current/active, not incoming.
 - UNNC shows no average/GPA line (release-blocking if present).

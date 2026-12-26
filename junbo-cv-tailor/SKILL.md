@@ -14,7 +14,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Prefer the employer careers page. Use LinkedIn or other current sources only as supporting evidence.
    - Extract: role, domain, must-have skills, preferred skills, deliverables, seniority, location, internship duration/availability, and repeated keywords.
    - If the user provides only a broad direction, infer the most likely role family from context and say what positioning you are using.
-   - For an existing job family, start with the reusable content template in `50_CV数据库/05_岗位母版/README.md` and apply `COMPANY-PATCH.md`: map the official JD's hard gates, select three evidence signals, and change positioning, ordering, and one or two bullets as needed. Reuse layout and current facts, never substitute a company name for actual tailoring. Use the current evidence and release gate; preserve previously submitted CVs.
+   - For an existing job family, start with the reusable content template in `50_CV数据库/05_岗位母版/README.md` and apply `COMPANY-PATCH.md`: map the official JD's hard gates, select three evidence signals, and change positioning, ordering, and one or two bullets as needed. For Chinese roles, `50_CV数据库/10_简历版本/Templates_CN/README.md` holds a one-page version of each of the nine templates; `05_岗位母版/CV-Match/` picks the closest one from a pasted JD. Reuse layout and current facts, never substitute a company name for actual tailoring. Use the current evidence and release gate; preserve previously submitted CVs.
 
 2. **Retrieve canonical personal evidence.**
    - Prefer the connected GitHub repository `stloendays/Database` as the source of truth.
@@ -109,7 +109,7 @@ Build a truthful, one-page, role-specific CV from Junbo's evidence database. Opt
    - Follow `references/cv-rules.md` for the exact personal rules.
 
 10. **Create and verify artifacts when requested.**
-   - Start from the newest rules-compliant `build.py` listed in `50_CV数据库/10_简历版本/README.md` (currently `PG_Regulatory_Intern_2026-12`); name outputs `CV.docx` / `CV.pdf`; run `50_CV数据库/tools/docx_release.py` for the page, orphan and keyword checks, then `50_CV数据库/tools/version_index.py` to refresh the index.
+   - Start from the newest rules-compliant `build.py` listed in `50_CV数据库/10_简历版本/README.md` (currently `PG_Regulatory_Intern_2026-12`); name outputs `CV.docx` / `CV.pdf`; run `50_CV数据库/tools/docx_release.py` for the page, orphan, keyword and written-rule checks (`scripts/check_cv.py`; every `FAIL` is release-blocking unless the user waived that rule for this application), then `50_CV数据库/tools/version_index.py` to refresh the index.
    - For DOCX creation/editing, invoke the document skill and follow its rendering/QA workflow.
    - For PDF creation/editing, invoke the PDF skill and visually inspect the rendered page.
    - Run the full release gate in `references/release-gate.md` before presenting an artifact as final.

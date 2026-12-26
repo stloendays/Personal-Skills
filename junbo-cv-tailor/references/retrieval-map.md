@@ -34,6 +34,8 @@ Repository: `stloendays/Database`
 
 ## Core evidence files
 
+This list is a shortcut, not the full candidate set. `50_CV数据库/05_岗位母版/EVIDENCE-COVERAGE.md` maps every evidence record to its role template; screen it before narrowing.
+
 ### Education / laboratory
 
 - `10_经历项目/01_课程与教育/National University of Singapore MSc Research Chemistry.md`
@@ -52,8 +54,8 @@ Repository: `stloendays/Database`
 
 ### Semiconductor / process / materials
 
-- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — polymer manufacturing, laboratory process development, pilot-scale validation, product/process scale-up, industrial manufacturing introduction, high-performance coatings stability monitoring with Minitab across 40 production batches (100 samples), Cpk 0.75→1.25 (+66.7%), defect rate 9%→4% (55.6% relative reduction), PCG DT analytics, PI Vision, alarm/interlock management and P&ID updates; Process Optimization department, confirmed ABB/Emerson DCS use and PHA support scope (specific review/deliverables pending)
-- `10_经历项目/05_实习与工作/Assistant Process Engineer - Shanghai Lianfeng Gas.md` or the current renamed process-internship record — process simulation, balances and reaction-furnace CFD
+- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — TPU grade scale-up through pilot batches, coatings stability and capability in Minitab, downtime analytics in Power BI, HAZOP and alarm rationalisation, P&ID walkdown, PI Vision monitoring, extrusion emissions work. Take current numbers from the record.
+- `10_经历项目/05_实习与工作/Assistant Process Engineer - Shanghai Lianfeng Gas.md` — Aspen Plus flowsheet, balances, rotary-kiln CFD and the field-validated fuel saving
 - `10_经历项目/05_实习与工作/Materials Informatics and Workflow Automation Intern - Ningbo Yinjun Technology.md`
 - `10_经历项目/02_项目与科研/Hydrogen Production Plant Design.md` — Aspen Plus, AutoCAD PFD/P&ID, ATR + CCS plant design, utilities and engineering drawings.
 - `10_经历项目/02_项目与科研/Hydrogen Purification via Pressure Swing Adsorption - PSA.md`
@@ -106,12 +108,12 @@ Prioritize:
 
 Prioritize by role emphasis:
 1. **Process Development / Pilot / Manufacturing Scale-up:** Lubrizol Process Engineering Internship — completed pilot-scale validation, product/process scale-up and industrial manufacturing introduction, supported by product-quality analysis.
-2. **Process Improvement / Statistical Quality:** Lubrizol — Minitab-based high-performance coatings stability analysis across 40 production batches (100 samples); Cpk 0.75→1.25 (+0.50; +66.7%) and defect rate 9%→4% (−5 percentage points; 55.6% relative reduction), alongside Cpk/Ppk analysis.
-3. **Process Digitalization / Process Safety / Manufacturing Optimization:** Lubrizol — PI Vision process monitoring, Power BI-based DT analytics, batch-to-quality data integration, alarm/interlock management, P&ID updates and polymer-process optimization. For PHA / process-safety JDs, retrieve the new PHA module in the internship record; use role scope and evidence status to tailor hazard identification, safeguard review and action tracking.
-3. **Industrial Process Engineering / Simulation:** Shanghai Lianfeng Gas Internship — HF production process analysis, Aspen Plus, material/energy balances and ANSYS Fluent reaction-furnace CFD.
-4. **Process Design / Plant Engineering:** Hydrogen Production Plant Design; use PSA, TEA and LCA as linked capstone submodules according to JD.
-5. **Process Control / Equipment Performance:** Heat-exchanger dynamics and cascade control.
-6. **Flowsheet / Thermodynamics / Unit Operations:** Aspen Plus / ANSYS Fluent / HYSYS and process-design evidence.
+2. **Process Improvement / Statistical Quality:** Lubrizol — Minitab stability analysis of high-performance coatings batches, Cpk/Ppk and defect-rate improvement.
+3. **Process Digitalization / Process Safety / Manufacturing Optimization:** Lubrizol — PI Vision process monitoring, Power BI-based DT analytics, batch-to-quality data integration, alarm/interlock management, P&ID updates and polymer-process optimization. For PHA / process-safety JDs, use the HAZOP and alarm-rationalisation results in the internship record; for environmental JDs, use the extrusion emissions work.
+4. **Industrial Process Engineering / Simulation:** Shanghai Lianfeng Gas Internship — HF production process analysis, Aspen Plus, material/energy balances and ANSYS Fluent reaction-furnace CFD.
+5. **Process Design / Plant Engineering:** Hydrogen Production Plant Design; use PSA, TEA and LCA as linked capstone submodules according to JD.
+6. **Process Control / Equipment Performance:** Heat-exchanger dynamics and cascade control.
+7. **Flowsheet / Thermodynamics / Unit Operations:** Aspen Plus / ANSYS Fluent / HYSYS and process-design evidence.
 
 ### AI Search / LLM / Agent
 
@@ -131,9 +133,8 @@ Prioritize:
 3. Superpower for cross-surface MCP tool execution and agent runtime integration
 4. Monitor Hub for persistent research-job state and control-plane engineering
 5. Tony Desktop Client for C++20/Qt 6 desktop application engineering, CMake and Qt WebSockets
-6. Tony Edge LLM Gateway for FastAPI/WebSocket runtime integration
-7. Tony CI/CD and Linux Service Deployment for Linux/systemd operations and GitHub Actions automation
-8. Catalyst Agent for catalyst-to-process/economic decision modeling
+6. Tony CI/CD and Linux Service Deployment for Linux/systemd operations and GitHub Actions automation
+7. Catalyst Agent for catalyst-to-process/economic decision modeling
 
 ### AI for Science / Scientific ML
 
@@ -143,7 +144,7 @@ Prioritize:
 3. ML-enabled high-throughput bimetallic catalyst screening
 4. Catalyst Agent / Catalyst Longevity / Automated Bayesian Optimization according to JD emphasis
 5. Catalyst Modeling Harness when the JD emphasizes scientific-agent infrastructure, deterministic verification and reproducibility
-5. Materials Informatics internship or Hybrid Kinetics as complementary evidence
+6. Materials Informatics internship or Hybrid Kinetics as complementary evidence
 
 ### Water / Environmental / Utilities
 

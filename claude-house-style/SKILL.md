@@ -84,7 +84,7 @@ Apply when giving Junbo copy/paste commands or writing Windows PowerShell, Git, 
 ## 4. Taste: one visual system, hierarchy, the conclusion drawn
 
 The same principles run through figures, slides, documents and pages. Domain details: `figure-studio` (and its
-`references/review-checklist.md`), `windows-office-toolchain`, `code-video-studio`.
+[review checklist](../figure-studio/references/review-checklist.md)), `windows-office-toolchain`, `code-video-studio`.
 
 - **One system per deliverable.** Use the project's registered palette, fonts and sizes; never invent a new palette
   or apply a global "make everything 8 pt / 1 pt" pass. Hierarchy must survive export: panel letter > title > axis

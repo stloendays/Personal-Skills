@@ -5,7 +5,7 @@
     {
       "folder": "apple-style-trailer",
       "name": "apple-style-trailer",
-      "skill_md_sha256": "b73758e2bf2bd6df4c5e6c5317d390bcea854aaf1dd78e2dfac192bbc9f11fa3",
+      "skill_md_sha256": "1d295127041a14a3a15c6e26ac608fa3b5b2c1d5ba82b5770398d8dc29bd8b58",
       "install": {
         "claude": "apple-style-trailer",
         "agents": "apple-style-trailer"
@@ -23,7 +23,7 @@
     {
       "folder": "chrome-autolaunch",
       "name": "chrome-autolaunch",
-      "skill_md_sha256": "7ac6b0d096459537a43c68fa40024e709e17ac870d3f23d96c8b9f1583296d73",
+      "skill_md_sha256": "7050bf2275c66bc29c791af238bc80e0780286cb9a6f7d9d4b4c2605d53c86b1",
       "install": {
         "claude": "chrome-autolaunch",
         "agents": "chrome-autolaunch"
@@ -32,7 +32,7 @@
     {
       "folder": "code-video-studio",
       "name": "code-video-studio",
-      "skill_md_sha256": "c97dcf139aae2698a23b40766bbceb6e308351d7bef5fbf959a90c18169f8b46",
+      "skill_md_sha256": "72e25d3af3097f9189ce16de2bac535458a796c958a6341af051247dc22e88c5",
       "install": {
         "claude": "code-video-studio",
         "agents": "code-video-studio"
@@ -41,7 +41,7 @@
     {
       "folder": "codex-claude-collaboration",
       "name": "codex-claude-collaboration",
-      "skill_md_sha256": "72a1b17f538b3b5677ed76bc1917a8e0dbb375c1e52dc6ded4579ea78d55ed64",
+      "skill_md_sha256": "22432417075082b2d159590dc61eac787bc4214588c1663f379591081581ea6d",
       "install": {
         "claude": "codex-claude-collaboration",
         "codex": "codex-claude-collaboration",
@@ -51,13 +51,13 @@
     {
       "folder": "cpp-tool-engineering",
       "name": "cpp-tool-engineering",
-      "skill_md_sha256": "ea78ffb15391b613c9b4f579d21ff6aeefe9623d24f1a50ce6abfb5f21ff7c1a",
+      "skill_md_sha256": "ac5bc4de9ba29af91a82f441d4fe305238b5e825ff75f0d05e7ed93784b72140",
       "install": {}
     },
     {
       "folder": "delegate-to-claude-code",
       "name": "delegate-to-claude-code",
-      "skill_md_sha256": "cfa1aabb9dcd0c8e053ad51cebf2df5f20abb98b4f361506e9cbf2a2f024ed15",
+      "skill_md_sha256": "353263edf7338e4bc84d67374a568480fc00c6423a8d90638084c4877284bfd1",
       "install": {
         "claude": "delegate-to-claude-code",
         "agents": "delegate-to-claude-code"
@@ -66,19 +66,19 @@
     {
       "folder": "dropbox-artifact-roundtrip",
       "name": "dropbox-artifact-roundtrip",
-      "skill_md_sha256": "b3ac53546c8fb6102a56f031e944ce2def2276e9c578b7cefb38dd879828cde4",
+      "skill_md_sha256": "f34516bbc10b59b78572d0e9023084515c71c85564533170210d5d12e4dd0deb",
       "install": {}
     },
     {
       "folder": "experiment-gap-planner",
       "name": "experiment-gap-planner",
-      "skill_md_sha256": "432d92327b85eb421a288d968357403a120f0e37e02d9b421721f4a44db116f0",
+      "skill_md_sha256": "52d90d517f621fe2a992e9f3b94144650699a4cf57668b03bf8e77ff814cf2e7",
       "install": {}
     },
     {
       "folder": "figure-studio",
       "name": "figure-studio",
-      "skill_md_sha256": "119f0e5d041605271c1582e8db2243ff2ae0c43b67c93c8f6c7af47936b2ae45",
+      "skill_md_sha256": "52802a3eed053912da347a95eb4f00e379f026593c917ca5682f6fb36b337a66",
       "install": {
         "claude": "figure-studio",
         "agents": "figure-studio"
@@ -87,7 +87,7 @@
     {
       "folder": "figure-tweak",
       "name": "figure-tweak",
-      "skill_md_sha256": "dada77a9840193b3033f3ae020e0cb8fd095ec5f570caa0cd7cc00482c450238",
+      "skill_md_sha256": "0df487a1c0d6ec616a34d9146fd73f45c35cd3b45f37a893a321607e7d6f961d",
       "install": {
         "claude": "figure-tweak",
         "agents": "figure-tweak"
@@ -105,13 +105,13 @@
     {
       "folder": "junbo-cv-tailor",
       "name": "junbo-cv-tailor",
-      "skill_md_sha256": "41669b9da6c2976ce7f38bc6dc0a75314f033cdfaa0b35d9073cdedb19033ebf",
+      "skill_md_sha256": "4e190b7e888d560b55fd0a92c7e50236c9641a17a990549f66205de8f22a80a1",
       "install": {}
     },
     {
       "folder": "junbo-applications",
       "name": "junbo-applications",
-      "skill_md_sha256": "dcff55162a51af496a356002cda7331bccf6891d5a4ffb3ab4c6b97d2677fc50",
+      "skill_md_sha256": "d6584b902c17100940056c54f1fc822a9cd541b9cb090db89d23c204cbfd50c7",
       "install": {
         "claude": "junbo-applications",
         "agents": "junbo-applications"
@@ -120,7 +120,7 @@
     {
       "folder": "junbo-reporting",
       "name": "junbo-reporting",
-      "skill_md_sha256": "b5086f134351f7b66765b379c77d582713c03c4a11f6702a836d6ec6a3b50563",
+      "skill_md_sha256": "8ba5a7c6c841b436b21a284eec8440eb3de6995e917c2e59fe95bbc808a8c419",
       "install": {
         "claude": "junbo-reporting",
         "agents": "junbo-reporting"
@@ -135,7 +135,7 @@
     {
       "folder": "junbo-scientific-writing",
       "name": "junbo-scientific-writing",
-      "skill_md_sha256": "112d312c3bd2e9f3843df92c92cdcdb26cf63fb17de59ddcfb8031a1bf305928",
+      "skill_md_sha256": "c4964e43c72716005266bc1dcf5c4fa9c40045c0b336b895bb5a13d17694a2f6",
       "install": {
         "claude": "junbo-scientific-writing",
         "agents": "junbo-scientific-writing"
@@ -144,13 +144,13 @@
     {
       "folder": "modular-slide-builder",
       "name": "modular-slide-builder",
-      "skill_md_sha256": "e6a5dcfec2ff22fb6c8bbcbd4e5a403c27004f2efb219947024d771ebbdd8adf",
+      "skill_md_sha256": "13422af65a7e832a65d41784b45bb8def737ba602db17ab09ef817c029cc55d5",
       "install": {}
     },
     {
       "folder": "monitor-script-rules",
       "name": "monitor-script-rules",
-      "skill_md_sha256": "22eb8b0b71c28ae9f17a678409a501efce9193340165c4a27e4590e6e9ed5af6",
+      "skill_md_sha256": "efa3a4213f246980c6f64d605e91d545092a0dd196a3d5e9fea9e1e6efb8dbd8",
       "install": {
         "claude": "monitor-script-rules",
         "agents": "monitor-script-rules"
@@ -159,7 +159,7 @@
     {
       "folder": "nature-academic-search",
       "name": "nature-academic-search",
-      "skill_md_sha256": "65f44bb5d31f8b2d26687dcdcbc22d3def3ab2b5a26c810cd5e18a6a98d5e681",
+      "skill_md_sha256": "333772b38e8ea6e76460a9343e4e6a74b7d546d1229f509c62708a5c881e3e7b",
       "install": {
         "claude": "nature-academic-search",
         "agents": "nature-academic-search"
@@ -204,7 +204,7 @@
     {
       "folder": "nature-figure",
       "name": "nature-figure",
-      "skill_md_sha256": "456bec937a976b150053435884848387cea74b9f6ffba08860dff52e0d8d3104",
+      "skill_md_sha256": "141088d9fe7557b6b0964cf73de38eaaa8e33435cd4c5261d80f9eb6addb6dee",
       "install": {
         "claude": "nature-figure",
         "agents": "nature-figure"
@@ -340,7 +340,7 @@
     {
       "folder": "nature-writing",
       "name": "nature-writing",
-      "skill_md_sha256": "927199d2c97300467b98a232a5ed6692e1008aac7fb6d1af73ba6bec73550b8f",
+      "skill_md_sha256": "0ac11fe5496b1639a87ccb0f9689ea1dbaf94b4620749bf0aa0ba62514de91a3",
       "install": {
         "claude": "nature-writing",
         "agents": "nature-writing",
@@ -350,7 +350,7 @@
     {
       "folder": "notion-sync",
       "name": "notion-sync",
-      "skill_md_sha256": "fb5aebf1b1797006490be77af5114266ba6dff8055e7e13996465710af9ac889",
+      "skill_md_sha256": "57c4e3638f5ea9f7ec73adc34ee19a5aa2c9fbe6681fc02fb3f264b454d37d62",
       "install": {
         "claude": "notion-sync",
         "agents": "notion-sync"
@@ -359,7 +359,7 @@
     {
       "folder": "nus-fetch",
       "name": "nus-fetch",
-      "skill_md_sha256": "350eb6affb91336d2e7abda53750b47c2538761ea20b6d6ded3ed8bb7a21d87c",
+      "skill_md_sha256": "03e28138559d3809c1c1cf4a4be0e2a05a3b09ad0d713d1b17d60edc90e91746",
       "install": {
         "claude": "nus-fetch",
         "agents": "nus-fetch"
@@ -368,7 +368,7 @@
     {
       "folder": "NUS-research-meeting",
       "name": "nus-research-meeting",
-      "skill_md_sha256": "fc2d72bbb9fa217ced21de4f95b25174131ba817b2098498858b189eb60fd976",
+      "skill_md_sha256": "847cd48ef6f24bb79686a89ebe9848a83f8cfeeeca86b492b92f2b580fb07dbc",
       "install": {
         "claude": "NUS-research-meeting",
         "agents": "NUS-research-meeting",
@@ -405,7 +405,7 @@
     {
       "folder": "quiet-debugging",
       "name": "quiet-debugging",
-      "skill_md_sha256": "4bb8ac0fa54f304f0e16bac4ba1e07ee709b16baa192f949df36dd5fce8c6615",
+      "skill_md_sha256": "9c723f117db68b04836e7a6bfcaadc1d7685a8e5a4fa2fa8180d6fd8982ed8ef",
       "install": {
         "claude": "quiet-debugging",
         "agents": "quiet-debugging"
@@ -414,7 +414,7 @@
     {
       "folder": "quiet-mail-forms",
       "name": "quiet-mail-forms",
-      "skill_md_sha256": "31ce2eda4e9e95d24df48e5a3072d170bede191a118332fc90e95818def25bee",
+      "skill_md_sha256": "0640229753a9fb32e3c55c652bb19699ace4e8ef84f7577794b151b13d2e9298",
       "install": {
         "agents": "quiet-mail-forms",
         "claude": "quiet-mail-forms"
@@ -423,7 +423,7 @@
     {
       "folder": "rental-house-search",
       "name": "rental-house-search",
-      "skill_md_sha256": "cd8200846d7b4ec7f93f011422510c39bfd8573984087b6e148c887522e6867c",
+      "skill_md_sha256": "99f99f4e0fd35ce379e011e0104ab7af08a8b06b878ccb61989729bb1706fd8a",
       "install": {}
     },
     {
@@ -438,7 +438,7 @@
     {
       "folder": "research-upgrade-loop",
       "name": "research-upgrade-loop",
-      "skill_md_sha256": "f78efd62daff297f1fb920ecc807d40b29034d62166afbe334838b9449ed093e",
+      "skill_md_sha256": "faafc755d1d9814abced43e5a73d7c1f2b53529b3d853522a9bad1eab0551d11",
       "install": {
         "claude": "research-upgrade-loop",
         "agents": "research-upgrade-loop"
@@ -456,7 +456,7 @@
     {
       "folder": "team-dispatch",
       "name": "team-dispatch",
-      "skill_md_sha256": "217a480f149c0cf9aab2770de5f7ac7659b513e9c1bdee3d64e33aff438cf66d",
+      "skill_md_sha256": "cc094ffb8853fbb296de6fae05513a5be0b64b458f21b1b79cb45428463c9dab",
       "install": {
         "claude": "team-dispatch",
         "agents": "team-dispatch"
@@ -492,7 +492,7 @@
     {
       "folder": "windows-office-toolchain",
       "name": "windows-office-toolchain",
-      "skill_md_sha256": "ccac9554f4ba72e7607eb95ab2be7a82e8b686814230c17366e87992a90fa511",
+      "skill_md_sha256": "1b6ae902d86b287c2e5f1ab7a74ea048e85328355bbb5cb629537d2a6c2b55b9",
       "install": {
         "claude": "windows-office-toolchain",
         "agents": "windows-office-toolchain"

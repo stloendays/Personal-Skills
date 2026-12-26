@@ -1,6 +1,6 @@
 ---
 name: modular-slide-builder
-description: Build presentation slides with a reference-first modular reconstruction workflow: create or use a full-slide blueprint, recreate each visual module independently with transparent backgrounds where appropriate, assemble separately movable PowerPoint modules, render for visual QA, and package reusable assets.
+description: "Build presentation slides with a reference-first modular reconstruction workflow: create or use a full-slide blueprint, recreate each visual module independently with transparent backgrounds where appropriate, assemble separately movable PowerPoint modules, render for visual QA, and package reusable assets."
 ---
 
 # Modular Slide Builder
