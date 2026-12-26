@@ -82,6 +82,7 @@ For education display, `50_CV数据库/PERSONAL_PROFILE.md` overrides legacy sta
 - Never present `Submitted`, `Planning`, or participation as an award.
 - Do not list only journal + authorship or only rank/result.
 - **One line per publication and per award (user, 2026-12-22).** Publication: `**Paper title** | *Journal*, authorship` with the year right-aligned; a submitted paper adds `, submitted`. Award: `**Competition name** | Result: project title` with the year right-aligned. The paper or competition name is bold, the journal italic.
+- The CES paper on CaSO4 carbothermal reduction is dated `2027` (vol. 338, Feb 2027 issue), although its DOI contains 2026 (user, 2026-12-27).
 - State the paper's facts only: title, journal, authorship position, status, year. Do not add what Junbo did on the paper (wrote, edited, revised, curated, analysed) or a summary of its findings.
 - If a line runs over, use a faithful shortened title first; never let the year collide with the text.
 

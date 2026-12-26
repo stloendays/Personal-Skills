@@ -34,6 +34,7 @@ FORBIDDEN = [
     ("ra-title", r"\bResearch Assistant Internship\b", "title must be 'Research Assistant'"),
     ("gateway", r"\bEdge (?:LLM )?Gateway\b|边缘\s*(?:LLM\s*)?网关", "Tony Edge LLM Gateway"),
     ("version", r"\bNH3-FINAL\b|\bv\d+\.\d+\.\d+\b", "internal result version"),
+    ("ces-year", r"(?:CaSO_?\{?4|CaSO₄)[^\n]*\b2026\b|(?:Chemical Engineering Science|Chem\. Eng\. Sci\.)\W{0,3}2026\b", "the CES paper is dated 2027"),
     ("skill-level", r"\bPython\s*[|,、]\s*(?:pandas|NumPy|scikit-learn|PyTorch)\b|\bDFT\s*[|,、]\s*VASP\b"
                     r"|\bCFD\s*[|,、]\s*ANSYS Fluent\b", "parent and child skill listed as peers"),
 ]
