@@ -54,7 +54,7 @@ This list is a shortcut, not the full candidate set. `50_CV数据库/05_岗位�
 
 ### Semiconductor / process / materials
 
-- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — TPU grade scale-up through pilot batches, coatings stability and capability in Minitab, downtime analytics in Power BI, HAZOP and alarm rationalisation, P&ID walkdown, PI Vision monitoring, extrusion emissions work. Take current numbers from the record.
+- `10_经历项目/05_实习与工作/Process Engineering Intern - Lubrizol.md` — TPU grade scale-up through pilot batches, high-performance coatings stability monitoring with Minitab across 40 production batches (100 samples), Cpk 0.75→1.25 (+66.7%), defect rate 9%→4% (55.6% relative reduction), downtime analytics in Power BI, HAZOP and alarm rationalisation, P&ID walkdown, PI Vision monitoring, extrusion emissions work. Take current numbers from the record.
 - `10_经历项目/05_实习与工作/Assistant Process Engineer - Shanghai Lianfeng Gas.md` — Aspen Plus flowsheet, balances, rotary-kiln CFD and the field-validated fuel saving
 - `10_经历项目/05_实习与工作/Materials Informatics and Workflow Automation Intern - Ningbo Yinjun Technology.md`
 - `10_经历项目/02_项目与科研/Hydrogen Production Plant Design.md` — Aspen Plus, AutoCAD PFD/P&ID, ATR + CCS plant design, utilities and engineering drawings.
@@ -108,7 +108,7 @@ Prioritize:
 
 Prioritize by role emphasis:
 1. **Process Development / Pilot / Manufacturing Scale-up:** Lubrizol Process Engineering Internship — completed pilot-scale validation, product/process scale-up and industrial manufacturing introduction, supported by product-quality analysis.
-2. **Process Improvement / Statistical Quality:** Lubrizol — Minitab stability analysis of high-performance coatings batches, Cpk/Ppk and defect-rate improvement.
+2. **Process Improvement / Statistical Quality:** Lubrizol — Minitab-based high-performance coatings stability analysis across 40 production batches (100 samples); Cpk 0.75→1.25 (+0.50; +66.7%) and defect rate 9%→4% (−5 percentage points; 55.6% relative reduction), alongside Cpk/Ppk analysis.
 3. **Process Digitalization / Process Safety / Manufacturing Optimization:** Lubrizol — PI Vision process monitoring, Power BI-based DT analytics, batch-to-quality data integration, alarm/interlock management, P&ID updates and polymer-process optimization. For PHA / process-safety JDs, use the HAZOP and alarm-rationalisation results in the internship record; for environmental JDs, use the extrusion emissions work.
 4. **Industrial Process Engineering / Simulation:** Shanghai Lianfeng Gas Internship — HF production process analysis, Aspen Plus, material/energy balances and ANSYS Fluent reaction-furnace CFD.
 5. **Process Design / Plant Engineering:** Hydrogen Production Plant Design; use PSA, TEA and LCA as linked capstone submodules according to JD.
