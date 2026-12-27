@@ -497,6 +497,12 @@
         "claude": "windows-office-toolchain",
         "agents": "windows-office-toolchain"
       }
+    },
+    {
+      "folder": "matteratlas-dataset-engineering",
+      "name": "matteratlas-dataset-engineering",
+      "skill_md_sha256": "58f458f9881015fa6f7383f25f918ff6ba9ea89b746cbfb8d13b4e6c09a3b3d7",
+      "install": {}
     }
   ],
   "codex_added_from_claude": [
