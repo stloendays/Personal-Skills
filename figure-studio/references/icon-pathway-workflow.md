@@ -4,6 +4,15 @@
 
 This is an additional **optional archetype**, approved by Junbo after showing a published chemical-science/mathematics pathway illustration. Use for graphical abstracts, process-mechanism overviews, competing reaction routes, materials-selection maps and research workflows where recognizable scientific icons carry the narrative. It is not the default for quantitative panels, molecular formulas, process-control P&IDs, or a paper already using a different house style. The prior preference for NCE black-line frameless/soft-module figures remains valid. This is a narrow alternative to the old generic box-and-arrow prohibition: content-rich icon modules and semantic groups are welcome; generic boxes with paragraphs and arbitrary arrows remain out.
 
+## 2026-12-28 user's correction: illustration first, then assembly
+
+Junbo rejected the programmatic icon-only V1 as ugly, including its palette. He explicitly prefers generating individual small scientific illustration modules with an image-generation model, then assembling the final figure, keeping every generated module visually consistent with the reference's illustration texture. **Do not use the old V1 SVG as an aesthetic target.** For this archetype, use an illustration-first workflow by default when the user has requested that method; the simple vector library remains a fallback for editable technical line art, not the recommended look.
+
+- Generate a matched sheet of separate scientific objects in a single image-model call where practical, with equal visual scale, consistent dark outlines, matte layered fills and a shared reference to style. For separately generated modules, supply the same visual anchor, palette and prompt constraints each time, then inspect them side by side. Reject mismatched line thickness, perspective, shading, detail, or saturation. Never combine unrelated stock icon families. Isolate assets conceptually before composing; do not ask the model for textual labels, equations, data-bearing panels, legends, or final page layout.
+- Match the reference's small editorial scientific-clipart texture: clearly drawn objects with detail and subtle internal tonal shading, not flat geometric UI icons, emoji, glossy toy-like 3D or random cartoon styles. A restrained warm neutral paper ground and coordinated deep navy **#263F5A**, muted terracotta **#98573F** and warm ochre **#9A7434**, with steel-blue/gold accents inside illustrations, is the new specimen palette. Do not force this palette into pre-existing manuscript data charts; adjust as a cohesive system for the approved project.
+- Keep each original generated module separate. Crop only as needed for assembly. Reuse approved identical entities rather than regenerate; keep editable labels, typographic hierarchy, directional arrows, selection states and borders in the final vector composition. Do not let generated imagery introduce real data, apparatus claims, chemical structures or numerical rankings. A conceptual icon can be illustrative; all evidence-bearing fields and graphs must be code-rendered from true data. Verify target journal policy before submitting generated scientific illustrations, disclose or replace as required.
+- [V2 matched illustrated kit and editable assembly (private Drive)](https://drive.google.com/file/d/1v1FrvvQRqsEa-diLwD8MF8YP3GeKvCnk/view) includes original generated sheet, 9 individually cropped modules, SVG with editable text/arrows, physical-width PDF, 600dpi composed PNG, assembly script, and provenance. The kit is a conceptual style example; do not use a model-drawn field as a research result. Native icon pixel resolution remains finite despite a 600dpi composed export. [V2 composition script](../assets/icon_pathway_compose_v2.py) uses the kit's original asset folder. The V1 files below are retained as technical reference only, not as the accepted aesthetic.
+
 ## Visual grammar drawn from the reference
 
 1. **Layered scientific meaning.** Divide the page into 2–4 purposeful horizontal bands, e.g. physical system / model / evidence & decision. Put a short domain label on the left margin, vertical if it fits without rotation/cropping issues. A stage colour repeats in its boundary, header, route arrow and a short label; do not use colour as arbitrary decoration.
@@ -15,7 +24,7 @@ This is an additional **optional archetype**, approved by Junbo after showing a 
 
 ## Suggested design tokens at 183 mm double-column width
 
-This reference-specific palette deliberately uses domain colours; adapt to the manuscript's registered identity if needed.
+V1 reference colours are retained below for provenance, not the preferred palette after the user's 2026-12-28 correction. Use the V2 coordinated warm palette above by default for this style or adapt to the manuscript's approved identity.
 
 | Role | Token | Example |
 |---|---|---|
@@ -36,7 +45,7 @@ Use white background, Arial/house sans-serif, module title 9–10 pt bold, short
 - Export SVG (live text, grouped elements), PDF at physical manuscript width, PNG 600 dpi, and editable PowerPoint on request. Inspect the full figure and each element at final print scale. If raster generation is explicitly requested, treat the output as a conceptual draft; confirm the target journal policy and scientific details before submission.
 - Run the standard Figure Studio alignment/overlap, text-size and visual QA. Additional checks: domain labels do not overlap neighboring bands; icons share scale and stroke; all arrowheads end in clear space; no grey route is falsely presented as rejection; no schematic plot is presented as observed data; small labels are readable; panels are independent and editable.
 
-## Original worked specimen
+## Original V1 worked specimen (technical reference only; user rejected its aesthetic)
 
 - [Example SVG](../assets/icon_pathway_example.svg): an original conceptual transport workflow with three domain bands, two submodules each, original vector icons for channel geometry, boundary data, reference, governing equation, field, mesh, interval, ranking, check and hold. No scientific numerical claim; reuse the grammar without copying the supplied article figure.
 - [Python source](../assets/icon_pathway_example.py): standard-library SVG generator. Named icons, arrows and headings are independently adaptable. Run **python icon_pathway_example.py --out my_figure.svg**. Export SVG with your vector backend, e.g. **inkscape my_figure.svg --export-type=pdf --export-filename=my_figure.pdf** and **inkscape my_figure.svg --export-dpi=600 --export-type=png --export-filename=my_figure.png**; check both and preserve source.
