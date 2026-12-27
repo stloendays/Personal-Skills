@@ -49,6 +49,7 @@ Then read the references you actually need:
 - `references/toolchain.md` — what is installed, which interpreter, when to use which
 - `references/house-style.md` — typography, palette, the `Page` contract
 - `references/composition.md` — panel grammar, chart-type choice, layouts that are not 2×2
+- `references/icon-pathway-workflow.md` — user-approved 2026-12-27 icon-led layered scientific pathways: coloured domain bands, flat scientific pictograms, consistent dashed groups, supported/unresolved routes, editable vector example
 - `references/advanced-charts.md` — claim → advanced chart (raincloud, forest, UpSet, Taylor, parity,
   ternary, clustered heatmap, free-energy diagram, …) implemented in `assets/advanced.py`
 - `references/traps.md` — verified silent failures; read before touching Origin
@@ -113,7 +114,7 @@ for or rejected by the user on a real figure.
    look-alike series, partial frames, and a flattened type hierarchy. Before reviewing
    anyone's figure set, and before reporting your own, follow
    [the review checklist](references/review-checklist.md).
-8. **No box-and-arrow flowcharts, and no rigid templates either.** (user, 2026-09-30:
+8. **No generic box-and-arrow flowcharts, and no rigid templates either.** (user, 2026-09-30:
    "我非常不喜欢这张box-and-arrow flowchart"; then "不用这么死板…让这个流程图更好看一些".) Rounded boxes
    joined by arrows, decision boxes and yes/no branches are out for every workflow, pipeline, method
    or contract schematic. **Every line comes from `assets/flowlines.py`** (one arrow family per figure,
@@ -125,6 +126,7 @@ for or rejected by the user on a real figure.
    failing verdicts as curved branches carrying their condition; reference QSQ Fig. 1b) suits a sequence
    or decision path; a [parameter strip](assets/strip.py) suits one stage. See
    `references/composition.md` → "Scientific workflow figures".
+   **Scoped alternative (2026-12-27, user supplied a paper figure):** for icon-rich scientific mechanisms, competing routes and interdisciplinary pathways, use [icon-led layered pathway figures](references/icon-pathway-workflow.md). Its original coloured stage outlines, dotted/dashed subgroups and one consistent coloured/grey route-arrow family are allowed when semantically useful; the old black-line rule remains the default for NCE-style workflows and quantitative plots. Do not turn the new archetype into a generic box-and-arrow template. The [original vector specimen](assets/icon_pathway_example.svg) is editable.
 9. **A figure must not state more than the data shows.** Captions and in-figure
    text describe what was measured. A mechanism that nothing measures does not
    go in a figure, however plausible.
