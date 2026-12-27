@@ -4,6 +4,10 @@ Use this module for paper workflows, mechanism schematics and workflow panels in
 slides. Start with the object and its transformation. Give the most informative
 operation the largest or clearest visual treatment.
 
+## Alternate archetype — icon-led layered pathways (2026-12-27)
+
+When Junbo requests icon-rich chemical/process/mechanism or comparative pathway diagrams, consult [icon-led layered pathway figures](icon-pathway-workflow.md). This explicitly approved alternative uses semantic coloured stage boundaries/route arrows, dashed subgroups and original flat pictograms. The black-connector and grey-module rules below remain default for the NCE-style workflow; do not mix the two families within one panel.
+
 ## Typography, lines and colour
 
 - Use one font family for headings, annotations, legend text, axis labels and
