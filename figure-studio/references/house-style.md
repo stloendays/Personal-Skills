@@ -89,6 +89,10 @@ The user's own Figure-Best edits on the QoI paper agree: every main figure was s
 project's figures already use boxes. Either way, one frame style per paper. Worked example:
 `D:\Research\QoI-figures-20261205\figures\STYLE_UNIFIED_20261205.md` and `figures\nc\si\figS11\make_figS11.py`.
 
+## Icon-led pathway alternative (2026-12-27)
+
+User supplied a published chemistry/mathematics pathway reference and requested this style be preserved. For explanatory icon-led workflow or mechanism figures only, the [layered pathway module](icon-pathway-workflow.md) defines purpose-specific coloured bands, consistent dark-outline flat icons, route states and an editable specimen. It does not override the default chart palette or other projects' approved style.
+
 ## Per-project divergence
 
 Projects are allowed their own palette and page rhythm. What does **not**
