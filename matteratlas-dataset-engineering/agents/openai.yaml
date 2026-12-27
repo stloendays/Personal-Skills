@@ -1,0 +1,4 @@
+interface:
+  display_name: "MatterAtlas Dataset Engineering"
+  short_description: "Build clean, reproducible scientific benchmark datasets"
+  default_prompt: "Use $matteratlas-dataset-engineering to expand or validate the existing scientific dataset, prepare a clean reproducible release, and demonstrate its actual use."
