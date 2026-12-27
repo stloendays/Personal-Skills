@@ -47,6 +47,8 @@ Provide a compact data-only accepted release: documented CSV/Parquet tables, sta
 
 Each dataset should have an executable starter Notebook. It must read the released data, verify the schema/counts, demonstrate an actual calculation or model with a grouped holdout when appropriate, render at least one meaningful scientific figure and cite the original data version. Execute all cells and inspect results before shipping; avoid placeholders, hidden private dependencies and artificial demo values. Prefer self-contained analysis using standard scientific libraries.
 
+For research data intended for ML discovery, use standards-based metadata where useful and verify a clean-room scientific reproduction, not merely schema parsing. See [research-and-release.md](references/research-and-release.md#interoperability-and-clean-room-reproduction) for the Croissant, relational integrity and grouped benchmark checks.
+
 ## Brand, description and publication
 
 Use attractive short names under a unified brand (e.g. MatterAtlasForma, MatterAtlasFlow); avoid keyword-heavy names with many hyphens. Keep scientific title, exact version and DOI explicit in metadata. Favor clear English data-card copy focused on what the data contain, how much verified data, applications, download and citation. Do not write repetitive disclaimers, speculative claims, defensive prose or promotional fluff. Identify simulation vs experiment plainly; publish only supported facts.
