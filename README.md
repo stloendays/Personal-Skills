@@ -28,6 +28,7 @@ Scripts and hooks that replace recurring manual routines (image checks, VASP sta
 
 | Skill | Purpose | Home | Status |
 |---|---|---|---|
+| [`matteratlas-dataset-engineering`](matteratlas-dataset-engineering/SKILL.md) | Scientific-computing datasets: real independent calculations, difficult grouped holdouts, accepted-only data releases, reproducible validation, executed notebooks, DOI and branded publication workflows. | ChatGPT / Codex / Claude Code | Active |
 | [`rental-house-search`](rental-house-search/SKILL.md) | Verified whole-unit rental search: strict budget, landlord/tenant direct leads, shuttle and metro access, listing freshness, duplicate rejection, cost comparison, original links and Notion tracking. | ChatGPT / Codex / Claude Code | Active |
 | [`quiet-mail-forms`](quiet-mail-forms/SKILL.md) | Background Outlook cache search and compact web-form completion without taking the mouse or keyboard. | Codex | Active |
 | `dropbox-artifact-roundtrip` | Evidence-gated Dropbox cloud binary editing (PPTX/DOCX/PDF): newest-file resolution, raw-byte handoff, figure citations, validation, safe upload, and incident-based troubleshooting without assuming a local PC. | ChatGPT / Codex | Active |
