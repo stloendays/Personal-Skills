@@ -102,7 +102,7 @@ The same principles run through figures, slides, documents and pages. Domain det
   conclusions 16–24 pt, table body 12–14 pt; one table per slide; state the fact, not the reasoning. Titles bold;
   no dates or clock times on result pages; a caveat is never the slide's conclusion; plain markers, not ornament
   (「图案也很花哨」).
-- **Workflows are designed schematics** (metro-map tracks), not boxes and arrows.
+- **Workflows are designed schematics** (metro-map tracks), not boxes and arrows. The newly approved [icon-led layered pathway style](../figure-studio/references/icon-pathway-workflow.md) is a scoped alternative for scientific object-rich and comparative route schematics; the default black-line style remains intact.
 - **Names are kind plus date** (`group_meeting_20261216.pptx`, folder `组会_20261216`). No written, final,
   updated, report or the user's name; a coexisting second version gets `_v2` (「一切从简」, 2026-12-05).
 - **Keep the user's deck template.** A group-meeting deck goes on the NUS master in
