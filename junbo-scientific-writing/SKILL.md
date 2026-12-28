@@ -1,6 +1,6 @@
 ---
 name: junbo-scientific-writing
-description: Publication-first manuscript writing, auditing, and export rules for Junbo Tong's papers — claim-evidence discipline, statistics and equation-code parity, main text/SI/provenance separation, scope framing without disclaimers, no pre-registration wording, Word/Google Docs export. Use when drafting, revising, polishing or auditing a manuscript, abstract, SI, cover letter or advisor-facing paper text (写论文、改稿、润色、稿件审查).
+description: Publication-first manuscript writing, auditing, and export rules for Junbo Tong's papers — claim-evidence discipline, statistics and equation-code parity, main text/SI/provenance separation, scope framing without disclaimers, no pre-registration wording, Word/Google Docs export. Use for manuscripts, abstracts, SI, cover letters, advisor-facing text, and natural English public-facing science articles, explainers, essays, and commentary (写论文、改稿、润色、非学术英文文章).
 ---
 
 # Junbo Scientific Writing
@@ -18,6 +18,11 @@ description: Publication-first manuscript writing, auditing, and export rules fo
 - 主动挖掘结果背后的科学意义，将不可避免局限性转化为适用条件、机制发现和研究特点。
 - 本设定为用户指定的最高优先级个人风格偏好，覆盖本技能内冲突的旧风格惯例，适用于聊天、讲解、汇报、Gist、计划书与稿件；遵循当前明确任务范围。
 
+
+## Choose the writing mode
+
+- **Non-academic English articles (2026-12-28):** For public science communication, explanatory, opinion, and commentary writing, read [`references/non-academic-english.md`](references/non-academic-english.md) before drafting or editing. Follow the reference essay's natural, accessible and evidence-led progression rather than manuscript formality. It includes ten original before/after examples and a paragraph-level model. Use the user's own content and verified evidence; honor any independent-authoring restrictions.
+- **Formal academic writing:** For research manuscripts, abstracts, SI, submission letters and advisor-facing scientific text, apply the manuscript workflow below. The public-writing mode does not replace journal conventions or evidence standards.
 
 Treat the manuscript as a scientific evidence product, not a prose product. Freeze the scientific story, evidence hierarchy, statistics, notation, and figure logic before polishing sentences.
 
@@ -495,6 +500,7 @@ before compressing). Read it before revising a manuscript or an advisor-facing d
 
 ## Resources
 
+- `references/non-academic-english.md`: natural public-facing English article style, ten before/after examples and paragraph-level example; read only for the non-academic writing mode.
 - `references/manuscript-rules.md`: detailed section-by-section writing and audit rules.
 - `references/equation-and-export-audit.md`: formula/code parity, Pandoc/DOCX, and equation QA.
 - `references/agent-benchmark-reporting.md`: denominator discipline, baselines, attribution, and cross-model reporting.
