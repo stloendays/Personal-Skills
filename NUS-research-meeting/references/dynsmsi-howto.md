@@ -193,7 +193,9 @@ All of these must hold:
    (B13: 2.24 A, D11: 1.87 A).
 7. Starting a new calculation is a user decision: **ask first** unless the user already said to build it.
    After `qsub`: SUBMISSION line, add the system to `SYSTEMS3` in `monitor_stage7.py` with its job id and kind
-   (`ref`, `ch4`, `dis`, `sup`), and to `NEB_NEXT` if it is an NEB endpoint.
+   (`ref`, `ch4`, `dis`, `sup`), and to `NEB_NEXT` if it is an NEB endpoint. CO2-round states go to `SYSTEMS_CO2`
+   with kinds `co2` (CO2* or carbonate), `cof` (CO* + O*), `vac` (O-vacancy parent) or `gas`; the CH4 kinds would flag
+   the O of CO2/CO as an oxide atom leaving the surface.
 
 ---
 
