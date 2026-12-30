@@ -1,6 +1,6 @@
 # Entry cards, health declarations and ICA change of address
 
-Read `../SKILL.md` first. Both cards are free on the official sites below; paid look-alike sites exist, so never start
+Read `../SKILL.md` first. The official arrival cards are free on the official sites below; paid look-alike sites exist, so never start
 from a search advertisement. For a trip, normally only the arrival date, transport and accommodation have to be asked.
 
 ## 1. Standing answers
@@ -71,5 +71,14 @@ submission is not complete until the user has passed it and the success page sho
   log in again at the same site → *Verify Pin* to complete the change. Record this as an open item.
 - The current address is in the profile. After the change is accepted, tell the user which other records still hold the
   old one (NUS, bank, employer).
+
+## 5. Indonesia: All Indonesia arrival declaration
+
+- Official site: https://allindonesia.imigrasi.go.id/ (free). Immigration, customs, health and quarantine integrated.
+- Fill from three days before arrival through arrival day. Confirm actual current date selector and entry port; read the entire form before entering data.
+- Required preparation: passport details and validity, personal contact, exact flight/ferry and arrival details, Indonesia accommodation, health, customs and quarantine declarations according to actual journey and goods. Each traveler must provide their own accurate details.
+- Separate from B1 electronic visa or visa on arrival; for Bali, separate tourist levy may apply. See [visas.md §3b](visas.md).
+- Official guidance: https://parepare.imigrasi.go.id/en/sebelum-masuk-wilayah-indonesia and https://bengkalis.imigrasi.go.id/panduan/tutorial-panduan-pengisian-all-indonesia-arrival-card-terbaru/.
+- Not yet submitted for the user. Save the official confirmation/QR after actual filing and record only verified completion. Recheck every declaration and travel-related answer rather than assume previous answers apply.
 
 Other countries: find the immigration authority's own site, read the fields, then add a section here after the first run.
