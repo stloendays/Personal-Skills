@@ -12,6 +12,10 @@ description: >-
   pptx, 幻灯片, 导出 PDF, 转 PDF, 目录更新, 渲染检查, 逐页目检, 手册, 交付文档.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Windows office toolchain
 
 Other office skills assume LibreOffice (`soffice`) for conversion and
