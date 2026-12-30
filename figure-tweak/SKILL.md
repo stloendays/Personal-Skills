@@ -3,6 +3,10 @@ name: figure-tweak
 description: Make code-generated matplotlib paper figures hand-editable in the Figure-Best (论文调图) browser editor, and drive it — onboard a paper's figure folder, keep figures editable when writing or changing figure scripts, open a paper or a figure, label figures with the manuscript's numbers, and debug editor problems (text that will not edit, a figure missing from the list, a preview that looks wrong). Use for 调图, 图层编辑器, 手动微调论文图, 论文调图, Figure-Best, 流程图, 流程图工作台, flowchart, flow.json, make this figure editable, tweaks.json, tweak_keys.json, figure_labels.json.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Figure-Best (formerly FigureTweak / 论文调图)
 
 Figure-Best lets a person adjust finished matplotlib figures by hand in a browser (layers, properties, colours,
