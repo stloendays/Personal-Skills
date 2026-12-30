@@ -3,6 +3,10 @@ name: matteratlas-dataset-engineering
 description: Build, enlarge, validate, version and publish reproducible scientific-computing datasets for chemistry, materials, semiconductor, fluid mechanics, process engineering and scientific machine learning. Use for original numerical database development, difficult benchmark design, clean data releases, dataset cards, executable notebooks and scholarly dissemination.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # MatterAtlas Scientific Dataset Engineering
 
 ## Objective
