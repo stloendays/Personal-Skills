@@ -3,6 +3,10 @@ name: junbo-reporting
 description: How to report to Junbo Tong and write what he forwards to his advisor — 解读老师反馈、整理老师指导、汇报给老师的话、群消息、Gist、工作汇报、讲解与教学、监控总台问答、学习手册 — language, length, tone, what to keep from earlier versions, which decisions to hand back as a question for the advisor, and keeping other sessions informed. Use whenever writing a report, a message for the user to send, an advisor-facing summary, a Gist update, an explanation or a tutorial for the user.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Reporting to the user and for the advisor
 
 ## 最高优先级个人风格设定（用户明确指定，2026-11-10）
