@@ -3,6 +3,10 @@ name: junbo-research-gist
 description: "Create or update Junbo Tong's research GIST working documents: concise, figure-led Chinese scientific briefs that preserve an existing GIST's chapter order and visual logic while replacing stale results with verified current evidence. Use when the user asks for a GIST, Gist工作文档, a v2/v3 update of an existing research brief, a Tencent/Word research summary built from a prior GIST, or a compact advisor-facing scientific story with figures and references. Preserve prior versions; version filenames only as v1, v2, v3, etc., never with labels such as 中文版、修订版、最终版、增补版 or 新版."
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Junbo Research Gist
 
 Produce a GIST as an advisor-facing scientific working document: a compact canonical story supported by decisive figures, headline numbers and traceable references. Treat the previous GIST as the structural/style baseline, not as the source of truth for scientific values.
@@ -105,7 +109,7 @@ Move necessary reproducibility detail to SI/repository/provenance, not the GIST 
 
 - Keep prose concise, natural and journal-like rather than report-like.
 - Prefer short paragraphs over dense bullet stacks.
-- Use black text, restrained academic formatting and readable body text of at least 10 pt unless a source template requires otherwise.
+- Use pure black (#000000) text on white (#FFFFFF), restrained academic formatting and readable body text of at least 10 pt unless a source template requires otherwise.
 - Avoid decorative dashboards, excessive gradients, callout boxes and generic AI styling.
 - Use tables only when a true comparison is clearer than prose or a figure.
 - Do not repeatedly use rhetorical constructions such as “不是……而是……”. State the scientific relationship directly.
