@@ -3,6 +3,10 @@ name: nus-research-meeting
 description: "Plan, run, diagnose, validate, monitor, archive and report (group-meeting decks, structure figures) the user's VASP work on NUS Vanda/PBS: the Rh-CeO2 SMSI paper reproduction (CeO2 bulk/(111) slab, Rh/Rh3-CeO2, H adsorption, Bader/DOS) and the Dynamic-SMSI personal topic (CeOx layers and clusters on Rh(111) and CeO2(111), CH4 adsorption, first C-H cleavage end states, ordinary NEB and CI-NEB, dist.pl endpoint checks, the stage-7 monitor and headless takeover, resumes, queue/allocation problems). Trigger on the ComputeChem workspace, Vanda jobs, VASP inputs/outputs, NEB, or requests to continue either line."
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # NUS research meeting: Rh-CeO2 / Dynamic-SMSI VASP work and group-meeting reports
 
 Apply an evidence-gated workflow. Separate paper-provided facts, reconstruction choices, live calculations, diagnostic snapshots, and validated results. Optimize for scientific validity and bounded allocation use, not merely successful job completion.
