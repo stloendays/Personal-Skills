@@ -3,6 +3,10 @@ name: junbo-scientific-writing
 description: Publication-first manuscript writing, auditing, and export rules for Junbo Tong's papers — claim-evidence discipline, statistics and equation-code parity, main text/SI/provenance separation, scope framing without disclaimers, no pre-registration wording, Word/Google Docs export. Use for manuscripts, abstracts, SI, cover letters, advisor-facing text, and natural English public-facing science articles, explainers, essays, and commentary (写论文、改稿、润色、非学术英文文章).
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Junbo Scientific Writing
 
 ## 最高优先级个人风格设定（用户明确指定，2026-11-10）
@@ -319,7 +323,7 @@ Do not accept literal LaTeX commands such as `\\eta`, `\\approx`, `\\mathbf`, or
 Unless a journal template overrides it:
 
 - Times New Roman.
-- Black text throughout.
+- Pure black (#000000) text throughout; white (#FFFFFF) page background.
 - Body text 10 pt or larger.
 - **Justify body paragraphs on both left and right margins.**
 - **Center the manuscript title and top-level major section headings.**
