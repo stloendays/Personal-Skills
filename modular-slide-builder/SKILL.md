@@ -3,6 +3,10 @@ name: modular-slide-builder
 description: "Build presentation slides with a reference-first modular reconstruction workflow: create or use a full-slide blueprint, recreate each visual module independently with transparent backgrounds where appropriate, assemble separately movable PowerPoint modules, render for visual QA, and package reusable assets."
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Modular Slide Builder
 
 ## Core contract
