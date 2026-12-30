@@ -3,6 +3,10 @@ name: visual-check
 description: Look at images with fewer tokens — figures, slides, PDF pages, game screenshots, video frames and contact sheets. vcheck runs local OCR and pixel checks, skips unchanged images, and hands over one small preview plus crops of flagged or changed regions. Use before opening any produced image — 看图, 检查图, 截图, 渲染检查, 出图检查, contact sheet, figure check, slide check, video frame check.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Visual check (vcheck)
 
 Over 60 days, agents read 4,758 images, about 6 M tokens. One figure was read 20 times unchanged, and whole pages were
