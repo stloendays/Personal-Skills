@@ -12,6 +12,10 @@ description: >-
   ternary, clustered heatmap, corrplot, free-energy diagram, 高级图表).
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Figure Studio
 
 Every figure on this machine starts here. The job is not "make a plot" — it is
