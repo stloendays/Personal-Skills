@@ -30,7 +30,7 @@ negotiable:
   section labels 20 pt bold. **Nothing at 9–11 pt.**
 - Tables: plain white background with visible grid lines. No grey banded rows,
   no whole column coloured to encode a category.
-- **No light-grey body text.** Dark ink for captions, notes and labels.
+- **Pure black text (#000000)** for captions, notes, legends, and labels, including secondary text. Use a white background (#FFFFFF).
 - One table per slide; highlight the single value under discussion in red
   rather than shading a column.
 - State the fact, not the reasoning behind it.
@@ -42,8 +42,8 @@ Never ship a 7 pt journal figure into a talk. Rebuild it at slide sizes.
 The shared pastel system from `style.py`:
 
 ```
-INK    #1B1B1B   text, bonds, axes
-MID    #6B6F76   secondary text
+INK    #000000   text, bonds, axes
+MID    #000000   secondary text (use size and weight for hierarchy)
 GRID   #E4E4E4   gridlines
 RED    #EB6969   the one element the panel is about, and H-bonds
 OTHER  #B3B8C0   everything not being discussed
