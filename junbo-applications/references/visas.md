@@ -74,6 +74,7 @@ Record the validity dates in `PERSONAL_PROFILE.md`.
 | Ireland | Irish immigration service | Not Schengen; separate visa |
 | United States, Japan, Korea, Australia, Canada | The embassy page for applicants living in Singapore | Read the current rules first; same document pack as section 2 |
 | Vietnam (ordinary Chinese passport) | <https://evisa.gov.vn/> | E-Visa before arrival for mainland tourism; see §3a | 
+| Indonesia (ordinary PRC passport) | <https://evisa.imigrasi.go.id/> | B1 e-VoA / VoA for short tourism; see §3b |
 | Malaysia | [entry-cards.md](entry-cards.md) §3 | Arrival card |
 | Mainland China | none | Citizen |
 
@@ -108,6 +109,26 @@ keep application code/receipt → query status → download/print actual E-Visa 
 entries. Do not mark Applied, paid or approved without the appropriate receipt. No blanket authorization for payment,
 signature, new account or declaration. Record actual workflow after first completion; for a travel companion each person
 requires their own passport-based assessment and application where applicable.
+
+## 3b. Indonesia B1 Visa on Arrival / e-VoA (Singapore to Indonesia)
+
+Official eligibility and arrival requirements checked 2026-12-30 for an ordinary PRC passport holder resident in Singapore for a short tourist visit. No application has been submitted. Recheck the live visa selector, passport type and the actual point of entry before applying.
+
+| Rule | Value / decision |
+|---|---|
+| Eligibility | China is on the official VoA eligibility list. Singapore Student's Pass does not make the holder a Singapore citizen; use actual passport nationality. |
+| Official route | B1 tourism visit: electronic pre-arrival visa at [evisa.imigrasi.go.id](https://evisa.imigrasi.go.id/) or VoA at a designated Indonesian immigration checkpoint, e.g. international airport. Confirm the actual entry airport or ferry terminal offers VoA. |
+| Fee / stay | IDR 500,000 per person, single entry, up to 30 days from arrival; one extension for another 30 days where eligible, additional fee. Electronic admission window normally 90 days from issue (different from stay duration). |
+| Documents | Ordinary passport valid at least six months on arrival, recent portrait, return/onward ticket, accommodation address or proof as requested. B1 ordinarily requires no sponsor. |
+| Arrival declaration | Complete the free [All Indonesia](https://allindonesia.imigrasi.go.id/) declaration within three days before arrival; immigration, customs, health and quarantine combined. Separate from visa. See [entry-cards.md](entry-cards.md). |
+| Bali only | Foreign-tourist levy IDR 150,000 per person on entering Bali, separate from visa; pay only through [Love Bali](https://lovebali.baliprov.go.id/) or authorized official channels, retain proof/QR. Do not charge it for a trip entirely outside Bali. |
+| Return to Singapore | Valid Student's Pass, passport, and free SG Arrival Card within the three-day window including arrival day for air travel. |
+
+Sources: [Indonesian Ministry of Foreign Affairs VoA list](https://kemlu.go.id/en/osaka/pelayanan-perwakilan/visa/visa-on-arrival), [Embassy VoA document and point-of-entry guidance](https://kemlu.go.id/en/moscow/pelayanan-perwakilan/visa/visa-on-arrival-voa), [Jakarta Immigration visa B1](https://jakartapusat.imigrasi.go.id/layanan/warga-negara-asing-wna/visa-republik-indonesia), [Manado Immigration fee](https://manado.imigrasi.go.id/pages/visa-on-arrival-voa.html), [immigration arrival checklist](https://parepare.imigrasi.go.id/en/sebelum-masuk-wilayah-indonesia), [Bali official levy regulation](https://lovebali.baliprov.go.id/gubernur/v3/BaliGovernorRegulation.pdf).
+
+**Preparation and form loop.** Ask only for actual dates, destination/port (Bali DPS, Jakarta CGK, Batam ferry terminal etc.), purpose, travel booking, hotel and any unknown passport validity. Read the B1 live form; fill actual passport name, nationality, dates, portrait, address, onward booking as required. Confirm payment amount and submit only under the user's explicit authorization. Verify actual issuance, download the visa/receipt, match passport and admission dates, retain the QR for declaration. A visa is not a guarantee of entry. At the designated port VoA alternative: present passport and onward ticket, pay at authorized counter, verify the entry permit and permitted duration. Never use a third-party payment/agent site or store scans, passwords, card numbers or personal travel details in the reusable skill. A companion requires their own nationality eligibility and form. If stays exceed 30 days or purpose is work/research/other, verify the correct visa separately.
+
+**Record.** Use private `90_模板与附件/签证/Indonesia_<YYYY-MM>/` with status Preparing, actual official links and checklist. Do not label Applied or Issued before receipt. Update this workflow from the verified official form after the first actual run.
 
 ## 4. Pitfalls
 
