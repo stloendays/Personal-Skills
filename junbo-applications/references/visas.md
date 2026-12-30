@@ -73,8 +73,41 @@ Record the validity dates in `PERSONAL_PROFILE.md`.
 | United Kingdom | <https://www.gov.uk/standard-visitor/apply-standard-visitor-visa> | Not Schengen. Apply online at most 3 months before travel, then biometrics; usually decided within 3 weeks |
 | Ireland | Irish immigration service | Not Schengen; separate visa |
 | United States, Japan, Korea, Australia, Canada | The embassy page for applicants living in Singapore | Read the current rules first; same document pack as section 2 |
+| Vietnam (ordinary Chinese passport) | <https://evisa.gov.vn/> | E-Visa before arrival for mainland tourism; see §3a | 
 | Malaysia | [entry-cards.md](entry-cards.md) §3 | Arrival card |
 | Mainland China | none | Citizen |
+
+## 3a. Vietnam E-Visa (Singapore to mainland Vietnam)
+
+Official requirements checked 2026-12-30; no application submitted and no live form completed yet. Recheck the official site
+and read the entire actual form at application time before filling or paying.
+ 
+| Rule | Value / decision |
+|---|---|
+| Eligibility | Chinese ordinary passport generally requires a visa for mainland Vietnam, irrespective of departure from Singapore; Chinese citizens can apply online. |
+| Official route | [Vietnam Immigration Department](https://evisa.gov.vn/) or <https://thithucdientu.gov.vn/>. No agent required for an ordinary eligible tourist. |
+| Fee | USD 25 single entry, USD 50 multiple entry; non-refundable if not issued. |
+| Validity / processing | Up to 90 days; immigration guidance 3 working days, tourism guidance 3–5, prudently allow 10–14 days including holidays/possible correction. |
+| Passport | Confirm actual document, at least six months remaining at arrival and two empty pages per tourism authority; actual e-visa validity must fit passport expiry. |
+| Entry airport | Ho Chi Minh City – Tan Son Nhat International Airport (SGN); Hanoi – Noi Bai (HAN); Da Nang – Da Nang (DAD). Match actual border gate on application and issued visa. |
+| Phu Quoc | Separate direct-international-arrival 30-day exemption under applicable conditions; mainland travel requires the appropriate visa. |
+
+Source: [Vietnam National Authority of Tourism](https://vietnam.travel/plan-your-trip/visa-requirements/),
+[immigration portal FAQ](https://evisa.gov.vn/faq). Return to Singapore: valid Student's Pass; air arrival requires the
+[free SG Arrival Card](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration)
+within the three-day window, including arrival day, as in [entry-cards.md](entry-cards.md).
+
+**Preparation record.** Follow the private vault path `90_模板与附件/签证/Vietnam_<YYYY-MM>/` and record status Preparing
+until the actual official acknowledgement is verified. Collect dates, destination/entry and exit gates, purpose, actual
+accommodation address, number of entries, passport bio-page and recent portrait. Only confirmed personal details from
+the authorized vault or user may be used. Never put document numbers, scans or travel plans in reusable skill code.
+
+**Online flow.** Individual application while outside Vietnam → actual form and uploads → review English passport
+name/number, dates, nationality, border gates and declarations → confirm fee and submit/payment with the applicant →
+keep application code/receipt → query status → download/print actual E-Visa → verify dates, passport and number of
+entries. Do not mark Applied, paid or approved without the appropriate receipt. No blanket authorization for payment,
+signature, new account or declaration. Record actual workflow after first completion; for a travel companion each person
+requires their own passport-based assessment and application where applicable.
 
 ## 4. Pitfalls
 
