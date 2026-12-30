@@ -12,7 +12,7 @@ import matplotlib.image as mpimg  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-INK, MID, GRID = "#1B1B1B", "#6B6F76", "#E4E4E4"
+INK, MID, GRID = "#000000", "#000000", "#E4E4E4"
 FE, RU, OS = "#89AA7B", "#7789B7", "#9DACCB"
 OTHER, RED = "#B3B8C0", "#EB6969"
 TINT_G, TINT_B, PAPER = "#E4ECDE", "#E3E7F0", "#F0EEEF"
@@ -22,6 +22,8 @@ DARK_G, DARK_B = "#5E7A52", "#5A6480"
 RC = {
     "font.family": "Arial", "font.size": 7, "axes.linewidth": 0.6,
     "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "axes.titlecolor": INK, "legend.labelcolor": INK,
+    "figure.facecolor": "#FFFFFF", "axes.facecolor": "#FFFFFF", "savefig.facecolor": "#FFFFFF",
     "xtick.color": INK, "ytick.color": INK, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
     "xtick.direction": "in", "ytick.direction": "in",
     "xtick.major.size": 2.4, "ytick.major.size": 2.4, "xtick.minor.size": 1.3, "ytick.minor.size": 1.3,
