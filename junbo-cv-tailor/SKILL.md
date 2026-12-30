@@ -3,6 +3,10 @@ name: junbo-cv-tailor
 description: Create, revise, audit, and archive Junbo Tong's role-specific CVs/resumes using his GitHub evidence database and established personal formatting/content rules. Use for any request to tailor a CV to a job description or job URL, choose projects/skills for an application, update resume facts/dates/metrics, create DOCX/PDF resume artifacts, or record a prepared/submitted application. Especially suited to semiconductor/process/materials, chemical engineering, AI/ML/LLM, AI-for-science, scientific computing, and hybrid roles.
 ---
 
+## Default visual standard
+
+Use pure black (#000000) text on white (#FFFFFF) surfaces in all new or revised deliverables, including headings, body text, captions, table labels, links, footnotes, axes, tick labels, legends, and annotations. Use typographic hierarchy, spacing or underlining rather than gray or tinted text. Retain meaningful colored data marks, brand logos and small intentional accents; use explicitly requested exceptions only when necessary. Verify actual rendered text colors and backgrounds before delivery, including mobile views and exports where applicable.
+
 # Junbo CV Tailor
 
 Build a truthful, one-page, role-specific CV from Junbo's evidence database. Optimize for recruiter comprehension first, role/JD evidence fit second, ATS compatibility third, and technical depth fourth.
