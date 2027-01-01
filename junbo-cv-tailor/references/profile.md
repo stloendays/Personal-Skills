@@ -4,7 +4,7 @@ Use this as a compact cache. When GitHub is connected, prefer newer records in `
 
 ## Education
 
-- M.Sc. by Research in Chemistry | National University of Singapore | Aug 2026 - Jun 2027 or Dec 2027 (per target: internships Dec 2027, full-time Jun 2027) | current/active, not incoming.
+- M.Sc. by Research in Chemistry | National University of Singapore | Aug 2026 - expected end chosen per application (default Dec 2027; `junbo-applications` SKILL.md, "Expected MSc graduation") | current/active, not incoming.
 - B.Eng. | University of Nottingham Ningbo China | Sep 2022 - May 2026.
 - Undergraduate average/GPA: **never display on CVs** (user instruction 2026-10-06).
 - The legacy `GPA: 3.5/4.0` rule is superseded by the current Personal Profile; do not use or infer a 4.0 GPA unless a newer explicit user correction provides one.
@@ -12,7 +12,7 @@ Use this as a compact cache. When GitHub is connected, prefer newer records in `
 - Language must be a standalone Education line: `Language: English (IELTS 7.0), Mandarin (Native)`.
 
 - China applications: CET-6 (大学英语六级) confirmed by user on 2026-12-16; score not supplied. Use for roles asking for CET-6; do not infer a numerical score. Keep the default general-English CV language line unchanged.
-- China mainland job matching: do not automatically exclude 2028-graduation/2028-cohort postings for NUS expected graduation in December 2027. Recommend close fits, enter December 2027 truthfully, and distinguish an employer-confirmed rejection of this date from a screening preference. This does not change the actual 2027 summer availability (May 10–July 30).
+- China mainland job matching: do not exclude 2028-graduation/2028-cohort postings; enter the expected graduation date that fits the posting, by the rule in `junbo-applications` SKILL.md, "Expected MSc graduation". Summer 2027 availability stays May 10–July 30.
 
 ## Contact / Application Forms
 

@@ -197,7 +197,7 @@ For any Chinese company (online form such as 北森 / Moka, or an e-mailed 登�
 
 - **Start date first** (user, 2026-12-25: "看看5月份开始的，目前的有点早"). For a summer request, apply only to posts that
   start around May to July. A post without a start date is normally an immediate start: list it, do not apply.
-- **Cohort.** MSc ends December 2027, so summer 2027 programmes for 2028届 are the target. Some define the cohort by
+- **Cohort.** The MSc end date is chosen per application ([SKILL.md](../SKILL.md), "Expected MSc graduation"), so summer 2027 programmes for 2028届 are the target. Some define the cohort by
   calendar year, which would make him 2027届: read the definition in each notice.
 - **Season.** No programme for summer 2027 was open on 2026-12-25. Last cycle they opened from mid-March and closed between
   late May and August; the starts were June or July, not May. Dates per company:

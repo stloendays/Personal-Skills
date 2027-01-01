@@ -76,7 +76,7 @@ If the page looks like a keyword inventory or requires technical decoding to und
 - No duplicate skill across categories without independent JD value.
 - No TypeScript, Git, or Bash/Shell; no GitHub URL in the header (project-entry links allowed).
 - No Microsoft Excel skill or CV selling-point mention unless the user explicitly requests a role-specific exception.
-- NUS academic estimate matches the latest scoped evidence; role family did not change it. Employer start, candidate availability, and conferral are checked separately when relevant. Resolve precise-date conflicts before submission; existing snapshots stay intact.
+- The NUS expected end date follows `junbo-applications` SKILL.md, "Expected MSc graduation", and CV, form and letter show the same date. Existing snapshots stay intact.
 
 ## Exclusion gate
 - The Tony Edge LLM Gateway project does not appear anywhere on the CV (release-blocking).

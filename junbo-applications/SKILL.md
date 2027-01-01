@@ -62,8 +62,24 @@ to `applicant.yaml` when a form uses it, so it is asked only once.
 | Undergraduate honours class in any form | 2:1, i.e. 2nd Class Upper Honours / 二等一; not shown on CVs | 2026-12-26 |
 | "Do you intend to further your studies?" | Yes | 2026-12-26 |
 | Undergraduate average, GPA or rank in any form | The user gives the figure | 2026-10-06 |
+| Expected MSc graduation date | Decide it per application by the rule below; do not ask | 2027-01-01 |
 
 E-mails to a person (HR, recruiter, professor) are drafted first and sent once the user approves that draft.
+
+### Expected MSc graduation: decide it, do not ask
+
+User, 2027-01-01: "你之后自己决定……我想啥时候毕业就啥时候毕业，按最合适的填". The degree is by research, so the thesis sets the
+finish. NUS registers the candidature from 3 Aug 2026 to 2 Aug 2029 at the latest.
+
+- **Range:** Jun 2027 to Aug 2029, and only a date the user can still meet.
+- **Internship:** later than the internship ends. Default Dec 2027; use 2028 when the posting is for 2028 graduates or needs
+  a student beyond Dec 2027.
+- **Full-time, graduate programme, 届别:** the date inside the employer's stated window that also fits the start date.
+  With no window, Dec 2027.
+- **One date per employer:** CV, form, letter and e-mail of an application agree, and so do later applications to the same
+  employer or group. Check the tracker first, and write the date used into `SUBMISSION.md`.
+- **Official paperwork** (visa, pass, onboarding, NUS forms, anything asking for a registered date) keeps the recorded
+  date: 2027-11-20, or the candidature period on the NUS status letter.
 
 ## 4. The form loop
 

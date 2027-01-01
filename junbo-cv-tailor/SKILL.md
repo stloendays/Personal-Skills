@@ -185,7 +185,7 @@ For database-only updates, write the canonical evidence record and state exactly
 ## Deliverable format (user instruction 2026-10-06)
 
 - Always produce the final CV as an editable Word (.docx) file, plus a PDF export used for one-page visual QA.
-- Never show an undergraduate average/GPA. Use the current, source-backed academic estimate regardless of job family. The 2026-12-17 general CV displays an expected Dec 2027; verify current evidence for a new render. Record candidate availability and employer required start separately; a graduation window does not authorize changing the candidate date. For precise end or conferral dates, resolve conflicting records before submitting. Do not rewrite existing CV snapshots.
+- Never show an undergraduate average/GPA. The expected MSc graduation date is chosen per application and never asked (user, 2027-01-01); rule in `junbo-applications` SKILL.md, "Expected MSc graduation". Default Dec 2027. Do not rewrite existing CV snapshots.
 
 ## Academic internship selection
 
