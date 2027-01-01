@@ -52,6 +52,20 @@
       }
     },
     {
+      "folder": "dropbox-artifact-roundtrip",
+      "install": {
+        "claude": "dropbox-artifact-roundtrip",
+        "agents": "dropbox-artifact-roundtrip"
+      }
+    },
+    {
+      "folder": "experiment-gap-planner",
+      "install": {
+        "claude": "experiment-gap-planner",
+        "agents": "experiment-gap-planner"
+      }
+    },
+    {
       "folder": "figure-studio",
       "install": {
         "claude": "figure-studio",
@@ -66,17 +80,17 @@
       }
     },
     {
-      "folder": "junbo-author-profile",
-      "install": {
-        "claude": "junbo-author-profile",
-        "agents": "junbo-author-profile"
-      }
-    },
-    {
       "folder": "junbo-applications",
       "install": {
         "claude": "junbo-applications",
         "agents": "junbo-applications"
+      }
+    },
+    {
+      "folder": "junbo-author-profile",
+      "install": {
+        "claude": "junbo-author-profile",
+        "agents": "junbo-author-profile"
       }
     },
     {
@@ -87,10 +101,31 @@
       }
     },
     {
+      "folder": "junbo-research-gist",
+      "install": {
+        "claude": "junbo-research-gist",
+        "agents": "junbo-research-gist"
+      }
+    },
+    {
       "folder": "junbo-scientific-writing",
       "install": {
         "claude": "junbo-scientific-writing",
         "agents": "junbo-scientific-writing"
+      }
+    },
+    {
+      "folder": "matteratlas-dataset-engineering",
+      "install": {
+        "claude": "matteratlas-dataset-engineering",
+        "agents": "matteratlas-dataset-engineering"
+      }
+    },
+    {
+      "folder": "modular-slide-builder",
+      "install": {
+        "claude": "modular-slide-builder",
+        "agents": "modular-slide-builder"
       }
     },
     {
@@ -304,6 +339,13 @@
       "install": {
         "agents": "quiet-mail-forms",
         "claude": "quiet-mail-forms"
+      }
+    },
+    {
+      "folder": "rental-house-search",
+      "install": {
+        "claude": "rental-house-search",
+        "agents": "rental-house-search"
       }
     },
     {

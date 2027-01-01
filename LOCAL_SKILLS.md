@@ -1,6 +1,6 @@
 # 本机共用技能
 
-2026-12-25 更新。50 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 57 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
+2027-01-01 更新。57 个包由 Codex 和 Claude 共用一份安装源，GitHub 仓库保存 59 个技能入口。安装和更新见 [维护说明](SHARED_SKILLS.md)。
 
 ## 本次合并
 
@@ -20,17 +20,18 @@
 | [codex-claude-collaboration](codex-claude-collaboration/SKILL.md) | agents, claude, codex |
 | [cpp-tool-engineering](cpp-tool-engineering/SKILL.md) | 存档或项目专用 |
 | [delegate-to-claude-code](delegate-to-claude-code/SKILL.md) | agents, claude |
-| [dropbox-artifact-roundtrip](dropbox-artifact-roundtrip/SKILL.md) | 存档或项目专用 |
-| [experiment-gap-planner](experiment-gap-planner/SKILL.md) | 存档或项目专用 |
+| [dropbox-artifact-roundtrip](dropbox-artifact-roundtrip/SKILL.md) | agents, claude |
+| [experiment-gap-planner](experiment-gap-planner/SKILL.md) | agents, claude |
 | [figure-studio](figure-studio/SKILL.md) | agents, claude |
 | [figure-tweak](figure-tweak/SKILL.md) | agents, claude |
 | [junbo-author-profile](junbo-author-profile/SKILL.md) | agents, claude |
 | [junbo-cv-tailor](junbo-cv-tailor/SKILL.md) | 存档或项目专用 |
 | [junbo-applications](junbo-applications/SKILL.md) | agents, claude |
 | [junbo-reporting](junbo-reporting/SKILL.md) | agents, claude |
-| [junbo-research-gist](junbo-research-gist/SKILL.md) | 存档或项目专用 |
+| [junbo-research-gist](junbo-research-gist/SKILL.md) | agents, claude |
 | [junbo-scientific-writing](junbo-scientific-writing/SKILL.md) | agents, claude |
-| [modular-slide-builder](modular-slide-builder/SKILL.md) | 存档或项目专用 |
+| [matteratlas-dataset-engineering](matteratlas-dataset-engineering/SKILL.md) | agents, claude |
+| [modular-slide-builder](modular-slide-builder/SKILL.md) | agents, claude |
 | [monitor-script-rules](monitor-script-rules/SKILL.md) | agents, claude |
 | [nature-academic-search](nature-academic-search/SKILL.md) | agents, claude |
 | [nature-citation](nature-citation/SKILL.md) | agents, claude |
@@ -61,7 +62,7 @@
 | [promptfoo-evals](promptfoo-evals/SKILL.md) | agents, claude |
 | [quiet-debugging](quiet-debugging/SKILL.md) | agents, claude |
 | [quiet-mail-forms](quiet-mail-forms/SKILL.md) | agents, claude |
-| [rental-house-search](rental-house-search/SKILL.md) | 存档或项目专用 |
+| [rental-house-search](rental-house-search/SKILL.md) | agents, claude |
 | [research-brainstorm](research-brainstorm/SKILL.md) | agents, claude |
 | [research-upgrade-loop](research-upgrade-loop/SKILL.md) | agents, claude |
 | [reverse-engineer-anything](reverse-engineer-anything/SKILL.md) | agents, claude |
